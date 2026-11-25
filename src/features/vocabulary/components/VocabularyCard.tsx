@@ -70,6 +70,7 @@ import {
 } from "../lib/reactions";
 import { rememberWord } from "../lib/saved-word-cache";
 import { EMOJI_PALETTE, formatEmojiTotal, mockEmojiTotals, withLocalEmojis } from "../lib/emoji";
+import { useEngagementCounts } from "../hooks/useEngagementCounts";
 import { useLearningPlayback } from "../hooks/useLearningPlayback";
 import { usePageAttention } from "../hooks/usePageAttention";
 import { pageAttention } from "../lib/page-attention";
@@ -917,9 +918,11 @@ export function VocabularyCard({
 
   void matching;
 
-  // Heart / bookmark: everything stays on-device. Both the toggle flag and the
-  // cumulative tap counter live in localStorage, so no request is made and no
-  // account exists — the numbers shown are this reader's own.
+  // Heart / bookmark: the toggle flags live on this device (localStorage), and
+  // lib/engagement-client reports them so the numbers shown are every reader's
+  // totals. Until the totals arrive (or with the server unreachable) the number is
+  // this device's own count. An export slide never fetches, so nothing lands on it
+  // after it has settled.
   const wordId = entry.word.id;
   const [reactions, setReactions] = useState(() => ({
     heart: hasReaction(wordId, "heart"),
@@ -967,7 +970,7 @@ export function VocabularyCard({
   // strip each render their own heart/bookmark, and the strip mounting at the reveal
   // must not replay a pop that was earned on the other row.
   const [pops, setPops] = useState({ heart: 0, bookmark: 0, onStrip: false });
-  // Heart and bookmark only ever write on this device. With the browser refusing that,
+  // Heart and bookmark keep their state on this device. With the browser refusing that,
   // they stay in place greyed out, and a tap explains why (StorageAccessDialog).
   const saveOff = isStorageFeatureOff("save", useStorageAccess().state);
   const toggleReaction = useCallback(
@@ -992,8 +995,9 @@ export function VocabularyCard({
     },
     [wordId, entry.word, readLocalReactions, showEmojiStrip],
   );
-  const heartsLabel = formatReactionCount(taps.heart);
-  const bookmarksLabel = formatReactionCount(taps.bookmark);
+  const globalCounts = useEngagementCounts(wordId, !exportLayout, active);
+  const heartsLabel = formatReactionCount(globalCounts?.hearts ?? taps.heart);
+  const bookmarksLabel = formatReactionCount(globalCounts?.bookmarks ?? taps.bookmark);
 
   // The reveal page billows the word's mocked emoji aggregate out of the reaction
   // button. The aggregate is deterministic per word id, so a replay looks the
@@ -1521,7 +1525,7 @@ export function VocabularyCard({
   );
 }
 
-/** Compact local tap-count label shown under a reaction button. */
+/** Compact count label shown under a reaction button. */
 function formatReactionCount(value: number): string {
   if (!value) return "";
   if (value >= 1000) {
