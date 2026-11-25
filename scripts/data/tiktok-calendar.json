@@ -2059,7 +2059,7 @@
       "carousel": "~/KineMedia-tiktok/clips/carousels/anh-chayla-T4V-4x5",
       "platforms": {
         "youtube": {
-          "status": "pending",
+          "status": "posted",
           "music": {
             "song": "openverse:d1d5c191-8edc-4eee-b052-f59e2b0088e5",
             "startSec": 0,
@@ -2068,10 +2068,17 @@
             "title": "Brightness – Soularis",
             "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=1450658&format=mp32",
             "credit": "🎵 \"Brightness\" by Soularis is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/1450658"
-          }
+          },
+          "at": "2026-11-25T07:22:56.178Z",
+          "firstAt": "2026-11-25T07:22:45.419Z",
+          "error": null,
+          "attempts": 1,
+          "id": "nk81b0CnnOg",
+          "url": "https://youtube.com/shorts/nk81b0CnnOg",
+          "privacy": "public"
         },
         "facebook": {
-          "status": "pending",
+          "status": "posted",
           "music": {
             "song": "openverse:aeaa1fba-855a-4123-bd8a-16a87e99398e",
             "startSec": 0,
@@ -2080,7 +2087,33 @@
             "title": "Bright May Day – Truckstopdave",
             "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=974006&format=mp32",
             "credit": "🎵 \"Bright May Day\" by Truckstopdave is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/974006"
-          }
+          },
+          "at": "2026-11-25T07:18:21.719Z",
+          "firstAt": "2026-11-25T06:45:54.173Z",
+          "error": null,
+          "attempts": 1,
+          "id": "29409478742069670",
+          "url": "https://www.facebook.com/reel/29409478742069670/",
+          "note": "live although the upload answered: The operation was aborted due to timeout"
+        },
+        "instagram": {
+          "status": "posted",
+          "at": "2026-11-25T07:25:20.889Z",
+          "firstAt": "2026-11-25T07:18:21.745Z",
+          "error": null,
+          "attempts": 2,
+          "id": "17880364221574143",
+          "url": "https://www.instagram.com/p/DgJ_LCZAUcB/",
+          "note": "live although the upload answered: Meta POST 17841441424999220/media_publish: Application request limit reached"
+        },
+        "threads": {
+          "status": "posted",
+          "at": "2026-11-25T07:24:29.173Z",
+          "firstAt": "2026-11-25T07:22:56.199Z",
+          "error": null,
+          "attempts": 1,
+          "id": "18091201967325640",
+          "url": "https://www.threads.com/@anh.chayla/post/DgJ_GfZn6Dx"
         }
       },
       "draftedAt": "2026-11-24T10:23:57.556Z",
@@ -2156,7 +2189,33 @@
       "postedAt": null,
       "url": null,
       "note": null,
-      "carousel": "~/KineMedia-tiktok/clips/carousels/anh-chayla-MGF-4x5"
+      "carousel": "~/KineMedia-tiktok/clips/carousels/anh-chayla-MGF-4x5",
+      "platforms": {
+        "facebook": {
+          "status": "pending",
+          "music": {
+            "song": "openverse:7408ac37-9986-4fe6-b71c-11316deed3ae",
+            "startSec": 0,
+            "status": "accepted",
+            "at": "2026-11-25T06:46:02.346Z",
+            "title": "Play the Game – Lilly Wolf",
+            "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=1093616&format=mp32",
+            "credit": "🎵 \"Play the Game\" by Lilly Wolf is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/1093616"
+          }
+        },
+        "youtube": {
+          "status": "pending",
+          "music": {
+            "song": "openverse:54db515f-2f07-4340-a264-60cb6d36e38f",
+            "startSec": 0,
+            "status": "accepted",
+            "at": "2026-11-25T06:46:08.155Z",
+            "title": "What Can Do – Felixjd",
+            "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=367005&format=mp32",
+            "credit": "🎵 \"What Can Do\" by Felixjd is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/367005"
+          }
+        }
+      }
     },
     {
       "day": 32,
