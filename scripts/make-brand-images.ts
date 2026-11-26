@@ -2,14 +2,18 @@
  * Make the site's icons and link-preview images from one source each, so they can be
  * regenerated after a brand change instead of edited by hand.
  *
- * Writes into public/:
- * - favicon.svg: the leaf mark, the icon every current browser uses;
+ * The mark is public/brand/logo.svg (the green "a" with a leaf cut out), the one source
+ * every icon is drawn from. Writes into public/:
+ * - favicon.svg: the mark itself, the icon every current browser uses;
  * - favicon.ico (16, 32, 48) for whatever asks for /favicon.ico by name;
  * - apple-touch-icon.png (180) for a home-screen shortcut on iPhone and iPad;
+ * - brand/logo-<size>.png (16–1024) and brand/logo-mono.svg (Safari pinned tab);
+ * - brand/logo-maskable.svg and -192/-512.png, the install icons Android crops to a shape;
  * - og/<locale>.jpg (1200x630), one per language site: the image a shared link shows.
  *
  * Rendered by the installed Chrome over DevTools (scripts/lib/cdp), fonts from Google Fonts
- * like the app; JPEGs encoded by ffmpeg. Run: npx tsx scripts/make-brand-images.ts
+ * like the app; JPEGs encoded by ffmpeg.
+ * Run: npx tsx scripts/make-brand-images.ts [--icons]   (--icons skips the link previews)
  *
  * Depends on: ./lib/cdp, target-language (titles, language names, addresses), ffmpeg
  */
@@ -30,24 +34,41 @@ const PUBLIC = resolve(import.meta.dirname, "../public");
 
 const INK = "#0a0014";
 const MINT = "#34e0a8";
+/** Behind the mark where an icon may not be transparent (iOS home screen, Android install). */
+const ICON_BACKDROP = "#ffffff";
+/** Fraction of an install icon the mark fills: Android may crop it to a circle of 80%. */
+const MASKABLE_SCALE = 0.56;
+/** Fraction of the iOS home-screen square the mark fills; iOS rounds the corners itself. */
+const TOUCH_SCALE = 0.78;
+const PNG_SIZES = [16, 32, 48, 64, 96, 128, 192, 256, 512, 1024];
 
-/** The leaf mark on the site's deep backdrop. */
-const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b1470"/>
-      <stop offset="1" stop-color="${INK}"/>
-    </linearGradient>
-    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#10b981"/>
-      <stop offset="1" stop-color="#8ff5cf"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <path d="M15 49C15 27 29 14 51 13C51 36 38 49 15 49Z" fill="url(#leaf)"/>
-  <path d="M19 45C27 36 35 28 44 21" stroke="${INK}" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" fill="none"/>
-</svg>
+/** The mark, transparent around it (public/brand/logo.svg). */
+const LOGO_SVG = readFileSync(join(PUBLIC, "brand/logo.svg"), "utf8");
+const LOGO_VIEWBOX = /viewBox="([^"]+)"/.exec(LOGO_SVG)![1];
+const LOGO_INNER = LOGO_SVG.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+/** Kept as FAVICON_SVG for the link previews below. */
+const FAVICON_SVG = LOGO_SVG;
+
+/**
+ * The mark on a square backdrop, scaled to `scale` of the side and centred.
+ * @param scale Fraction of the square the mark fills. @param fill Backdrop colour.
+ */
+function markOnSquare(scale: number, fill: string): string {
+  const [x, y, w, h] = LOGO_VIEWBOX.split(/\s+/).map(Number);
+  const round = (value: number) => Math.round(value * 100) / 100;
+  const side = round(Math.max(w, h) / scale);
+  const ox = round(x - (side - w) / 2);
+  const oy = round(y - (side - h) / 2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ox} ${oy} ${side} ${side}">
+  <rect x="${ox}" y="${oy}" width="${side}" height="${side}" fill="${fill}"/>${LOGO_INNER}</svg>
 `;
+}
+
+/** One-colour silhouette for Safari's pinned tab (mask-icon), which takes black only. */
+const MONO_SVG = LOGO_SVG.replace(/<defs>[\s\S]*?<\/defs>\s*/, "").replace(
+  /fill="url\(#[^)]+\)"/,
+  'fill="#000"',
+);
 
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Space+Grotesk:wght@700&display=swap";
@@ -89,14 +110,10 @@ function previewHtml(locale: TargetLocale): string {
 </body></html>`;
 }
 
-/**
- * A page that draws the mark at one size, edge to edge. A home-screen icon is drawn square,
- * because iOS rounds it itself and would show the corners of ours as dark wedges.
- */
-function iconHtml(size: number, square = false): string {
-  const mark = square ? FAVICON_SVG.replace('rx="14" ', "") : FAVICON_SVG;
-  const svg = mark.replace("<svg ", `<svg width="${size}" height="${size}" `);
-  return `<!doctype html><html><head><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>${svg}</body></html>`;
+/** A page that draws one SVG at one size, edge to edge, on a transparent page. */
+function iconHtml(size: number, svg: string = LOGO_SVG): string {
+  const sized = svg.replace("<svg ", `<svg width="${size}" height="${size}" `);
+  return `<!doctype html><html><head><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>${sized}</body></html>`;
 }
 
 async function render(cdp: Cdp, html: string, width: number, height: number): Promise<Buffer> {
@@ -167,25 +184,44 @@ function toJpeg(png: Buffer, file: string): void {
   }
 }
 
+const iconsOnly = process.argv.includes("--icons");
 const chrome = await launchChrome(["--disable-lcd-text", "--font-render-hinting=none"]);
 try {
   const { cdp } = chrome;
-  writeFileSync(join(PUBLIC, "favicon.svg"), FAVICON_SVG);
+  writeFileSync(join(PUBLIC, "favicon.svg"), LOGO_SVG);
   const icons = [];
   for (const size of [16, 32, 48])
     icons.push({ size, png: await render(cdp, iconHtml(size), size, size) });
   writeFileSync(join(PUBLIC, "favicon.ico"), icoFromPngs(icons));
+  // iOS shows transparency as black and rounds the corners itself: a full, opaque square.
   writeFileSync(
     join(PUBLIC, "apple-touch-icon.png"),
-    await render(cdp, iconHtml(180, true), 180, 180),
+    await render(cdp, iconHtml(180, markOnSquare(TOUCH_SCALE, ICON_BACKDROP)), 180, 180),
   );
-  mkdirSync(join(PUBLIC, "og"), { recursive: true });
-  for (const locale of TARGET_LOCALES) {
-    const file = join(PUBLIC, "og", `${locale}.jpg`);
-    toJpeg(await render(cdp, previewHtml(locale), 1200, 630), file);
-    console.log(`og/${locale}.jpg  ${Math.round(readFileSync(file).length / 1024)} KB`);
+  for (const size of PNG_SIZES) {
+    writeFileSync(
+      join(PUBLIC, "brand", `logo-${size}.png`),
+      await render(cdp, iconHtml(size), size, size),
+    );
   }
-  console.log("favicon.svg, favicon.ico, apple-touch-icon.png written");
+  const maskable = markOnSquare(MASKABLE_SCALE, ICON_BACKDROP);
+  writeFileSync(join(PUBLIC, "brand", "logo-maskable.svg"), maskable);
+  for (const size of [192, 512]) {
+    writeFileSync(
+      join(PUBLIC, "brand", `logo-maskable-${size}.png`),
+      await render(cdp, iconHtml(size, maskable), size, size),
+    );
+  }
+  writeFileSync(join(PUBLIC, "brand", "logo-mono.svg"), MONO_SVG);
+  console.log("favicon.svg, favicon.ico, apple-touch-icon.png and brand/ icons written");
+  if (!iconsOnly) {
+    mkdirSync(join(PUBLIC, "og"), { recursive: true });
+    for (const locale of TARGET_LOCALES) {
+      const file = join(PUBLIC, "og", `${locale}.jpg`);
+      toJpeg(await render(cdp, previewHtml(locale), 1200, 630), file);
+      console.log(`og/${locale}.jpg  ${Math.round(readFileSync(file).length / 1024)} KB`);
+    }
+  }
 } finally {
   await chrome.close();
 }
