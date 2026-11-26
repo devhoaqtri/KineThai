@@ -1013,10 +1013,12 @@ async function prefillPostScreen(file: string) {
     }
     if (!located) {
       console.warn(`  ! location "${locationQuery}" was not found`);
-      // A picker left open would hide the description and Drafts.
-      if (!(await readScreen()).some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) {
+      // A picker left open would hide the description and Drafts. With its search box
+      // focused, the first Back only closes the keyboard, so press until the Post screen shows.
+      const onPostScreen = (n: { text: string; id: string }) => n.text === "Edit cover" || n.id.endsWith(":id/hb2");
+      for (let press = 0; press < 3 && !(await readScreen()).some(onPostScreen); press += 1) {
         adb(["shell", "input", "keyevent", "4"]);
-        await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 8_000);
+        await waitForNode(onPostScreen, 4_000);
       }
     }
   }
