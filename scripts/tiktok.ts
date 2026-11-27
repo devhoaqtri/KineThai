@@ -1172,15 +1172,18 @@ const songName = (music: { song: string | null; title?: string | null }) =>
 
 /**
  * The video a platform uploads: the clip as rendered, or its mix with the accepted song,
- * mixed again when the file is gone (a clip renamed when the schedule moved).
+ * mixed again when the file is gone (a clip renamed when the schedule moved) or older than
+ * the clip (a clip rendered again, as on 2026-11-28 at the faster pace: the old mix would
+ * have sent the old video).
  */
 function videoFor(day: CalendarDay, platform: PublishPlatform): string {
   const clip = expandHome(day.clip!);
   const music = day.platforms?.[platform]?.music;
   if (!music?.song || !isMusicPlatform(platform)) return clip;
   const out = mixedClipPath(clip, platform);
-  if (!existsSync(out)) {
-    console.log(`  mixing “${songName(music)}” into the clip again (no mix on disk)`);
+  const stale = existsSync(out) && statSync(out).mtimeMs < statSync(clip).mtimeMs;
+  if (!existsSync(out) || stale) {
+    console.log(`  mixing “${songName(music)}” into the clip again (${stale ? "the clip was rendered again" : "no mix on disk"})`);
     if (isOpenSong(music.song) && !music.audioUrl) throw new Error(`post ${day.day}'s ${platform} song has no audio address`);
     mixSong({
       clip,
