@@ -167,6 +167,35 @@ async function withDevServer<T>(body: () => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Whether the Mac is fully awake. In a background ("dark") wake, which is when launchd
+ * runs a time it missed while the lid was shut, `pmset -g systemstate` lists no Graphics.
+ * An unreadable answer counts as awake, so a changed format never stops every run.
+ */
+function fullyAwake(): boolean {
+  const run = spawnSync("pmset", ["-g", "systemstate"], { encoding: "utf8" });
+  const capabilities = /Capabilities are:(.*)/.exec(run.stdout ?? "")?.[1];
+  return capabilities === undefined || /\bGraphics\b/.test(capabilities);
+}
+
+/**
+ * Start no work until the Mac is fully awake.
+ *
+ * A dark wake gives the run a few seconds at a time between sleeps. Every run that started
+ * in one (2026-11-20 to 11-27) crawled for hours and failed half done: renders cut short or
+ * Chrome and the dev server timing out, uploads aborted mid-send (some had gone live, which
+ * is how duplicates got in), emulator boots giving up. Awake and on power, the same renders
+ * and posts went through. Waiting costs a late run, never a broken one. Node's timers
+ * count only waking time, so this checks again within a minute of the Mac waking fully.
+ */
+async function waitForFullWake() {
+  if (fullyAwake()) return;
+  const since = Date.now();
+  say("the Mac is in a background wake (lid shut or asleep); waiting for it to wake fully");
+  while (!fullyAwake()) await sleep(60_000);
+  say(`the Mac is awake (waited ${Math.round((Date.now() - since) / 60_000)} min); starting`);
+}
+
 /** Hold the run lock, waiting up to 40 minutes for another run to finish. */
 async function takeLock() {
   for (let i = 0; i < 240; i += 1) {
@@ -430,6 +459,7 @@ async function main() {
   // Keep the Mac from idling to sleep halfway through a recording or a draft.
   spawn("caffeinate", ["-i", "-w", String(process.pid)], { stdio: "ignore", detached: true }).unref();
   try {
+    await waitForFullWake();
     // Publishing needs neither the dev server nor the emulator, so it never waits behind a
     // render or draft run that holds them (the draft job and a post share 13:30).
     if (command !== "publish") await takeLock();

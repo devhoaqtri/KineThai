@@ -43,6 +43,10 @@
  *     --cover-at <0..1>  filmstrip fraction for Edit cover (default: .meta.json or 0.42)
  *     --no-cover         skip picking a cover frame
  *     --no-draft         stop on the Post screen instead of saving to Drafts
+ *     --publish          tap Post instead of Drafts: the clip goes live on the account.
+ *                        Proved by the profile's newest video being minutes old with this
+ *                        caption's hashtags; a run that finds it already there posts nothing
+ *                        again (exit 0), so a retry never doubles a post
  *     --sound <query>    search TikTok's sounds for this instead of the upbeat rotation
  *     --no-sound         leave the clip without a song
  *     --day <n>          the calendar day, recorded with the song (tiktok.ts passes it)
@@ -56,11 +60,13 @@
  * checklist, so the draft is not saved without one.
  */
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, openSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { setEmulatorClipboard } from "./lib/emulator-clipboard";
+import { MAX_HASHTAGS } from "./lib/tiktok-calendar";
 import { isUnfitSound, isUsedSound, loadSoundLedger, recordSoundUse, soundCandidates } from "./lib/tiktok-sounds";
 
 const TIKTOK_PACKAGES = [
@@ -93,6 +99,8 @@ const locationQuery = flag("location", DEFAULT_LOCATION);
 const coverAtFlag = flag("cover-at", "");
 const soundQuery = flag("sound", "");
 const dayFlag = flag("day", "");
+/** Post the clip instead of saving it as a draft (see --publish above). */
+const publishing = has("publish");
 const SOUND_LEDGER = resolve(
   flag("sound-ledger", "") || join(dirname(new URL(import.meta.url).pathname), "data", "tiktok-sounds.json"),
 );
@@ -176,7 +184,58 @@ function sdkForAvd(): string {
   );
 }
 
+/** Emulator processes already running this AVD (the qemu process carries `-avd <name>`). */
+function emulatorPidsForAvd(): number[] {
+  const run = spawnSync("pgrep", ["-f", `qemu-system.* -avd ${avd}( |$)`], { encoding: "utf8" });
+  return (run.stdout ?? "")
+    .split("\n")
+    .map((line) => Number(line.trim()))
+    .filter((pid) => pid > 0 && pid !== process.pid);
+}
+
+/**
+ * Wait for the pinned emulator to report a finished boot.
+ * @param seconds - how long to wait
+ * @param exited - reads the spawned emulator's exit code, null while it runs
+ * @returns whether it booted
+ */
+async function waitForBoot(seconds: number, exited: () => number | null = () => null): Promise<boolean> {
+  for (let waited = 0; waited < seconds; waited += 2) {
+    if (exited() !== null) {
+      const tail = readFileSync(BOOT_LOG, "utf8").trim().split("\n").slice(-4).join("\n  ");
+      throw new Error(`the emulator exited (code ${exited()}) before booting:\n  ${tail}`);
+    }
+    if (pinAvdDevice() && shell("getprop sys.boot_completed") === "1") return true;
+    await sleep(2000);
+  }
+  return false;
+}
+
 async function bootEmulator() {
+  // One already starting is waited for, never joined by a second: on 2026-11-23 a boot that
+  // passed its 6 minutes was left running, the retry started another on the same AVD, which
+  // died at once ("Running multiple emulators with the same AVD"), and so did every later post.
+  const leftover = emulatorPidsForAvd();
+  if (leftover.length) {
+    console.log(`→ ${avd} is already starting (pid ${leftover.join(", ")}); waiting for it`);
+    if (await waitForBoot(360)) return;
+    console.log(`  it did not finish booting; stopping it to start afresh`);
+    for (const pid of leftover) {
+      try {
+        process.kill(pid, "SIGTERM");
+      } catch {
+        // already gone
+      }
+    }
+    for (let i = 0; i < 30 && emulatorPidsForAvd().length; i += 1) await sleep(1000);
+    for (const pid of emulatorPidsForAvd()) {
+      try {
+        process.kill(pid, "SIGKILL");
+      } catch {
+        // already gone
+      }
+    }
+  }
   const sdk = sdkForAvd();
   console.log(`→ booting ${avd} (SDK ${sdk})`);
   const log = openSync(BOOT_LOG, "w");
@@ -195,15 +254,9 @@ async function bootEmulator() {
   emulator.on("exit", (code) => (exited = code ?? 1));
   emulator.unref();
   // Polled rather than `adb wait-for-device`, which waits forever on an emulator that has
-  // already died: the boot log says why, and this says so instead of hanging.
-  for (let i = 0; i < 180; i += 1) {
-    if (exited !== null) {
-      const tail = readFileSync(BOOT_LOG, "utf8").trim().split("\n").slice(-4).join("\n  ");
-      throw new Error(`the emulator exited (code ${exited}) before booting:\n  ${tail}`);
-    }
-    if (pinAvdDevice() && shell("getprop sys.boot_completed") === "1") return;
-    await sleep(2000);
-  }
+  // already died: the boot log says why, and this says so instead of hanging. A boot that
+  // is still going when this gives up is left running: the next try waits for it.
+  if (await waitForBoot(360, () => exited)) return;
   throw new Error(`${avd} did not finish booting in 6 minutes; see ${BOOT_LOG}`);
 }
 
@@ -303,16 +356,55 @@ function decodeXmlEntities(s: string): string {
 /** Whether the last dumpUi failed: true while a video plays, see waitForNode. */
 let lastDumpFailed = false;
 
+/** The no-idle screen reader (scripts/android/KDump.java, built by build-kdump.sh). */
+const KDUMP_LOCAL = join(dirname(new URL(import.meta.url).pathname), "android", "kdump.dex");
+const KDUMP_DEVICE = "/data/local/tmp/kdump.dex";
+const KDUMP_COMMAND = `CLASSPATH=/system/framework/uiautomator.jar:${KDUMP_DEVICE} app_process /system/bin KDump`;
+/** Whether the reader is on the device: only a success is kept, a miss is checked again. */
+let kdumpOnDevice = false;
+let kdumpWarned = false;
+
 /**
- * The screen's UI tree, or [] when uiautomator cannot take one. It cannot while TikTok's
- * feed plays a video ("could not get idle state"), and the file is removed first because
- * reading the previous dump in its place once had the script look at a screen long gone.
+ * Put the committed reader on the device unless the same build is already there.
+ * @returns whether it can be run
+ */
+function ensureKdump(): boolean {
+  if (kdumpOnDevice) return true;
+  if (!existsSync(KDUMP_LOCAL)) return false;
+  const want = createHash("md5").update(readFileSync(KDUMP_LOCAL)).digest("hex");
+  const have = () => shell(`md5sum ${KDUMP_DEVICE} 2>/dev/null`).split(/\s+/)[0];
+  if (have() !== want) adb(["push", KDUMP_LOCAL, KDUMP_DEVICE], { quiet: true });
+  kdumpOnDevice = have() === want;
+  if (!kdumpOnDevice && !kdumpWarned) {
+    kdumpWarned = true;
+    console.log("  ! the screen reader could not be put on the device; using uiautomator");
+  }
+  return kdumpOnDevice;
+}
+
+/**
+ * The screen's UI tree, or [] when it cannot be read.
+ *
+ * Read by KDump, which takes the tree at once. `uiautomator dump` first waits for a second
+ * with no accessibility events, and TikTok's playing videos never leave one: every dump of
+ * the feed, a video or the sound sheet's preview failed ("could not get idle state"), so
+ * runs crawled (2026-11-24: 20–30 s a dump for 4 h) and the script had to tap videos to
+ * pause them. uiautomator stays as the fallback, its file removed first because reading
+ * the previous dump in its place once had the script look at a screen long gone.
  */
 function dumpUi(): UiNode[] {
-  const out = shell("rm -f /sdcard/window_dump.xml; uiautomator dump /sdcard/window_dump.xml 2>&1");
-  lastDumpFailed = !out.includes("dumped to");
-  if (lastDumpFailed) return [];
-  const xml = shell("cat /sdcard/window_dump.xml");
+  let xml = "";
+  if (ensureKdump()) {
+    const out = adb(["shell", KDUMP_COMMAND], { quiet: true });
+    if (out.includes("<hierarchy")) xml = out;
+  }
+  if (!xml) {
+    const out = shell("rm -f /sdcard/window_dump.xml; uiautomator dump /sdcard/window_dump.xml 2>&1");
+    lastDumpFailed = !out.includes("dumped to");
+    if (lastDumpFailed) return [];
+    xml = shell("cat /sdcard/window_dump.xml");
+  }
+  lastDumpFailed = false;
   const nodes: UiNode[] = [];
   const nodeRe = /<node\s+([^>]+?)\/?\s*>/g;
   let m: RegExpExecArray | null;
@@ -655,7 +747,8 @@ async function verifyBeforeSave(caption: string): Promise<void> {
     ["description", has("no-caption") ? null : !!field && missingWords.length === 0,
       missingWords.length ? `missing ${missingWords.join(" ")}` : "the whole caption"],
     ["audience", ui.some((n) => n.text === "Everyone can view this post"), "everyone"],
-    ["drafts button", has("no-draft") ? null : !keyboardShown() && ui.some((n) => n.text === "Drafts"), "reachable"],
+    ["drafts button", has("no-draft") || publishing ? null : !keyboardShown() && ui.some((n) => n.text === "Drafts"), "reachable"],
+    ["post button", publishing ? !keyboardShown() && !!postButton(ui) : null, "reachable"],
   ];
   console.log("→ checking the post before saving");
   for (const [name, ok, detail] of rows) {
@@ -1066,7 +1159,15 @@ async function prefillPostScreen(file: string) {
   // 4. Every requirement, read off the Post screen, before anything is saved
   await verifyBeforeSave(caption);
 
-  // 5. Save to Drafts
+  // 5. Post it, or save it to Drafts
+  if (publishing) {
+    const post = postButton(await readScreen());
+    if (!post) throw new Error("the Post screen has no Post button; nothing was posted");
+    console.log("→ posting");
+    tapNode(post);
+    // main() proves it on the profile: the newest video is this one, minutes old.
+    return;
+  }
   if (!has("no-draft")) {
     const draftsBtn = await waitForNode((n) => n.text === "Drafts", 8_000);
     if (!draftsBtn) throw new Error("the Post screen has no Drafts button; nothing was saved");
@@ -1092,6 +1193,50 @@ async function prefillPostScreen(file: string) {
       }
     }
   }
+}
+
+/** The Post screen's own Post button (bottom right, beside Drafts), not a title or a tab. */
+function postButton(ui: UiNode[]): UiNode | undefined {
+  return ui.find((n) => n.text === "Post" && n.clickable && n.cy > 1800);
+}
+
+/** A caption's hashtags as TikTok keeps them: the first MAX_HASHTAGS, lower-cased. */
+function captionTags(caption: string): string[] {
+  return (caption.normalize("NFC").match(/#[^\s#…\u2060]+/gu) ?? []).slice(0, MAX_HASHTAGS).map((t) => t.toLowerCase());
+}
+
+/** Whether a video's age label says it went up within the last three hours. */
+function isFreshAge(age: string): boolean {
+  return /^(just now|now|\d+\s*[sm]\s*ago|[0-3]\s*h\s*ago)$/i.test(age.trim());
+}
+
+/**
+ * Whether the profile's newest video is the post with this caption: the same hashtags (the
+ * rotation gives neighbouring posts different sets) and an age of three hours at most.
+ */
+function isThisPost(video: VideoReading | null, caption: string): boolean {
+  if (!video) return false;
+  const want = captionTags(caption);
+  const got = video.tags.map((t) => t.toLowerCase());
+  return want.length > 0 && want.length === got.length && want.every((t) => got.includes(t)) && isFreshAge(video.age);
+}
+
+/**
+ * The profile's newest video, read open (TikTok is restarted on its profile for it), or
+ * null when the profile shows none or it cannot be read. TikTok is left on the profile.
+ */
+async function readNewestVideo(pkg: string): Promise<VideoReading | null> {
+  shell(`am force-stop ${pkg}`);
+  await sleep(800);
+  await readDraftCount(pkg); // opens the profile
+  const first = gridCounts(await readScreen())[0];
+  if (!first) return null;
+  tapPoint(first.cx, first.bounds[1] - 180);
+  await sleep(3000);
+  const video = await readOpenVideo();
+  shell("input keyevent KEYCODE_BACK");
+  await sleep(1000);
+  return video;
 }
 
 /**
@@ -1458,7 +1603,20 @@ async function main() {
   // Reading it also warms TikTok up on its home screen: a share sent straight into a cold
   // TikTok often hung on a black screen or an "isn't responding" dialog.
   const draftsBefore = await readDraftCount(tiktok);
-  if (!has("no-draft")) console.log(`  ${draftsBefore} draft(s) in TikTok before this one`);
+  if (!has("no-draft") && !publishing) console.log(`  ${draftsBefore} draft(s) in TikTok before this one`);
+  // The caption prefillPostScreen will type, worked out the same way.
+  const caption = explicitCaption || buildAutoCaption(inferShareCode(file, readClipMeta(file)));
+  if (publishing) {
+    // A run that posted but could not prove it, retried, must not post the clip again.
+    const newest = await readNewestVideo(tiktok);
+    if (isThisPost(newest, caption)) {
+      console.log(`\n✓ already live on TikTok (newest video, ${newest!.age}): nothing posted again`);
+      return;
+    }
+    shell(`am force-stop ${tiktok}`);
+    await sleep(800);
+    await readDraftCount(tiktok); // warm TikTok up on its home screen again
+  }
 
   const component = findShareActivity(tiktok);
   // --grant-read-uri-permission is what lets TikTok read a URI owned by MediaProvider, but
@@ -1514,7 +1672,18 @@ async function main() {
 
   await prefillPostScreen(file);
 
-  if (!has("no-draft")) {
+  if (publishing) {
+    // The upload runs in the background after Post; the video shows on the profile when done.
+    let live = false;
+    for (let attempt = 0; attempt < 6 && !live; attempt += 1) {
+      await sleep(attempt === 0 ? 20_000 : 30_000);
+      live = isThisPost(await readNewestVideo(tiktok), caption);
+    }
+    if (!live) {
+      throw new Error("Post was tapped, but the profile's newest video is not this one after 3 minutes: check TikTok before posting it again");
+    }
+    console.log("  ✓ the profile's newest video is this post");
+  } else if (!has("no-draft")) {
     const draftsAfter = await readDraftCount(tiktok);
     if (draftsAfter !== draftsBefore + 1) {
       throw new Error(`TikTok holds ${draftsAfter} draft(s), expected ${draftsBefore + 1}; the draft was not saved`);
@@ -1529,12 +1698,14 @@ async function main() {
       code: postCode,
       at: new Date().toISOString(),
       clip: basename(file),
-      drafted: !has("no-draft"),
+      drafted: !has("no-draft") && !publishing,
     });
   }
   for (const warning of warnings) console.warn(`! ${warning}`);
   console.log(
-    has("no-draft")
+    publishing
+      ? `\n✓ Posted on TikTok with ${pickedSound ? "a song, " : ""}cover, location, and description.`
+      : has("no-draft")
       ? `\n✓ TikTok Post screen is prefilled (${pickedSound ? "song, " : ""}cover, location, description). Review and tap Post.`
       : `\n✓ Draft saved in TikTok with ${pickedSound ? "a song, " : ""}cover, location, and description prefilled. Open Drafts and tap Post.`,
   );
