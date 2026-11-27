@@ -1782,7 +1782,66 @@ function hashtags() {
   if (report.measured.length < ROUND_POSTS) console.log("Too few posts to trust yet: read it once the round is done.");
 }
 
+/** Commands that drive TikTok in the emulator: one at a time, whoever starts them. */
+const EMULATOR_COMMANDS = new Set(["handoff", "draft-due", "tiktok-due", "views", "retag"]);
+const EMULATOR_LOCK = join(ROOT, "logs/tiktok-auto/emulator.lock");
+
+/**
+ * Hold the emulator for this process until it exits, waiting up to 90 minutes for another.
+ *
+ * On 2026-11-27 the catch-up queue posted 28 while the publish job, woken at the same moment,
+ * read the profile in the same emulator: its read came back empty and it stopped, but read a
+ * moment earlier it would have found 28 not yet live and posted it again. The run lock in
+ * tiktok-auto covered only its own jobs. A lock left by a process that died is taken over.
+ */
+async function holdEmulator() {
+  const owner = join(EMULATOR_LOCK, "owner");
+  const deadline = Date.now() + 90 * 60_000;
+  let said = false;
+  for (;;) {
+    try {
+      mkdirSync(EMULATOR_LOCK);
+      writeFileSync(owner, `${process.pid} ${command} ${new Date().toISOString()}\n`);
+      process.on("exit", () => {
+        try {
+          if (readFileSync(owner, "utf8").startsWith(`${process.pid} `)) rmSync(EMULATOR_LOCK, { recursive: true, force: true });
+        } catch {
+          // already gone
+        }
+      });
+      return;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    }
+    let holder = 0;
+    try {
+      holder = Number(readFileSync(owner, "utf8").split(" ")[0]);
+    } catch {
+      // its owner has not written its pid yet
+    }
+    let alive = true;
+    if (holder > 0) {
+      try {
+        process.kill(holder, 0);
+      } catch {
+        alive = false;
+      }
+    }
+    if (!alive) {
+      rmSync(EMULATOR_LOCK, { recursive: true, force: true });
+      continue;
+    }
+    if (Date.now() > deadline) throw new Error(`the emulator was busy for 90 minutes (held by ${readFileSync(owner, "utf8").trim()})`);
+    if (!said) {
+      console.log(`→ waiting for the emulator (in use by ${holder ? `pid ${holder}` : "another run"})`);
+      said = true;
+    }
+    await new Promise((done) => setTimeout(done, 10_000));
+  }
+}
+
 async function main() {
+  if (EMULATOR_COMMANDS.has(command)) await holdEmulator();
   switch (command) {
     case "plan":
       return plan();
