@@ -14,8 +14,10 @@
  *   handoff   save a day's clip as a TikTok draft in the emulator (post-to-tiktok.ts), with
  *             its calendar caption, and mark it drafted; with --publish, post it on TikTok
  *             instead and mark it posted (a retry finds it live and posts nothing again)
- *   draft-due hand off every rendered post due from today until --hours from now (what the
- *             unattended job runs, scripts/tiktok-auto.ts); fails if any is not drafted
+ *   draft-due hand off every rendered post due from today until --hours from now as a draft;
+ *             fails if any is not drafted (by hand only since 2026-11-27)
+ *   tiktok-due post on TikTok the oldest post whose time has come, 2 h after the last TikTok
+ *             post, after reading the profile (what the publish job runs at each post time)
  *   publish   post a day now: a Reel of the clip on the Facebook Page, a carousel of the
  *             finished pages on Instagram, a Short on YouTube (scripts/lib/youtube-publish.ts)
  *             (scripts/lib/meta-publish.ts); what the /posting page's buttons run
@@ -150,6 +152,8 @@ import {
   isPostLevel,
   MAX_HASHTAGS,
   MIN_POST_LEVEL,
+  nextTikTokPost,
+  postsDueOnTikTok,
   carouselSlides,
   calendarExportRef,
   exportConflicts,
@@ -887,27 +891,58 @@ async function handoff() {
 }
 
 /**
- * Before a post goes up on TikTok, read what TikTok has and stop if it may be there already.
+ * Whether TikTok may already have a post, read off the profile now.
  *
- * The calendar alone is not proof: drafts are posted by hand, and a video is only known to be
- * a post's once the views reader has matched it. On 2026-11-27 post 25 (“discourse”) still read
- * "drafted" though its video had been up two days, and it was posted a second time. So the
- * profile is read first: the post now matched as live stops it, and so does any video with the
- * post's tag set that could not be told apart from it.
- * @throws naming what was found and what to check by hand
+ * The calendar alone is not proof: drafts were posted by hand, and a video is only known to
+ * be a post's once the views reader has matched it. On 2026-11-27 post 25 (“discourse”) still
+ * read "drafted" though its video had been up two days, and it was posted a second time.
+ * @returns "live" (now matched, and marked posted), "unclear" (a video with its tag set that
+ *   could not be told apart), or "clear"
  */
-async function refuseIfMaybeLive(day: CalendarDay) {
+async function tiktokHas(day: CalendarDay): Promise<"live" | "unclear" | "clear"> {
   console.log(`→ reading TikTok's profile before posting ${day.day}`);
   const reading = await views();
   const current = postOf(loadCalendar(), day.day);
-  if (current.status === "posted") {
-    throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
-  }
-  if (reading.undecidedTags.includes(tagKey(tiktokTagsOf(current)))) {
+  if (current.status === "posted") return "live";
+  return reading.undecidedTags.includes(tagKey(tiktokTagsOf(current))) ? "unclear" : "clear";
+}
+
+/** Stop unless TikTok is known not to have the post. @throws naming what was found */
+async function refuseIfMaybeLive(day: CalendarDay) {
+  const found = await tiktokHas(day);
+  if (found === "live") throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
+  if (found === "unclear") {
     throw new Error(
       `a video on TikTok has post ${day.day}'s hashtags and cannot be told apart from it; check the profile, ` +
         `then: npm run tiktok -- mark ${day.day} posted (if it is there)`,
     );
+  }
+}
+
+/**
+ * Post on TikTok the oldest post whose time has come, one per run and TIKTOK_SPACING_MS after
+ * the last (nextTikTokPost): what the publish job runs at each post time. A post the profile
+ * shows is live already is recorded and the next due one is tried; one that cannot be told
+ * apart from a video there stops the run, unsent, for a person to check.
+ */
+async function tiktokDue() {
+  for (let tries = 0; tries < 5; tries += 1) {
+    const day = nextTikTokPost(loadCalendar(), Date.now());
+    if (!day) {
+      const due = postsDueOnTikTok(loadCalendar(), Date.now()).length;
+      console.log(due ? `${due} post(s) due on TikTok; the next goes up 2 h after the last` : "Nothing is due on TikTok");
+      return;
+    }
+    const found = await tiktokHas(day);
+    if (found === "live") {
+      console.log(`  post ${day.day} (“${day.word}”) is already on TikTok; recorded, nothing sent`);
+      continue;
+    }
+    if (found === "unclear") await refuseIfMaybeLive(day);
+    if (!draftDay(day, ["--publish"])) throw new Error(`post ${day.day} (“${day.word}”) was not posted on TikTok`);
+    const left = postsDueOnTikTok(loadCalendar(), Date.now()).length;
+    console.log(`\n✓ post ${day.day} is live on TikTok${left ? `; ${left} more due, each 2 h after the last` : ""}`);
+    return;
   }
 }
 
@@ -1752,6 +1787,8 @@ async function main() {
       return handoff();
     case "draft-due":
       return draftDue();
+    case "tiktok-due":
+      return tiktokDue();
     case "exported":
       return exported();
     case "carousel":

@@ -3,14 +3,16 @@
  *
  *   render     render the next --days planned posts (default 6), starting the dev server
  *              for the recording when none answers and stopping it afterwards
- *   draft      render any post due within --hours (default 24) that has no clip yet, propose
- *              a song for each due Facebook and YouTube post when that platform's sounds folder
- *              has any (tiktok.ts music-due; accepted at once), then save every due post as
- *              a TikTok draft in the emulator (tiktok.ts draft-due)
- *   publish    post on Facebook, Instagram and YouTube every post whose time has come (tiktok.ts
- *              publish-due); launchd runs it at the calendar's post times (publishTimes),
- *              and it does nothing, writing no log and showing no notification, while Meta
- *              is not connected or nothing is due
+ *   draft      render any post due within --hours (default 24) that has no clip yet, pick a
+ *              song for each due Facebook and YouTube post (tiktok.ts music-due; accepted at
+ *              once), read TikTok's views, and send anything already due. It saves no drafts
+ *              since 2026-11-27 (the name stays for the installed launchd job)
+ *   publish    post on Facebook, Instagram, YouTube and Threads every post whose time has come
+ *              (tiktok.ts publish-due), then on TikTok the oldest due post, 2 h after the last
+ *              TikTok post, in the emulator under the run lock (tiktok.ts tiktok-due, which
+ *              reads the profile first and never posts a word TikTok may have); launchd runs it
+ *              at the calendar's post times (publishTimes), and it does nothing, writing no log
+ *              and showing no notification, while nothing is due
  *   install    write and load the three launchd jobs (--render-at 03:00, --draft-at 13:30,
  *              publish at the post times); run it again when the calendar's times change
  *              (`status` says when they no longer match)
@@ -18,9 +20,8 @@
  *   status     whether the jobs are loaded, and the end of the latest run's log
  *
  * Every run writes logs/tiktok-auto/<date>-<job>.log and ends with a macOS notification, so
- * a failure is seen without opening a terminal. What is left by hand: tapping Post on each
- * draft in the emulator (TikTok keeps drafts on the device, not the account), then
- * `npm run tiktok -- mark <n> posted --url <link>`.
+ * a failure is seen without opening a terminal. Nothing is left by hand: TikTok is posted
+ * directly since 2026-11-27, where drafts used to wait for a person to tap Post.
  *
  * Why these choices:
  *   launchd, not cron: a LaunchAgent runs in the logged-in session (the emulator needs a
@@ -30,8 +31,9 @@
  *   Rendering at night: the recording is a live page under Vite, and any source edit
  *   reloads it mid-take and ruins the clip, so it runs when nobody is editing.
  *
- *   One lock for the render and draft jobs: they would fight over the dev server and the
- *   emulator, so the second waits for the first. Publishing takes no lock: it uses neither.
+ *   One lock for the render and draft jobs and TikTok posting: they would fight over the dev
+ *   server and the emulator, so the second waits for the first. Publishing to the other
+ *   platforms takes no lock: it uses neither.
  *
  * Times are this Mac's local time, which launchd uses; the calendar's times are Vietnam's.
  * They agree while the Mac is set to UTC+7.
@@ -48,6 +50,7 @@ import { loadThreadsConfig, threadsReady } from "./lib/threads-publish";
 import {
   MUSIC_PLATFORMS,
   PUBLISH_PLATFORMS,
+  nextTikTokPost,
   postsAwaitingMusic,
   postsToDraft,
   postsToPublish,
@@ -200,6 +203,7 @@ async function waitForFullWake() {
 async function takeLock() {
   for (let i = 0; i < 240; i += 1) {
     const holder = existsSync(LOCK) ? Number(readFileSync(LOCK, "utf8")) : 0;
+    if (holder === process.pid) return; // the draft job runs the publish job inside its own lock
     let alive = false;
     if (holder) {
       try {
@@ -255,31 +259,24 @@ async function draftJob() {
   const musicCode = await tiktok(["music-due", "--hours", hours]);
   const songs = withSongs(loadCalendar()).filter((s) => !songsBefore.has(s));
   if (songs.length) notify("Songs picked", `${songs.join(", ")}: accepted; swap one on /posting if you like.`);
-  const before = new Set(loadCalendar().days.filter((d) => d.status === "drafted").map((d) => d.day));
-  const code = await tiktok(["draft-due", "--hours", hours]);
-  const drafted = loadCalendar().days.filter((d) => d.status === "drafted" && !before.has(d.day));
-  // The emulator is up: read every TikTok video's views for the hashtag experiment
-  // (hashtag-experiment.ts). Its failure costs one day's reading, never the drafts.
+  // No drafts since 2026-11-27: the publish job posts each post on TikTok at its time
+  // (tiktok.ts tiktok-due). Drafts waited on a person, piled up on a nearly full device and
+  // were lost, and posting them by hand left the calendar not knowing what was live.
+  // Read every TikTok video's views for the hashtag experiment (hashtag-experiment.ts),
+  // which also records what TikTok has. Its failure costs one day's reading, nothing else.
   if ((await tiktok(["views"])) !== 0) say("! reading TikTok views failed; the hashtag experiment skips today");
   // A clip rendered just now missed the publish run at its own time (it had nothing to send):
   // send what is due before reporting.
   let publishProblem: string | null = null;
-  if (publishDue()) {
+  if (publishDue() || tiktokDueNow()) {
     try {
       await publishJob();
     } catch (error) {
       publishProblem = error instanceof Error ? error.message : String(error);
     }
   }
-  if (code !== 0) throw new Error(`not every due post was drafted${drafted.length ? ` (drafted ${drafted.map((d) => d.day).join(", ")})` : ""}`);
   if (musicCode !== 0) throw new Error("a song could not be mixed into a due post; see the log");
   if (publishProblem) throw new Error(publishProblem);
-  notify(
-    "TikTok drafts ready",
-    drafted.length
-      ? drafted.map((d) => `#${d.day} at ${d.time ?? ""}`).join(", ") + ": post them from Drafts in the emulator."
-      : "Nothing was due.",
-  );
 }
 
 /** Whether a platform is connected: Meta's Page token, Threads' token, or YouTube's refresh token. */
@@ -299,13 +296,48 @@ function publishDue(): boolean {
   );
 }
 
+/** Whether a post should go up on TikTok now (nextTikTokPost: due, and 2 h after the last). */
+function tiktokDueNow(): boolean {
+  return nextTikTokPost(loadCalendar(), Date.now()) !== null;
+}
+
+/**
+ * Post the oldest due post on TikTok, in the emulator, under the run lock the render and
+ * draft jobs take too, so nothing else drives the emulator or the dev server meanwhile.
+ */
+async function tiktokPostJob() {
+  await takeLock();
+  const before = new Set(loadCalendar().days.filter((d) => d.status === "posted").map((d) => d.day));
+  const code = await tiktok(["tiktok-due"]);
+  const posted = loadCalendar().days.filter((d) => d.status === "posted" && !before.has(d.day)).map((d) => `#${d.day}`);
+  if (posted.length) notify("Posted on TikTok", posted.join(", "));
+  if (code !== 0) throw new Error(`posting on TikTok failed${posted.length ? ` (posted ${posted.join(", ")})` : ""}; see the log`);
+}
+
 async function publishJob() {
+  // TikTok after the others: it waits for the emulator lock, they need nothing held.
+  let tiktokProblem: string | null = null;
+  const postTikTok = async () => {
+    if (!tiktokDueNow()) return;
+    try {
+      await tiktokPostJob();
+    } catch (error) {
+      tiktokProblem = error instanceof Error ? error.message : String(error);
+    }
+  };
+  if (!publishDue()) {
+    await postTikTok();
+    if (tiktokProblem) throw new Error(tiktokProblem);
+    return;
+  }
   const code = await tiktok(["publish-due"]);
+  await postTikTok();
   const posted = loadCalendar().days.flatMap((d) =>
     PUBLISH_PLATFORMS.filter((p) => d.platforms?.[p]?.status === "posted" && (d.platforms[p]!.at ?? "") > runStarted)
       .map((p) => `#${d.day} ${p}`),
   );
   if (code !== 0) throw new Error(`publishing failed${posted.length ? ` (posted ${posted.join(", ")})` : ""}; see /posting`);
+  if (tiktokProblem) throw new Error(tiktokProblem);
   if (posted.length) notify("Posted", posted.join(", "));
   const calendar = loadCalendar();
   const waiting = PUBLISH_PLATFORMS.flatMap((p) => postsAwaitingMusic(calendar, Date.now(), p).map((d) => `#${d.day} ${p}`));
@@ -452,7 +484,7 @@ async function main() {
     throw new Error("commands: render, draft, publish, install, uninstall, status (see the top of scripts/tiktok-auto.ts)");
   }
   // At a slot with nothing due (or Meta not connected): no log, no lock, no notification.
-  if (command === "publish" && !publishDue()) return;
+  if (command === "publish" && !publishDue() && !tiktokDueNow()) return;
   mkdirSync(LOG_DIR, { recursive: true });
   log = createWriteStream(join(LOG_DIR, `${todayInVietnam(Date.now())}-${command}.log`), { flags: "a" });
   say(`── TikTok ${command} run (pid ${process.pid})`);

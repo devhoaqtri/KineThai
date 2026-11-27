@@ -650,6 +650,47 @@ export function publishTimes(calendar: Pick<Calendar, "days" | "postTime">, toda
   return [...times].sort();
 }
 
+/** The least time between two TikTok posts: a backlog never goes up in a burst. */
+export const TIKTOK_SPACING_MS = 2 * 3_600_000;
+
+/**
+ * The posts TikTok should have by now and does not: rendered, or drafted (a draft lives on
+ * the device, not the account), at or past their time, at or above MIN_POST_LEVEL, oldest
+ * first. The publish job posts the first of them; the rest wait their turn.
+ * @pure true
+ */
+export function postsDueOnTikTok(calendar: Calendar, nowMs: number): CalendarDay[] {
+  return calendar.days
+    .filter((d) => isPostLevel(d.level) && !!d.clip && (d.status === "rendered" || d.status === "drafted"))
+    .filter((d) => postTimeMs(d, calendar.postTime) <= nowMs)
+    .sort((a, b) => a.day - b.day);
+}
+
+/**
+ * When TikTok last got a post, from the calendar's postedAt (for a post found by the views
+ * reader, when it was found: later than the truth, so spacing errs long), or null.
+ * @pure true
+ */
+export function lastTikTokPostMs(calendar: Calendar): number | null {
+  const times = calendar.days
+    .filter((d) => d.status === "posted" && d.postedAt)
+    .map((d) => Date.parse(d.postedAt!))
+    .filter((t) => Number.isFinite(t));
+  return times.length ? Math.max(...times) : null;
+}
+
+/**
+ * The post the publish job should put on TikTok now, or null: the oldest due one, once
+ * TIKTOK_SPACING_MS has passed since the last TikTok post.
+ * @pure true
+ */
+export function nextTikTokPost(calendar: Calendar, nowMs: number): CalendarDay | null {
+  const due = postsDueOnTikTok(calendar, nowMs);
+  if (!due.length) return null;
+  const last = lastTikTokPostMs(calendar);
+  return last !== null && nowMs - last < TIKTOK_SPACING_MS ? null : due[0]!;
+}
+
 /**
  * The posts an unattended run should save as drafts now: every one dated today (Vietnam)
  * or later that goes out within `hours`. A post whose time has already passed today is
