@@ -181,10 +181,11 @@ export function ShowcasePage() {
       style: (search.style ?? "mix") as Presentation["style"],
       autoplay: true,
       advance: true,
-      pace: "normal",
+      // A clip is watched once in a feed that scrolls on: the stream's native timing.
+      pace: search.pace ?? "fast",
       dialect: search.dialect ?? "default",
     }),
-    [search.theme, search.style, search.dialect],
+    [search.theme, search.style, search.dialect, search.pace],
   );
 
   if (word === undefined) return <main className="vocab-showcase" aria-busy="true" />;

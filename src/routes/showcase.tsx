@@ -32,6 +32,12 @@ const searchSchema = () =>
     style: z.enum([...STYLE_IDS, "mix"] as [string, ...string[]]).optional(),
     /** The palette pool `theme` is read against; "douyin" is the Chinese host's own. */
     dialect: z.enum(["default", "douyin"]).optional(),
+    /**
+     * How long each clue page stays up, as the reader's pace setting. Clips default to
+     * "fast", the stream's native timing: the reader's own default ("normal") holds every
+     * clue 1.35× longer, which made a clip drag (admin, 2026-11-28).
+     */
+    pace: z.enum(["slow", "normal", "fast"]).optional(),
     /** What the opening badge says. */
     badge: z.string().max(80).optional(),
     /** Pin the opening / end-card variant; otherwise each take picks its own. */
