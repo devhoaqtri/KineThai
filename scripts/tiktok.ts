@@ -608,7 +608,7 @@ async function render() {
       console.log(`  ! no carousel for day ${day.day} (${(error as Error).message}); Instagram waits for: npm run tiktok -- carousel --day ${day.day}`);
     }
   }
-  console.log(`\n✓ ${chosen.length} clip(s) ready. Upload them in TikTok Studio, then: npm run tiktok -- mark <days> scheduled`);
+  console.log(`\n✓ ${chosen.length} clip(s) ready; each goes out at its time from the publish job`);
 }
 
 /** The account the carousel's closing page names: the channel's own Instagram. */
@@ -699,16 +699,29 @@ function status() {
     `  posted ${s.counts.posted} · scheduled ${s.counts.scheduled} · drafted ${s.counts.drafted} · rendered ${s.counts.rendered} · planned ${s.counts.planned} · missed ${s.counts.missed}`,
   );
   console.log(`  streak: ${s.streak} post(s) out in a row`);
-  console.log(`  scheduled through ${dayLabel(s.scheduledThrough)}: ${daysAhead(s.scheduledThrough)} day(s) in hand`);
   console.log(`  rendered through ${dayLabel(s.renderedThrough)}: ${daysAhead(s.renderedThrough)} day(s) of clips`);
+  // Since 2026-11-27 the publish job posts on TikTok itself, one per run, 2 h apart: a post
+  // past its time with a clip is waiting its turn, not something to mark by hand.
+  const queued = postsDueOnTikTok(calendar, Date.now());
+  if (queued.length) {
+    const next = nextTikTokPost(calendar, Date.now());
+    console.log(
+      `  waiting to go up on TikTok: ${queued.map((d) => d.day).join(", ")} ` +
+        `(${next ? `post ${next.day} at the next publish run` : "the next one 2 h after the last TikTok post"})`,
+    );
+  }
 
   const warnings: string[] = [];
-  for (const day of s.overdue) {
-    warnings.push(`post ${day.day} (${day.date}) has gone but is still "${day.status}": mark it posted (with --url) or missed`);
+  for (const day of s.overdue.filter((d) => !d.clip)) {
+    warnings.push(`post ${day.day} (${day.date}) is past its time with no clip: npm run tiktok -- render --day ${day.day}`);
   }
-  if (s.todayDay <= total) {
-    if (daysAhead(s.scheduledThrough) < 3) warnings.push("fewer than 3 days are scheduled: upload the next clips in TikTok Studio");
-    if (daysAhead(s.renderedThrough) < 14) warnings.push("fewer than 14 days have clips: npm run tiktok -- render");
+  const oldest = queued[0];
+  if (oldest && Date.now() - postTimeMs(oldest, calendar.postTime) > 3 * 86_400_000) {
+    warnings.push(`post ${oldest.day} (${oldest.date}) has waited over 3 days for TikTok: see logs/tiktok-auto/*-publish.log`);
+  }
+  // The render job keeps the next 6 posts in clips; under 3 days means it has been failing.
+  if (s.todayDay <= total && daysAhead(s.renderedThrough) < 3) {
+    warnings.push("fewer than 3 days have clips: npm run tiktok -- render (the 03:00 render job may be failing)");
   }
   for (const clash of describeConflicts(calendar, syncExported(calendar))) {
     warnings.push(`${clash}: npm run tiktok -- swap ${/^post (\d+)/.exec(clash)![1]}`);
