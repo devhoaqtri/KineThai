@@ -12,7 +12,8 @@
  *   swap      give a day a different word
  *   caption   print a day's caption and copy it (the emulator shares the Mac's clipboard)
  *   handoff   save a day's clip as a TikTok draft in the emulator (post-to-tiktok.ts), with
- *             its calendar caption, and mark it drafted
+ *             its calendar caption, and mark it drafted; with --publish, post it on TikTok
+ *             instead and mark it posted (a retry finds it live and posts nothing again)
  *   draft-due hand off every rendered post due from today until --hours from now (what the
  *             unattended job runs, scripts/tiktok-auto.ts); fails if any is not drafted
  *   publish   post a day now: a Reel of the clip on the Facebook Page, a carousel of the
@@ -100,7 +101,7 @@ import {
   experimentTags,
   rotationTags,
   hashtagReport,
-  matchSnapshot,
+  assignVideos,
   parseAgeDays,
   withExperimentTags,
   type ViewSnapshot,
@@ -147,6 +148,7 @@ import {
   mixedClipPath,
   postTimeMs,
   isPostLevel,
+  MAX_HASHTAGS,
   MIN_POST_LEVEL,
   carouselSlides,
   calendarExportRef,
@@ -824,6 +826,11 @@ function refuseBelowFloor(day: CalendarDay) {
 function draftDay(day: CalendarDay, pass: string[]): boolean {
   if (!day.clip) throw new Error(`day ${day.day} has no clip yet: npm run tiktok -- render --day ${day.day}`);
   refuseBelowFloor(day);
+  // A word goes to TikTok once. Read the calendar as it is now, not the copy the caller holds.
+  const current = postOf(loadCalendar(), day.day);
+  if (current.status === "posted") {
+    throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
+  }
   console.log(`\n── post ${day.day} (${day.date} ${day.time ?? ""}) · ${day.level} · “${day.word}” ${day.code}`);
   const attempt = () =>
     spawnSync(
@@ -853,22 +860,55 @@ function draftDay(day: CalendarDay, pass: string[]): boolean {
   // Onto the calendar as it is now: it may have moved on while TikTok was being driven.
   updateCalendar((calendar) => {
     const saved = postOf(calendar, day.day);
-    saved.status = "drafted";
-    saved.draftedAt = now();
+    if (pass.includes("--publish")) {
+      saved.status = "posted";
+      saved.postedAt = now();
+    } else {
+      saved.status = "drafted";
+      saved.draftedAt = now();
+    }
     saved.tiktokTags = experimentTags(day.day);
   });
   return true;
 }
 
-function handoff() {
+async function handoff() {
   const day = dayWithClip();
-  const pass = ["no-draft", "no-location", "no-cover", "no-sound"].filter((f) => rest.includes(`--${f}`)).map((f) => `--${f}`);
+  const pass = ["no-draft", "publish", "no-location", "no-cover", "no-sound"].filter((f) => rest.includes(`--${f}`)).map((f) => `--${f}`);
+  if (pass.includes("--publish")) await refuseIfMaybeLive(day);
   if (!draftDay(day, pass)) process.exit(1);
   console.log(
-    pass.includes("--no-draft")
+    pass.includes("--publish")
+      ? `\n✓ post ${day.day} is live on TikTok`
+      : pass.includes("--no-draft")
       ? `\nAfter posting: npm run tiktok -- mark ${day.day} posted --url <link>`
       : `\n✓ post ${day.day} drafted. Post it from TikTok's Drafts in the emulator, then: npm run tiktok -- mark ${day.day} posted --url <link>`,
   );
+}
+
+/**
+ * Before a post goes up on TikTok, read what TikTok has and stop if it may be there already.
+ *
+ * The calendar alone is not proof: drafts are posted by hand, and a video is only known to be
+ * a post's once the views reader has matched it. On 2026-11-27 post 25 (“discourse”) still read
+ * "drafted" though its video had been up two days, and it was posted a second time. So the
+ * profile is read first: the post now matched as live stops it, and so does any video with the
+ * post's tag set that could not be told apart from it.
+ * @throws naming what was found and what to check by hand
+ */
+async function refuseIfMaybeLive(day: CalendarDay) {
+  console.log(`→ reading TikTok's profile before posting ${day.day}`);
+  const reading = await views();
+  const current = postOf(loadCalendar(), day.day);
+  if (current.status === "posted") {
+    throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
+  }
+  if (reading.undecidedTags.includes(tagKey(tiktokTagsOf(current)))) {
+    throw new Error(
+      `a video on TikTok has post ${day.day}'s hashtags and cannot be told apart from it; check the profile, ` +
+        `then: npm run tiktok -- mark ${day.day} posted (if it is there)`,
+    );
+  }
 }
 
 /** Draft every post due within --hours (24 by default); exit non-zero if any is left undone. */
@@ -1479,17 +1519,36 @@ function loadViews(): ViewSnapshot[] {
     .map((line) => JSON.parse(line) as ViewSnapshot);
 }
 
+/** What one reading of TikTok's profile found, for a caller that must not post twice. */
+type TikTokReading = {
+  /** Posts the same word went up twice for; null when the doubled post cannot be told. */
+  duplicates: { post: number | null; ages: string[] }[];
+  /** Tag sets of videos that could not be told apart, lower-cased and sorted. */
+  undecidedTags: string[];
+};
+
+/** A tag set as a comparable key. @pure true */
+const tagKey = (tags: string[]) => [...tags].map((t) => t.toLowerCase()).sort().join(" ");
+
+/** The hashtags a post carries on TikTok: those recorded when it went there, else its caption's. */
+function tiktokTagsOf(day: CalendarDay): string[] {
+  if (day.tiktokTags?.length) return day.tiktokTags;
+  return (tiktokCaption(day).match(/#[^\s#]+/gu) ?? []).slice(0, MAX_HASHTAGS);
+}
+
 /**
  * Read every TikTok video's views in the emulator (post-to-tiktok.ts --views), match each to
  * its post, and add the readings to VIEWS_FILE. A matched post still "drafted" was posted by
- * hand since: it is marked posted. Needs the emulator (--boot starts it).
+ * hand since: it is marked posted. A word found on two videos is reported, never matched
+ * by guess (assignVideos). Needs the emulator (--boot starts it).
  */
-async function views() {
+async function views(): Promise<TikTokReading> {
   const out = join(ROOT, "logs/tiktok-auto/views-latest.ndjson");
   mkdirSync(dirname(out), { recursive: true });
+  const limit = Number(flag("limit") ?? "40");
   const read = spawnSync(
     "npx",
-    ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--views", out, "--boot", "--views-limit", flag("limit") ?? "40"],
+    ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--views", out, "--boot", "--views-limit", String(limit)],
     { stdio: "inherit", cwd: ROOT },
   );
   if (read.status !== 0) throw new Error("the views reader failed; see above");
@@ -1497,11 +1556,25 @@ async function views() {
     .split("\n")
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line) as { views: number; age: string; caption: string; tags: string[] });
+  if (!readings.length) throw new Error("the views reader read no video; nothing is known about what TikTok has");
   const at = new Date().toISOString();
   const nowPosted: number[] = [];
+  let reading: TikTokReading = { duplicates: [], undecidedTags: [] };
   const snapshots = updateCalendar((calendar) => {
-    const list = readings.map((r): ViewSnapshot => {
-      const post = identifyVideo(calendar, r.caption, r.tags);
+    // Captions with a count or a word link name their post; the rest go by tags and order.
+    const named = readings.map((r) => postNamedIn(calendar, r.caption));
+    const namedPosts = new Set(named.filter((n): n is number => n !== null));
+    const candidates = calendar.days
+      .filter((d) => d.status !== "planned" && d.status !== "rendered" && !namedPosts.has(d.day))
+      .map((d) => ({ post: d.day, tags: tiktokTagsOf(d), live: d.status === "posted" }));
+    const unnamed = readings.map((r, i) => ({ tags: named[i] === null ? r.tags : [] }));
+    const assigned = assignVideos(unnamed, candidates, readings.length < limit);
+    reading = {
+      duplicates: assigned.duplicates.map((d) => ({ post: d.post, ages: d.videos.map((i) => readings[i]!.age) })),
+      undecidedTags: [...new Set(assigned.undecided.map((i) => tagKey(readings[i]!.tags)))],
+    };
+    const list = readings.map((r, i): ViewSnapshot => {
+      const post = named[i] ?? assigned.posts.get(i) ?? null;
       return { at, post, views: r.views, age: r.age, ageDays: parseAgeDays(r.age), tags: r.tags, caption: r.caption };
     });
     for (const s of list) {
@@ -1521,22 +1594,25 @@ async function views() {
     console.log(`  ${s.post === null ? "  ?" : `#${String(s.post).padStart(2)}`}  ${String(s.views).padStart(6)} views · ${s.age}`);
   }
   if (nowPosted.length) console.log(`✓ posted on TikTok since the last look: ${nowPosted.join(", ")}`);
+  for (const d of reading.duplicates) {
+    console.log(
+      `! the same word is on TikTok ${d.ages.length} times (${d.ages.join(", ")}): ` +
+        (d.post === null ? "one of the posts sharing these tags went up twice" : `post ${d.post}`),
+    );
+  }
   console.log(`✓ ${snapshots.length} reading(s) added to ${VIEWS_FILE.slice(ROOT.length + 1)}`);
+  return reading;
 }
 
 /**
- * The post a TikTok video belongs to, from its caption: "Từ số N/365" (captions before
- * 2026-11-21), a word's own /w/<code> link (until the domain-only captions), else its hashtag
- * set, as recorded when drafted or retagged (tiktokTags), newest post first.
+ * The post a caption names: "Từ số N/365" (captions before 2026-11-21) or a word's own
+ * /w/<code> link (2026-11-20); null for the domain-only captions since.
  */
-function identifyVideo(calendar: Calendar, caption: string, tags: string[]): number | null {
+function postNamedIn(calendar: Calendar, caption: string): number | null {
   const numbered = postNumberIn(caption);
   if (numbered !== null) return numbered;
   const code = /\/w\/([A-Za-z0-9]+)/.exec(caption)?.[1];
-  const byCode = code ? calendar.days.find((d) => d.code === code) : undefined;
-  if (byCode) return byCode.day;
-  const known = calendar.days.filter((d) => d.tiktokTags?.length && d.status !== "planned" && d.status !== "rendered");
-  return matchSnapshot(tags, known.map((d) => d.day), (post) => known.find((d) => d.day === post)?.tiktokTags);
+  return (code ? calendar.days.find((d) => d.code === code)?.day : undefined) ?? null;
 }
 
 /**

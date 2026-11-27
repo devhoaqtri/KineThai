@@ -204,3 +204,86 @@ function median(list: number[]): number {
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid]! : Math.round((sorted[mid - 1]! + sorted[mid]!) / 2);
 }
+
+/** A post TikTok may show: its number, its hashtag set there, and whether it is known live. */
+export type VideoCandidate = { post: number; tags: string[]; live: boolean };
+
+/** What assignVideos made of one reading of the profile. */
+export type VideoAssignment = {
+  /** Reading index (0 = newest video) → its post. */
+  posts: Map<number, number>;
+  /**
+   * The same word posted twice: a post more than one video belongs to, or (post null) a tag
+   * set with more videos than posts, where which post doubled cannot be told.
+   */
+  duplicates: { post: number | null; videos: number[] }[];
+  /** Videos whose tag set fits several posts with no way to tell which, by reading index. */
+  undecided: number[];
+};
+
+/**
+ * Pair the profile's videos with their posts by hashtag set and order.
+ *
+ * Since 2026-11-21 captions name neither the word nor the count, so the tags are all that
+ * tells videos apart, and several posts share a set (a level's default tags; a rotation set
+ * coming round again). Picking the newest such post, as matching once did, filed post 25's
+ * video ("discourse") under post 13, so 25 stayed "drafted" and was posted a second time.
+ *
+ * The profile lists videos newest first and posts go out in calendar order, so a set's
+ * videos, oldest first, belong to its posts in order. That holds only when the counts agree:
+ *   - as many videos as posts: paired in order;
+ *   - as many videos as the set's posts known live: paired with those, in order;
+ *   - one post and more videos: every video is that post's, a duplicate;
+ *   - several posts and more videos: a duplicate among them, the videos undecided;
+ *   - anything else: the videos stay undecided, never guessed.
+ * @param videos - each read video's tags, newest first (the profile's order)
+ * @param candidates - every post TikTok could show, any order
+ * @param complete - whether the reading reached the profile's oldest video; when it did not,
+ *   older posts may have videos that were not read, so only an exact count is trusted
+ * @pure true
+ */
+export function assignVideos(
+  videos: { tags: string[] }[],
+  candidates: VideoCandidate[],
+  complete: boolean,
+): VideoAssignment {
+  const key = (list: string[]) => [...list].map((t) => t.toLowerCase()).sort().join(" ");
+  const posts = new Map<number, number>();
+  const duplicates: VideoAssignment["duplicates"] = [];
+  const undecided: number[] = [];
+  const groups = new Map<string, number[]>();
+  videos.forEach((video, index) => {
+    if (!video.tags.length) return;
+    const k = key(video.tags);
+    groups.set(k, [...(groups.get(k) ?? []), index]);
+  });
+  for (const [k, indexes] of groups) {
+    const oldestFirst = [...indexes].reverse();
+    const own = candidates.filter((c) => key(c.tags) === k).sort((a, b) => a.post - b.post);
+    const live = own.filter((c) => c.live);
+    const pair = (list: VideoCandidate[]) => {
+      // When the reading stopped short, the set's oldest posts may sit below it: pair the
+      // newest videos with the newest posts.
+      const from = list.length - oldestFirst.length;
+      oldestFirst.forEach((index, i) => posts.set(index, list[from + i]!.post));
+    };
+    if (!own.length) {
+      undecided.push(...indexes);
+    } else if (own.length === 1 && oldestFirst.length > 1) {
+      for (const index of indexes) posts.set(index, own[0]!.post);
+      duplicates.push({ post: own[0]!.post, videos: oldestFirst });
+    } else if (oldestFirst.length === own.length) {
+      pair(own);
+    } else if (oldestFirst.length === live.length) {
+      pair(live);
+    } else if (!complete && oldestFirst.length < own.length && live.length >= oldestFirst.length) {
+      pair(live);
+    } else if (oldestFirst.length > own.length) {
+      duplicates.push({ post: null, videos: oldestFirst });
+      undecided.push(...indexes);
+    } else {
+      undecided.push(...indexes);
+    }
+  }
+  return { posts, duplicates, undecided: undecided.sort((a, b) => a - b) };
+}
