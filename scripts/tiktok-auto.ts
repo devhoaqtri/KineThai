@@ -1,8 +1,9 @@
 /**
  * Run the TikTok calendar on this Mac with nobody at the keyboard, from launchd.
  *
- *   render     render the next --days planned posts (default 6), starting the dev server
- *              for the recording when none answers and stopping it afterwards
+ *   render     render the next --days planned posts (default 6), or --day 50,51 again,
+ *              on a dev server in the render tree (main as committed), started for the
+ *              recording when none answers and stopped afterwards
  *   draft      render any post due within --hours (default 24) that has no clip yet, pick a
  *              song for each due Facebook and YouTube post (tiktok.ts music-due; accepted at
  *              once), read TikTok's views, and send anything already due. It saves no drafts
@@ -28,8 +29,12 @@
  *   window server) and runs a missed time once the Mac wakes. It cannot wake a sleeping
  *   Mac; `sudo pmset repeat wake MTWRFSU 02:55:00` does that.
  *
- *   Rendering at night: the recording is a live page under Vite, and any source edit
- *   reloads it mid-take and ruins the clip, so it runs when nobody is editing.
+ *   Rendering from a tree of its own: the recording is a live page under Vite, and any
+ *   source edit reloads it mid-take and ruins the clip. The render's dev server runs in
+ *   ~/KineMedia-tiktok/render-tree, a worktree checked out at main before every run, never
+ *   in this checkout, which may be on a branch or hold someone's unfinished edits. Night
+ *   alone was no guard: a 03:00 run waits for a full wake and on 2026-11-29 started at
+ *   13:10, recording post 50 from test/long-clues and post 51 through a string of reloads.
  *
  *   One lock for the render and draft jobs and TikTok posting: they would fight over the dev
  *   server and the emulator, so the second waits for the first. Publishing to the other
@@ -39,7 +44,18 @@
  * They agree while the Mac is set to UTC+7.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { createWriteStream, existsSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+  createWriteStream,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -65,6 +81,9 @@ const LOG_DIR = join(ROOT, "logs", "tiktok-auto");
 const LOCK = join(LOG_DIR, "run.lock");
 const CALENDAR_FILE = join(ROOT, "scripts/data/tiktok-calendar.json");
 const DEV_PORT = 5195;
+/** The checkout the render's dev server runs in, always at RENDER_BRANCH (see the header). */
+const RENDER_TREE = join(homedir(), "KineMedia-tiktok", "render-tree");
+const RENDER_BRANCH = "main";
 const BASE = `http://localhost:${DEV_PORT}`;
 const AGENTS = join(homedir(), "Library", "LaunchAgents");
 const LABELS = {
@@ -107,10 +126,10 @@ function notify(title: string, message: string) {
 }
 
 /** Run a command, its output into the log as well as this process's own. */
-function run(cmd: string, args: string[]): Promise<number> {
+function run(cmd: string, args: string[], cwd = ROOT): Promise<number> {
   say(`$ ${cmd} ${args.map((a) => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ")}`);
   return new Promise((done) => {
-    const child = spawn(cmd, args, { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(cmd, args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
     const pass = (chunk: Buffer) => {
       process.stdout.write(chunk);
       log?.write(chunk);
@@ -131,18 +150,82 @@ async function devServerAnswers(): Promise<boolean> {
   }
 }
 
+function git(args: string[], cwd = ROOT): string {
+  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+  if (result.status !== 0) throw new Error(`git ${args.join(" ")}: ${(result.stderr || result.stdout).trim()}`);
+  return result.stdout.trim();
+}
+
 /**
- * A dev server on the render port for as long as `body` runs. One already running (the
- * reader's own) is used and left alone; one started here is stopped, process group and all.
+ * Bring the render tree to RENDER_BRANCH as committed, making it the first time. The tree is
+ * this job's alone, so a forced checkout throws nothing of anyone's away. Its dependencies
+ * are installed again only when package-lock.json changes; the gitignored .env.local is a
+ * link to this checkout's, so its keys live in one place.
+ */
+async function prepareRenderTree(): Promise<string> {
+  if (!existsSync(join(RENDER_TREE, ".git"))) {
+    say(`making the render tree at ${RENDER_TREE}`);
+    git(["worktree", "add", "--detach", RENDER_TREE, RENDER_BRANCH]);
+  } else {
+    git(["checkout", "--quiet", "--detach", "--force", RENDER_BRANCH], RENDER_TREE);
+  }
+  say(`render tree at ${RENDER_BRANCH}: ${git(["log", "--oneline", "-1"], RENDER_TREE)}`);
+  const env = join(RENDER_TREE, ".env.local");
+  let linked = false;
+  try {
+    linked = lstatSync(env).isSymbolicLink();
+  } catch {
+    // not there yet
+  }
+  if (!linked && existsSync(join(ROOT, ".env.local"))) {
+    rmSync(env, { force: true });
+    symlinkSync(join(ROOT, ".env.local"), env);
+  }
+  const digest = createHash("sha256").update(readFileSync(join(RENDER_TREE, "package-lock.json"))).digest("hex");
+  const stamp = join(RENDER_TREE, "node_modules", ".render-tree-lock");
+  if (!existsSync(stamp) || readFileSync(stamp, "utf8") !== digest) {
+    say("installing the render tree's dependencies");
+    if ((await run("npm", ["ci", "--no-audit", "--no-fund"], RENDER_TREE)) !== 0) {
+      throw new Error("npm ci failed in the render tree; see the log");
+    }
+    writeFileSync(stamp, digest);
+  }
+  return RENDER_TREE;
+}
+
+/** The working folder of whatever listens on the render port, or null if it cannot be told. */
+function listenerCwd(): string | null {
+  const pids = spawnSync("lsof", ["-a", `-iTCP:${DEV_PORT}`, "-sTCP:LISTEN", "-t"], { encoding: "utf8" })
+    .stdout.split("\n")
+    .filter(Boolean);
+  for (const pid of pids) {
+    const cwd = spawnSync("lsof", ["-a", "-p", pid, "-d", "cwd", "-Fn"], { encoding: "utf8" })
+      .stdout.split("\n")
+      .find((line) => line.startsWith("n"));
+    if (cwd) return cwd.slice(1);
+  }
+  return null;
+}
+
+/**
+ * A dev server on the render port, running in the render tree, for as long as `body` runs.
+ * One already there from the tree (a run cut short) is used; one from anywhere else is
+ * refused, because its pages would be another checkout's. One started here is stopped,
+ * process group and all.
  */
 async function withDevServer<T>(body: () => Promise<T>): Promise<T> {
+  const tree = await prepareRenderTree();
   if (await devServerAnswers()) {
-    say(`dev server already answers on :${DEV_PORT}; using it`);
+    const cwd = listenerCwd();
+    if (cwd !== tree) {
+      throw new Error(`:${DEV_PORT} is taken by a dev server in ${cwd ?? "an unknown folder"}; clips render only from ${tree}`);
+    }
+    say(`the render tree's dev server already answers on :${DEV_PORT}; using it`);
     return body();
   }
-  say(`starting the dev server on :${DEV_PORT}`);
+  say(`starting the dev server on :${DEV_PORT} in ${tree}`);
   const server = spawn("npm", ["run", "dev", "--", "--port", String(DEV_PORT), "--strictPort"], {
-    cwd: ROOT,
+    cwd: tree,
     detached: true,
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -236,10 +319,13 @@ function loadCalendar(): Calendar {
 
 async function renderJob() {
   const days = flag("days") ?? "6";
+  // `--day 50,51` renders those posts again, from the render tree like any other clip.
+  const chosen = flag("day");
   await withDevServer(async () => {
-    if ((await tiktok(["render", "--days", days])) !== 0) throw new Error("rendering failed; see the log");
+    const code = await tiktok(chosen ? ["render", "--day", chosen] : ["render", "--days", days]);
+    if (code !== 0) throw new Error("rendering failed; see the log");
   });
-  notify("TikTok clips rendered", `The next ${days} planned post(s) have clips.`);
+  notify("TikTok clips rendered", chosen ? `Post(s) ${chosen} have new clips.` : `The next ${days} planned post(s) have clips.`);
 }
 
 async function draftJob() {
