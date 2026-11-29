@@ -154,6 +154,7 @@ import {
   MIN_POST_LEVEL,
   nextTikTokPost,
   postsDueOnTikTok,
+  TIKTOK_UNSETTLED_EXIT,
   carouselSlides,
   calendarExportRef,
   exportConflicts,
@@ -715,6 +716,9 @@ function status() {
   for (const day of s.overdue.filter((d) => !d.clip)) {
     warnings.push(`post ${day.day} (${day.date}) is past its time with no clip: npm run tiktok -- render --day ${day.day}`);
   }
+  for (const day of calendar.days.filter((d) => d.tiktokTry && d.status !== "posted")) {
+    warnings.push(`post ${day.day} may be on TikTok (a try at ${day.tiktokTry} ended after Post); the next run reads the profile first`);
+  }
   const oldest = queued[0];
   if (oldest && Date.now() - postTimeMs(oldest, calendar.postTime) > 3 * 86_400_000) {
     warnings.push(`post ${oldest.day} (${oldest.date}) has waited over 3 days for TikTok: see logs/tiktok-auto/*-publish.log`);
@@ -849,6 +853,9 @@ function draftDay(day: CalendarDay, pass: string[]): boolean {
     throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
   }
   console.log(`\n── post ${day.day} (${day.date} ${day.time ?? ""}) · ${day.level} · “${day.word}” ${day.code}`);
+  const publishing = pass.includes("--publish");
+  // Marked before the poster runs, so a run killed after Post leaves a trace (tiktokTry).
+  if (publishing) updateCalendar((calendar) => void (postOf(calendar, day.day).tiktokTry = now()));
   const attempt = () =>
     spawnSync(
       "npx",
@@ -866,20 +873,31 @@ function draftDay(day: CalendarDay, pass: string[]): boolean {
         ...pass,
       ],
       { stdio: "inherit", cwd: ROOT },
-    ).status === 0;
+    ).status;
   // One retry: the poster starts TikTok from scratch each time, so a popup or a slow first
-  // start that sank the first attempt is usually gone on the second.
-  if (!attempt()) {
+  // start that sank the first attempt is usually gone on the second. A direct post is tried
+  // again only when nothing was sent (exit 1); after Post was tapped, or a run killed by a
+  // signal (null), tiktokTry stays and the next try reads the whole profile first.
+  let code = attempt();
+  if (code !== 0 && (!publishing || code === 1)) {
     console.log(`  post ${day.day} failed; trying once more`);
-    if (!attempt()) return false;
+    code = attempt();
+  }
+  if (code !== 0) {
+    if (publishing && code === 1) updateCalendar((calendar) => void (postOf(calendar, day.day).tiktokTry = null));
+    if (publishing && code !== 1) {
+      console.log(`  post ${day.day} may be on TikTok (exit ${code ?? "by signal"}); the next try checks the profile first`);
+    }
+    return false;
   }
   if (pass.includes("--no-draft")) return true;
   // Onto the calendar as it is now: it may have moved on while TikTok was being driven.
   updateCalendar((calendar) => {
     const saved = postOf(calendar, day.day);
-    if (pass.includes("--publish")) {
+    if (publishing) {
       saved.status = "posted";
       saved.postedAt = now();
+      saved.tiktokTry = null;
     } else {
       saved.status = "drafted";
       saved.draftedAt = now();
@@ -892,7 +910,7 @@ function draftDay(day: CalendarDay, pass: string[]): boolean {
 async function handoff() {
   const day = dayWithClip();
   const pass = ["no-draft", "publish", "no-location", "no-cover", "no-sound"].filter((f) => rest.includes(`--${f}`)).map((f) => `--${f}`);
-  if (pass.includes("--publish")) await refuseIfMaybeLive(day);
+  if (pass.includes("--publish") && postOf(loadCalendar(), day.day).tiktokTry) await refuseIfMaybeLive(day);
   if (!draftDay(day, pass)) process.exit(1);
   console.log(
     pass.includes("--publish")
@@ -904,11 +922,14 @@ async function handoff() {
 }
 
 /**
- * Whether TikTok may already have a post, read off the profile now.
+ * Whether TikTok may already have a post, read off the whole profile now (every video opened
+ * in turn, minutes of swiping). Only after an unsettled try (tiktokTry): every TikTok post
+ * goes through draftDay, which records it, so otherwise the calendar is the record, and the
+ * poster still checks the profile's newest video itself before tapping Post. Reading every
+ * video before every post (2026-11-27 to 11-29) was swiping that told nothing new.
  *
- * The calendar alone is not proof: drafts were posted by hand, and a video is only known to
- * be a post's once the views reader has matched it. On 2026-11-27 post 25 (“discourse”) still
- * read "drafted" though its video had been up two days, and it was posted a second time.
+ * Why there is a check at all: on 2026-11-27 post 25 (“discourse”) still read "drafted"
+ * though a hand-posted draft had been up two days, and it was posted a second time.
  * @returns "live" (now matched, and marked posted), "unclear" (a video with its tag set that
  *   could not be told apart), or "clear"
  */
@@ -946,7 +967,7 @@ async function tiktokDue() {
       console.log(due ? `${due} post(s) due on TikTok; the next goes up 2 h after the last` : "Nothing is due on TikTok");
       return;
     }
-    const found = await tiktokHas(day);
+    const found = day.tiktokTry ? (console.log(`  a try at ${day.tiktokTry} may have posted ${day.day}`), await tiktokHas(day)) : "clear";
     if (found === "live") {
       console.log(`  post ${day.day} (“${day.word}”) is already on TikTok; recorded, nothing sent`);
       continue;

@@ -140,6 +140,12 @@ export type CalendarDay = {
   /** The hashtags its TikTok draft carried, for the hashtag experiment (hashtag-experiment.ts). */
   tiktokTags?: string[] | null;
   /**
+   * When a direct TikTok post of it ended unsettled: Post may have been tapped but the run
+   * died or could not see the video. Only then does the next try read the whole profile
+   * first; a settled try (posted, or failed before the tap) clears it.
+   */
+  tiktokTry?: string | null;
+  /**
    * The retag test on an already-posted video (tiktok.ts retag): when its hashtag line was
    * edited, which arm ("retag": new rotation tags; "control": its own tags reordered, so
    * only the edit itself differs) and the tags it had before.
@@ -652,6 +658,9 @@ export function publishTimes(calendar: Pick<Calendar, "days" | "postTime">, toda
 
 /** The least time between two TikTok posts: a backlog never goes up in a burst. */
 export const TIKTOK_SPACING_MS = 2 * 3_600_000;
+
+/** post-to-tiktok.ts --publish exits with this when it failed after tapping Post. */
+export const TIKTOK_UNSETTLED_EXIT = 4;
 
 /**
  * The posts TikTok should have by now and does not: rendered, or drafted (a draft lives on
