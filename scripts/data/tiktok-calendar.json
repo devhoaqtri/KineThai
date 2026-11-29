@@ -2853,7 +2853,7 @@
       "carousel": "~/KineMedia-tiktok/clips/carousels/anh-chayla-T7Y-4x5",
       "platforms": {
         "facebook": {
-          "status": "pending",
+          "status": "posted",
           "music": {
             "song": "openverse:d1d5c191-8edc-4eee-b052-f59e2b0088e5",
             "startSec": 0,
@@ -2862,10 +2862,16 @@
             "title": "Brightness – Soularis",
             "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=1450658&format=mp32",
             "credit": "🎵 \"Brightness\" by Soularis is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/1450658"
-          }
+          },
+          "at": "2026-11-29T14:29:15.855Z",
+          "firstAt": "2026-11-29T14:28:32.489Z",
+          "error": null,
+          "attempts": 1,
+          "id": "974878868755528",
+          "url": "https://www.facebook.com/reel/974878868755528/"
         },
         "youtube": {
-          "status": "pending",
+          "status": "posted",
           "music": {
             "song": "openverse:3dde9613-a565-46c4-80ed-6ab384c786ae",
             "startSec": 0,
@@ -2874,7 +2880,30 @@
             "title": "Bright Lights – Acid Reflux",
             "audioUrl": "https://prod-1.storage.jamendo.com/?trackid=921228&format=mp32",
             "credit": "🎵 \"Bright Lights\" by Acid Reflux is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. Nguồn: https://www.jamendo.com/track/921228"
-          }
+          },
+          "at": "2026-11-29T14:42:42.399Z",
+          "firstAt": "2026-11-29T14:42:32.044Z",
+          "error": null,
+          "attempts": 1,
+          "id": "4lv8gKeASqc",
+          "url": "https://youtube.com/shorts/4lv8gKeASqc",
+          "privacy": "public"
+        },
+        "instagram": {
+          "status": "failed",
+          "at": "2026-11-29T14:42:32.034Z",
+          "firstAt": "2026-11-29T14:29:15.901Z",
+          "error": "The operation was aborted due to timeout",
+          "attempts": 1
+        },
+        "threads": {
+          "status": "posted",
+          "at": "2026-11-29T14:44:13.319Z",
+          "firstAt": "2026-11-29T14:42:42.427Z",
+          "error": null,
+          "attempts": 1,
+          "id": "18082043948479899",
+          "url": "https://www.threads.com/@anh.chayla/post/DgVEmSEH63j"
         }
       }
     },
