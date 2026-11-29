@@ -159,7 +159,7 @@ function git(args: string[], cwd = ROOT): string {
 /**
  * Bring the render tree to RENDER_BRANCH as committed, making it the first time. The tree is
  * this job's alone, so a forced checkout throws nothing of anyone's away. Its dependencies
- * are installed again only when package-lock.json changes; the gitignored .env.local is a
+ * are installed again only when bun.lock changes; the gitignored .env.local is a
  * link to this checkout's, so its keys live in one place.
  */
 async function prepareRenderTree(): Promise<string> {
@@ -181,12 +181,16 @@ async function prepareRenderTree(): Promise<string> {
     rmSync(env, { force: true });
     symlinkSync(join(ROOT, ".env.local"), env);
   }
-  const digest = createHash("sha256").update(readFileSync(join(RENDER_TREE, "package-lock.json"))).digest("hex");
+  // bun.lock is the lockfile kept current (package-lock.json has lagged since July 2026, so
+  // `npm ci` refuses it). launchd's PATH has no ~/.bun/bin, hence the full path when it is there.
+  const digest = createHash("sha256").update(readFileSync(join(RENDER_TREE, "bun.lock"))).digest("hex");
   const stamp = join(RENDER_TREE, "node_modules", ".render-tree-lock");
   if (!existsSync(stamp) || readFileSync(stamp, "utf8") !== digest) {
     say("installing the render tree's dependencies");
-    if ((await run("npm", ["ci", "--no-audit", "--no-fund"], RENDER_TREE)) !== 0) {
-      throw new Error("npm ci failed in the render tree; see the log");
+    const homeBun = join(homedir(), ".bun", "bin", "bun");
+    const bun = existsSync(homeBun) ? homeBun : "bun";
+    if ((await run(bun, ["install", "--frozen-lockfile"], RENDER_TREE)) !== 0) {
+      throw new Error("bun install failed in the render tree; see the log");
     }
     writeFileSync(stamp, digest);
   }
