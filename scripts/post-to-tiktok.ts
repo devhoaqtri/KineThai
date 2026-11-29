@@ -67,6 +67,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { setEmulatorClipboard } from "./lib/emulator-clipboard";
 import { MAX_HASHTAGS, TIKTOK_UNSETTLED_EXIT } from "./lib/tiktok-calendar";
+import { cardRegion, clipSignatures, judgeCover, screenSignature, type Box } from "./lib/cover-match";
 import {
   isUnfitSound,
   isUsedSound,
@@ -657,15 +658,47 @@ const warnings: string[] = [];
 const checks = { cover: false };
 
 /**
- * Pick the cover frame in TikTok's cover editor and prove it took: the Post screen's
- * preview must show a different picture after Save than before (TikTok's default cover is
- * the clip's first frame, the plain opening). The strip's thumbnails load after the strip
- * itself, and a drag on a strip still loading moved nothing while Save went through, so
- * the drag waits for them, is slow, and is checked on the editor's big preview too.
+ * Whether the Post screen's cover card shows the clip at `targetSec` (lib/cover-match): the
+ * card is compared with the clip's frames, and the hint page must match as well as any.
+ * @returns true or false, or null when it cannot be judged (no card on screen, no frames)
+ */
+let clipFrames: { clip: string; card: string; frames: ReturnType<typeof clipSignatures> } | null = null;
+async function coverShows(clip: string, targetSec: number): Promise<boolean | null> {
+  const ui = await readScreen();
+  const card = ui.find((n) => n.id.endsWith(":id/l1g"))?.bounds as Box | undefined;
+  const edit = ui.find((n) => n.text === "Edit cover")?.bounds as Box | undefined;
+  if (!card || !edit) return null;
+  const region = cardRegion(card, edit);
+  const png = spawnSync("adb", [...(serial ? ["-s", serial] : []), "exec-out", "screencap", "-p"], { maxBuffer: 64 * 1024 * 1024 });
+  const sig = png.status === 0 && png.stdout?.length ? screenSignature(png.stdout, region) : null;
+  if (!sig) return null;
+  try {
+    const key = String(card);
+    if (clipFrames?.clip !== clip || clipFrames.card !== key) clipFrames = { clip, card: key, frames: clipSignatures(clip, card, region) };
+  } catch (error) {
+    console.warn(`  ! ${(error as Error).message}`);
+    return null;
+  }
+  const judged = judgeCover(sig, clipFrames.frames, targetSec);
+  console.log(
+    `  cover looks like ${judged.bestSec.toFixed(1)}s of the clip (wanted ${targetSec.toFixed(1)}s): ${judged.ok ? "the hint page" : "another moment"}`,
+  );
+  return judged.ok;
+}
+
+/**
+ * Pick the cover frame in TikTok's cover editor and prove it took: the Post screen's card
+ * must show the clip's hint page (coverShows). Asking only whether it changed from TikTok's
+ * default first frame let the empty wash 2 s in through, and post 32 (“mechanical”) went up
+ * with it on 2026-11-27. The strip's thumbnails load after the strip itself, and a drag on
+ * a strip still loading moved nothing while Save went through, so the drag waits for them,
+ * is slow, and is checked on the editor's big preview too.
  * @param coverAt - where on the strip, 0..1
+ * @param clip - the clip on the device, as a local file, for the frame comparison
+ * @param settleMs - how long the editor is left after the drag before Save
  * @returns whether the Post screen now shows the chosen cover
  */
-async function setCover(coverAt: number): Promise<boolean> {
+async function setCover(coverAt: number, clip: string, settleMs: number): Promise<boolean> {
   const editCover = (await readScreen()).find((n) => n.text === "Edit cover");
   if (!editCover) {
     console.warn("  ! no Edit cover button");
@@ -719,7 +752,7 @@ async function setCover(coverAt: number): Promise<boolean> {
     const aim = targetLeft + (drag > 1 ? Math.round((targetLeft - box.bounds[0]) / 2) : 0);
     // The box's left edge stops a few px short of where the finger lifts (measured 4 px).
     adb(["shell", "input", "swipe", String(box.cx), String(strip.cy), String(aim + 8), String(strip.cy), "800"]);
-    await sleep(1200);
+    await sleep(settleMs);
     const after = await selector();
     landed = !!after && Math.abs(after.bounds[0] - targetLeft) <= 12;
     if (!landed) console.log(`  the cover selector stopped at ${after?.bounds[0] ?? "?"}px, not ${targetLeft}px; dragging again`);
@@ -730,8 +763,16 @@ async function setCover(coverAt: number): Promise<boolean> {
     throw new Error("the Post screen did not come back after the cover editor");
   }
   await sleep(1500); // the preview card redraws after the screen is back
-  const changed = signatureDiff(before, regionSignature(postPreview));
-  return changed > PICTURE_CHANGED;
+  const changed = signatureDiff(before, regionSignature(postPreview)) > PICTURE_CHANGED;
+  const duration = Number(
+    spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], { encoding: "utf8" }).stdout.trim(),
+  );
+  const right = duration > 0 ? await coverShows(clip, coverAt * duration) : null;
+  if (right === null) {
+    console.warn("  ! the cover could not be compared with the clip; only checked that it changed");
+    return changed;
+  }
+  return right;
 }
 
 /**
@@ -751,7 +792,7 @@ async function verifyBeforeSave(caption: string): Promise<void> {
   const placeRow = ui.find((n) => n.id.endsWith(":id/zrf") && n.text.toLowerCase().includes(locationQuery.toLowerCase()));
   const rows: [string, boolean | null, string][] = [
     ["song", has("no-sound") ? null : !!pickedSound, pickedSound ? `“${pickedSound.title}” by ${pickedSound.artist || "?"}` : "none on the clip"],
-    ["cover", has("no-cover") ? null : checks.cover, checks.cover ? "the chosen frame" : "still TikTok's default (first frame)"],
+    ["cover", has("no-cover") ? null : checks.cover, checks.cover ? "the hint page" : "not the hint page"],
     ["location", wantLocation ? !!placeRow : null, placeRow?.text ?? `“${locationQuery}” not selected`],
     ["description", has("no-caption") ? null : !!field && missingWords.length === 0,
       missingWords.length ? `missing ${missingWords.join(" ")}` : "the whole caption"],
@@ -1062,9 +1103,12 @@ async function prefillPostScreen(file: string) {
 
   // 1. Cover ("screenshot")
   if (!has("no-cover")) {
-    for (let attempt = 1; attempt <= 2 && !checks.cover; attempt += 1) {
-      checks.cover = await setCover(coverAt);
-      if (!checks.cover && attempt < 2) console.log("  the cover did not change; setting it again");
+    // Each try leaves the editor longer after the drag before Save, in case its preview
+    // was still catching up when the frame was taken.
+    const settle = [1200, 2500, 4000];
+    for (let attempt = 1; attempt <= settle.length && !checks.cover; attempt += 1) {
+      checks.cover = await setCover(coverAt, file, settle[attempt - 1]!);
+      if (!checks.cover && attempt < settle.length) console.log("  the cover is not the hint page; setting it again");
     }
   }
 
