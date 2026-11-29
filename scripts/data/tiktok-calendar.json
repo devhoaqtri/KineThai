@@ -2890,11 +2890,14 @@
           "privacy": "public"
         },
         "instagram": {
-          "status": "failed",
-          "at": "2026-11-29T14:42:32.034Z",
+          "status": "posted",
+          "at": "2026-11-29T16:35:52.153Z",
           "firstAt": "2026-11-29T14:29:15.901Z",
-          "error": "The operation was aborted due to timeout",
-          "attempts": 1
+          "error": null,
+          "attempts": 2,
+          "id": "18124015222998802",
+          "url": "https://www.instagram.com/p/DgVRWVYgY8W/",
+          "note": "live although the upload answered: Meta POST 17841441424999220/media_publish: Application request limit reached"
         },
         "threads": {
           "status": "posted",
