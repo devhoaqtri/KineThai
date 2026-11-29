@@ -16,7 +16,12 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-/** Searches that come back upbeat in TikTok's (commercial) sound library. */
+/**
+ * Searches that come back upbeat in TikTok's (commercial) sound library. Eight searches of
+ * five rows held about 40 songs, and by post 38 (2026-11-29) every one of a run's 12 tries
+ * was used, so the list was widened: each kept use steps the first search one along, so
+ * neighbouring posts start on different searches and fresh rows last for months.
+ */
 export const UPBEAT_QUERIES = [
   "upbeat",
   "happy upbeat",
@@ -26,6 +31,22 @@ export const UPBEAT_QUERIES = [
   "energetic",
   "happy ukulele",
   "positive vibes",
+  "cheerful",
+  "good mood",
+  "uplifting",
+  "happy acoustic",
+  "summer vibes",
+  "groovy",
+  "happy whistle",
+  "sunny day",
+  "upbeat indie",
+  "playful",
+  "happy piano",
+  "upbeat electronic",
+  "bright and happy",
+  "fun background music",
+  "motivational upbeat",
+  "happy guitar",
 ] as const;
 
 /** Result rows a search shows on screen at once (no scrolling) on the TikTokPoster AVD. */
@@ -151,17 +172,23 @@ export function leastRecentlyUsed<T extends { title: string; artist: string }>(
 }
 
 /**
- * The positions to try, in order, at most MAX_PICKS. The first search rotates one step per
- * draft so neighbouring posts lean on different searches, and each search starts below the
- * rows it has already given, then walks its remaining rows before the next search.
+ * The positions to try, in order, at most MAX_PICKS. The searches that have given the fewest
+ * kept songs come first; among those, the first rotates one step per kept use, so
+ * neighbouring posts lean on different searches. Each search starts below the rows it has
+ * already given, then walks its remaining rows before the next search.
  * @param ledger - songs used so far
  * @param forced - a query given with --sound: only that search is walked
  */
 export function soundCandidates(ledger: SoundLedger, forced?: string): { query: string; row: number }[] {
   const drafted = ledger.used.filter((u) => u.drafted);
+  const usesOfQuery = (query: string) => drafted.filter((u) => u.query === query).length;
+  // The least-used searches first, so a search added later is reached at once instead of
+  // after a lap of worn-out ones; among equals, the rotation decides (a stable sort).
   const queries = forced?.trim()
     ? [forced.trim()]
-    : UPBEAT_QUERIES.map((_, i) => UPBEAT_QUERIES[(drafted.length + i) % UPBEAT_QUERIES.length]!);
+    : UPBEAT_QUERIES.map((_, i) => UPBEAT_QUERIES[(drafted.length + i) % UPBEAT_QUERIES.length]!).sort(
+        (a, b) => usesOfQuery(a) - usesOfQuery(b),
+      );
   const out: { query: string; row: number }[] = [];
   for (const query of queries) {
     const start = drafted.filter((u) => u.query === query).length;

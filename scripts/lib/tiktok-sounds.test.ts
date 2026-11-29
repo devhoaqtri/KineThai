@@ -104,3 +104,12 @@ describe("leastRecentlyUsed", () => {
     expect(isUsedSound({ used: [use("Live", "a", "upbeat", false)] }, "Live", "a")).toBe(false);
   });
 });
+
+describe("soundCandidates order", () => {
+  it("tries the searches with the fewest kept songs first", () => {
+    const worn = UPBEAT_QUERIES.slice(0, 3).flatMap((q) => [use(`a-${q}`, "x", q), use(`b-${q}`, "x", q)]);
+    const first = soundCandidates({ used: worn })[0]!;
+    expect(UPBEAT_QUERIES.slice(0, 3)).not.toContain(first.query);
+    expect(first.row).toBe(0);
+  });
+});
