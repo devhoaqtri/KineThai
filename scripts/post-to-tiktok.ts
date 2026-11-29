@@ -66,8 +66,15 @@ import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { setEmulatorClipboard } from "./lib/emulator-clipboard";
-import { MAX_HASHTAGS } from "./lib/tiktok-calendar";
-import { isUnfitSound, isUsedSound, loadSoundLedger, recordSoundUse, soundCandidates } from "./lib/tiktok-sounds";
+import { MAX_HASHTAGS, TIKTOK_UNSETTLED_EXIT } from "./lib/tiktok-calendar";
+import {
+  isUnfitSound,
+  isUsedSound,
+  leastRecentlyUsed,
+  loadSoundLedger,
+  recordSoundUse,
+  soundCandidates,
+} from "./lib/tiktok-sounds";
 
 const TIKTOK_PACKAGES = [
   "com.zhiliaoapp.musically", // TikTok, most regions
@@ -101,6 +108,8 @@ const soundQuery = flag("sound", "");
 const dayFlag = flag("day", "");
 /** Post the clip instead of saving it as a draft (see --publish above). */
 const publishing = has("publish");
+/** Set the moment Post is tapped: a failure after it may have posted (TIKTOK_UNSETTLED_EXIT). */
+let postTapped = false;
 const SOUND_LEDGER = resolve(
   flag("sound-ledger", "") || join(dirname(new URL(import.meta.url).pathname), "data", "tiktok-sounds.json"),
 );
@@ -882,9 +891,10 @@ async function useSearchResult(query: string, row: number): Promise<{ title: str
 /**
  * Put an upbeat song on the clip in TikTok's editor: walk the candidate searches and rows
  * (lib/tiktok-sounds), using each and reading back what it is, until one has never gone on
- * a draft; set the clip's silent track to 0 and the song to 80%; close the sheet; and check
- * the editor's top bar names the song. When every candidate is taken, the first is used
- * again and a warning says so.
+ * a kept draft or post; set the clip's silent track to 0 and the song to 80%; close the
+ * sheet; and check the editor's top bar names the song. When every candidate is taken, the
+ * one used longest ago goes on again (never the first by default, which put one song on 12
+ * posts running) and a warning says so.
  * @returns what was picked, for the ledger
  * @throws when any part fails; the caller turns it into a warning
  */
@@ -895,6 +905,7 @@ async function addUpbeatSound(): Promise<PickedSound> {
   console.log(`→ choosing a song (${ledger.used.filter((u) => u.drafted).length} already used)`);
   await openSoundSheet();
   let chosen: PickedSound | null = null;
+  const tried: PickedSound[] = [];
   for (const { query, row } of candidates) {
     const track = await useSearchResult(query, row);
     const unfit = isUnfitSound(track.title, track.artist);
@@ -902,8 +913,9 @@ async function addUpbeatSound(): Promise<PickedSound> {
       chosen = { ...track, query, row };
       break;
     }
+    if (!unfit) tried.push({ ...track, query, row });
     console.log(
-      `  “${track.title}” (${track.artist}) ${unfit ? "is no proper song" : "is already on a draft"}; next candidate`,
+      `  “${track.title}” (${track.artist}) ${unfit ? "is no proper song" : "is already used on TikTok"}; next candidate`,
     );
     // Picks made on top of a used track did not take (2026-11-16: four in a row still read
     // “Upbeat Funk”), so it comes off the clip before the next one is tried.
@@ -911,11 +923,11 @@ async function addUpbeatSound(): Promise<PickedSound> {
     await openSoundSheet();
   }
   if (!chosen) {
-    const first = candidates[0]!;
-    const track = await useSearchResult(first.query, first.row);
-    chosen = { ...track, ...first };
+    const oldest = leastRecentlyUsed(ledger, tried) ?? { ...candidates[0]!, title: "", artist: "" };
+    const track = await useSearchResult(oldest.query, oldest.row);
+    chosen = { ...track, query: oldest.query, row: oldest.row };
     warnings.push(
-      `no fresh upbeat track in ${candidates.length} tries; “${chosen.title}” (${chosen.artist}) is used again`,
+      `no fresh upbeat track in ${candidates.length} tries; “${chosen.title}” (${chosen.artist}), the one used longest ago, goes on again`,
     );
   }
   if (await finishSoundSheet(chosen.title)) return chosen;
@@ -1164,6 +1176,7 @@ async function prefillPostScreen(file: string) {
     const post = postButton(await readScreen());
     if (!post) throw new Error("the Post screen has no Post button; nothing was posted");
     console.log("→ posting");
+    postTapped = true;
     tapNode(post);
     // main() proves it on the profile: the newest video is this one, minutes old.
     return;
@@ -1698,7 +1711,8 @@ async function main() {
       code: postCode,
       at: new Date().toISOString(),
       clip: basename(file),
-      drafted: !has("no-draft") && !publishing,
+      // A live post keeps its song as surely as a draft does.
+      drafted: !has("no-draft"),
     });
   }
   for (const warning of warnings) console.warn(`! ${warning}`);
@@ -1718,5 +1732,6 @@ main().catch((error) => {
     const snapshot = saveFailureSnapshot();
     if (snapshot) console.error(`  screen at the failure: ${snapshot}.png (UI tree beside it)`);
   }
-  process.exitCode = 1;
+  // A failure before Post was tapped sent nothing; one after it may have posted.
+  process.exitCode = postTapped ? TIKTOK_UNSETTLED_EXIT : 1;
 });

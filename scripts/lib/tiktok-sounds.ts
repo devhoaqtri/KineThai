@@ -51,7 +51,12 @@ export interface SoundUse {
   at: string;
   /** The clip it went on (file name). */
   clip: string;
-  /** False for a --no-draft run, which takes no track and moves no rotation. */
+  /**
+   * Whether the song was kept: on a saved draft or, since 2026-11-27, a live post. False only
+   * for a --no-draft run, which takes no track and moves no rotation. (Posting directly wrote
+   * false here until 2026-11-29, so the rotation stood still and posts 25–37 all got the same
+   * track; those rows were corrected.)
+   */
   drafted: boolean;
 }
 
@@ -95,25 +100,54 @@ export function isUnfitSound(title: string, artist: string): boolean {
   return /^unknown\b/u.test(title.trim().toLowerCase()) || artist.trim().toLowerCase() === "unknown";
 }
 
-/**
- * Whether a track already went on a draft (title and artist, case-blind; --no-draft runs
- * do not count).
- * @param ledger - songs used so far
- * @param title - the picked track's title
- * @param artist - its artist
- */
-export function isUsedSound(ledger: SoundLedger, title: string, artist: string): boolean {
+/** The kept uses of one track (title and artist, case-blind). */
+function usesOf(ledger: SoundLedger, title: string, artist: string): SoundUse[] {
   const wanted = key(title, artist);
   // An artist the sheet did not show (read back empty) cannot tell two tracks apart, so
   // the title alone decides; a used “Upbeat Funk” once went on a second draft this way.
   const titleOnly = title.normalize("NFC").trim().toLowerCase();
-  return ledger.used.some(
+  return ledger.used.filter(
     (u) =>
       u.drafted &&
       (artist.trim()
         ? key(u.title, u.artist ?? "") === wanted
         : u.title.normalize("NFC").trim().toLowerCase() === titleOnly),
   );
+}
+
+/**
+ * Whether a track already went on a kept draft or post (title and artist, case-blind;
+ * --no-draft runs do not count).
+ * @param ledger - songs used so far
+ * @param title - the picked track's title
+ * @param artist - its artist
+ */
+export function isUsedSound(ledger: SoundLedger, title: string, artist: string): boolean {
+  return usesOf(ledger, title, artist).length > 0;
+}
+
+/**
+ * Of tracks that have all been used, the one whose latest use is oldest, so a repeat is
+ * the song heard longest ago and never the one on the last post. Ties keep the earlier.
+ * @param ledger - songs used so far
+ * @param tracks - the tracks tried, in the order tried
+ * @returns null for an empty list
+ * @pure true
+ */
+export function leastRecentlyUsed<T extends { title: string; artist: string }>(
+  ledger: SoundLedger,
+  tracks: T[],
+): T | null {
+  let best: T | null = null;
+  let bestAt = Infinity;
+  for (const track of tracks) {
+    const at = Math.max(-Infinity, ...usesOf(ledger, track.title, track.artist).map((u) => Date.parse(u.at)));
+    if (at < bestAt) {
+      best = track;
+      bestAt = at;
+    }
+  }
+  return best;
 }
 
 /**
