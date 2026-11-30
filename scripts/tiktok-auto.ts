@@ -6,8 +6,8 @@
  *              recording when none answers and stopped afterwards
  *   draft      render any post due within --hours (default 24) that has no clip yet, pick a
  *              song for each due Facebook and YouTube post (tiktok.ts music-due; accepted at
- *              once), read TikTok's views, and send anything already due. It saves no drafts
- *              since 2026-11-27 (the name stays for the installed launchd job)
+ *              once), send anything already due, and only then read the newest videos' TikTok
+ *              views. It saves no drafts since 2026-11-27 (the name stays for the launchd job)
  *   publish    post on Facebook, Instagram, YouTube and Threads every post whose time has come
  *              (tiktok.ts publish-due), then on TikTok the oldest due post, 2 h after the last
  *              TikTok post, in the emulator under the run lock (tiktok.ts tiktok-due, which
@@ -81,6 +81,8 @@ const LOG_DIR = join(ROOT, "logs", "tiktok-auto");
 const LOCK = join(LOG_DIR, "run.lock");
 const CALENDAR_FILE = join(ROOT, "scripts/data/tiktok-calendar.json");
 const DEV_PORT = 5195;
+/** How many of the newest TikTok videos the daily views reading opens (see draftJob). */
+const VIEWS_RECENT = 10;
 /** The checkout the render's dev server runs in, always at RENDER_BRANCH (see the header). */
 const RENDER_TREE = join(homedir(), "KineMedia-tiktok", "render-tree");
 const RENDER_BRANCH = "main";
@@ -352,11 +354,8 @@ async function draftJob() {
   // No drafts since 2026-11-27: the publish job posts each post on TikTok at its time
   // (tiktok.ts tiktok-due). Drafts waited on a person, piled up on a nearly full device and
   // were lost, and posting them by hand left the calendar not knowing what was live.
-  // Read every TikTok video's views for the hashtag experiment (hashtag-experiment.ts),
-  // which also records what TikTok has. Its failure costs one day's reading, nothing else.
-  if ((await tiktok(["views"])) !== 0) say("! reading TikTok views failed; the hashtag experiment skips today");
-  // A clip rendered just now missed the publish run at its own time (it had nothing to send):
-  // send what is due before reporting.
+  // Posting comes before any reading: this job shares 13:30 with a post, and while the views
+  // reader swiped through every video, holding the emulator, the post waited behind it.
   let publishProblem: string | null = null;
   if (publishDue() || tiktokDueNow()) {
     try {
@@ -364,6 +363,12 @@ async function draftJob() {
     } catch (error) {
       publishProblem = error instanceof Error ? error.message : String(error);
     }
+  }
+  // Then the newest VIEWS_RECENT videos' views for the hashtag experiment, which measures each
+  // post at VIEWS_AGE_DAYS (3) old: a daily reading of the last 5 days' posts finds each one
+  // at that age, and older videos told it nothing new. Its failure costs one day's reading.
+  if ((await tiktok(["views", "--limit", String(VIEWS_RECENT)])) !== 0) {
+    say("! reading TikTok views failed; the hashtag experiment skips today");
   }
   if (musicCode !== 0) throw new Error("a song could not be mixed into a due post; see the log");
   if (publishProblem) throw new Error(publishProblem);
