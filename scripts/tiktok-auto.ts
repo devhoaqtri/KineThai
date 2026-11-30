@@ -80,7 +80,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LOG_DIR = join(ROOT, "logs", "tiktok-auto");
 const LOCK = join(LOG_DIR, "run.lock");
 const CALENDAR_FILE = join(ROOT, "scripts/data/tiktok-calendar.json");
-const DEV_PORT = 5195;
+/**
+ * The render's own port. It was 5195, the port .claude/launch.json gives every session's
+ * preview, so an open preview held it: the render either recorded that checkout's pages or,
+ * since the render tree, refused to run (2026-11-30).
+ */
+const DEV_PORT = 5299;
 /** How many of the newest TikTok videos the daily views reading opens (see draftJob). */
 const VIEWS_RECENT = 10;
 /** The checkout the render's dev server runs in, always at RENDER_BRANCH (see the header). */
@@ -328,7 +333,7 @@ async function renderJob() {
   // `--day 50,51` renders those posts again, from the render tree like any other clip.
   const chosen = flag("day");
   await withDevServer(async () => {
-    const code = await tiktok(chosen ? ["render", "--day", chosen] : ["render", "--days", days]);
+    const code = await tiktok([...(chosen ? ["render", "--day", chosen] : ["render", "--days", days]), "--base", BASE]);
     if (code !== 0) throw new Error("rendering failed; see the log");
   });
   notify("TikTok clips rendered", chosen ? `Post(s) ${chosen} have new clips.` : `The next ${days} planned post(s) have clips.`);
@@ -341,7 +346,7 @@ async function draftJob() {
     const list = unrendered.map((d) => d.day).join(",");
     say(`post(s) ${list} are due with no clip; rendering them first`);
     await withDevServer(async () => {
-      if ((await tiktok(["render", "--day", list])) !== 0) throw new Error(`rendering post(s) ${list} failed`);
+      if ((await tiktok(["render", "--day", list, "--base", BASE])) !== 0) throw new Error(`rendering post(s) ${list} failed`);
     });
   }
   // Songs first, so each post's mix exists well before its time.
