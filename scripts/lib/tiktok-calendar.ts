@@ -853,6 +853,11 @@ export type PlatformPost = {
    * the post until accepted. Absent, the clip goes out as rendered, silent.
    */
   music?: PostMusic | null;
+  /**
+   * YouTube only: the frame its Shorts feed shows (tiktok.ts youtube-frames). YouTube picks it
+   * itself and the uploaded thumbnail does not change it; post 27's showed the answer.
+   */
+  feedFrame?: { sec: number; shows: "clue" | "answer"; at: string } | null;
 };
 
 /**

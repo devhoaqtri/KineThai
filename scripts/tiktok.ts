@@ -68,6 +68,7 @@
  *   npm run tiktok -- meta-setup [--page <id or name>]
  *   npm run tiktok -- views [--limit 40]   (read TikTok views in the emulator; hashtag experiment)
  *   npm run tiktok -- clean   (empty TikTok's cache and delete pushed clips on the emulator; done after every post too)
+ *   npm run tiktok -- youtube-frames   (which frame each recent Short shows in YouTube's feed; exits 3 if one is the answer)
  *   npm run tiktok -- hashtags            (each test hashtag's views so far)
  *   npm run tiktok -- retag [6-20] [--dry-run]  (edit posted videos' hashtags: even posts new, odd control)
  *   npm run tiktok -- exported [add <code> --where tiktok --ref <link or note> [--at 2026-10-20]]
@@ -96,6 +97,7 @@ import {
   threadsSetup,
 } from "./lib/threads-publish";
 import { renderCarousel } from "./render-carousel";
+import { imageSignature, nearestMoment, wholeClipSignatures } from "./lib/cover-match";
 import {
   EXPERIMENT_FIRST_POST,
   HASHTAG_GROUPS,
@@ -717,6 +719,9 @@ function status() {
   for (const day of s.overdue.filter((d) => !d.clip)) {
     warnings.push(`post ${day.day} (${day.date}) is past its time with no clip: npm run tiktok -- render --day ${day.day}`);
   }
+  for (const day of calendar.days.filter((d) => d.platforms?.youtube?.feedFrame?.shows === "answer")) {
+    warnings.push(`post ${day.day}'s YouTube Short shows the answer in the Shorts feed: pick another frame in YouTube Studio (${day.platforms!.youtube!.url})`);
+  }
   for (const day of calendar.days.filter((d) => d.tiktokTry && d.status !== "posted")) {
     warnings.push(`post ${day.day} may be on TikTok (a try at ${day.tiktokTry} ended after Post); the next run reads the profile first`);
   }
@@ -978,6 +983,57 @@ async function tiktokDue() {
     const left = postsDueOnTikTok(loadCalendar(), Date.now()).length;
     console.log(`\n✓ post ${day.day} is live on TikTok${left ? `; ${left} more due, each 2 h after the last` : ""}`);
     return;
+  }
+}
+
+/** Exit code of youtube-frames when a Short's feed picture shows the answer. */
+const FEED_SHOWS_ANSWER_EXIT = 3;
+
+/**
+ * Which frame each Short of the last 10 days shows in YouTube's Shorts feed (its oar2
+ * picture), judged against the clip: on or after the moment the answer appears (the clip's
+ * revealFraction, recorded at render) gives the word away. YouTube picks that frame itself;
+ * the thumbnail the upload sets shows elsewhere and leaves it alone, and the API cannot
+ * change it, so a person picks another in YouTube Studio. A Short judged "clue" is not read
+ * again; one showing the answer is, every run, until it is fixed. Clips rendered before
+ * revealFraction existed (2026-11-30) cannot be judged and are passed over.
+ */
+async function youtubeFrames() {
+  const cutoff = Date.now() - 10 * 86_400_000;
+  const answers: string[] = [];
+  for (const day of loadCalendar().days) {
+    const yt = day.platforms?.youtube;
+    if (yt?.status !== "posted" || !yt.id || !day.clip || !day.durationSec) continue;
+    if (yt.feedFrame?.shows === "clue" || Date.parse(yt.at ?? "") < cutoff) continue;
+    const clip = expandHome(day.clip);
+    const meta = existsSync(`${clip}.meta.json`) ? readJson<{ revealFraction?: number | null }>(`${clip}.meta.json`) : {};
+    if (typeof meta.revealFraction !== "number") continue;
+    const res = await fetch(`https://i.ytimg.com/vi/${yt.id}/oar2.jpg`, { signal: AbortSignal.timeout(20_000) }).catch(() => null);
+    const picture = res?.ok ? imageSignature(Buffer.from(await res.arrayBuffer())) : null;
+    if (!picture) {
+      console.log(`  post ${day.day}: no Shorts feed picture to read yet`);
+      continue;
+    }
+    const video = existsSync(mixedClipPath(clip, "youtube")) ? mixedClipPath(clip, "youtube") : clip;
+    const { sec, diff } = nearestMoment(picture, wholeClipSignatures(video));
+    // YouTube shows a grey placeholder until it has made the picture: nothing like the clip.
+    if (diff > 25) {
+      console.log(`  post ${day.day}: YouTube's feed picture is not made yet`);
+      continue;
+    }
+    const revealSec = meta.revealFraction * day.durationSec;
+    // The reveal is polled every 250 ms of page time, so it may be noted a little late.
+    const shows: "clue" | "answer" = sec >= revealSec - 0.75 ? "answer" : "clue";
+    updateCalendar((calendar) => {
+      const saved = postOf(calendar, day.day).platforms?.youtube;
+      if (saved) saved.feedFrame = { sec, shows, at: now() };
+    });
+    console.log(`  post ${day.day} (“${day.word}”): the Shorts feed shows ${sec.toFixed(1)}s, ${shows === "answer" ? "THE ANSWER" : "a clue"} (answer from ${revealSec.toFixed(1)}s)`);
+    if (shows === "answer") answers.push(`post ${day.day} (“${day.word}”) ${yt.url ?? yt.id}`);
+  }
+  if (answers.length) {
+    console.log(`\n! YouTube's Shorts feed shows the answer for: ${answers.join("; ")}. Pick another frame in YouTube Studio (Content › the Short › Thumbnail).`);
+    process.exit(FEED_SHOWS_ANSWER_EXIT);
   }
 }
 
@@ -1916,6 +1972,8 @@ async function main() {
       if (run.status !== 0) process.exit(run.status ?? 1);
       return;
     }
+    case "youtube-frames":
+      return youtubeFrames();
     case "hashtags":
       return hashtags();
     case "retag":

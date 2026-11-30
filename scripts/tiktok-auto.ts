@@ -370,6 +370,11 @@ async function draftJob() {
   if ((await tiktok(["views", "--limit", String(VIEWS_RECENT)])) !== 0) {
     say("! reading TikTok views failed; the hashtag experiment skips today");
   }
+  // YouTube picks the frame its Shorts feed shows; the uploaded thumbnail does not change it,
+  // and post 27's showed the answer. Exit 3 is a Short that does: a person picks another frame.
+  if ((await tiktok(["youtube-frames"])) === 3) {
+    notify("YouTube shows an answer", "A Short's feed picture gives its word away: pick another frame in YouTube Studio (see the log).");
+  }
   if (musicCode !== 0) throw new Error("a song could not be mixed into a due post; see the log");
   if (publishProblem) throw new Error(publishProblem);
 }

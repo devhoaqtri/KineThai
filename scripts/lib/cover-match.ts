@@ -14,7 +14,8 @@
  * around the middle, with TikTok's "Preview" label over its top and the "Edit cover"
  * button over its foot; those parts are left out.
  *
- * Exports: cardRegion, screenSignature, clipSignatures, judgeCover, SIGNATURE_SIZE
+ * Exports: cardRegion, screenSignature, clipSignatures, judgeCover, imageSignature,
+ *   wholeClipSignatures, nearestMoment, SIGNATURE_SIZE
  * Depends on: ffmpeg and ffprobe on the PATH
  */
 import { spawnSync } from "node:child_process";
@@ -89,6 +90,35 @@ export function clipSignatures(clip: string, card: Box, region: Box, stepSec = 0
   const frames: { sec: number; sig: Buffer }[] = [];
   for (let i = 0; (i + 1) * BYTES <= out.length; i += 1) frames.push({ sec: i * stepSec, sig: out.subarray(i * BYTES, (i + 1) * BYTES) });
   return frames;
+}
+
+/** A whole picture (JPEG or PNG bytes) as a grey signature, or null if ffmpeg cannot read it. */
+export function imageSignature(image: Buffer): Buffer | null {
+  const out = shrink(["-f", "image2pipe", "-i", "pipe:0", "-vf", `scale=${SIGNATURE_SIZE}:${SIGNATURE_SIZE},format=gray`, "-f", "rawvideo", "-"], image);
+  return out?.length === BYTES ? out : null;
+}
+
+/** The whole clip every `stepSec`, as signatures. */
+export function wholeClipSignatures(clip: string, stepSec = 0.5): { sec: number; sig: Buffer }[] {
+  const out = shrink(["-i", clip, "-vf", `fps=${1 / stepSec},scale=${SIGNATURE_SIZE}:${SIGNATURE_SIZE},format=gray`, "-f", "rawvideo", "-"]);
+  if (!out) throw new Error(`ffmpeg could not read frames from ${clip}`);
+  const frames: { sec: number; sig: Buffer }[] = [];
+  for (let i = 0; (i + 1) * BYTES <= out.length; i += 1) frames.push({ sec: i * stepSec, sig: out.subarray(i * BYTES, (i + 1) * BYTES) });
+  return frames;
+}
+
+/**
+ * The clip moment a picture looks most like.
+ * @returns its time and how far the picture is from it (0–255; a frame of the clip ~0–8)
+ * @pure true
+ */
+export function nearestMoment(picture: Buffer, frames: { sec: number; sig: Buffer }[]): { sec: number; diff: number } {
+  let best = { sec: 0, diff: Infinity };
+  for (const frame of frames) {
+    const d = diff(picture, frame.sig);
+    if (d < best.diff) best = { sec: frame.sec, diff: d };
+  }
+  return best;
 }
 
 /** Mean absolute brightness difference of two signatures (0–255). @pure true */
