@@ -168,6 +168,8 @@ export async function publishThreadsCarousel(input: {
   metaConfig: MetaConfig;
   images: string[];
   caption: string;
+  /** The one topic the post goes under (Threads allows one per post). */
+  topicTag?: string | null;
   log?: Log;
 }): Promise<ReelResult> {
   const { config, metaConfig, images } = input;
@@ -219,6 +221,7 @@ export async function publishThreadsCarousel(input: {
         media_type: "CAROUSEL",
         children: children.join(","),
         text,
+        ...(input.topicTag ? { topic_tag: input.topicTag } : {}),
         access_token: token,
       },
       log,

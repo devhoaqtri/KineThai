@@ -858,6 +858,8 @@ export type PlatformPost = {
    * itself and the uploaded thumbnail does not change it; post 27's showed the answer.
    */
   feedFrame?: { sec: number; shows: "clue" | "answer"; at: string } | null;
+  /** Threads only: the topic it was posted under (THREADS_TOPICS). */
+  topic?: string | null;
 };
 
 /**
@@ -1008,11 +1010,54 @@ export function uploadClaimedElsewhere(
 
 /** The caption a platform posts: its own when set, else the calendar's (cut down by bareCaption). @pure true */
 export function captionForPlatform(day: CalendarDay, platform: PublishPlatform): string {
-  const caption = day.platforms?.[platform]?.caption?.trim() || bareCaption(day.caption);
+  const own = day.platforms?.[platform]?.caption?.trim() || bareCaption(day.caption);
+  // Threads keeps one topic per post (THREADS_TOPICS, sent as topic_tag) and shows any other
+  // hashtag as plain text, so its caption goes without the hashtag line.
+  const caption = platform === "threads" ? withoutHashtagLines(own) : own;
   const music = day.platforms?.[platform]?.music;
   // A CC BY song's licence asks for its credit wherever the video goes.
   const credit = music?.song && music.credit ? music.credit.trim() : "";
   return credit ? `${caption}\n\n${credit}` : caption;
+}
+
+/**
+ * A caption without its lines of nothing but hashtags.
+ * @pure true
+ */
+export function withoutHashtagLines(caption: string): string {
+  return caption
+    .split("\n")
+    .filter((line) => !/^\s*#\S+(\s+#\S+)*\s*$/u.test(line))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * The Threads topics a post goes under, by level, one per post (Threads allows one; before
+ * 2026-11-30 every post fell under the first hashtag, "hoctienganh", and 34 posts drew a
+ * median of 3 views). Picked from topics Vietnamese learners were using that week, by
+ * reading Threads' topic search: "Tiếng Anh" and "Sinh Viên" carry posts with thousands of
+ * likes, "IELTS" and "TOEIC" fit the exam levels, "Tiếng Anh Giao Tiếp" and "Tiếng Anh Mất
+ * Gốc" the beginners a B1 word still suits, "Study Threads" is bilingual, and "Đố Vui"
+ * (riddles), which every "Từ gì mà ..." post is, reaches people not studying at all.
+ * `npm run tiktok -- threads-topics` compares their views once each has had a few posts.
+ */
+export const THREADS_TOPICS: Readonly<Record<string, readonly string[]>> = {
+  B1: ["Tiếng Anh Giao Tiếp", "Đố Vui", "Tiếng Anh Mất Gốc", "Tiếng Anh"],
+  B2: ["Tiếng Anh", "Đố Vui", "TOEIC", "Sinh Viên"],
+  C1: ["IELTS", "Sinh Viên", "Study Threads", "Tiếng Anh"],
+};
+
+/**
+ * A post's Threads topic: its level's list, stepped once per earlier post of that level, so
+ * each topic gets the level's posts in turn.
+ * @pure true
+ */
+export function threadsTopicFor(calendar: Calendar, day: CalendarDay): string {
+  const topics = THREADS_TOPICS[day.level] ?? THREADS_TOPICS.B2!;
+  const before = calendar.days.filter((d) => d.level === day.level && d.day < day.day).length;
+  return topics[before % topics.length]!;
 }
 
 /**

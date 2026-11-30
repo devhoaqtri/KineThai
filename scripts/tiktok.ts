@@ -68,6 +68,7 @@
  *   npm run tiktok -- meta-setup [--page <id or name>]
  *   npm run tiktok -- views [--limit 40]   (read TikTok views in the emulator; hashtag experiment)
  *   npm run tiktok -- clean   (empty TikTok's cache and delete pushed clips on the emulator; done after every post too)
+ *   npm run tiktok -- threads-topics   (views and likes of Threads posts by topic, from Threads' insights)
  *   npm run tiktok -- youtube-frames   (which frame each recent Short shows in YouTube's feed; exits 3 if one is the answer)
  *   npm run tiktok -- hashtags            (each test hashtag's views so far)
  *   npm run tiktok -- retag [6-20] [--dry-run]  (edit posted videos' hashtags: even posts new, odd control)
@@ -158,6 +159,7 @@ import {
   nextTikTokPost,
   postsDueOnTikTok,
   TIKTOK_UNSETTLED_EXIT,
+  threadsTopicFor,
   carouselSlides,
   calendarExportRef,
   exportConflicts,
@@ -986,6 +988,55 @@ async function tiktokDue() {
   }
 }
 
+/**
+ * Threads posts' views, likes and replies by topic (THREADS_TOPICS), read from Threads'
+ * insights, to see which topic reaches people. Posts from before topics were chosen fall
+ * under the one Threads gave them ("hoctienganh"). Views keep growing for a few days, so a
+ * topic is judged on posts at least 3 days old.
+ */
+async function threadsTopics() {
+  const config = loadThreadsConfig(ROOT);
+  if (!config.accessToken) throw new Error("Threads is not connected (no THREADS_ACCESS_TOKEN)");
+  const graph = async <T>(path: string, params: Record<string, string>) => {
+    const url = new URL(`https://graph.threads.net/v1.0/${path}`);
+    for (const [key, value] of Object.entries({ ...params, access_token: config.accessToken! })) url.searchParams.set(key, value);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`Threads ${path}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    return (await res.json()) as T;
+  };
+  const posts = await graph<{ data?: { id: string; timestamp?: string; topic_tag?: string }[] }>("me/threads", {
+    fields: "id,timestamp,topic_tag",
+    limit: "100",
+  });
+  const byTopic = new Map<string, { views: number[]; likes: number; replies: number; young: number }>();
+  for (const post of posts.data ?? []) {
+    const topic = post.topic_tag ?? "(none)";
+    const row = byTopic.get(topic) ?? { views: [], likes: 0, replies: 0, young: 0 };
+    byTopic.set(topic, row);
+    if (Date.now() - Date.parse(post.timestamp ?? "") < 3 * 86_400_000) {
+      row.young += 1;
+      continue;
+    }
+    const insights = await graph<{ data?: { name: string; values?: { value: number }[] }[] }>(`${post.id}/insights`, {
+      metric: "views,likes,replies",
+    });
+    const metric = (name: string) => insights.data?.find((m) => m.name === name)?.values?.[0]?.value ?? 0;
+    row.views.push(metric("views"));
+    row.likes += metric("likes");
+    row.replies += metric("replies");
+  }
+  console.log("Threads posts 3+ days old, by topic:\n");
+  for (const [topic, row] of [...byTopic].sort((a, b) => b[1].views.length - a[1].views.length)) {
+    const sorted = [...row.views].sort((a, b) => a - b);
+    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : "-";
+    console.log(
+      `  ${topic.padEnd(22)} ${String(sorted.length).padStart(3)} post(s)  median ${String(median).padStart(4)} views  ` +
+        `best ${sorted.at(-1) ?? "-"}  ${row.likes} like(s)  ${row.replies} repl${row.replies === 1 ? "y" : "ies"}` +
+        (row.young ? `  (+${row.young} too new)` : ""),
+    );
+  }
+}
+
 /** Exit code of youtube-frames when a Short's feed picture shows the answer. */
 const FEED_SHOWS_ANSWER_EXIT = 3;
 
@@ -1200,12 +1251,14 @@ async function publishDay(dayNumber: number, platform: PublishPlatform, dryRun: 
       return true;
     }
     const caption = captionForPlatform(day, platform);
+    const threadsTopic = platform === "threads" ? threadsTopicFor(loadCalendar(), day) : null;
+    if (threadsTopic) console.log(`  topic: ${threadsTopic}`);
     sent = !isDry;
     const result: { id: string; url: string | null; privacy?: string } =
       platform === "youtube"
         ? await publishShort({ config: youtube, file: video!, title: youtubeTitle(WORD_HOOK), description: caption, coverMs: coverMsOf(day), log })
         : platform === "threads"
-          ? await publishThreadsCarousel({ config: threads, metaConfig: meta, images: images!, caption, log })
+          ? await publishThreadsCarousel({ config: threads, metaConfig: meta, images: images!, caption, topicTag: threadsTopic, log })
           : images
             ? await publishCarousel({ config: meta, images, caption, log })
             : await publishReel({ config: meta, platform, file: video!, caption, coverMs: coverMsOf(day), log });
@@ -1214,6 +1267,12 @@ async function publishDay(dayNumber: number, platform: PublishPlatform, dryRun: 
       return true;
     }
     recordPosted(day, platform, result);
+    if (threadsTopic) {
+      updateCalendar((calendar) => {
+        const track = postOf(calendar, day.day).platforms?.threads;
+        if (track) track.topic = threadsTopic;
+      });
+    }
     console.log(`✓ posted on ${platform}${result.url ? `: ${result.url}` : ""}${result.privacy && result.privacy !== "public" ? ` (${result.privacy})` : ""}`);
     return true;
   } catch (error) {
@@ -1974,6 +2033,8 @@ async function main() {
     }
     case "youtube-frames":
       return youtubeFrames();
+    case "threads-topics":
+      return threadsTopics();
     case "hashtags":
       return hashtags();
     case "retag":
