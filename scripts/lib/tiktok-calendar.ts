@@ -1050,13 +1050,14 @@ export function withoutHashtagLines(caption: string): string {
  * reading Threads' topic search: "Tiếng Anh" and "Sinh Viên" carry posts with thousands of
  * likes, "IELTS" and "TOEIC" fit the exam levels, "Tiếng Anh Giao Tiếp" and "Tiếng Anh Mất
  * Gốc" the beginners a B1 word still suits, "Study Threads" is bilingual, and "Đố Vui"
- * (riddles), which every "Từ gì mà ..." post is, reaches people not studying at all.
+ * (riddles), which every "Từ gì mà ..." post is, and "Kiến Thức" (general knowledge, posts
+ * with 15K likes) reach people not studying English at all.
  * `npm run tiktok -- threads-topics` compares their views once each has had a few posts.
  */
 export const THREADS_TOPICS: Readonly<Record<string, readonly string[]>> = {
-  B1: ["Tiếng Anh Giao Tiếp", "Đố Vui", "Tiếng Anh Mất Gốc", "Tiếng Anh"],
-  B2: ["Tiếng Anh", "Đố Vui", "TOEIC", "Sinh Viên"],
-  C1: ["IELTS", "Sinh Viên", "Study Threads", "Tiếng Anh"],
+  B1: ["Tiếng Anh Giao Tiếp", "Đố Vui", "Tiếng Anh Mất Gốc", "Kiến Thức", "Tiếng Anh"],
+  B2: ["Tiếng Anh", "Đố Vui", "TOEIC", "Kiến Thức", "Sinh Viên"],
+  C1: ["IELTS", "Sinh Viên", "Kiến Thức", "Study Threads", "Tiếng Anh"],
 };
 
 /**

@@ -67,12 +67,17 @@ export function rotationTags(i: number): string[] {
   return rotationIn(HASHTAG_GROUPS, i);
 }
 
-/** Position i of the 25-post orthogonal rotation over any five groups of five. @pure true */
+/**
+ * Position i of the 25-post orthogonal rotation over up to six groups of five. Groups 0–4
+ * take tag (r + s·c) mod 5; a sixth takes tag c, which is orthogonal to each of them too
+ * (for a pair (c, r + s·c) = (a, b) there is one r), so every pair still meets once a round.
+ * @pure true
+ */
 function rotationIn(groups: ReadonlyArray<{ tags: readonly string[] }>, i: number): string[] {
   const at = ((i % ROUND_POSTS) + ROUND_POSTS) % ROUND_POSTS;
   const c = Math.floor(at / 5);
   const r = at % 5;
-  return groups.map((group, s) => group.tags[(r + s * c) % 5]!);
+  return groups.map((group, s) => group.tags[s === 5 ? c : (r + s * c) % 5]!);
 }
 
 /** The platforms whose hashtags rotate besides TikTok. */
@@ -92,23 +97,33 @@ const SHARED_GROUPS: ReadonlyArray<{ name: string; tags: readonly string[] }> = 
     name: "vocabulary",
     tags: ["#tuvungtienganh", "#tuvung", "#tienganhmoingay", "#englishvocabulary", "#vocabulary"],
   },
-  { name: "exams and students", tags: ["#ielts", "#toeic", "#ieltsvocabulary", "#thptquocgia", "#sinhvien"] },
+  { name: "exams", tags: ["#ielts", "#toeic", "#ieltsvocabulary", "#thptquocgia", "#luyenthi"] },
   { name: "quiz", tags: ["#doantu", "#englishquiz", "#dovui", "#guesstheword", "#thuthachtienganh"] },
 ];
 
-/** Each rotated platform's pool: the shared groups and its own discovery tags. */
+/**
+ * Tags for people who are not looking for English at all (2026-11-30, the admin's ask):
+ * students and pupils, Gen Z, general knowledge, trending. Each post carries one, so the
+ * report can tell whether a broad tag brings views or only noise.
+ */
+const BROAD_AUDIENCE = { name: "broad audience", tags: ["#sinhvien", "#hocsinh", "#genz", "#kienthuc", "#xuhuong"] } as const;
+
+/**
+ * Each rotated platform's pool: the shared groups, its own discovery tags, and the broad
+ * audience. Instagram enforces five hashtags (since 2025-12), so there the broad group takes
+ * the place of the discovery tags.
+ */
 export const PLATFORM_HASHTAG_GROUPS: Readonly<Record<RotatedPlatform, ReadonlyArray<{ name: string; tags: readonly string[] }>>> = {
   facebook: [
     ...SHARED_GROUPS,
     { name: "discovery (Facebook)", tags: ["#reels", "#learnenglish", "#hoctap", "#giaoduc", "#englishlearning"] },
+    BROAD_AUDIENCE,
   ],
-  instagram: [
-    ...SHARED_GROUPS,
-    { name: "discovery (Instagram)", tags: ["#studygram", "#learnenglish", "#englishlearning", "#hoctap", "#giaoduc"] },
-  ],
+  instagram: [...SHARED_GROUPS, BROAD_AUDIENCE],
   youtube: [
     ...SHARED_GROUPS,
     { name: "discovery (YouTube)", tags: ["#learnenglish", "#englishshorts", "#englishlearning", "#hoctap", "#giaoduc"] },
+    BROAD_AUDIENCE,
   ],
 };
 
