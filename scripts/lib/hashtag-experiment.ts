@@ -7,13 +7,18 @@
  * It also makes every post's set unique within a round, which is how the views reader tells
  * TikTok's videos apart (their captions never name the word).
  *
- * Only TikTok runs it; the other platforms keep the calendar caption's fixed tags. Views are
- * compared at one age (VIEWS_AGE_DAYS), the first snapshot that old, since a younger video
- * has simply had less time.
+ * Facebook, Instagram and YouTube run the same design from post PLATFORM_ROTATION_FIRST_POST
+ * (platformTags), each with its own pool (PLATFORM_HASHTAG_GROUPS: four shared groups, one of
+ * the platform's own discovery tags) and its own place in the round, so one word goes out
+ * under three different sets and every post's chance of being found differs. Threads takes
+ * one topic per post instead (tiktok-calendar THREADS_TOPICS). Views are compared at one age
+ * (VIEWS_AGE_DAYS), the first snapshot that old, since a younger video has simply had less
+ * time; tagReport reads any platform's snapshots.
  *
  * Exports: HASHTAG_GROUPS, EXPERIMENT_FIRST_POST, ROUND_POSTS, VIEWS_AGE_DAYS, experimentTags, rotationTags,
- *   withExperimentTags, ViewSnapshot, parseAgeDays, parseViews, matchSnapshot, TagEffect,
- *   hashtagReport
+ *   withExperimentTags, withTagLine, PLATFORM_HASHTAG_GROUPS, PLATFORM_ROTATION_FIRST_POST,
+ *   RotatedPlatform, platformTags, ViewSnapshot, parseAgeDays, parseViews, matchSnapshot,
+ *   TagEffect, hashtagReport, tagReport
  * Depends on: nothing (pure)
  */
 
@@ -59,10 +64,67 @@ export function experimentTags(post: number): string[] | null {
  * @pure true
  */
 export function rotationTags(i: number): string[] {
+  return rotationIn(HASHTAG_GROUPS, i);
+}
+
+/** Position i of the 25-post orthogonal rotation over any five groups of five. @pure true */
+function rotationIn(groups: ReadonlyArray<{ tags: readonly string[] }>, i: number): string[] {
   const at = ((i % ROUND_POSTS) + ROUND_POSTS) % ROUND_POSTS;
   const c = Math.floor(at / 5);
   const r = at % 5;
-  return HASHTAG_GROUPS.map((group, s) => group.tags[(r + s * c) % 5]!);
+  return groups.map((group, s) => group.tags[(r + s * c) % 5]!);
+}
+
+/** The platforms whose hashtags rotate besides TikTok. */
+export type RotatedPlatform = "facebook" | "instagram" | "youtube";
+
+/**
+ * Groups every rotated platform shares. Beginner tags (#tienganhcoban, #tienganhmatgoc) sit
+ * in the broad group, students (#sinhvien) with the exams, and riddles (#dovui) with the
+ * quiz, since every post is a "Từ gì mà ..." guessing game.
+ */
+const SHARED_GROUPS: ReadonlyArray<{ name: string; tags: readonly string[] }> = [
+  {
+    name: "learn English (broad)",
+    tags: ["#hoctienganh", "#tienganh", "#tienganhgiaotiep", "#tienganhcoban", "#tienganhmatgoc"],
+  },
+  {
+    name: "vocabulary",
+    tags: ["#tuvungtienganh", "#tuvung", "#tienganhmoingay", "#englishvocabulary", "#vocabulary"],
+  },
+  { name: "exams and students", tags: ["#ielts", "#toeic", "#ieltsvocabulary", "#thptquocgia", "#sinhvien"] },
+  { name: "quiz", tags: ["#doantu", "#englishquiz", "#dovui", "#guesstheword", "#thuthachtienganh"] },
+];
+
+/** Each rotated platform's pool: the shared groups and its own discovery tags. */
+export const PLATFORM_HASHTAG_GROUPS: Readonly<Record<RotatedPlatform, ReadonlyArray<{ name: string; tags: readonly string[] }>>> = {
+  facebook: [
+    ...SHARED_GROUPS,
+    { name: "discovery (Facebook)", tags: ["#reels", "#learnenglish", "#hoctap", "#giaoduc", "#englishlearning"] },
+  ],
+  instagram: [
+    ...SHARED_GROUPS,
+    { name: "discovery (Instagram)", tags: ["#studygram", "#learnenglish", "#englishlearning", "#hoctap", "#giaoduc"] },
+  ],
+  youtube: [
+    ...SHARED_GROUPS,
+    { name: "discovery (YouTube)", tags: ["#learnenglish", "#englishshorts", "#englishlearning", "#hoctap", "#giaoduc"] },
+  ],
+};
+
+/** The first post whose Facebook, Instagram and YouTube tags rotate (2026-11-30, 18:30). */
+export const PLATFORM_ROTATION_FIRST_POST = 40;
+
+/** Where each platform enters the round, so one post carries a different set on each. */
+const PLATFORM_OFFSET: Readonly<Record<RotatedPlatform, number>> = { facebook: 0, instagram: 8, youtube: 16 };
+
+/**
+ * A post's rotated hashtags on Facebook, Instagram or YouTube, or null before the rotation.
+ * @pure true
+ */
+export function platformTags(platform: RotatedPlatform, post: number): string[] | null {
+  if (post < PLATFORM_ROTATION_FIRST_POST) return null;
+  return rotationIn(PLATFORM_HASHTAG_GROUPS[platform], post - PLATFORM_ROTATION_FIRST_POST + PLATFORM_OFFSET[platform]);
 }
 
 const TAG_LINE = /^(#[^\s#]+\s*)+$/u;
@@ -74,7 +136,15 @@ const TAG_LINE = /^(#[^\s#]+\s*)+$/u;
  */
 export function withExperimentTags(caption: string, post: number): string {
   const tags = experimentTags(post);
-  if (!tags) return caption;
+  return tags ? withTagLine(caption, tags) : caption;
+}
+
+/**
+ * A caption with its (last) hashtag line swapped for these tags, or given them on a line of
+ * their own when it has none.
+ * @pure true
+ */
+export function withTagLine(caption: string, tags: readonly string[]): string {
   const lines = caption.trimEnd().split("\n");
   let at = -1;
   lines.forEach((line, i) => {
@@ -172,10 +242,30 @@ export function hashtagReport(snapshots: ViewSnapshot[]): {
   effects: TagEffect[];
   best: string[];
 } {
-  const firstAtAge = new Map<number, ViewSnapshot>();
+  return tagReport(snapshots, HASHTAG_GROUPS, experimentTags);
+}
+
+/**
+ * hashtagReport for any rotation: each tag's effect from the first snapshot of each post at
+ * VIEWS_AGE_DAYS or older.
+ * @param snapshots - one platform's readings, any order
+ * @param groups - that rotation's pool
+ * @param tagsOf - a post's tags under it, or null for a post outside it
+ * @pure true
+ */
+export function tagReport(
+  snapshots: Pick<ViewSnapshot, "at" | "post" | "views" | "ageDays">[],
+  groups: ReadonlyArray<{ name: string; tags: readonly string[] }>,
+  tagsOf: (post: number) => string[] | null,
+): {
+  measured: { post: number; views: number; ageDays: number }[];
+  effects: TagEffect[];
+  best: string[];
+} {
+  const firstAtAge = new Map<number, Pick<ViewSnapshot, "at" | "post" | "views" | "ageDays">>();
   for (const s of [...snapshots].sort((a, b) => a.at.localeCompare(b.at))) {
     if (s.post === null || s.ageDays === null || s.ageDays < VIEWS_AGE_DAYS) continue;
-    if (!experimentTags(s.post) || firstAtAge.has(s.post)) continue;
+    if (!tagsOf(s.post) || firstAtAge.has(s.post)) continue;
     firstAtAge.set(s.post, s);
   }
   const measured = [...firstAtAge.values()]
@@ -185,9 +275,9 @@ export function hashtagReport(snapshots: ViewSnapshot[]): {
   const overall = measured.length ? measured.reduce((sum, m) => sum + log(m.views), 0) / measured.length : 0;
   const effects: TagEffect[] = [];
   const best: string[] = [];
-  for (const group of HASHTAG_GROUPS) {
+  for (const group of groups) {
     const rows = group.tags.map((tag): TagEffect => {
-      const views = measured.filter((m) => experimentTags(m.post)!.includes(tag)).map((m) => m.views);
+      const views = measured.filter((m) => tagsOf(m.post)!.includes(tag)).map((m) => m.views);
       if (!views.length) return { group: group.name, tag, posts: 0, medianViews: null, effect: null, ratio: null };
       const effect = views.reduce((sum, v) => sum + log(v), 0) / views.length - overall;
       return { group: group.name, tag, posts: views.length, medianViews: median(views), effect, ratio: Math.exp(effect) };

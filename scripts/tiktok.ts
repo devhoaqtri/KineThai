@@ -68,6 +68,8 @@
  *   npm run tiktok -- meta-setup [--page <id or name>]
  *   npm run tiktok -- views [--limit 40]   (read TikTok views in the emulator; hashtag experiment)
  *   npm run tiktok -- clean   (empty TikTok's cache and delete pushed clips on the emulator; done after every post too)
+ *   npm run tiktok -- platform-views   (a views snapshot of the last 14 days' posts on Facebook, Instagram, YouTube and Threads)
+ *   npm run tiktok -- tags-report      (each rotated hashtag's and Threads topic's effect on views, at 3 days old)
  *   npm run tiktok -- threads-topics   (views and likes of Threads posts by topic, from Threads' insights)
  *   npm run tiktok -- youtube-frames   (which frame each recent Short shows in YouTube's feed; exits 3 if one is the answer)
  *   npm run tiktok -- hashtags            (each test hashtag's views so far)
@@ -78,22 +80,23 @@
  * exists only there, and records in real time: about a minute a day.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WORD_HOOK } from "../src/features/vocabulary/lib/first-visit";
 import { updateJsonFile } from "./lib/locked-file";
 import { findLiveAfterError } from "./lib/live-after-error";
-import { exchangeForPageToken, loadMetaConfig, metaReady, publishCarousel, publishReel, recentUploads, setFacebookCover, writeEnvLocal } from "./lib/meta-publish";
+import { exchangeForPageToken, loadMetaConfig, metaReady, postCounts, publishCarousel, publishReel, recentUploads, setFacebookCover, writeEnvLocal } from "./lib/meta-publish";
 import { SOUNDS_DIRS, listSongs, mediaDuration, mixSong, songTitle } from "./lib/music-mix";
 import { OPEN_MUSIC_QUERIES, creditLine, isOpenSong, openSongId, pickOpenTrack, searchOpenTracks } from "./lib/open-music";
-import { loadYouTubeConfig, publishShort, recentShorts, youtubeReady, youtubeSetup } from "./lib/youtube-publish";
+import { loadYouTubeConfig, publishShort, recentShorts, shortStatistics, youtubeReady, youtubeSetup } from "./lib/youtube-publish";
 import {
   loadThreadsConfig,
   publishThreadsCarousel,
   recentThreads,
   refreshThreadsToken,
+  threadsInsights,
   threadsReady,
   threadsSetup,
 } from "./lib/threads-publish";
@@ -111,6 +114,11 @@ import {
   parseAgeDays,
   withExperimentTags,
   type ViewSnapshot,
+  PLATFORM_HASHTAG_GROUPS,
+  PLATFORM_ROTATION_FIRST_POST,
+  platformTags,
+  tagReport,
+  type RotatedPlatform,
 } from "./lib/hashtag-experiment";
 import { siteAddress, withScheme } from "../src/features/vocabulary/lib/target-language";
 import {
@@ -985,6 +993,140 @@ async function tiktokDue() {
     const left = postsDueOnTikTok(loadCalendar(), Date.now()).length;
     console.log(`\n✓ post ${day.day} is live on TikTok${left ? `; ${left} more due, each 2 h after the last` : ""}`);
     return;
+  }
+}
+
+const PLATFORM_VIEWS_FILE = join(ROOT, "scripts/data/platform-views.ndjson");
+
+/** One reading of one post on Facebook, Instagram, YouTube or Threads (platform-views). */
+type PlatformSnapshot = {
+  at: string;
+  platform: PublishPlatform;
+  post: number;
+  /** Views; Instagram lets the app read only likes and comments, so it has null here. */
+  views: number | null;
+  /** Likes (Instagram: likes and comments). */
+  likes: number;
+  /** Days since it went live on that platform. */
+  ageDays: number;
+};
+
+/**
+ * Read the views of every post of the last 14 days on Facebook, Instagram, YouTube and
+ * Threads, and append them to scripts/data/platform-views.ndjson, so tags-report can judge
+ * each rotated hashtag (hashtag-experiment platformTags) and Threads topic at one age. Run
+ * daily by the 13:30 job; a platform that fails is passed over, the others are kept.
+ */
+async function platformViews() {
+  const calendar = loadCalendar();
+  const started = Date.now();
+  const at = now();
+  const rows: PlatformSnapshot[] = [];
+  const live = (platform: PublishPlatform) =>
+    calendar.days.filter((d) => {
+      const track = d.platforms?.[platform];
+      return track?.status === "posted" && !!track.id && started - Date.parse(track.at ?? "") < 14 * 86_400_000;
+    });
+  const ageOf = (day: CalendarDay, platform: PublishPlatform) => (started - Date.parse(day.platforms![platform]!.at!)) / 86_400_000;
+  const tryPlatform = async (platform: PublishPlatform, read: () => Promise<void>) => {
+    try {
+      await read();
+    } catch (error) {
+      console.log(`  ! ${platform}: ${(error as Error).message.split("\n")[0]}`);
+    }
+  };
+  await tryPlatform("youtube", async () => {
+    const config = loadYouTubeConfig(ROOT);
+    if (youtubeReady(config)) return;
+    const days = live("youtube");
+    const stats = await shortStatistics(config, days.map((d) => d.platforms!.youtube!.id!));
+    for (const day of days) {
+      const found = stats.get(day.platforms!.youtube!.id!);
+      if (found) rows.push({ at, platform: "youtube", post: day.day, views: found.views, likes: found.likes, ageDays: ageOf(day, "youtube") });
+    }
+  });
+  for (const platform of ["facebook", "instagram"] as const) {
+    await tryPlatform(platform, async () => {
+      const config = loadMetaConfig(ROOT);
+      if (metaReady(config, platform)) return;
+      for (const day of live(platform)) {
+        const counts = await postCounts(config, platform, day.platforms![platform]!.id!);
+        rows.push({ at, platform, post: day.day, ...counts, ageDays: ageOf(day, platform) });
+      }
+    });
+  }
+  await tryPlatform("threads", async () => {
+    const config = loadThreadsConfig(ROOT);
+    if (!config.accessToken) return;
+    for (const day of live("threads")) {
+      const counts = await threadsInsights(config, day.platforms!.threads!.id!);
+      rows.push({ at, platform: "threads", post: day.day, ...counts, ageDays: ageOf(day, "threads") });
+    }
+  });
+  if (rows.length) appendFileSync(PLATFORM_VIEWS_FILE, rows.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  const by = (platform: string) => rows.filter((r) => r.platform === platform).length;
+  console.log(`✓ ${rows.length} reading(s): YouTube ${by("youtube")}, Facebook ${by("facebook")}, Instagram ${by("instagram")}, Threads ${by("threads")}`);
+}
+
+function loadPlatformViews(): PlatformSnapshot[] {
+  if (!existsSync(PLATFORM_VIEWS_FILE)) return [];
+  return readFileSync(PLATFORM_VIEWS_FILE, "utf8")
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line) as PlatformSnapshot);
+}
+
+/**
+ * Each rotated hashtag's effect on Facebook, Instagram and YouTube, and each Threads topic's,
+ * from every post's first reading at VIEWS_AGE_DAYS or older (platform-views). Instagram is
+ * judged on likes and comments, the only numbers it gives this app.
+ */
+function tagsReport() {
+  const snapshots = loadPlatformViews();
+  const calendar = loadCalendar();
+  for (const platform of ["facebook", "instagram", "youtube"] as RotatedPlatform[]) {
+    const report = tagReport(
+      snapshots
+        .filter((s) => s.platform === platform)
+        .map((s) => ({ at: s.at, post: s.post, views: s.views ?? s.likes, ageDays: s.ageDays })),
+      PLATFORM_HASHTAG_GROUPS[platform],
+      (post) => platformTags(platform, post),
+    );
+    const metric = platform === "instagram" ? "likes and comments" : "views";
+    // The same measure for the posts before the rotation, which all carried one fixed set.
+    const fixed = new Map<number, number>();
+    for (const s of snapshots.filter((x) => x.platform === platform).sort((a, b) => a.at.localeCompare(b.at))) {
+      if (s.post < PLATFORM_ROTATION_FIRST_POST && s.ageDays >= VIEWS_AGE_DAYS && !fixed.has(s.post)) fixed.set(s.post, s.views ?? s.likes);
+    }
+    const fixedSorted = [...fixed.values()].sort((a, b) => a - b);
+    const rotatedSorted = report.measured.map((m) => m.views).sort((a, b) => a - b);
+    const mid = (list: number[]) => (list.length ? list[Math.floor(list.length / 2)] : "–");
+    console.log(`\n━━ ${platform}: ${report.measured.length} post(s) measured at ${VIEWS_AGE_DAYS} days, by ${metric}`);
+    console.log(`  median ${mid(rotatedSorted)} with rotated tags, against ${mid(fixedSorted)} over ${fixedSorted.length} post(s) with the fixed set`);
+    if (!report.measured.length) continue;
+    for (const group of PLATFORM_HASHTAG_GROUPS[platform]) {
+      console.log(`  ${group.name}`);
+      for (const e of report.effects.filter((row) => row.group === group.name)) {
+        const ratio = e.ratio === null ? "     –" : `${e.ratio >= 1 ? "+" : "−"}${Math.abs(Math.round((e.ratio - 1) * 100))}%`.padStart(6);
+        console.log(`    ${e.tag.padEnd(22)} ${ratio}  ${e.posts} post(s)  median ${e.medianViews ?? "–"}`);
+      }
+    }
+    console.log(`  best so far: ${report.best.join(" ")}${report.measured.length < ROUND_POSTS ? " (too few posts to trust yet)" : ""}`);
+  }
+  // Threads: one topic per post, from the post's first reading at the comparison age.
+  const first = new Map<number, PlatformSnapshot>();
+  for (const s of snapshots.filter((x) => x.platform === "threads").sort((a, b) => a.at.localeCompare(b.at))) {
+    if (s.ageDays >= VIEWS_AGE_DAYS && !first.has(s.post)) first.set(s.post, s);
+  }
+  const byTopic = new Map<string, number[]>();
+  for (const s of first.values()) {
+    const topic = postOf(calendar, s.post).platforms?.threads?.topic ?? "hoctienganh (before topics)";
+    byTopic.set(topic, [...(byTopic.get(topic) ?? []), s.views ?? 0]);
+  }
+  console.log(`\n━━ threads: ${first.size} post(s) measured at ${VIEWS_AGE_DAYS} days, by topic`);
+  for (const [topic, views] of [...byTopic].sort((a, b) => b[1].length - a[1].length)) {
+    const sorted = [...views].sort((a, b) => a - b);
+    console.log(`    ${topic.padEnd(28)} ${String(sorted.length).padStart(3)} post(s)  median ${sorted[Math.floor(sorted.length / 2)]} views  best ${sorted.at(-1)}`);
   }
 }
 
@@ -2035,6 +2177,10 @@ async function main() {
       return youtubeFrames();
     case "threads-topics":
       return threadsTopics();
+    case "platform-views":
+      return platformViews();
+    case "tags-report":
+      return tagsReport();
     case "hashtags":
       return hashtags();
     case "retag":

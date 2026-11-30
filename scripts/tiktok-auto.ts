@@ -377,6 +377,9 @@ async function draftJob() {
   }
   // YouTube picks the frame its Shorts feed shows; the uploaded thumbnail does not change it,
   // and post 27's showed the answer. Exit 3 is a Short that does: a person picks another frame.
+  // Every platform's views, so each rotated hashtag and Threads topic is judged at one age
+  // (tiktok.ts tags-report). Network only; its failure costs one day's reading.
+  if ((await tiktok(["platform-views"])) !== 0) say("! reading the other platforms' views failed; tags-report skips today");
   if ((await tiktok(["youtube-frames"])) === 3) {
     notify("YouTube shows an answer", "A Short's feed picture gives its word away: pick another frame in YouTube Studio (see the log).");
   }

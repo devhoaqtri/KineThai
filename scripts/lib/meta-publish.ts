@@ -562,3 +562,24 @@ export function writeEnvLocal(root: string, values: Record<string, string | null
   for (const key of left) if (values[key] !== null) out.push(`${key}=${values[key]}`);
   writeFileSync(file, `${out.join("\n").replace(/\n+$/, "")}\n`, { mode: 0o600 });
 }
+
+/**
+ * What a post's numbers can be read without the insights permissions the app lacks: a
+ * Facebook reel's `views`, an Instagram post's likes and comments (its views are insights
+ * only, so `views` is null there).
+ */
+export async function postCounts(
+  config: MetaConfig,
+  platform: MetaPlatform,
+  id: string,
+): Promise<{ views: number | null; likes: number }> {
+  const url = new URL(`${GRAPH}/${config.version}/${id}`);
+  url.searchParams.set("fields", platform === "facebook" ? "views" : "like_count,comments_count");
+  url.searchParams.set("access_token", config.pageToken ?? "");
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Meta ${platform} ${id}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+  const body = (await response.json()) as { views?: number; like_count?: number; comments_count?: number };
+  return platform === "facebook"
+    ? { views: body.views ?? 0, likes: 0 }
+    : { views: null, likes: (body.like_count ?? 0) + (body.comments_count ?? 0) };
+}

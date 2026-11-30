@@ -27,6 +27,7 @@
  *   PUBLISH_PLATFORMS, PublishPlatform, MUSIC_PLATFORMS, MusicPlatform, youtubeTitle,
  *   PlatformPost, postsToPublish, captionForPlatform, postNumberIn, bareCaption, postIsDay, CAPTION_HOOK
  */
+import { platformTags, withTagLine } from "./hashtag-experiment";
 
 /** How many hashtags TikTok keeps in a caption; it silently drops the rest. */
 export const MAX_HASHTAGS = 5;
@@ -1010,10 +1011,19 @@ export function uploadClaimedElsewhere(
 
 /** The caption a platform posts: its own when set, else the calendar's (cut down by bareCaption). @pure true */
 export function captionForPlatform(day: CalendarDay, platform: PublishPlatform): string {
-  const own = day.platforms?.[platform]?.caption?.trim() || bareCaption(day.caption);
+  const written = day.platforms?.[platform]?.caption?.trim();
+  const own = written || bareCaption(day.caption);
   // Threads keeps one topic per post (THREADS_TOPICS, sent as topic_tag) and shows any other
-  // hashtag as plain text, so its caption goes without the hashtag line.
-  const caption = platform === "threads" ? withoutHashtagLines(own) : own;
+  // hashtag as plain text, so its caption goes without the hashtag line. Facebook, Instagram
+  // and YouTube take the post's rotated set (hashtag-experiment platformTags) unless the
+  // admin wrote this platform's caption; Instagram keeps 5 tags, the others add the level.
+  const rotated = platform !== "threads" && !written ? platformTags(platform, day.day) : null;
+  const caption =
+    platform === "threads"
+      ? withoutHashtagLines(own)
+      : rotated
+        ? withTagLine(own, platform === "instagram" ? rotated : [...rotated, `#${day.level.toLowerCase()}`])
+        : own;
   const music = day.platforms?.[platform]?.music;
   // A CC BY song's licence asks for its credit wherever the video goes.
   const credit = music?.song && music.credit ? music.credit.trim() : "";

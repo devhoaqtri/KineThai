@@ -389,3 +389,15 @@ export async function threadsSetup(input: {
   });
   return { userId: me.id, username: me.username ?? me.id, exchanged };
 }
+
+/** A Threads post's views and likes (its insights, which the threads_basic token can read). */
+export async function threadsInsights(config: ThreadsConfig, id: string): Promise<{ views: number; likes: number }> {
+  const url = new URL(`${THREADS_API}/${id}/insights`);
+  url.searchParams.set("metric", "views,likes");
+  url.searchParams.set("access_token", config.accessToken ?? "");
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Threads insights ${id}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+  const body = (await response.json()) as { data?: { name: string; values?: { value: number }[] }[] };
+  const metric = (name: string) => body.data?.find((m) => m.name === name)?.values?.[0]?.value ?? 0;
+  return { views: metric("views"), likes: metric("likes") };
+}
