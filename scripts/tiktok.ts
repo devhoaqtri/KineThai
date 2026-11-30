@@ -67,6 +67,7 @@
  *   npm run tiktok -- publish-due [--dry-run]
  *   npm run tiktok -- meta-setup [--page <id or name>]
  *   npm run tiktok -- views [--limit 40]   (read TikTok views in the emulator; hashtag experiment)
+ *   npm run tiktok -- clean   (empty TikTok's cache and delete pushed clips on the emulator; done after every post too)
  *   npm run tiktok -- hashtags            (each test hashtag's views so far)
  *   npm run tiktok -- retag [6-20] [--dry-run]  (edit posted videos' hashtags: even posts new, odd control)
  *   npm run tiktok -- exported [add <code> --where tiktok --ref <link or note> [--at 2026-10-20]]
@@ -1807,7 +1808,7 @@ function hashtags() {
 }
 
 /** Commands that drive TikTok in the emulator: one at a time, whoever starts them. */
-const EMULATOR_COMMANDS = new Set(["handoff", "draft-due", "tiktok-due", "views", "retag"]);
+const EMULATOR_COMMANDS = new Set(["handoff", "draft-due", "tiktok-due", "views", "retag", "clean"]);
 const EMULATOR_LOCK = join(ROOT, "logs/tiktok-auto/emulator.lock");
 
 /**
@@ -1909,6 +1910,12 @@ async function main() {
       return fbCover();
     case "views":
       return views();
+    case "clean": {
+      // TikTok's cache and the pushed clips off the emulator; each post and reading does this too.
+      const run = spawnSync("npx", ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--clean", "--boot"], { stdio: "inherit", cwd: ROOT });
+      if (run.status !== 0) process.exit(run.status ?? 1);
+      return;
+    }
     case "hashtags":
       return hashtags();
     case "retag":

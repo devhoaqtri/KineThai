@@ -270,6 +270,38 @@ async function bootEmulator() {
   throw new Error(`${avd} did not finish booting in 6 minutes; see ${BOOT_LOG}`);
 }
 
+/** Free space on the device's /data, in KB. */
+function dataFreeKb(): number {
+  return Number(shell("df -k /data").split("\n").pop()?.trim().split(/\s+/)[3] ?? 0);
+}
+
+/**
+ * Give the device its space back after a post or a views reading: TikTok stopped, every app
+ * cache emptied (`pm trim-caches`: TikTok keeps every video it plays there, so swiping
+ * through the profile filled /data), and the clips pushed to DEVICE_DIR deleted (a deleted
+ * file leaves MediaStore by itself). Logins and settings are app data, which a trim leaves.
+ *
+ * Trimming once cost drafts: TikTok keeps a draft's song in its cache and drops a draft whose
+ * song is gone (2026-11-16). Nothing waits in Drafts since direct posting (2026-11-27), so
+ * this runs only after the post is live, never while one is being made.
+ * @param pkg - TikTok's package
+ */
+function freeDeviceSpace(pkg: string): void {
+  const before = dataFreeKb();
+  shell(`am force-stop ${pkg}`);
+  const clips = shell(`ls ${DEVICE_DIR}`)
+    .split("\n")
+    .map((f) => f.trim())
+    .filter((f) => f.endsWith(".mp4"));
+  for (const clip of clips) shell(`rm -f '${DEVICE_DIR}/${clip.replace(/'/g, "")}'`);
+  shell("pm trim-caches 999G");
+  const after = dataFreeKb();
+  console.log(
+    `→ freed ${Math.max(0, Math.round((after - before) / 1024))} MB (TikTok's cache, ${clips.length} pushed clip(s)); ` +
+      `/data has ${(after / 1_048_576).toFixed(1)} GB free`,
+  );
+}
+
 /**
  * The MediaStore id for a pushed file, once MediaProvider has noticed it.
  * @param name - the file's name on the device
@@ -1579,6 +1611,17 @@ async function main() {
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     await readViews(tiktok, resolve(viewsOut), Number(flag("views-limit", "40")));
+    freeDeviceSpace(tiktok);
+    return;
+  }
+  if (has("clean")) {
+    if (!pinAvdDevice()) {
+      if (!has("boot")) throw new Error(`${avd} is not running. Start the emulator, or pass --boot to start it.`);
+      await bootEmulator();
+    }
+    const tiktok = findTikTok();
+    if (!tiktok) throw new Error("TikTok is not installed on the device.");
+    freeDeviceSpace(tiktok);
     return;
   }
   const retagPlan = flag("retag", "");
@@ -1611,17 +1654,13 @@ async function main() {
   shell("input keyevent KEYCODE_WAKEUP");
   shell("wm dismiss-keyguard");
 
-  // No cache trim here any more. TikTok keeps a draft's downloaded song in its cache, and
-  // a draft whose song is gone is dropped: on 2026-11-16 every draft with a song vanished
-  // after runs that trimmed (`pm trim-caches`), while one without a song survived a trim.
-  // When /data runs short, the run stops instead, plainly, before saving anything; freeing
-  // space (TikTok's own "Free up space", posting drafts) is a person's call.
-  const dataFreeKb = () => Number(shell("df -k /data").split("\n").pop()?.trim().split(/\s+/)[3] ?? 0);
+  // Space is freed after each post and each views reading (freeDeviceSpace), never before a
+  // post: when /data still runs short, the run stops plainly, before sending anything.
   const freeKb = dataFreeKb();
   console.log(`  /data has ${(freeKb / 1_048_576).toFixed(1)} GB free`);
   if (freeKb < 500 * 1024) {
     throw new Error(
-      `the emulator has only ${Math.round(freeKb / 1024)} MB free on /data: free space in TikTok (Settings › Free up space › Cache) or post drafts first`,
+      `the emulator has only ${Math.round(freeKb / 1024)} MB free on /data: npm run tiktok -- clean`,
     );
   }
 
@@ -1668,6 +1707,7 @@ async function main() {
     const newest = await readNewestVideo(tiktok);
     if (isThisPost(newest, caption)) {
       console.log(`\n✓ already live on TikTok (newest video, ${newest!.age}): nothing posted again`);
+      freeDeviceSpace(tiktok);
       return;
     }
     shell(`am force-stop ${tiktok}`);
@@ -1740,6 +1780,7 @@ async function main() {
       throw new Error("Post was tapped, but the profile's newest video is not this one after 3 minutes: check TikTok before posting it again");
     }
     console.log("  ✓ the profile's newest video is this post");
+    freeDeviceSpace(tiktok);
   } else if (!has("no-draft")) {
     const draftsAfter = await readDraftCount(tiktok);
     if (draftsAfter !== draftsBefore + 1) {
