@@ -1,7 +1,19 @@
-/** WordCrawler validation and normalized catalog contract. Exports: schemas/types, normalizeDeck. Depends on: zod. */
+/**
+ * WordCrawler validation and normalized catalog contract. A deck card is one content kind
+ * (./content-types/kinds): a shared envelope every system around the card reads, plus the
+ * kind's own fields. A card that names no kind is a vocabulary word and compiles exactly as
+ * it always has.
+ * Exports: schemas/types, normalizeDeck, mergeCatalogs, answerPattern.
+ * Depends on: zod, ./grammar, ./answer-pattern, ./content-types/kinds, ./content-types/phrasal-schema.
+ */
 import { z } from "zod";
 import type { TargetLocale } from "./target-language";
 import { GRAMMAR_KEYS, deckGrammarFields, foldGrammar, grammarSchema } from "./grammar";
+import { answerPattern } from "./answer-pattern";
+import { kindOf, type ContentKind } from "./content-types/kinds";
+import { phrasalErrors, phrasalFields } from "./content-types/phrasal-schema";
+
+export { answerPattern };
 
 /** CEFR levels — used by the English (and ko, fr, de, es) vocabulary pages. */
 export const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
@@ -46,7 +58,12 @@ const emphasisPhrase = z
     (phrase) => phrase.split(/\s+/).filter(Boolean).length <= 6,
     "Emphasis phrases must be at most 6 words",
   );
-const wordSchema = z.object({
+/**
+ * The envelope: every field a card of any kind carries. History, the memory sheet, share
+ * links, reports, bookmarks and the meaning panel read only these, which is why a new kind
+ * needs none of them changed.
+ */
+const envelopeSchema = z.object({
   id: z
     .string()
     .trim()
@@ -136,16 +153,42 @@ const wordSchema = z.object({
    */
   grammar: grammarSchema.optional(),
 });
-/** A word as a deck writes it: the grammar fields may sit flat on the card. */
-const deckWordSchema = wordSchema.extend(deckGrammarFields);
+/** A vocabulary word: the envelope alone. `kind` is absent on every compiled word. */
+const wordCardSchema = envelopeSchema.extend({ kind: z.literal("word").optional() });
+/** A phrasal verb: the envelope, the base verb, its particle and the spin's distractors. */
+const phrasalCardSchema = envelopeSchema.extend({
+  kind: z.literal("phrasal"),
+  ...phrasalFields,
+});
+/**
+ * A card as a deck writes it: the grammar fields may sit flat on it, and a card that names
+ * no kind is a word.
+ */
+const deckCardSchema = z.preprocess(
+  (value) =>
+    value && typeof value === "object" && (value as { kind?: unknown }).kind == null
+      ? { ...value, kind: "word" }
+      : value,
+  z.discriminatedUnion("kind", [
+    wordCardSchema.extend({ kind: z.literal("word") }).extend(deckGrammarFields),
+    phrasalCardSchema.extend(deckGrammarFields),
+  ]),
+);
 const deckSchema = z.object({
   meta: z
     .object({ name: optionalText(160) })
     .passthrough()
     .optional(),
-  words: z.array(deckWordSchema).min(1, "The deck must contain at least one word").max(100_000),
+  words: z.array(deckCardSchema).min(1, "The deck must contain at least one word").max(100_000),
 });
-export type VocabularyWord = z.infer<typeof wordSchema>;
+export type WordCard = z.infer<typeof wordCardSchema>;
+export type PhrasalCard = z.infer<typeof phrasalCardSchema>;
+/** Any card a catalog serves. Code that is not kind-specific reads only envelope fields. */
+export type VocabularyWord = WordCard | PhrasalCard;
+/** A headword's dedupe key: the same text may be a word in one kind and a card in another. */
+function headKey(card: { kind?: ContentKind; word: string }): string {
+  return `${kindOf(card)}:${card.word.toLowerCase()}`;
+}
 export type VocabularyLevel = (typeof LEVELS)[number];
 export type NarrativeStyle = (typeof STYLE_IDS)[number];
 export type LevelSystem = "cefr" | "hsk" | "jlpt" | "topik";
@@ -174,12 +217,6 @@ export type Catalog = {
   levels: VocabularyLevel[];
   words: VocabularyWord[];
 };
-
-/** Match a target as a whole word, preserving Unicode boundaries. @param word English target. @returns Global regex. */
-export function answerPattern(word: string): RegExp {
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}])${escaped}(?![\\p{L}])`, "giu");
-}
 
 /**
  * Normalize emphasis annotations: NFC + whitespace collapse, deduplicated by a
@@ -214,22 +251,29 @@ export function normalizeDeck(input: unknown): Omit<Catalog, "revision"> {
   const ids = new Set<string>();
   const targets = new Set<string>();
   const errors: string[] = [];
-  const words = parsed.data.words.map((deckEntry, index) => {
+  const words = parsed.data.words.map((deckEntry, index): VocabularyWord => {
+    // A word's `kind` is dropped again, so a word deck compiles byte for byte as it did
+    // before kinds existed; only another kind names itself.
     const entry = Object.fromEntries(
-      Object.entries(deckEntry).filter(([key]) => !(GRAMMAR_KEYS as string[]).includes(key)),
+      Object.entries(deckEntry).filter(
+        ([key, value]) =>
+          !(GRAMMAR_KEYS as string[]).includes(key) && !(key === "kind" && value === "word"),
+      ),
     ) as VocabularyWord;
     const grammar = foldGrammar(deckEntry);
     // The headword keeps the case it was written in: a German noun is capitalised
     // (der Kollege), and every answer check already compares without case. Duplicates
-    // are still caught case-insensitively.
+    // are still caught case-insensitively, within a kind.
     const word = entry.word.normalize("NFC").replaceAll("’", "'");
     const id = entry.id.toLowerCase();
-    const target = word.toLowerCase();
+    const target = headKey({ kind: entry.kind, word });
     if (ids.has(id)) errors.push(`words.${index}.id: Duplicate ID ${id}`);
     if (targets.has(target)) errors.push(`words.${index}.word: Duplicate word ${word}`);
     if (answerPattern(word).test(entry.anticipateVi)) {
       errors.push(`words.${index}.anticipateVi: Contains the English answer`);
     }
+    if (entry.kind === "phrasal")
+      errors.push(...phrasalErrors({ ...entry, word }, `words.${index}`));
     ids.add(id);
     targets.add(target);
     // The multi-valued axis is canonical. A deck carrying only the legacy single
@@ -253,7 +297,7 @@ export function normalizeDeck(input: unknown): Omit<Catalog, "revision"> {
   return {
     name: parsed.data.meta?.name || "WordCrawler vocabulary",
     count: words.length,
-    topics: [...new Set(words.flatMap((word) => word.topics))].sort(),
+    topics: [...new Set(words.flatMap((word) => word.topics ?? []))].sort(),
     levels: LEVELS.filter((level) => words.some((word) => word.level === level)),
     words,
   };
@@ -307,7 +351,7 @@ export function mergeCatalogs(...catalogs: Catalog[]): Catalog {
   for (const source of catalogs) {
     for (const word of source.words) {
       const id = word.id.toLowerCase();
-      const head = word.word.toLowerCase();
+      const head = headKey(word);
       // First pack wins: a duplicate id or headword from a later pack is dropped so the
       // feed never shows the same word twice and reaction/storage keys stay unambiguous.
       if (seenIds.has(id) || seenWords.has(head)) continue;

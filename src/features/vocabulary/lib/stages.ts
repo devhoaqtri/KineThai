@@ -1,4 +1,4 @@
-/** Explicit clue stages and answer masking (never infer pages from line breaks). Exports: buildStages, completeUsage, splitEmphasisMarkers. Depends on: schema, word-joiner, highlight-gate, hanzi script detection, kinetic-text emphasis types. */
+/** Explicit clue stages and answer masking (never infer pages from line breaks). Exports: buildStages, paginateStages, parseEmphasisMarkers, completeUsage, splitEmphasisMarkers. Depends on: schema, word-joiner, highlight-gate, hanzi script detection, kinetic-text emphasis types. */
 import type { EmphasisVariant } from "@/features/kinetic-text";
 import { answerPattern, type NarrativeStyle, type VocabularyWord } from "./schema";
 import { isHanAnswer, isJapaneseWord, isKoreanWord } from "./hanzi";
@@ -11,7 +11,7 @@ import { splitWordJoiners, stripWordJoiners } from "./word-joiner";
  * gate. The letters clue is composed here and glows its count; the usage page is in the
  * answer language, where a syllable count means nothing.
  */
-const GATED_STAGE_IDS = new Set(["lead", "definition", "anticipation"]);
+const GATED_STAGE_IDS = new Set(["teaser", "lead", "definition", "anticipation"]);
 
 /**
  * Effect used for the starting initial on the letter-count clue. `frame` draws a
@@ -68,6 +68,13 @@ export type LearningStage = {
   boundPhrases?: string[];
   /** Second highlight drawn with its own effect, independent of `dataEmphasis`. */
   secondaryEmphasis?: { phrase: string; variant: EmphasisVariant };
+  /**
+   * How the page is drawn: kinetic text (the default) or a page component of a content kind
+   * (./content-types). A page that is not text is never paginated or gated.
+   */
+  render?: "text" | "particle-spin";
+  /** The particle-spin page's content: the base verb and every option, in reel order. */
+  spin?: { base: string; options: string[] };
 };
 
 /**
@@ -75,7 +82,11 @@ export type LearningStage = {
  * Returns the clean text (markers stripped, joins written as plain spaces), the list of
  * marked phrases, and the joined words that must stay whole.
  */
-function parseEmphasisMarkers(text: string): { clean: string; markers: string[]; bound: string[] } {
+export function parseEmphasisMarkers(text: string): {
+  clean: string;
+  markers: string[];
+  bound: string[];
+} {
   const markers: string[] = [];
   const unmarked = text.replace(/\/([^/]+)\//g, (_, word) => {
     // A highlight is matched token by token, so it is kept without its joins.
@@ -166,7 +177,11 @@ function koreanLettersStage(word: VocabularyWord): LearningStage {
   };
 }
 
-/** Create the supplied seven-stage flow, skipping absent optional content. @param word Catalog entry. @param style Narrative preset. @returns Ordered stages. */
+/**
+ * Create the vocabulary word's seven-stage flow, skipping absent optional content. Cards of
+ * other kinds are built by their own entry in ./content-types (buildCardStages there).
+ * @param word Catalog entry. @param style Narrative preset. @returns Ordered stages.
+ */
 export function buildStages(word: VocabularyWord, style: NarrativeStyle): LearningStage[] {
   const mask = (text: string) => text.replace(answerPattern(word.word), "_____");
   // The answer language drives <p lang> and font selection on the pages that render the
@@ -288,8 +303,20 @@ export function buildStages(word: VocabularyWord, style: NarrativeStyle): Learni
     });
   }
   stages.push({ id: "reveal", label: "Đây rồi!", text: word.word, lang: answerLang, reveal: true });
+  return paginateStages(stages);
+}
+
+/**
+ * Cut every text page into the pages it is read as, and gate each page's highlight. Every
+ * content kind's stage builder ends here, so none can skip either rule.
+ * @param stages - one entry per stage, unpaginated
+ * @returns The pages, ids suffixed `-<n>`; the reveal and non-text pages pass unchanged
+ * @pure true
+ */
+export function paginateStages(stages: LearningStage[]): LearningStage[] {
   return stages.flatMap((stage) => {
     if (stage.reveal) return [stage];
+    if (stage.render && stage.render !== "text") return [{ ...stage, id: `${stage.id}-0` }];
     // Pages break like lines: never one word away from a comma, full stop or semicolon.
     return paginateText(stage.text, { keepPhraseEdges: true }).map((text, index) => ({
       ...stage,

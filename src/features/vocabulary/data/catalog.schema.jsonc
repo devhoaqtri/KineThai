@@ -107,6 +107,15 @@
       // per-occurrence id. Two words may never share an id.
       "id": "resilient",
 
+      // ══════════════════════════ CONTENT KIND ══════════════════════════
+      // [AUTHOR, optional] "phrasal" for a phrasal-verb card; absent (or "word") for a
+      // vocabulary word, and dropped again on import so a word never carries it. A phrasal
+      // card adds three fields and is otherwise this same shape (docs/content-types.md):
+      //   "kind": "phrasal", "word": "pass out", "base": "pass", "particle": "out",
+      //   "distractors": ["on", "by", "over", "away", "up"]   // 3–7, lib/particles PARTICLES
+      // Its leadVi is the teaser and names the base verb, unmarked, exactly once
+      // (docs/phrasal-verb-generation-handoff.md). Headwords are unique within a kind.
+
       // ══════════════════════════ THE ANSWER ══════════════════════════
       // [AUTHOR] The English target word — this is the answer the whole card builds toward.
       // Lowercased + NFC-normalized + curly apostrophes folded to straight on import.

@@ -1,7 +1,9 @@
 /**
  * Single source of truth for the vocabulary catalogs the app serves and reads.
  *
- * English = admin-editable `data/catalog.json` merged with every `data/packs/*.json`.
+ * English = admin-editable `data/catalog.json` merged with every `data/packs/*.json`. A pack
+ * may hold cards of another content kind (`en-phrasal.json`: phrasal verbs); they share the
+ * one English catalog and each stream plays the kind it asks for (lib/paging, ./content-types).
  * Other answer languages live in `data/<locale>/*.json` (compiled with
  * `vocab:import -- <deck> --pack <name> --locale zh`) and are served only on that
  * language's domain (see ./target-language). Locales without a deck fall back to English.
