@@ -5,24 +5,39 @@
  * a desktop page it would lay out for the desktop.
  *
  * Nothing here records a view, a streak or a reaction: the card is mounted without its
- * history callbacks. The parent page steers it with postMessage ({ type: "content-lab",
+ * history callbacks. A `t` search value lays the lab's tuning override over the kind's tuning
+ * file for this frame only. The parent page steers it with postMessage ({ type: "content-lab",
  * cmd: "play" | "pause" | "next" | "prev" }) and hears which card is on screen.
  *
  * Development only (the route answers 404 in a production build).
  *
  * Exports: ContentLabPlay
- * Depends on: VocabularyCard, ./lab-decks
+ * Depends on: VocabularyCard, ./lab-decks, lib/content-types/tuning
  */
 import { useEffect, useMemo, useState } from "react";
 import { VocabularyCard } from "../components/VocabularyCard";
 import { DeckLocaleContext } from "../lib/deck-locale";
 import type { FeedEntry, Presentation, ReadingPace } from "../types";
 import { labCards, type LabKind } from "./lab-decks";
+import { setTuningOverride, type TuningOverride } from "../lib/content-types/tuning";
+
+/** @returns The override the lab sent, or null for none or anything unreadable. */
+function parseOverride(raw: string | undefined): TuningOverride | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as unknown;
+    return value && typeof value === "object" ? (value as TuningOverride) : null;
+  } catch {
+    return null;
+  }
+}
 import "../vocabulary.css";
 import "./content-lab.css";
 
 export type LabPlaySearch = {
   kind: LabKind;
+  /** A tuning override from the lab's "Tinh chỉnh" panel, as JSON (lib/content-types/tuning). */
+  t?: string;
   card?: string;
   pace?: ReadingPace;
   theme?: string;
@@ -33,6 +48,12 @@ export type LabPlaySearch = {
 };
 
 export function ContentLabPlay({ search }: { search: LabPlaySearch }) {
+  // The override is laid over the kind's tuning file before anything reads it. The frame
+  // reloads for every change, so it never needs clearing.
+  useState(() => {
+    setTuningOverride(search.kind, parseOverride(search.t));
+    return null;
+  });
   const cards = useMemo(() => labCards(search.kind), [search.kind]);
   const [index, setIndex] = useState(() =>
     Math.max(

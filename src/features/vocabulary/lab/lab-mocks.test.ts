@@ -1,4 +1,4 @@
-/** The lab's mock phrasal cards keep every rule a shipped phrasal deck keeps. */
+/** Every lab mock deck keeps every rule a shipped deck of its kind keeps. */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -6,21 +6,17 @@ import { normalizeDeck } from "../lib/schema";
 import { buildCardStages } from "../lib/content-types";
 import { classifyField, FIELDS } from "../../../../scripts/lib/highlight-scan";
 import { PHRASAL_MOCK } from "./phrasal-mock";
+import { COLLOCATION_MOCK } from "./collocation-mock";
+import { LAB_KINDS, labCards } from "./lab-decks";
 
-const deck = normalizeDeck({ words: PHRASAL_MOCK });
+const MOCKS = { phrasal: PHRASAL_MOCK, collocation: COLLOCATION_MOCK };
 
-describe("phrasal mock", () => {
-  it("is twenty cards that pass normalizeDeck", () => expect(deck.words).toHaveLength(20));
+describe.each(Object.entries(MOCKS))("%s mock", (kind, mock) => {
+  const deck = normalizeDeck({ words: mock });
 
-  it("repeats no card of the shipped pilot pack", () => {
-    const pilot = JSON.parse(
-      readFileSync(
-        fileURLToPath(new URL("../data/packs/en-phrasal.json", import.meta.url)),
-        "utf8",
-      ),
-    ) as { words: { word: string }[] };
-    const shipped = new Set(pilot.words.map((card) => card.word));
-    expect(deck.words.filter((card) => shipped.has(card.word))).toEqual([]);
+  it("is twenty cards of its kind that pass normalizeDeck", () => {
+    expect(deck.words).toHaveLength(20);
+    expect(deck.words.every((card) => card.kind === kind)).toBe(true);
   });
 
   it("lights a mark on every teaser, definition and anticipation page", () => {
@@ -34,11 +30,36 @@ describe("phrasal mock", () => {
   });
 
   it("carries no missing or weak mark", () => {
-    const weak = PHRASAL_MOCK.flatMap((card) =>
-      FIELDS.filter((field) => classifyField(card[field]) !== "ok").map(
-        (field) => `${card.id}.${field}: ${card[field]} (${classifyField(card[field])})`,
+    const weak = (mock as Record<string, unknown>[]).flatMap((card) =>
+      FIELDS.filter((field) => classifyField(String(card[field])) !== "ok").map(
+        (field) => `${String(card.id)}.${field}: ${String(card[field])}`,
       ),
     );
     expect(weak).toEqual([]);
+  });
+
+  it("spins every card", () => {
+    for (const card of deck.words) {
+      const spin = buildCardStages(card, "detective").find((stage) => stage.spin);
+      expect(spin?.spin?.kind).toBe(kind);
+      expect(spin!.spin!.options.length).toBeGreaterThanOrEqual(4);
+    }
+  });
+});
+
+describe("lab decks", () => {
+  it("has a deck for every lab kind", () => {
+    for (const kind of LAB_KINDS) expect(labCards(kind).length).toBe(20);
+  });
+
+  it("repeats no card of the shipped phrasal pilot", () => {
+    const pilot = JSON.parse(
+      readFileSync(
+        fileURLToPath(new URL("../data/packs/en-phrasal.json", import.meta.url)),
+        "utf8",
+      ),
+    ) as { words: { word: string }[] };
+    const shipped = new Set(pilot.words.map((card) => card.word));
+    expect(labCards("phrasal").filter((card) => shipped.has(card.word))).toEqual([]);
   });
 });

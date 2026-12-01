@@ -162,3 +162,63 @@
   color: var(--lab-soft);
   font-size: 12px;
 }
+.content-lab-tuning {
+  margin: 18px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--lab-line);
+  border-radius: 10px;
+}
+.content-lab-tuning summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.content-lab-tuning summary small {
+  color: var(--lab-soft);
+  font-weight: 400;
+}
+.content-lab-tuning h3 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--lab-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.content-lab-tuning-actions {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+.content-lab-tuning input[type="text"] {
+  border: 1px solid var(--lab-line);
+  border-radius: 8px;
+  background: var(--lab-fill);
+  color: var(--lab-ink);
+  font: inherit;
+  padding: 5px 8px;
+}
+.content-lab-slider span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.content-lab-slider output {
+  color: var(--lab-ink);
+  font-variant-numeric: tabular-nums;
+}
+.content-lab-slider input {
+  width: 100%;
+  accent-color: var(--lab-accent);
+}
+.content-lab-panel [data-changed] {
+  color: var(--lab-accent);
+}
+.content-lab-source {
+  width: 100%;
+  border: 1px solid var(--lab-line);
+  border-radius: 8px;
+  background: #08070c;
+  color: var(--lab-ink);
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+}
