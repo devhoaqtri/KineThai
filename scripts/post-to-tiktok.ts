@@ -594,6 +594,24 @@ function keyboardShown(): boolean {
 }
 
 /**
+ * Whether the keyboard would take a tap at (x, y): the keyboard window's touchable region, as
+ * the window manager reports it. "Shown" alone is not enough: Gboard's floating mode is a
+ * narrow strip at the side that leaves the Post button free, yet reads as shown, and the
+ * check that asked only that held post 41 back on 2026-12-01.
+ */
+function keyboardCovers(x: number, y: number): boolean {
+  if (!keyboardShown()) return false;
+  const windows = shell("dumpsys window windows");
+  const at = windows.search(/Window\{[^}]*InputMethod\}:/);
+  if (at === -1) return true; // shown but unreadable: assume the worst
+  const region = /touchable region=SkRegion\(([^\n]*)\)/.exec(windows.slice(at, at + 4000))?.[1];
+  if (!region) return true;
+  return [...region.matchAll(/\((\d+),(\d+),(\d+),(\d+)\)/g)].some(
+    ([, l, t, r, b]) => x >= Number(l) && x < Number(r) && y >= Number(t) && y < Number(b),
+  );
+}
+
+/**
  * A 24×24 grey thumbnail of one screen region, for telling whether what it shows changed.
  * uiautomator cannot see images (a cover is only pixels), so the screen is grabbed and
  * ffmpeg shrinks the region.
@@ -871,8 +889,14 @@ async function verifyBeforeSave(caption: string): Promise<void> {
     ["description", has("no-caption") ? null : !!field && missingWords.length === 0,
       missingWords.length ? `missing ${missingWords.join(" ")}` : "the whole caption"],
     ["audience", ui.some((n) => n.text === "Everyone can view this post"), "everyone"],
-    ["drafts button", has("no-draft") || publishing ? null : !keyboardShown() && ui.some((n) => n.text === "Drafts"), "reachable"],
-    ["post button", publishing ? !keyboardShown() && !!postButton(ui) : null, "reachable"],
+    [
+      "drafts button",
+      has("no-draft") || publishing
+        ? null
+        : ((d) => !!d && !keyboardCovers(d.cx, d.cy))(ui.find((n) => n.text === "Drafts")),
+      "reachable",
+    ],
+    ["post button", publishing ? ((p) => !!p && !keyboardCovers(p.cx, p.cy))(postButton(ui)) : null, "reachable"],
   ];
   console.log("→ checking the post before saving");
   for (const [name, ok, detail] of rows) {
@@ -1188,6 +1212,37 @@ async function prefillPostScreen(file: string) {
 
   // 2. Location
   if (!has("no-location") && locationQuery.toLowerCase() !== "none") {
+    // The picker opens over the Post screen, and the screen reader still lists the Post
+    // screen's fields under it, so "back on the Post screen" also needs the picker gone. A
+    // result tap that missed (the list settling under it, or the keyboard taking it) left
+    // the picker open on 2026-12-01, and the caption was then pasted into its search box.
+    const pickerOpen = (ui: UiNode[]) => ui.some((n) => n.text === "Add location" || n.text === "Search locations");
+    const backOnPost = async (ms: number) => {
+      const deadline = Date.now() + ms;
+      while (Date.now() < deadline) {
+        const ui = await readScreen();
+        if (!pickerOpen(ui) && ui.some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) return true;
+        await sleep(500);
+      }
+      return false;
+    };
+    const isPlace = (n: UiNode) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320;
+    /** Tap the place in the picker's results until the picker closes on it, three times at most. */
+    const pickResult = async (): Promise<boolean> => {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        await sleep(800); // let the results settle before reading where the row is
+        const result = (await readScreen()).find(isPlace);
+        if (!result) return false;
+        tapNode(result);
+        if (await backOnPost(6_000)) return true;
+        console.log("  the place was tapped but the picker stayed open; tapping it again");
+        if (keyboardShown()) {
+          adb(["shell", "input", "keyevent", "4"]); // closes only the keyboard; the picker stays
+          await sleep(700);
+        }
+      }
+      return false;
+    };
     const nodes = (await readScreen());
     const quickChip = nodes.find(
       (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 950 && n.cy < 1150,
@@ -1203,14 +1258,9 @@ async function prefillPostScreen(file: string) {
       if (locRow) {
         console.log(`→ opening Location picker for "${locationQuery}"`);
         tapNode(locRow);
-        const match = await waitForNode(
-          (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320,
-          6_000,
-        );
+        const match = await waitForNode(isPlace, 6_000);
         if (match) {
-          tapNode(match);
-          located = true;
-          await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 10_000);
+          located = await pickResult();
         } else {
           const searchBox = (await readScreen()).find((n) => n.text === "Search locations");
           if (searchBox) {
@@ -1221,15 +1271,8 @@ async function prefillPostScreen(file: string) {
               .replace(/[\u0300-\u036f]/g, "")
               .replace(/\s+/g, "%s");
             adb(["shell", "input", "text", asciiQuery]);
-            const searched = await waitForNode(
-              (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320,
-              6_000,
-            );
-            if (searched) {
-              tapNode(searched);
-              located = true;
-              await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 10_000);
-            }
+            const searched = await waitForNode(isPlace, 6_000);
+            if (searched) located = await pickResult();
           }
         }
       }
@@ -1238,17 +1281,21 @@ async function prefillPostScreen(file: string) {
       console.warn(`  ! location "${locationQuery}" was not found`);
       // A picker left open would hide the description and Drafts. With its search box
       // focused, the first Back only closes the keyboard, so press until the Post screen shows.
-      const onPostScreen = (n: { text: string; id: string }) => n.text === "Edit cover" || n.id.endsWith(":id/hb2");
-      for (let press = 0; press < 3 && !(await readScreen()).some(onPostScreen); press += 1) {
+      for (let press = 0; press < 3 && !(await backOnPost(1_000)); press += 1) {
         adb(["shell", "input", "keyevent", "4"]);
-        await waitForNode(onPostScreen, 4_000);
+        await backOnPost(4_000);
       }
     }
   }
 
   // 3. Description
   if (!has("no-caption")) {
-    const descBox = (await readScreen()).find((n) => n.id.endsWith(":id/hb2") || n.text === "Add description...");
+    const screen = await readScreen();
+    // Never paste into a picker still open over the Post screen (its fields read through).
+    if (screen.some((n) => n.text === "Add location" || n.text === "Search locations")) {
+      throw new Error("the location picker is still open over the Post screen; nothing was saved");
+    }
+    const descBox = screen.find((n) => n.id.endsWith(":id/hb2") || n.text === "Add description...");
     if (!descBox) throw new Error("the Post screen has no description field");
     console.log("→ writing description");
     tapNode(descBox);
@@ -1257,13 +1304,23 @@ async function prefillPostScreen(file: string) {
     // The keyboard covers Drafts. Asked of Android, not read off the screen: an emoji
     // keyboard (Gboard keeps the last mode) hides the button while uiautomator still lists
     // it, so the tap meant for Drafts once landed on an emoji and nothing was saved.
-    for (let i = 0; i < 2 && keyboardShown(); i += 1) {
+    // Back closes the keyboard, but one Back too many leaves the Post screen for the editor,
+    // losing the post: on 2026-12-01 Android still reported a closed (floating) keyboard as
+    // shown, the second Back went through, and TikTok closed. So the keyboard's state is read
+    // only after it settles, and Back is never pressed while Post and Drafts are both on
+    // screen, uncovered.
+    const buttonsUp = async () => {
+      const ui = await readScreen();
+      return ui.some((n) => n.text === "Drafts") && ui.some((n) => n.text === "Post");
+    };
+    for (let i = 0; i < 2; i += 1) {
+      await sleep(1200);
+      if (!keyboardShown() || (i > 0 && (await buttonsUp()))) break;
       adb(["shell", "input", "keyevent", "4"]);
-      await sleep(700);
     }
-    if (!(await readScreen()).some((n) => n.text === "Drafts")) {
-      adb(["shell", "input", "keyevent", "4"]); // the keyboard covers Drafts
-      await sleep(700);
+    await sleep(800);
+    if (!(await readScreen()).some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) {
+      throw new Error("closing the keyboard left the Post screen; nothing was saved");
     }
     // The caption's tail can go missing as the keyboard closes (2026-11-16: "#b1"). Words
     // the field no longer holds are typed back at its end, once; the pre-save checklist
