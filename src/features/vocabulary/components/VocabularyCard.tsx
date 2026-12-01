@@ -37,7 +37,7 @@ import {
   getVocabularyTextHeightBudget,
 } from "../lib/presets";
 import { getWideRevealY, isShortViewport } from "../lib/landscape-geometry";
-import { buildStages } from "../lib/stages";
+import { buildCardStages, stageDurationMs } from "../lib/content-types";
 import { cardEmphasisColor, cardEmphasisPool } from "../lib/card-emphasis";
 import { DeckLocaleContext } from "../lib/deck-locale";
 import { relaxBelowFor } from "../lib/line-relax";
@@ -302,7 +302,14 @@ export function VocabularyCard({
   const locale = useContext(DeckLocaleContext);
   const brand = siteBrand(locale);
   const still = exportLayout?.still;
-  const stages = useMemo(() => buildStages(entry.word, style.id), [entry.word, style.id]);
+  // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
+  const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
+  const hasSpin = stages.some((item) => item.render === "particle-spin");
+  // The spin page is a lazy chunk (VocabularyStage); a card that will show one warms it while
+  // its first clues play, so the page never waits on an import.
+  useEffect(() => {
+    if (hasSpin) void import("./ParticleSpinPage");
+  }, [hasSpin]);
   const fallbackFont = still?.fallbackFont;
   const canvas = useMemo(() => {
     const spec = buildVocabularyCanvas(theme, style);
@@ -386,11 +393,13 @@ export function VocabularyCard({
     () => [
       ...stages.map((stage) =>
         Math.round(
-          getPageDuration(
-            [stage.text, stage.reveal ? entry.word.defVi : ""].filter(Boolean).join(" "),
-            style.tempo,
-            style.rhythm,
-          ) *
+          // A page that is not text (the particle spin) is timed by its own animation's length.
+          (stageDurationMs(stage, reducedMotion) ??
+            getPageDuration(
+              [stage.text, stage.reveal ? entry.word.defVi : ""].filter(Boolean).join(" "),
+              style.tempo,
+              style.rhythm,
+            )) *
             paceFactor *
             (stage.reveal ? answerFactor : 1),
         ),
@@ -405,6 +414,7 @@ export function VocabularyCard({
       spellingDuration,
       paceFactor,
       answerFactor,
+      reducedMotion,
     ],
   );
   const looping = presentation.advance === false && !exportLayout;

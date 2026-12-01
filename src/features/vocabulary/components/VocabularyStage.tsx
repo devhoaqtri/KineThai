@@ -1,5 +1,13 @@
-/** Readable clue text and reveal detail, reusing existing kinetic primitives. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens. */
-import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+/** Readable clue text and reveal detail, reusing existing kinetic primitives; a page of another content kind (the particle spin) is drawn by its own component. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens, ParticleSpinPage (lazy). */
+import {
+  Suspense,
+  lazy,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import { AnimatePresence, motion, type MotionValue, type Variants } from "framer-motion";
 import type { CanvasSpec } from "@/features/canvas";
 import { WordSequenceText } from "@/features/post-player";
@@ -15,6 +23,14 @@ import { FilledUsage, MarkedText } from "./MarkedText";
 import { RevealBurst } from "./RevealBurst";
 import { ShareChallengeButton } from "./ShareChallengeButton";
 import { WordGrammar } from "./WordGrammar";
+
+/**
+ * The phrasal card's particle spin, a page of its own kind (lib/content-types). Lazy, so
+ * the word feed's chunk carries none of it; a card that will show one warms the chunk.
+ */
+const ParticleSpinPage = lazy(() =>
+  import("./ParticleSpinPage").then((module) => ({ default: module.ParticleSpinPage })),
+);
 
 /** Horizontal travel of a clue page as it arrives and leaves, in px. */
 const PAGE_ENTER_OFFSET = 34;
@@ -617,43 +633,60 @@ export function VocabularyStage({
                   text that bobs forever is harder to read; the life is in the backdrop
                   and in the emphasised word. The answer is one word and nothing is left
                   to read off it, so there the reveal style's own loop plays. */}
-              <StageText
-                spec={{
-                  ...spec,
-                  // A clue sits a little above the middle of the feed's band, which carries
-                  // chrome at its foot; a band with its own margins (clueInsets, the TikTok
-                  // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
-                  y: stage.reveal ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
-                  loop: stage.reveal && !still ? spec.loop : "none",
-                }}
-                playKey={playKey}
-                playing={playing}
-                reducedMotion={reducedMotion}
-                canvasWidth={canvasWidth}
-                background={background}
-                // The seed still varies the two poetic reveals from word to word; every
-                // other rhythm arrives the way its reveal style says.
-                entranceSeed={word.id}
-                entrance={spec.entrance}
-                fitAsUnit={!!stage.reveal}
-                dataEmphasis={stage.dataEmphasis}
-                boundPhrases={stage.boundPhrases}
-                secondaryEmphasis={stage.secondaryEmphasis}
-                allowFrameEmphasis={allowFrameEmphasis}
-                emphasisPool={emphasisPool}
-                accentColor={accentColor}
-                timeScale={timeScale}
-                // The answer is one word fitted as a unit; only clue pages are broken
-                // into lines.
-                measuredLayout={stage.reveal ? undefined : textBudget}
-                fitInsets={
-                  stage.reveal
-                    ? answerFit?.word
-                      ? { top: answerFit.word.top, bottom: answerFit.word.bottom }
-                      : undefined
-                    : clueInsets
-                }
-              />
+              {stage.render === "particle-spin" && stage.spin ? (
+                <Suspense fallback={null}>
+                  <ParticleSpinPage
+                    base={stage.spin.base}
+                    options={stage.spin.options}
+                    spec={spec}
+                    canvasWidth={canvasWidth}
+                    budgetHeight={textBudget?.budgetHeight}
+                    playing={playing}
+                    reducedMotion={reducedMotion}
+                    still={still}
+                    playKey={playKey}
+                    timeScale={timeScale}
+                  />
+                </Suspense>
+              ) : (
+                <StageText
+                  spec={{
+                    ...spec,
+                    // A clue sits a little above the middle of the feed's band, which carries
+                    // chrome at its foot; a band with its own margins (clueInsets, the TikTok
+                    // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
+                    y: stage.reveal ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
+                    loop: stage.reveal && !still ? spec.loop : "none",
+                  }}
+                  playKey={playKey}
+                  playing={playing}
+                  reducedMotion={reducedMotion}
+                  canvasWidth={canvasWidth}
+                  background={background}
+                  // The seed still varies the two poetic reveals from word to word; every
+                  // other rhythm arrives the way its reveal style says.
+                  entranceSeed={word.id}
+                  entrance={spec.entrance}
+                  fitAsUnit={!!stage.reveal}
+                  dataEmphasis={stage.dataEmphasis}
+                  boundPhrases={stage.boundPhrases}
+                  secondaryEmphasis={stage.secondaryEmphasis}
+                  allowFrameEmphasis={allowFrameEmphasis}
+                  emphasisPool={emphasisPool}
+                  accentColor={accentColor}
+                  timeScale={timeScale}
+                  // The answer is one word fitted as a unit; only clue pages are broken
+                  // into lines.
+                  measuredLayout={stage.reveal ? undefined : textBudget}
+                  fitInsets={
+                    stage.reveal
+                      ? answerFit?.word
+                        ? { top: answerFit.word.top, bottom: answerFit.word.bottom }
+                        : undefined
+                      : clueInsets
+                  }
+                />
+              )}
             </motion.div>
           </motion.div>
         )}
