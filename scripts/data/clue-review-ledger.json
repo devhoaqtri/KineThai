@@ -1491,6 +1491,90 @@
       "text": "Tiền nhà_nước | chi để /hỗ_trợ/ | người_dân hay ngành_nghề.",
       "verdict": "ok",
       "note": "Whole sentence: \"chi để hỗ trợ\" is spends to support, nothing cut between chi and để. Rewritten for the meaning tiền trợ cấp (2026-11-14)."
+    },
+    {
+      "id": "pv-take-up",
+      "field": "leadVi",
+      "text": "Thêm gì sau take | để nói /bắt_đầu/ một thú_vui?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-take-up",
+      "field": "anticipateVi",
+      "text": "Mới mua | đàn ghi_ta | và đăng_ký /lớp_học/?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-get-along",
+      "field": "anticipateVi",
+      "text": "Hai bạn | cùng phòng | chia nhau /việc_nhà/?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-look-after",
+      "field": "anticipateVi",
+      "text": "Bố_mẹ đi /công_tác/, | ở nhà | còn đứa em 5 tuổi?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-look-forward-to",
+      "field": "defVi",
+      "text": "Háo_hức | đợi một điều /vui_vẻ/ | sắp xảy_ra.",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-look-up",
+      "field": "defVi",
+      "text": "Tìm một từ | hay thông_tin | trong /từ_điển/ hoặc trên mạng.",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-come-up-with",
+      "field": "leadVi",
+      "text": "Ghép come với từ nào | để nói nảy ra /ý_tưởng/?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-break-up",
+      "field": "anticipateVi",
+      "text": "Xóa hết ảnh đôi | rồi ngồi /khóc_thầm/?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-set-up",
+      "field": "anticipateVi",
+      "text": "Thuê văn_phòng, | in danh_thiếp | và tuyển /nhân_viên/?",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "pv-find-out",
+      "field": "defVi",
+      "text": "Biết được | một sự_thật | trước giờ bị /che_giấu/.",
+      "verdict": "ok",
+      "note": "Phrasal pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "vi-meaning",
+      "field": "anticipateVi",
+      "text": "Đoán bừa hay chịu tra /từ_điển/?",
+      "verdict": "ok",
+      "note": "Whole sentence; flagged only after the phrasal pilot shifted the corpus bigrams."
+    },
+    {
+      "id": "vi-acquisition",
+      "field": "anticipateVi",
+      "text": "Em đàn /ghi_ta/ suốt_buổi tối?",
+      "verdict": "ok",
+      "note": "Whole sentence (đàn = to play); flagged only after the phrasal pilot shifted the corpus bigrams."
     }
   ]
 }
