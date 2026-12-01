@@ -40,7 +40,8 @@ import {
   getRunEmphasis,
   resolveWordEmphasisVariant,
 } from "../src/features/post-player/lib/emphasis-variant";
-import { buildStages } from "../src/features/vocabulary/lib/stages";
+// Every card is walked through its own kind's pages (a phrasal card's teaser is its lead).
+import { buildCardStages as buildStages } from "../src/features/vocabulary/lib/content-types";
 import type { VocabularyWord } from "../src/features/vocabulary/lib/schema";
 import catalog from "../src/features/vocabulary/data/catalog.json";
 
@@ -491,11 +492,12 @@ function pageLayoutKeys(words: string[], emphasized: Set<number>, dataEmphasis?:
   const MAX_DARK_CLUE_PAGES = 2979;
   const CONJUNCTIONS = new Set(["và", "hoặc", "nhưng"]);
   const CLUE_FIELD: Record<string, string> = {
+    teaser: "leadVi",
     lead: "leadVi",
     definition: "defVi",
     anticipation: "anticipateVi",
   };
-  const CLUE_STAGE = /^(lead|definition|anticipation)-\d+$/;
+  const CLUE_STAGE = /^(teaser|lead|definition|anticipation)-\d+$/;
   const CONNECTED_PAIR = /^[^\s_=]+[_=][^\s_=]+$/;
   // The syllables that may glow alone, restated from highlight-gate PIVOT_SYLLABLES.
   const PIVOTS = new Set([
