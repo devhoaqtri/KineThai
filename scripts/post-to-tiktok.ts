@@ -130,6 +130,48 @@ function shell(command: string): string {
   return adb(["shell", command], { quiet: true }).replace(/\r/g, "").trim();
 }
 
+/** A device command that gives up after `ms` (one hung for minutes on 2026-12-01). */
+function shellWithin(command: string, ms: number): { ok: boolean; out: string } {
+  const run = spawnSync("adb", [...(serial ? ["-s", serial] : []), "shell", command], { encoding: "utf8", timeout: ms });
+  return { ok: run.status === 0, out: (run.stdout ?? "").replace(/\r/g, "").trim() };
+}
+
+/** Whether the emulator itself reaches TikTok (the Mac reaching it says nothing about that). */
+function deviceOnline(): boolean {
+  const ping = shellWithin("ping -c 1 -W 3 www.tiktok.com", 10_000);
+  return ping.ok && / 1 received/.test(ping.out);
+}
+
+/**
+ * Make sure the emulator has internet before driving TikTok, repairing it if it can. After the
+ * Mac slept, the emulator kept running with no network (2026-12-01): TikTok showed "Something
+ * went wrong", found no songs and no location, and could not shorten the caption's link, and
+ * the run failed and retried into the same dead connection. Restarting the emulator's Wi-Fi,
+ * then airplane mode, brings it back; if neither does, the run stops before sending anything.
+ * @throws when the emulator stays offline
+ */
+async function ensureOnline(): Promise<void> {
+  if (deviceOnline()) return;
+  const repairs: [string, string[]][] = [
+    ["restarting the emulator's Wi-Fi", ["svc wifi disable", "svc wifi enable"]],
+    ["switching the emulator's airplane mode off and on", ["cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"]],
+  ];
+  for (const [what, [off, on]] of repairs) {
+    console.log(`→ the emulator has no internet; ${what}`);
+    shellWithin(off, 20_000);
+    await sleep(3000);
+    shellWithin(on, 20_000);
+    for (let i = 0; i < 10; i += 1) {
+      await sleep(3000);
+      if (deviceOnline()) {
+        console.log("  ✓ the emulator is online again");
+        return;
+      }
+    }
+  }
+  throw new Error("the emulator has no internet and could not be brought back; nothing was sent (try again once the Mac is online)");
+}
+
 function attachedDevices(): string[] {
   return adb(["devices"], { quiet: true })
     .split("\n")
@@ -1608,10 +1650,18 @@ async function main() {
     }
     shell("input keyevent KEYCODE_WAKEUP");
     shell("wm dismiss-keyguard");
+    await ensureOnline();
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     await readViews(tiktok, resolve(viewsOut), Number(flag("views-limit", "40")));
     freeDeviceSpace(tiktok);
+    return;
+  }
+  if (has("online")) {
+    // Only check the emulator's internet, repairing it if it can (ensureOnline).
+    if (!pinAvdDevice()) throw new Error(`${avd} is not running`);
+    await ensureOnline();
+    console.log("✓ the emulator is online");
     return;
   }
   if (has("clean")) {
@@ -1632,6 +1682,7 @@ async function main() {
     }
     shell("input keyevent KEYCODE_WAKEUP");
     shell("wm dismiss-keyguard");
+    await ensureOnline();
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     const items = JSON.parse(readFileSync(resolve(retagPlan), "utf8")) as RetagItem[];
@@ -1653,6 +1704,7 @@ async function main() {
   // A screen asleep or locked swallows taps, and a dump of it holds nothing to find.
   shell("input keyevent KEYCODE_WAKEUP");
   shell("wm dismiss-keyguard");
+  await ensureOnline();
 
   // Space is freed after each post and each views reading (freeDeviceSpace), never before a
   // post: when /data still runs short, the run stops plainly, before sending anything.
