@@ -1,5 +1,6 @@
-/** Pure deterministic paging over any compiled catalog; shared by the server endpoint and browser-imported packs. Exports: MAX_POSITION, readCatalogPage. Depends on: schema, difficulty, hanzi, random, syllables. */
+/** Pure deterministic paging over any compiled catalog; shared by the server endpoint and browser-imported packs. A stream plays one content kind, or the mix that interleaves them on a fixed schedule. Exports: MAX_POSITION, readCatalogPage, mixSlot. Depends on: schema, content-types/kinds, difficulty, hanzi, random, syllables. */
 import type { Catalog, VocabularyLevel } from "./schema";
+import { MIX_EVERY, kindOf, type ContentKind, type FeedKind } from "./content-types/kinds";
 import { LEVEL_SAMPLE_PRIORITY, difficultyLevels } from "./difficulty";
 import { getHanCharCount, isHanAnswer } from "./hanzi";
 import { randomGenerator } from "./random";
@@ -46,14 +47,17 @@ function matchingPool(
   topic: string,
   level: string,
   difficulty: string,
+  kind: ContentKind,
 ): Uint32Array {
   // Revision in the key: each locale deck has its own word indices.
-  const key = `${catalog.revision}:${topic}:${level}:${difficulty}`;
+  const key = `${catalog.revision}:${topic}:${level}:${difficulty}:${kind}`;
   const existing = pools.get(key);
   if (existing) return remember(pools, key, existing, 64);
   const allowed = allowedLevels(catalog, level, difficulty);
   const matches: number[] = [];
   catalog.words.forEach((word, index) => {
+    // One kind per pool: a word stream never meets a phrasal card, and the reverse.
+    if (kindOf(word) !== kind) return;
     // A word carries several usage domains; the legacy single `topic` is the fallback
     // for a deck compiled before the axis became multi-valued.
     if (topic && !(word.topics?.includes(topic) ?? word.topic === topic)) return;
@@ -96,8 +100,8 @@ const levelTallies = new Map<
  * @param topic Topic slug, or "" for every topic
  * @returns Per-level counts plus the topic's full size (unlevelled words included)
  */
-function levelTally(catalog: Catalog, topic: string) {
-  const key = `${catalog.revision}:${topic}`;
+function levelTally(catalog: Catalog, topic: string, kind: ContentKind) {
+  const key = `${catalog.revision}:${topic}:${kind}`;
   const cached = levelTallies.get(key);
   if (cached) return cached;
   const counts: Partial<Record<VocabularyLevel, number>> = {};
@@ -106,6 +110,7 @@ function levelTally(catalog: Catalog, topic: string) {
   // Index every matching word per level so the priority pass can look up by name.
   const byLevel = new Map<VocabularyLevel, typeof catalog.words>();
   for (const word of catalog.words) {
+    if (kindOf(word) !== kind) continue;
     if (topic && !(word.topics?.includes(topic) ?? word.topic === topic)) continue;
     total += 1;
     if (!word.level) continue;
@@ -176,20 +181,72 @@ function indexAt(size: number, seed: string, position: number): number {
   return order[offset];
 }
 
+/**
+ * Where a position of a `mix` stream lands: every MIX_EVERY-th card is a phrasal verb, the
+ * rest are words, and each kind is read in its own shuffled order by how many of its slots
+ * came before. Closed form, so any page of the stream can be cut on its own.
+ * @param position - absolute stream position
+ * @returns The slot's kind and its position within that kind's sub-stream
+ * @pure true
+ */
+export function mixSlot(position: number): { kind: ContentKind; position: number } {
+  if ((position + 1) % MIX_EVERY === 0) {
+    return { kind: "phrasal", position: Math.floor(position / MIX_EVERY) };
+  }
+  return { kind: "word", position: position - Math.floor((position + 1) / MIX_EVERY) };
+}
+
 /** Read a deterministic page without writes or external services. @param input Validated cursor/filters. @returns Page plus catalog metadata. */
 export function readCatalogPage(catalog: Catalog, input: FeedRequest): FeedPage {
   const { seed, position, topic, level, difficulty, limit } = input;
-  const pool = matchingPool(catalog, topic, level, difficulty);
-  const tally = levelTally(catalog, topic);
-  const streamKey = `${catalog.revision}:${seed}:${topic}:${level}:${difficulty}`;
-  const entries = pool.length
+  const kind: FeedKind = input.kind ?? "word";
+  // The difficulty picker is sized by the kind the stream plays; a mix is sized by its words.
+  const tally = levelTally(catalog, topic, kind === "mix" ? "word" : kind);
+  // A word stream keeps the key it always had, so its order and occurrence ids are unchanged.
+  const streamKey = `${catalog.revision}:${seed}:${topic}:${level}:${difficulty}${
+    kind === "word" ? "" : `:${kind}`
+  }`;
+  const pick = (pool: Uint32Array, key: string, at: number) => ({
+    cycle: Math.floor(at / pool.length),
+    word: catalog.words[pool[indexAt(pool.length, key, at)]],
+  });
+  let matching: number;
+  let slotAt: ((absolute: number) => { cycle: number; word: Catalog["words"][number] }) | null;
+  if (kind === "mix") {
+    const words = matchingPool(catalog, topic, level, difficulty, "word");
+    const phrasal = matchingPool(catalog, topic, level, difficulty, "phrasal");
+    matching = words.length + phrasal.length;
+    // With one kind empty under these filters, the mix is just the other kind.
+    slotAt =
+      !words.length && !phrasal.length
+        ? null
+        : !phrasal.length || !words.length
+          ? (absolute) =>
+              pick(
+                words.length ? words : phrasal,
+                `${streamKey}:${words.length ? "word" : "phrasal"}`,
+                absolute,
+              )
+          : (absolute) => {
+              const slot = mixSlot(absolute);
+              return pick(
+                slot.kind === "word" ? words : phrasal,
+                `${streamKey}:${slot.kind}`,
+                slot.position,
+              );
+            };
+  } else {
+    const pool = matchingPool(catalog, topic, level, difficulty, kind);
+    matching = pool.length;
+    slotAt = pool.length ? (absolute) => pick(pool, streamKey, absolute) : null;
+  }
+  const entries = slotAt
     ? Array.from({ length: limit }, (_, offset) => {
         const absolute = position + offset;
         return {
           occurrenceId: `${streamKey}:${absolute}`,
           position: absolute,
-          cycle: Math.floor(absolute / pool.length),
-          word: catalog.words[pool[indexAt(pool.length, streamKey, absolute)]],
+          ...slotAt(absolute),
         };
       })
     : [];
@@ -198,10 +255,10 @@ export function readCatalogPage(catalog: Catalog, input: FeedRequest): FeedPage 
     seed,
     revision: catalog.revision,
     position,
-    previousPosition: position > 0 && pool.length ? Math.max(0, position - limit) : null,
-    nextPosition: pool.length && position + limit <= MAX_POSITION ? position + limit : null,
+    previousPosition: position > 0 && matching ? Math.max(0, position - limit) : null,
+    nextPosition: matching && position + limit <= MAX_POSITION ? position + limit : null,
     total: catalog.count,
-    matching: pool.length,
+    matching,
     levelCounts: tally.counts,
     levelSamples: tally.samples,
     topicTotal: tally.total,

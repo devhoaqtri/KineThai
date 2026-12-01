@@ -63,8 +63,16 @@ export function useVocabularyFeed(
 ) {
   const client = useQueryClient();
   const queryKey = useMemo(
-    () => ["vocabulary", seed, filters.topic, filters.level, filters.difficulty, demoLocale ?? ""],
-    [seed, filters.topic, filters.level, filters.difficulty, demoLocale],
+    () => [
+      "vocabulary",
+      seed,
+      filters.topic,
+      filters.level,
+      filters.difficulty,
+      demoLocale ?? "",
+      filters.kind ?? "word",
+    ],
+    [seed, filters.topic, filters.level, filters.difficulty, demoLocale, filters.kind],
   );
   const query = useInfiniteQuery({
     queryKey,

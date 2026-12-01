@@ -37,6 +37,9 @@ export async function fetchVocabularyPage(input: {
     topic: input.filters.topic,
     level: input.filters.level,
     difficulty: input.filters.difficulty,
+    // Words are the default stream; only another kind is named, so a word stream's URL and
+    // rate-limit key stay what they were.
+    ...(input.filters.kind && input.filters.kind !== "word" ? { kind: input.filters.kind } : {}),
     position: String(input.cursor.position),
     limit: String(VOCAB_PAGE_LIMIT),
     ...(input.cursor.revision ? { revision: input.cursor.revision } : {}),

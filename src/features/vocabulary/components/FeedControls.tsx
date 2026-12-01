@@ -1,4 +1,5 @@
 /** Public navigation and stream/presentation controls. Exports: FeedControls. Depends on: router, presets, difficulty tracks, transport types. */
+import { CONTENT_KINDS, CONTENT_TYPES, DEFAULT_FEED_KIND, isFeedKind } from "../lib/content-types";
 import { Link } from "@tanstack/react-router";
 import {
   useCallback,
@@ -206,6 +207,12 @@ function useContainedPicker(
  * @param options Rows to choose from, in display order
  * @param onChange Called with the chosen id
  */
+/** The "Loại thẻ" choices: each content kind by its registry label, then the mix. */
+const FEED_KIND_OPTIONS = [
+  ...CONTENT_KINDS.map((kind) => ({ id: kind, label: CONTENT_TYPES[kind].label })),
+  { id: "mix", label: "Trộn cả hai" },
+];
+
 function OptionPicker({
   label,
   value,
@@ -1153,6 +1160,8 @@ export function FeedControls({
   locale?: TargetLocale;
 }) {
   const panelId = useId();
+  // An imported pack plays only its own words, so the card-type choice is hidden under it.
+  const packPlaying = !!useCustomPacks().active;
   const toggleButton = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
@@ -1587,6 +1596,18 @@ export function FeedControls({
                 <span className="vocab-group-label">Chủ đề, giao diện và cách hiện đáp án</span>
               )}
               <div className="vocab-select-grid">
+                {/* Which kind of card plays (lib/content-types). Only the English deck has
+                    more than one kind; an imported pack is always words. */}
+                {(locale ?? "en") === "en" && !packPlaying && (
+                  <OptionPicker
+                    label="Loại thẻ"
+                    value={filters.kind ?? DEFAULT_FEED_KIND}
+                    options={FEED_KIND_OPTIONS}
+                    onChange={(kind) =>
+                      onFilters({ ...filters, kind: isFeedKind(kind) ? kind : DEFAULT_FEED_KIND })
+                    }
+                  />
+                )}
                 {SHOW_TOPIC_AND_STYLE_PICKERS && (
                   <OptionPicker
                     label="Chủ đề"

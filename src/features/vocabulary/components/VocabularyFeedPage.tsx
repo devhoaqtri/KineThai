@@ -1,4 +1,5 @@
 /** Public vocabulary page orchestration. Exports: VocabularyFeedPage. Depends on: controls, stream, reduced-motion preference, font readiness, track rotation. */
+import { countsForLevelProgress } from "../lib/content-types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useStreak } from "../hooks/useStreak";
@@ -333,7 +334,11 @@ export function VocabularyFeedPage({
       rememberRecallWord(word);
       // An imported pack's words are not the catalog's, so they do not fill its levels. Nor
       // do the demo's: they were played for the reader, not chosen by them.
-      if (word.level && !packName && !inDemo) recordLevel(word.level, word.id);
+      // A phrasal verb is not vocabulary: it counts for the streak, never for a level
+      // (lib/content-types countsForLevelProgress).
+      if (word.level && !packName && !inDemo && countsForLevelProgress(word)) {
+        recordLevel(word.level, word.id);
+      }
     },
     [recordView, recordLevel, packName, inDemo],
   );
@@ -375,7 +380,8 @@ export function VocabularyFeedPage({
                 if (
                   value.topic === filters.topic &&
                   value.level === filters.level &&
-                  value.difficulty === filters.difficulty
+                  value.difficulty === filters.difficulty &&
+                  (value.kind ?? "word") === (filters.kind ?? "word")
                 )
                   return;
                 // The level chosen here is the one the next visit opens on. Picked during the
@@ -460,7 +466,7 @@ export function VocabularyFeedPage({
             )}
             {!sharedPending && (
               <VocabularyStream
-                key={`${packName ?? ""}:${seed}:${filters.topic}:${filters.level}:${filters.difficulty}`}
+                key={`${packName ?? ""}:${seed}:${filters.topic}:${filters.level}:${filters.difficulty}:${filters.kind ?? "word"}`}
                 seed={seed}
                 filters={filters}
                 presentation={presentation}
