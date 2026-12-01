@@ -210,7 +210,7 @@ function useContainedPicker(
 /** The "Loại thẻ" choices: each content kind by its registry label, then the mix. */
 const FEED_KIND_OPTIONS = [
   ...CONTENT_KINDS.map((kind) => ({ id: kind, label: CONTENT_TYPES[kind].label })),
-  { id: "mix", label: "Trộn cả hai" },
+  { id: "mix", label: "Trộn tất cả" },
 ];
 
 function OptionPicker({

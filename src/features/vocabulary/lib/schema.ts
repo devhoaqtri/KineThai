@@ -4,7 +4,8 @@
  * kind's own fields. A card that names no kind is a vocabulary word and compiles exactly as
  * it always has.
  * Exports: schemas/types, normalizeDeck, mergeCatalogs, answerPattern.
- * Depends on: zod, ./grammar, ./answer-pattern, ./content-types/kinds, ./content-types/phrasal-schema.
+ * Depends on: zod, ./grammar, ./answer-pattern, ./content-types/kinds, ./content-types/phrasal-schema,
+ *   ./content-types/collocation-schema.
  */
 import { z } from "zod";
 import type { TargetLocale } from "./target-language";
@@ -12,6 +13,7 @@ import { GRAMMAR_KEYS, deckGrammarFields, foldGrammar, grammarSchema } from "./g
 import { answerPattern } from "./answer-pattern";
 import { kindOf, type ContentKind } from "./content-types/kinds";
 import { phrasalErrors, phrasalFields } from "./content-types/phrasal-schema";
+import { collocationErrors, collocationFields } from "./content-types/collocation-schema";
 
 export { answerPattern };
 
@@ -160,6 +162,11 @@ const phrasalCardSchema = envelopeSchema.extend({
   kind: z.literal("phrasal"),
   ...phrasalFields,
 });
+/** A collocation: the envelope, the anchor, the partner, the frame and the distractors. */
+const collocationCardSchema = envelopeSchema.extend({
+  kind: z.literal("collocation"),
+  ...collocationFields,
+});
 /**
  * A card as a deck writes it: the grammar fields may sit flat on it, and a card that names
  * no kind is a word.
@@ -172,6 +179,7 @@ const deckCardSchema = z.preprocess(
   z.discriminatedUnion("kind", [
     wordCardSchema.extend({ kind: z.literal("word") }).extend(deckGrammarFields),
     phrasalCardSchema.extend(deckGrammarFields),
+    collocationCardSchema.extend(deckGrammarFields),
   ]),
 );
 const deckSchema = z.object({
@@ -183,8 +191,9 @@ const deckSchema = z.object({
 });
 export type WordCard = z.infer<typeof wordCardSchema>;
 export type PhrasalCard = z.infer<typeof phrasalCardSchema>;
+export type CollocationCard = z.infer<typeof collocationCardSchema>;
 /** Any card a catalog serves. Code that is not kind-specific reads only envelope fields. */
-export type VocabularyWord = WordCard | PhrasalCard;
+export type VocabularyWord = WordCard | PhrasalCard | CollocationCard;
 /** A headword's dedupe key: the same text may be a word in one kind and a card in another. */
 function headKey(card: { kind?: ContentKind; word: string }): string {
   return `${kindOf(card)}:${card.word.toLowerCase()}`;
@@ -274,6 +283,9 @@ export function normalizeDeck(input: unknown): Omit<Catalog, "revision"> {
     }
     if (entry.kind === "phrasal")
       errors.push(...phrasalErrors({ ...entry, word }, `words.${index}`));
+    if (entry.kind === "collocation") {
+      errors.push(...collocationErrors({ ...entry, word }, `words.${index}`));
+    }
     ids.add(id);
     targets.add(target);
     // The multi-valued axis is canonical. A deck carrying only the legacy single

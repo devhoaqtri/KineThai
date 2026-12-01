@@ -1,4 +1,4 @@
-/** Readable clue text and reveal detail, reusing existing kinetic primitives; a page of another content kind (the particle spin) is drawn by its own component. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens, ParticleSpinPage (lazy). */
+/** Readable clue text and reveal detail, reusing existing kinetic primitives; a quiz kind's slot spin is drawn by its own component. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens, SlotSpinPage (lazy). */
 import {
   Suspense,
   lazy,
@@ -25,11 +25,12 @@ import { ShareChallengeButton } from "./ShareChallengeButton";
 import { WordGrammar } from "./WordGrammar";
 
 /**
- * The phrasal card's particle spin, a page of its own kind (lib/content-types). Lazy, so
- * the word feed's chunk carries none of it; a card that will show one warms the chunk.
+ * A quiz card's slot spin (phrasal verb, collocation), a page of its own kind
+ * (lib/content-types). Lazy, so the word feed's chunk carries none of it; a card that will
+ * show one warms the chunk.
  */
-const ParticleSpinPage = lazy(() =>
-  import("./ParticleSpinPage").then((module) => ({ default: module.ParticleSpinPage })),
+const SlotSpinPage = lazy(() =>
+  import("./SlotSpinPage").then((module) => ({ default: module.SlotSpinPage })),
 );
 
 /** Horizontal travel of a clue page as it arrives and leaves, in px. */
@@ -633,10 +634,12 @@ export function VocabularyStage({
                   text that bobs forever is harder to read; the life is in the backdrop
                   and in the emphasised word. The answer is one word and nothing is left
                   to read off it, so there the reveal style's own loop plays. */}
-              {stage.render === "particle-spin" && stage.spin ? (
+              {stage.render === "slot-spin" && stage.spin ? (
                 <Suspense fallback={null}>
-                  <ParticleSpinPage
-                    base={stage.spin.base}
+                  <SlotSpinPage
+                    kind={stage.spin.kind}
+                    before={stage.spin.before}
+                    after={stage.spin.after}
                     options={stage.spin.options}
                     spec={spec}
                     canvasWidth={canvasWidth}

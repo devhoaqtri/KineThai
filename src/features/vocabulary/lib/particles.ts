@@ -72,19 +72,20 @@ export function hashCardId(seed: string): number {
 }
 
 /**
- * The particles a spin page shows: the right one among the distractors, shuffled by the
- * card id (Fisher–Yates on a small LCG seeded from it), so a replay or a revisit spins in
- * the same order while neighbouring cards differ. The right particle never opens the reel.
- * @param card - id, particle and distractors of a phrasal card
+ * The options a spin page shows: the right word among the distractors, shuffled by the card
+ * id (Fisher–Yates on a small LCG seeded from it), so a replay or a revisit spins in the same
+ * order while neighbouring cards differ. The right word never opens the reel. Shared by every
+ * spinning kind (a phrasal verb's particle, a collocation's partner).
+ * @param card - id, the right word and the distractors
  * @returns Every option exactly once
  * @pure true
  */
 export function spinOptions(card: {
   id: string;
-  particle: string;
+  answer: string;
   distractors: readonly string[];
 }): string[] {
-  const options = [card.particle, ...card.distractors.filter((item) => item !== card.particle)];
+  const options = [card.answer, ...card.distractors.filter((item) => item !== card.answer)];
   let state = hashCardId(card.id) || 1;
   const next = () => {
     state = (Math.imul(state, 1103515245) + 12345) >>> 0;
@@ -96,7 +97,7 @@ export function spinOptions(card: {
   }
   // The reel comes to rest on its first option of the last lap before ticking on, so
   // opening on the answer would read as the machine choosing it.
-  if (options[0] === card.particle && options.length > 1) {
+  if (options[0] === card.answer && options.length > 1) {
     [options[0], options[1]] = [options[1]!, options[0]!];
   }
   return options;

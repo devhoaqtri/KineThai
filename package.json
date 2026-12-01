@@ -38,6 +38,7 @@
     "vocab:meanings": "npx tsx scripts/backfill-meanings.ts",
     "check:share-codes": "npx tsx scripts/check-share-codes.ts",
     "check:phrasal": "npx tsx scripts/check-phrasal.ts",
+    "check:collocation": "npx tsx scripts/check-collocation.ts",
     "check:text-pagination": "npx tsx scripts/check-text-pagination.ts",
     "check:deck-pages": "npx tsx scripts/check-deck-pages.ts",
     "check:word-block": "npx tsx scripts/check-word-block.ts",

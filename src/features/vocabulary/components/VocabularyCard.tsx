@@ -37,7 +37,7 @@ import {
   getVocabularyTextHeightBudget,
 } from "../lib/presets";
 import { getWideRevealY, isShortViewport } from "../lib/landscape-geometry";
-import { buildCardStages, stageDurationMs } from "../lib/content-types";
+import { buildCardStages, cardCoda, stageDurationMs } from "../lib/content-types";
 import { cardEmphasisColor, cardEmphasisPool } from "../lib/card-emphasis";
 import { DeckLocaleContext } from "../lib/deck-locale";
 import { relaxBelowFor } from "../lib/line-relax";
@@ -304,11 +304,11 @@ export function VocabularyCard({
   const still = exportLayout?.still;
   // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
   const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
-  const hasSpin = stages.some((item) => item.render === "particle-spin");
+  const hasSpin = stages.some((item) => item.render === "slot-spin");
   // The spin page is a lazy chunk (VocabularyStage); a card that will show one warms it while
   // its first clues play, so the page never waits on an import.
   useEffect(() => {
-    if (hasSpin) void import("./ParticleSpinPage");
+    if (hasSpin) void import("./SlotSpinPage");
   }, [hasSpin]);
   const fallbackFont = still?.fallbackFont;
   const canvas = useMemo(() => {
@@ -346,9 +346,16 @@ export function VocabularyCard({
     prefetchHanziStrokes(entry.word.word);
   }, [isHan, entry.word.word]);
   const revealPage = stages.length - 1;
-  const pageCount = stages.length + 1;
-  /** Progress-bar keys: one per clue stage plus the trailing spelling coda. */
-  const pageKeys = useMemo(() => [...stages.map((item) => item.id), "spelling"], [stages]);
+  // A quiz kind may end on its answer, with no spelling page after it (its tuning's `coda`).
+  // Then the answer is the last page: its own clock ends the word, and a forward tap there
+  // ends it the way a tap on the coda does.
+  const hasCoda = cardCoda(entry.word) === "spelling";
+  const pageCount = stages.length + (hasCoda ? 1 : 0);
+  /** Progress-bar keys: one per clue stage plus the trailing spelling coda, when there is one. */
+  const pageKeys = useMemo(
+    () => [...stages.map((item) => item.id), ...(hasCoda ? ["spelling"] : [])],
+    [stages, hasCoda],
+  );
   const cardRef = useRef<HTMLElement>(null);
   const actionBarRef = useRef<HTMLDivElement>(null);
   const emojiStripRef = useRef<HTMLDivElement>(null);
@@ -393,7 +400,7 @@ export function VocabularyCard({
     () => [
       ...stages.map((stage) =>
         Math.round(
-          // A page that is not text (the particle spin) is timed by its own animation's length.
+          // A page that is not text (the slot spin) is timed by its own animation's length.
           (stageDurationMs(stage, reducedMotion) ??
             getPageDuration(
               [stage.text, stage.reveal ? entry.word.defVi : ""].filter(Boolean).join(" "),
@@ -404,10 +411,11 @@ export function VocabularyCard({
             (stage.reveal ? answerFactor : 1),
         ),
       ),
-      spellingDuration,
+      ...(hasCoda ? [spellingDuration] : []),
     ],
     [
       stages,
+      hasCoda,
       entry.word.defVi,
       style.tempo,
       style.rhythm,
@@ -529,7 +537,11 @@ export function VocabularyCard({
   if (nav.page !== playback.page) {
     setNav({ page: playback.page, direction: playback.page > nav.page ? 1 : -1 });
   }
-  const isSpelling = playback.page > revealPage;
+  const isSpelling = hasCoda && playback.page > revealPage;
+  // The page whose taps end the word: the coda, or the answer when there is none.
+  const onLastPage = hasCoda ? isSpelling : playback.page >= revealPage;
+  // How long the last page runs, for the music's bow.
+  const lastPageMs = hasCoda ? spellingDuration : (pageDurations[revealPage] ?? 0);
   // A rewind (tap or swipe back) while the strip is leaving takes the word back: the page
   // change drops the exit, so the stream does not move on underneath the page the reader
   // went back to. That page plays out on its own clock (lib/word-exit).
@@ -544,10 +556,10 @@ export function VocabularyCard({
       endingAnnounced.current = false;
       return;
     }
-    if (isSpelling) {
+    if (onLastPage) {
       if (!active) return;
       endingAnnounced.current = true;
-      onWordEnding?.(autoAdvancing ? spellingDuration : 0);
+      onWordEnding?.(autoAdvancing ? lastPageMs : 0);
       return;
     }
     // The coda was left with the word still on screen: the reader stepped back, or a
@@ -555,15 +567,7 @@ export function VocabularyCard({
     if (!endingAnnounced.current) return;
     endingAnnounced.current = false;
     onWordEndingCancelled?.();
-  }, [
-    current,
-    active,
-    isSpelling,
-    autoAdvancing,
-    spellingDuration,
-    onWordEnding,
-    onWordEndingCancelled,
-  ]);
+  }, [current, active, onLastPage, autoAdvancing, lastPageMs, onWordEnding, onWordEndingCancelled]);
   // The reveal page and the spelling coda both belong to the answer, so the emoji
   // burst stays mounted across the flip instead of remounting and restarting.
   const isRevealed = playback.page >= revealPage;
@@ -583,7 +587,8 @@ export function VocabularyCard({
     return () => window.clearTimeout(timer);
   }, [active, isRevealed, exportLayout, attended]);
   // The burst fills both pages and fades out as the spelled word leaves.
-  const burstSpanSeconds = ((pageDurations[revealPage] ?? 0) + spellingDuration) / 1000;
+  const burstSpanSeconds =
+    ((pageDurations[revealPage] ?? 0) + (hasCoda ? spellingDuration : 0)) / 1000;
   // During the coda there is no matching stage; the answer stage stays mounted
   // underneath so its reveal details and unlocked reactions persist.
   const stage = stages[Math.min(playback.page, revealPage)]!;
@@ -864,7 +869,7 @@ export function VocabularyCard({
       // Horizontal swipe
       if ((ax > 44 || ay > 44) && ax > ay) {
         if (dx < -44) {
-          if (isSpelling) {
+          if (onLastPage) {
             if (canSkip()) {
               resume();
               markWordFinished(false);
@@ -886,7 +891,10 @@ export function VocabularyCard({
       if (dt < 600 && ax < 16 && ay < 16) {
         const rect = cardRef.current?.getBoundingClientRect();
         if (!rect) return;
-        const action = cardTapAction(tapZoneAt(clientX - rect.left, rect.width), isSpelling);
+        const zoneAction = cardTapAction(tapZoneAt(clientX - rect.left, rect.width), isSpelling);
+        // With no coda the answer is the last page: its forward zone ends the word, while
+        // its centre still pauses (the meaning panel is read there).
+        const action = zoneAction === "next" && onLastPage ? "end-word" : zoneAction;
         // During the spelling coda a tap means "I have it" — skip to the next word — except in
         // the rewind zone, which steps back to the answer as it does on every page.
         if (action === "end-word") {
@@ -915,6 +923,7 @@ export function VocabularyCard({
     [
       playback,
       isSpelling,
+      onLastPage,
       advanceWithExit,
       releaseDrag,
       gesture,

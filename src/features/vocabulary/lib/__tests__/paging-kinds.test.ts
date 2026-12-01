@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { mixSlot, readCatalogPage } from "../paging";
-import { MIX_EVERY } from "../content-types/kinds";
+import { mixPattern, mixSlot, readCatalogPage } from "../paging";
+import { PHRASAL_TUNING } from "../content-types/phrasal-tuning";
+
+const MIX_EVERY = PHRASAL_TUNING.mixEvery;
+const twoKinds = mixPattern([{ kind: "phrasal", every: MIX_EVERY }], "word");
 import type { FeedRequest } from "../../types";
 import type { VocabularyWord } from "../schema";
 import { makeCatalog, makeWord } from "./helpers";
@@ -78,14 +81,14 @@ describe("mix", () => {
   });
 
   it("counts each kind's slots in closed form", () => {
-    expect(mixSlot(0)).toEqual({ kind: "word", position: 0 });
-    expect(mixSlot(MIX_EVERY - 1)).toEqual({ kind: "phrasal", position: 0 });
-    expect(mixSlot(MIX_EVERY)).toEqual({ kind: "word", position: MIX_EVERY - 1 });
-    expect(mixSlot(2 * MIX_EVERY - 1)).toEqual({ kind: "phrasal", position: 1 });
+    expect(mixSlot(0, twoKinds)).toEqual({ kind: "word", position: 0 });
+    expect(mixSlot(MIX_EVERY - 1, twoKinds)).toEqual({ kind: "phrasal", position: 0 });
+    expect(mixSlot(MIX_EVERY, twoKinds)).toEqual({ kind: "word", position: MIX_EVERY - 1 });
+    expect(mixSlot(2 * MIX_EVERY - 1, twoKinds)).toEqual({ kind: "phrasal", position: 1 });
     // Every word position is taken exactly once.
     const seen = new Set<number>();
     for (let position = 0; position < 600; position += 1) {
-      const slot = mixSlot(position);
+      const slot = mixSlot(position, twoKinds);
       if (slot.kind === "word") seen.add(slot.position);
     }
     expect(seen.size).toBe(600 - Math.floor(600 / MIX_EVERY));
@@ -107,4 +110,83 @@ describe("mix", () => {
     expect(readCatalogPage(catalog, request({ kind: "mix" })).matching).toBe(
       words.length + cards.length,
     ));
+});
+
+describe("mix of three kinds", () => {
+  const collocation = (anchor: string, partner: string): VocabularyWord =>
+    makeWord({
+      kind: "collocation",
+      id: `co-${partner}-${anchor}`,
+      word: `${partner} ${anchor}`,
+      anchor,
+      partner,
+      frame: `{partner} ${anchor}`,
+      pattern: "adj-noun",
+      distractors: ["big", "strong", "thick"],
+      level: "B1",
+    } as Partial<VocabularyWord>);
+  // Its own revision: pools are cached per revision, and the fixture above shares one.
+  const three = makeCatalog(
+    [...words, ...cards, collocation("rain", "heavy"), collocation("coffee", "strong")],
+    { revision: "b".repeat(24) },
+  );
+
+  it("spreads two kinds of the same share apart in each cycle", () => {
+    const pattern = mixPattern(
+      [
+        { kind: "phrasal", every: 6 },
+        { kind: "collocation", every: 6 },
+      ],
+      "word",
+    );
+    expect(pattern).toEqual(["word", "word", "collocation", "word", "word", "phrasal"]);
+  });
+
+  it("plays every kind that has cards, each in its own slots", () => {
+    const page = readCatalogPage(three, request({ kind: "mix", limit: 12 })).entries.map(
+      (entry) => entry.word.kind ?? "word",
+    );
+    expect(page).toEqual([
+      "word",
+      "word",
+      "collocation",
+      "word",
+      "word",
+      "phrasal",
+      "word",
+      "word",
+      "collocation",
+      "word",
+      "word",
+      "phrasal",
+    ]);
+    expect(readCatalogPage(three, request({ kind: "mix" })).matching).toBe(
+      words.length + cards.length + 2,
+    );
+  });
+
+  it("a collocation stream plays collocations only", () =>
+    expect(
+      new Set(
+        readCatalogPage(three, request({ kind: "collocation" })).entries.map(
+          (entry) => entry.word.kind,
+        ),
+      ),
+    ).toEqual(new Set(["collocation"])));
+
+  it("leaves a kind with no cards out of the mix, as before collocations existed", () =>
+    expect(kinds({ kind: "mix", limit: 12 })).toEqual([
+      "word",
+      "word",
+      "word",
+      "word",
+      "word",
+      "phrasal",
+      "word",
+      "word",
+      "word",
+      "word",
+      "word",
+      "phrasal",
+    ]));
 });

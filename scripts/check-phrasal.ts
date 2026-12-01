@@ -92,7 +92,11 @@ for (const file of deckFiles(DATA)) {
     if (!String(card.meaningVi ?? "").trim()) fail(`${where} ${id}: no meaningVi`);
     if (!card.shareCode)
       fail(`${where} ${id}: no share code (npx tsx scripts/assign-share-codes.ts)`);
-    const options = spinOptions(card as { id: string; particle: string; distractors: string[] });
+    const options = spinOptions({
+      id,
+      answer: String(card.particle),
+      distractors: card.distractors as string[],
+    });
     if (options.length < 4 || options.length > 8) {
       fail(`${where} ${id}: the spin has ${options.length} options, not 4 to 8`);
     }

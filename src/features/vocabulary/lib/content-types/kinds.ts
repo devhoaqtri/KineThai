@@ -6,13 +6,13 @@
  * A card with no `kind` is a vocabulary word: every deck compiled before kinds existed,
  * every reader-imported pack and every test fixture keeps meaning what it meant.
  *
- * Exports: CONTENT_KINDS, ContentKind, FEED_KINDS, FeedKind, DEFAULT_FEED_KIND, MIX_EVERY,
- *   kindOf, isFeedKind
+ * Exports: CONTENT_KINDS, ContentKind, FEED_KINDS, FeedKind, DEFAULT_FEED_KIND, kindOf,
+ *   isFeedKind
  * Depends on: none (leaf module)
  */
 
 /** Every kind a card can be. A new kind is added here first, then registered in ./index. */
-export const CONTENT_KINDS = ["word", "phrasal"] as const;
+export const CONTENT_KINDS = ["word", "phrasal", "collocation"] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 
 /** What a stream can ask for: one kind, or the mix that interleaves them (lib/paging). */
@@ -24,9 +24,6 @@ export type FeedKind = (typeof FEED_KINDS)[number];
  * vocabulary quiz, and a phrasal card appears only to a reader who asks for one.
  */
 export const DEFAULT_FEED_KIND: FeedKind = "word";
-
-/** In a `mix` stream, every MIX_EVERY-th card is a phrasal verb; the rest are words. */
-export const MIX_EVERY = 6;
 
 /** @returns The card's kind; a card that names none is a word. @pure true */
 export function kindOf(card: { kind?: ContentKind }): ContentKind {

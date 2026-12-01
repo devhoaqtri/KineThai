@@ -1,6 +1,7 @@
-/** Pure deterministic paging over any compiled catalog; shared by the server endpoint and browser-imported packs. A stream plays one content kind, or the mix that interleaves them on a fixed schedule. Exports: MAX_POSITION, readCatalogPage, mixSlot. Depends on: schema, content-types/kinds, difficulty, hanzi, random, syllables. */
+/** Pure deterministic paging over any compiled catalog; shared by the server endpoint and browser-imported packs. A stream plays one content kind, or the mix that interleaves them on a fixed schedule. Exports: MAX_POSITION, readCatalogPage, mixPattern, mixSlot. Depends on: schema, content-types/kinds, difficulty, hanzi, random, syllables. */
 import type { Catalog, VocabularyLevel } from "./schema";
-import { MIX_EVERY, kindOf, type ContentKind, type FeedKind } from "./content-types/kinds";
+import { kindOf, type ContentKind, type FeedKind } from "./content-types/kinds";
+import { mixWeights } from "./content-types/tuning";
 import { LEVEL_SAMPLE_PRIORITY, difficultyLevels } from "./difficulty";
 import { getHanCharCount, isHanAnswer } from "./hanzi";
 import { randomGenerator } from "./random";
@@ -181,19 +182,71 @@ function indexAt(size: number, seed: string, position: number): number {
   return order[offset];
 }
 
+/** @returns Greatest common divisor. @pure true */
+function gcd(a: number, b: number): number {
+  return b ? gcd(b, a % b) : a;
+}
+
+/** Longest mix cycle; spacings whose common multiple is longer are laid out within it. */
+const MAX_MIX_CYCLE = 120;
+
 /**
- * Where a position of a `mix` stream lands: every MIX_EVERY-th card is a phrasal verb, the
- * rest are words, and each kind is read in its own shuffled order by how many of its slots
- * came before. Closed form, so any page of the stream can be cut on its own.
+ * One cycle of a mixed stream: which kind each slot plays. The filler kind (words, when any
+ * match) takes every slot the others leave. Each other kind takes one slot in every `every`,
+ * at the end of its span, shifted by its place in the list so two kinds of the same spacing
+ * land apart (words, collocation, words, words, words, phrasal for two kinds every 6); a slot
+ * already taken passes to the next free one.
+ * @param kinds - the kinds that join, with their spacing (lib/content-types/tuning mixWeights)
+ * @param filler - the kind that fills the rest
+ * @returns The cycle's slot kinds
+ * @pure true
+ */
+export function mixPattern(
+  kinds: readonly { kind: ContentKind; every: number }[],
+  filler: ContentKind,
+): ContentKind[] {
+  if (!kinds.length) return [filler];
+  const span = Math.min(
+    MAX_MIX_CYCLE,
+    kinds.reduce((cycle, { every }) => (cycle * every) / gcd(cycle, every), 1),
+  );
+  const pattern: ContentKind[] = Array.from({ length: span }, () => filler);
+  kinds.forEach(({ kind, every }, order) => {
+    const phase = Math.floor((order * every) / kinds.length);
+    const count = Math.max(1, Math.round(span / every));
+    for (let lap = 0; lap < count; lap += 1) {
+      let at = (((lap * every + every - 1 - phase) % span) + span) % span;
+      for (let tries = 0; pattern[at] !== filler && tries < span; tries += 1) at = (at + 1) % span;
+      if (pattern[at] === filler) pattern[at] = kind;
+    }
+  });
+  return pattern;
+}
+
+/**
+ * Where a position of a `mix` stream lands: the cycle's kind for that slot, and the position
+ * within that kind's own shuffled sub-stream (how many of its slots came before). Closed form,
+ * so any page of the stream can be cut on its own.
  * @param position - absolute stream position
+ * @param pattern - the stream's cycle (mixPattern)
  * @returns The slot's kind and its position within that kind's sub-stream
  * @pure true
  */
-export function mixSlot(position: number): { kind: ContentKind; position: number } {
-  if ((position + 1) % MIX_EVERY === 0) {
-    return { kind: "phrasal", position: Math.floor(position / MIX_EVERY) };
-  }
-  return { kind: "word", position: position - Math.floor((position + 1) / MIX_EVERY) };
+export function mixSlot(
+  position: number,
+  pattern: readonly ContentKind[],
+): { kind: ContentKind; position: number } {
+  const span = pattern.length;
+  const at = position % span;
+  const kind = pattern[at]!;
+  let perCycle = 0;
+  let before = 0;
+  pattern.forEach((slot, index) => {
+    if (slot !== kind) return;
+    perCycle += 1;
+    if (index < at) before += 1;
+  });
+  return { kind, position: Math.floor(position / span) * perCycle + before };
 }
 
 /** Read a deterministic page without writes or external services. @param input Validated cursor/filters. @returns Page plus catalog metadata. */
@@ -213,28 +266,27 @@ export function readCatalogPage(catalog: Catalog, input: FeedRequest): FeedPage 
   let matching: number;
   let slotAt: ((absolute: number) => { cycle: number; word: Catalog["words"][number] }) | null;
   if (kind === "mix") {
-    const words = matchingPool(catalog, topic, level, difficulty, "word");
-    const phrasal = matchingPool(catalog, topic, level, difficulty, "phrasal");
-    matching = words.length + phrasal.length;
-    // With one kind empty under these filters, the mix is just the other kind.
-    slotAt =
-      !words.length && !phrasal.length
-        ? null
-        : !phrasal.length || !words.length
-          ? (absolute) =>
-              pick(
-                words.length ? words : phrasal,
-                `${streamKey}:${words.length ? "word" : "phrasal"}`,
-                absolute,
-              )
-          : (absolute) => {
-              const slot = mixSlot(absolute);
-              return pick(
-                slot.kind === "word" ? words : phrasal,
-                `${streamKey}:${slot.kind}`,
-                slot.position,
-              );
-            };
+    // Every kind that has cards under these filters joins: words fill, each quiz kind takes
+    // its tuned share. With one kind left, the mix is just that kind.
+    const pools = new Map<ContentKind, Uint32Array>();
+    for (const each of ["word" as ContentKind, ...mixWeights().map((weight) => weight.kind)]) {
+      const pool = matchingPool(catalog, topic, level, difficulty, each);
+      if (pool.length) pools.set(each, pool);
+    }
+    matching = [...pools.values()].reduce((sum, pool) => sum + pool.length, 0);
+    const filler = [...pools.keys()][0];
+    const pattern = filler
+      ? mixPattern(
+          mixWeights().filter((weight) => weight.kind !== filler && pools.has(weight.kind)),
+          filler,
+        )
+      : [];
+    slotAt = filler
+      ? (absolute) => {
+          const slot = mixSlot(absolute, pattern);
+          return pick(pools.get(slot.kind)!, `${streamKey}:${slot.kind}`, slot.position);
+        }
+      : null;
   } else {
     const pool = matchingPool(catalog, topic, level, difficulty, kind);
     matching = pool.length;

@@ -177,8 +177,8 @@ describe("phrasal pages", () => {
 
   it("spins the right particle among every distractor, in a stable order", () => {
     const spin = stages[2]!;
-    expect(spin.render).toBe("particle-spin");
-    expect(spin.spin?.base).toBe("pass");
+    expect(spin.render).toBe("slot-spin");
+    expect(spin.spin).toMatchObject({ kind: "phrasal", before: "pass", after: "" });
     expect([...(spin.spin?.options ?? [])].sort()).toEqual(
       ["out", "on", "by", "over", "away", "up"].sort(),
     );
@@ -219,7 +219,7 @@ describe("spinOptions", () => {
     for (let index = 0; index < 200; index += 1) {
       const options = spinOptions({
         id: `pv-${index}`,
-        particle: "out",
+        answer: "out",
         distractors: ["on", "by", "up"],
       });
       expect(options[0]).not.toBe("out");

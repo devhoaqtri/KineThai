@@ -1,27 +1,32 @@
 /**
  * The content-type registry: what differs between kinds of card, and nothing else.
  *
- * A kind owns its page sequence, the clue fields the deck checks read, its filter label
- * and whether it counts toward CEFR level progress. Its deck fields and their checks live
- * beside it (./phrasal-schema) and are wired into normalizeDeck (../schema). Everything
- * around a card (history, memory sheet, share links, reports, bookmarks, the meaning
- * panel, the reveal burst, the spelling coda) reads the shared envelope and needs no entry.
+ * A kind owns its page sequence, the clue fields the deck checks read, its filter label,
+ * whether it counts toward CEFR level progress and its tuning file (labels, lighting, coda,
+ * mix share, spin timing and look). Its deck fields and their checks live beside it
+ * (./phrasal-schema, ./collocation-schema) and are wired into normalizeDeck (../schema).
+ * Everything around a card (history, memory sheet, share links, reports, bookmarks, the
+ * meaning panel, the reveal burst) reads the shared envelope and needs no entry.
  *
  * Adding a kind: name it in ./kinds, give it deck fields in ../schema's union, a stage
- * builder and an entry here; a page that is not text adds a `render` id to LearningStage
- * and a component in VocabularyStage. content-types.test.ts fails until every piece exists.
+ * builder, a tuning file if it spins (./tuning QUIZ_KINDS) and an entry here; a page that is
+ * not text adds a `render` id to LearningStage and a component in VocabularyStage.
+ * content-types.test.ts fails until every piece exists.
  *
  * Exports: CONTENT_TYPES, ContentType, buildCardStages, cardClueTexts, stageDurationMs,
- *   countsForLevelProgress, kinds re-exports
- * Depends on: ./kinds, ./phrasal, ../stages, ../particle-reel, ../schema (types)
+ *   countsForLevelProgress, cardCoda, kinds and tuning re-exports
+ * Depends on: ./kinds, ./tuning, ./phrasal, ./collocation, ../stages, ../slot-reel, ../schema
  */
-import type { NarrativeStyle, PhrasalCard, VocabularyWord } from "../schema";
+import type { CollocationCard, NarrativeStyle, PhrasalCard, VocabularyWord } from "../schema";
 import { buildStages, type LearningStage } from "../stages";
-import { spinPageSeconds } from "../particle-reel";
+import { spinPageSeconds } from "../slot-reel";
 import { buildPhrasalStages } from "./phrasal";
+import { buildCollocationStages } from "./collocation";
 import { kindOf, type ContentKind } from "./kinds";
+import { getTuning, type QuizKind } from "./tuning";
 
 export * from "./kinds";
+export { getTuning, mixWeights, QUIZ_KINDS, type QuizKind, type KindTuning } from "./tuning";
 
 /** The deck's Vietnamese clue fields, in the order a card plays them. */
 export type ClueField = "leadVi" | "defVi" | "anticipateVi";
@@ -38,6 +43,8 @@ export type ContentType = {
   renders: readonly NonNullable<LearningStage["render"]>[];
   /** Whether a finished card counts toward CEFR level progress (vocabulary only). */
   countsForLevelProgress: boolean;
+  /** The kind's tuning file, when it has one (the spinning quizzes). */
+  tuning?: QuizKind;
 };
 
 export const CONTENT_TYPES: Record<ContentKind, ContentType> = {
@@ -55,12 +62,23 @@ export const CONTENT_TYPES: Record<ContentKind, ContentType> = {
     stages: (card, style) => buildPhrasalStages(card as PhrasalCard, style),
     // leadVi is the teaser.
     clueFields: ["leadVi", "defVi", "anticipateVi"],
-    renders: ["particle-spin"],
+    renders: ["slot-spin"],
     countsForLevelProgress: false,
+    tuning: "phrasal",
+  },
+  collocation: {
+    kind: "collocation",
+    label: "Cụm từ cố định",
+    stages: (card, style) => buildCollocationStages(card as CollocationCard, style),
+    // leadVi is the teaser.
+    clueFields: ["leadVi", "defVi", "anticipateVi"],
+    renders: ["slot-spin"],
+    countsForLevelProgress: false,
+    tuning: "collocation",
   },
 };
 
-/** @returns The card's pages, from its kind's builder. @pure true */
+/** @returns The card's pages, from its kind's builder. */
 export function buildCardStages(card: VocabularyWord, style: NarrativeStyle): LearningStage[] {
   return CONTENT_TYPES[kindOf(card)].stages(card, style);
 }
@@ -81,11 +99,11 @@ export function cardClueTexts(card: VocabularyWord): { field: ClueField; text: s
  * @param stage - one page
  * @param reducedMotion - the reader asked for less motion
  * @returns Milliseconds, or undefined for a text page (timed from its words)
- * @pure true
  */
 export function stageDurationMs(stage: LearningStage, reducedMotion: boolean): number | undefined {
-  if (stage.render === "particle-spin" && stage.spin) {
-    return Math.round(spinPageSeconds(stage.spin.options.length, reducedMotion) * 1000);
+  if (stage.render === "slot-spin" && stage.spin) {
+    const { reel } = getTuning(stage.spin.kind);
+    return Math.round(spinPageSeconds(stage.spin.options.length, reducedMotion, reel) * 1000);
   }
   return undefined;
 }
@@ -93,4 +111,13 @@ export function stageDurationMs(stage: LearningStage, reducedMotion: boolean): n
 /** @returns Whether a finished card counts toward CEFR level progress. @pure true */
 export function countsForLevelProgress(card: { kind?: ContentKind }): boolean {
   return CONTENT_TYPES[kindOf(card)].countsForLevelProgress;
+}
+
+/**
+ * What follows the card's answer: the letter-by-letter spelling page, or nothing. Words always
+ * spell; a quiz kind says so in its tuning.
+ */
+export function cardCoda(card: { kind?: ContentKind }): "spelling" | "none" {
+  const tuning = CONTENT_TYPES[kindOf(card)].tuning;
+  return tuning ? getTuning(tuning).coda : "spelling";
 }

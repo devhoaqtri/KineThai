@@ -7,7 +7,9 @@ import { z } from "zod";
  */
 const searchSchema = () =>
   z.object({
-    kind: z.enum(["phrasal"]).catch("phrasal"),
+    kind: z.enum(["phrasal", "collocation"]).catch("phrasal"),
+    /** The lab's tuning override, as JSON. */
+    t: z.string().max(4000).optional(),
     card: z.string().max(80).optional(),
     pace: z.enum(["slow", "normal", "fast"]).optional(),
     theme: z.string().max(80).optional(),

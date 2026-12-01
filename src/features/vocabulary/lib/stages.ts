@@ -5,6 +5,7 @@ import { isHanAnswer, isJapaneseWord, isKoreanWord } from "./hanzi";
 import { gateHighlight } from "./highlight-gate";
 import { paginateText } from "@/features/post-player";
 import { splitWordJoiners, stripWordJoiners } from "./word-joiner";
+import type { QuizKind } from "./content-types/tuning";
 
 /**
  * The stages written from a deck's Vietnamese clue fields, whose highlight passes the
@@ -72,9 +73,12 @@ export type LearningStage = {
    * How the page is drawn: kinetic text (the default) or a page component of a content kind
    * (./content-types). A page that is not text is never paginated or gated.
    */
-  render?: "text" | "particle-spin";
-  /** The particle-spin page's content: the base verb and every option, in reel order. */
-  spin?: { base: string; options: string[] };
+  render?: "text" | "slot-spin";
+  /**
+   * The slot-spin page's content: whose tuning draws it, the fixed words either side of the
+   * slot, and every option in reel order (components/SlotSpinPage).
+   */
+  spin?: { kind: QuizKind; before: string; after: string; options: string[] };
 };
 
 /**
