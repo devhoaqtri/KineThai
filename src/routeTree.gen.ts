@@ -16,6 +16,8 @@ import { Route as AdminAccessDeniedRouteImport } from './routes/admin-access-den
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BadgeLabRouteImport } from './routes/badge-lab'
 import { Route as BurstLabRouteImport } from './routes/burst-lab'
+import { Route as ContentLabRouteImport } from './routes/content-lab'
+import { Route as ContentLabPlayRouteImport } from './routes/content-lab-play'
 import { Route as PostingRouteImport } from './routes/posting'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -99,6 +101,16 @@ const BadgeLabRoute = BadgeLabRouteImport.update({
 const BurstLabRoute = BurstLabRouteImport.update({
   id: '/burst-lab',
   path: '/burst-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentLabRoute = ContentLabRouteImport.update({
+  id: '/content-lab',
+  path: '/content-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentLabPlayRoute = ContentLabPlayRouteImport.update({
+  id: '/content-lab-play',
+  path: '/content-lab-play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostingRoute = PostingRouteImport.update({
@@ -362,6 +374,8 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -419,6 +433,8 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -479,6 +495,8 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -539,6 +557,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
@@ -596,6 +616,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
@@ -655,6 +677,8 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
@@ -715,6 +739,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BadgeLabRoute: typeof BadgeLabRoute
   BurstLabRoute: typeof BurstLabRoute
+  ContentLabRoute: typeof ContentLabRoute
+  ContentLabPlayRoute: typeof ContentLabPlayRoute
   PostingRoute: typeof PostingRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -791,6 +817,20 @@ declare module '@tanstack/react-router' {
       path: '/burst-lab'
       fullPath: '/burst-lab'
       preLoaderRoute: typeof BurstLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/content-lab': {
+      id: '/content-lab'
+      path: '/content-lab'
+      fullPath: '/content-lab'
+      preLoaderRoute: typeof ContentLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/content-lab-play': {
+      id: '/content-lab-play'
+      path: '/content-lab-play'
+      fullPath: '/content-lab-play'
+      preLoaderRoute: typeof ContentLabPlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posting': {
@@ -1223,6 +1263,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BadgeLabRoute: BadgeLabRoute,
   BurstLabRoute: BurstLabRoute,
+  ContentLabRoute: ContentLabRoute,
+  ContentLabPlayRoute: ContentLabPlayRoute,
   PostingRoute: PostingRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

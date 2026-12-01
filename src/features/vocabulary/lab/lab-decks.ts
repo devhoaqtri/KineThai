@@ -1,0 +1,39 @@
+/**
+ * The decks /content-lab plays, one per content kind, each its own mock set so a kind can be
+ * looked at and tuned without touching another. They are compiled the way a shipped pack is
+ * (normalizeDeck, then the word joiners a catalog load applies), so the lab shows exactly
+ * what the feed would. Mock data only: never a shipped deck (the deck guard forbids those in
+ * a client module), never served.
+ *
+ * A new kind's lab deck is one entry here.
+ *
+ * Exports: LAB_DECKS, LabKind, LAB_KINDS, labCards
+ * Depends on: ../lib/schema, ../lib/word-joiner, ./phrasal-mock
+ */
+import { normalizeDeck, type VocabularyWord } from "../lib/schema";
+import { withWordJoiners } from "../lib/word-joiner";
+import { PHRASAL_MOCK } from "./phrasal-mock";
+
+export const LAB_KINDS = ["phrasal"] as const;
+export type LabKind = (typeof LAB_KINDS)[number];
+
+/** Compile a mock deck as an import would, then as a catalog load would. */
+function compile(words: unknown[]): VocabularyWord[] {
+  return withWordJoiners({ revision: "0".repeat(24), ...normalizeDeck({ words }) }).words;
+}
+
+export const LAB_DECKS: Record<LabKind, { label: string; build: () => VocabularyWord[] }> = {
+  phrasal: { label: "Cụm động từ", build: () => compile(PHRASAL_MOCK) },
+};
+
+const built = new Map<LabKind, VocabularyWord[]>();
+
+/** @returns The kind's lab cards, compiled once. */
+export function labCards(kind: LabKind): VocabularyWord[] {
+  let cards = built.get(kind);
+  if (!cards) {
+    cards = LAB_DECKS[kind].build();
+    built.set(kind, cards);
+  }
+  return cards;
+}

@@ -76,6 +76,16 @@ progress, which measures vocabulary (`countsForLevelProgress`).
 - A page never moves the card on: no `onAnimationComplete`, no callback. Its time is
   `stageDurationMs` × the reader's pace; only that clock or a reader's tap advances it.
 
+## Looking at a kind: /content-lab
+
+Under `npm run dev`, /content-lab plays a kind's mock cards (`src/features/vocabulary/lab`,
+20 phrasal verbs today, one mock deck per kind in `lab-decks.ts`) in the reader's own card,
+inside a phone-sized frame (/content-lab-play, so the card lays out for the phone, not the
+desktop). Beside it: pace, palette, frame size, reduced motion, loop, and the card's pages as
+the stage builder writes them (lit and underlined words, the spin's options and timings). The
+mocks pass normalizeDeck and the highlight checks (`phrasal-mock.test.ts`); nothing in the lab
+is served or recorded.
+
 ## Checks
 
 - `npm run check:phrasal`: every phrasal card re-parses, has a teaser, a meaning and a share
