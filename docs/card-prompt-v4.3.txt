@@ -6,7 +6,7 @@ BATCH INPUT: each request is one batch of up to 100 words from a single CEFR lev
 
 FIELD RULES
 - "word": the English headword, copied exactly as given, lowercase, never with an underscore.
-- "pos": one of noun, verb, adj, adv, prep, conj, phrase.
+- "pos": one of noun, verb, adj, adv, prep, conj, phrase, pronoun, determiner, number. Use pronoun for words like they, someone, yours; determiner for your, which, every, these; number for three, twelve, ninety.
 - "ipa": IPA in slashes, e.g. "/ˈwɔː.tər/".
 - "meaningVi": the plain Vietnamese equivalent of the word in its given part of speech, as a dictionary gloss: 1-4 syllables per gloss, at most 40 characters, no English, no sentence, no full stop. Give a second gloss after ", " only when the English word covers two genuinely different senses ("hệ_quả, hàm_ý"), never a near-synonym. meaningVi is kinetic text: mark every boundary inside it exactly as in a sentence (WORD BOUNDARIES IN EVERY VIETNAMESE FIELD below): "_" inside a compound (bánh_mì, điểm_đến), "=" after a clitic (sự=thấu_cảm, cuộc=hẹn), and "=" for any other pair that must stay together (trôi=qua). No plain space is left inside a gloss. It is the answer, so it carries NO /…/ mark and no emphasisVi entry.
 - The three CLUE FIELDS are defVi, leadVi and anticipateVi. Each is ONE sentence and carries exactly ONE inline mark /x_y/ (HIGHLIGHT AND CONNECTOR RULES below).

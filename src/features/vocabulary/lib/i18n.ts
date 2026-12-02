@@ -111,6 +111,20 @@ export const POS_LABELS_VI: Record<string, string> = {
   pron: "đại từ",
   pronoun: "đại từ",
   phrase: "cụm từ",
+  // Word classes the generators started writing with the A1 function words and numbers
+  // (WordCrawler A101, 2026-12-03): with them, a card no longer shows its raw code.
+  num: "số từ",
+  number: "số từ",
+  numeral: "số từ",
+  det: "từ hạn định",
+  determiner: "từ hạn định",
+  article: "mạo từ",
+  interj: "thán từ",
+  interjection: "thán từ",
+  exclamation: "thán từ",
+  aux: "trợ động từ",
+  auxiliary: "trợ động từ",
+  modal: "động từ khiếm khuyết",
 };
 
 /**
@@ -131,6 +145,18 @@ export const POS_LABELS_EN: Record<string, string> = {
   pron: "pronoun",
   pronoun: "pronoun",
   phrase: "phrase",
+  num: "number",
+  number: "number",
+  numeral: "number",
+  det: "determiner",
+  determiner: "determiner",
+  article: "article",
+  interj: "interjection",
+  interjection: "interjection",
+  exclamation: "interjection",
+  aux: "auxiliary verb",
+  auxiliary: "auxiliary verb",
+  modal: "modal verb",
 };
 
 /**
