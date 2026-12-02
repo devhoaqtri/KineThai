@@ -55,3 +55,18 @@ genuine.
 Cards are generated in word-refinery's batches (the source of the shipped deck), following
 docs/highlight-generation-rule.md and docs/word-joiner-generation-handoff.md; a word added
 only here is replaced by the next word-crawler import.
+
+## The whole list, without the sensitive topics
+
+`docs/missing-words-safe-2026-12-02.csv` lists all 3,828 reference words the deck lacks once
+the SENSITIVE TOPIC RULE (S1) of card prompt v4.3 is applied: A1 113, A2 227, B1 678,
+B2 1,294, C1 707, C2 809. Columns: word, pos, level, source list, rank in the 20k frequency
+list (empty when rarer). Sorted by level, then by how common the word is.
+
+`docs/missing-words-excluded-2026-12-02.csv` lists the 385 left out, with the S1 category
+that excluded each: war and violence 73, crime and law 61, government and politics 58,
+religion 41, death 24, and the rest. The filter is an English keyword list per S1 category
+(with plurals, -ed, -ing and -ly forms), then a pass for roots it missed (stab, gunshot,
+cybercrime...). As S1 says, a word is excluded even in its harmless sense (court, trial,
+shot, terminal). A keyword filter can still miss a word or two; the card prompt's own S1
+check stays the last word when cards are generated.
