@@ -312,6 +312,9 @@ async function bootEmulator() {
   throw new Error(`${avd} did not finish booting in 6 minutes; see ${BOOT_LOG}`);
 }
 
+/** How long TikTok is left alone after a post is live, before it is stopped (freeDeviceSpace). */
+const POST_SETTLE_MS = 90_000;
+
 /** Free space on the device's /data, in KB. */
 function dataFreeKb(): number {
   return Number(shell("df -k /data").split("\n").pop()?.trim().split(/\s+/)[3] ?? 0);
@@ -328,14 +331,22 @@ function dataFreeKb(): number {
  * this runs only after the post is live, never while one is being made.
  * @param pkg - TikTok's package
  */
-function freeDeviceSpace(pkg: string): void {
+async function freeDeviceSpace(pkg: string, opts: { afterPost?: boolean } = {}): Promise<void> {
   const before = dataFreeKb();
-  shell(`am force-stop ${pkg}`);
+  // The pushed clips go first: a post TikTok tries again from its own records finds no file.
   const clips = shell(`ls ${DEVICE_DIR}`)
     .split("\n")
     .map((f) => f.trim())
     .filter((f) => f.endsWith(".mp4"));
   for (const clip of clips) shell(`rm -f '${DEVICE_DIR}/${clip.replace(/'/g, "")}'`);
+  if (opts.afterPost) {
+    // TikTok goes on working on a post after it shows on the profile. Stopped at once, then
+    // opened again a minute later by the views reader, it posted post 43 a second time
+    // (2026-12-02). So it is left to finish first.
+    console.log(`→ letting TikTok finish the post (${POST_SETTLE_MS / 1000} s) before clearing its cache`);
+    await sleep(POST_SETTLE_MS);
+  }
+  shell(`am force-stop ${pkg}`);
   shell("pm trim-caches 999G");
   const after = dataFreeKb();
   console.log(
@@ -1711,7 +1722,7 @@ async function main() {
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     await readViews(tiktok, resolve(viewsOut), Number(flag("views-limit", "40")));
-    freeDeviceSpace(tiktok);
+    await freeDeviceSpace(tiktok);
     return;
   }
   if (has("online")) {
@@ -1728,7 +1739,7 @@ async function main() {
     }
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
-    freeDeviceSpace(tiktok);
+    await freeDeviceSpace(tiktok);
     return;
   }
   const retagPlan = flag("retag", "");
@@ -1816,7 +1827,7 @@ async function main() {
     const newest = await readNewestVideo(tiktok);
     if (isThisPost(newest, caption)) {
       console.log(`\n✓ already live on TikTok (newest video, ${newest!.age}): nothing posted again`);
-      freeDeviceSpace(tiktok);
+      await freeDeviceSpace(tiktok, { afterPost: true });
       return;
     }
     shell(`am force-stop ${tiktok}`);
@@ -1889,7 +1900,7 @@ async function main() {
       throw new Error("Post was tapped, but the profile's newest video is not this one after 3 minutes: check TikTok before posting it again");
     }
     console.log("  ✓ the profile's newest video is this post");
-    freeDeviceSpace(tiktok);
+    await freeDeviceSpace(tiktok, { afterPost: true });
   } else if (!has("no-draft")) {
     const draftsAfter = await readDraftCount(tiktok);
     if (draftsAfter !== draftsBefore + 1) {
