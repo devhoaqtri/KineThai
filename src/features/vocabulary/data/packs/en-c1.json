@@ -1,7 +1,7 @@
 {
   "revision": "0a325c3a1da03434ac04eaad",
   "name": "WordCrawler C1 (en_vi)",
-  "count": 1010,
+  "count": 1011,
   "topics": [
     "attention",
     "character",
@@ -24265,6 +24265,30 @@
       "chars": 9,
       "initial": "T",
       "shareCode": "YNB"
+    },
+    {
+      "id": "vi-gourmet",
+      "word": "gourmet",
+      "meaningVi": "ẩm_thực cao_cấp",
+      "defVi": "Món_ăn | được nấu /tinh_tế/ | từ nguyên_liệu hảo_hạng.",
+      "leadVi": "Quán chay | dọn nấm=xào | đẹp như /nhà_hàng/ 5 sao.",
+      "anticipateVi": "Tối nay | ăn tiệc chay /sang_trọng/?",
+      "pos": "adj",
+      "ipa": "/ˈɡʊə.meɪ/",
+      "topic": "food",
+      "topics": [
+        "food"
+      ],
+      "level": "C1",
+      "usage": [
+        {
+          "en": "We had a _____ vegetarian dinner by the lake.",
+          "vi": "Chúng_tôi ăn một bữa tối chay cao_cấp bên hồ."
+        }
+      ],
+      "chars": 7,
+      "initial": "G",
+      "shareCode": "7XE"
     }
   ]
 }
