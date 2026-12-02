@@ -115,6 +115,11 @@
       //   "distractors": ["on", "by", "over", "away", "up"]   // 3–7, lib/particles PARTICLES
       // Its leadVi is the teaser and names the base verb, unmarked, exactly once
       // (docs/phrasal-verb-generation-handoff.md). Headwords are unique within a kind.
+      // "collocation" (docs/collocation-generation-handoff.md) adds instead:
+      //   "kind": "collocation", "word": "make progress", "anchor": "progress",
+      //   "partner": "make", "frame": "{partner} progress", "pattern": "verb-noun",
+      //   "distractors": ["do", "get", "take", "have"]           // 3–7, one word each
+      // Its leadVi names the anchor, unmarked, exactly once.
 
       // ══════════════════════════ THE ANSWER ══════════════════════════
       // [AUTHOR] The English target word — this is the answer the whole card builds toward.

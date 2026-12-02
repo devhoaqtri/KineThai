@@ -1,6 +1,6 @@
 # Plan: the collocation quiz, a kind of its own
 
-Status: **approved 2026-12-01; steps 1–6 built** (tuning files, SlotSpinPage, collocation kind, per-kind coda, feed and mix, lab tab and Tinh chỉnh panel, check:collocation). Left: step 7 docs (collocation handoff, AGENTS rule) and step 8 pilot deck after tuning. Written 2026-12-01 against main after the
+Status: **approved 2026-12-01 and built** (steps 1–8, 2026-12-02). Tuning: `collocation-tuning.ts`, tried in /content-lab. Writing rules: [collocation-generation-handoff.md](collocation-generation-handoff.md).
 phrasal-verb kind and /content-lab landed. Background: [content-types.md](content-types.md).
 
 The ask: a collocation section in the same spirit as phrasal verbs, kept separate so each can
