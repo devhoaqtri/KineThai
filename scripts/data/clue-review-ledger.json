@@ -1575,6 +1575,48 @@
       "text": "Em đàn /ghi_ta/ suốt_buổi tối?",
       "verdict": "ok",
       "note": "Whole sentence (đàn = to play); flagged only after the phrasal pilot shifted the corpus bigrams."
+    },
+    {
+      "id": "co-do-the-dishes",
+      "field": "leadVi",
+      "text": "Động từ nào đi với dishes | để nói rửa /chén_bát/?",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "co-give-advice",
+      "field": "defVi",
+      "text": "Nói cho ai | nên làm gì | khi họ đang /bối_rối/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "co-make-an-effort",
+      "field": "defVi",
+      "text": "Dồn sức | làm cho bằng được | dù /mệt_mỏi/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "co-raise-a-question",
+      "field": "defVi",
+      "text": "Đưa ra | một điều | cần mọi người /suy_nghĩ/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "co-spend-money",
+      "field": "leadVi",
+      "text": "Động từ nào đi với money | để nói /tiêu_xài/?",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "co-high-speed",
+      "field": "leadVi",
+      "text": "Tính từ nào đi với speed | để nói /tốc_độ/ lớn?",
+      "verdict": "ok",
+      "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
     }
   ]
 }

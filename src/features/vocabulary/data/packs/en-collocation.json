@@ -1,0 +1,1558 @@
+{
+  "revision": "f3676c1dc099fed079628524",
+  "name": "Collocations pilot (B1–C1)",
+  "count": 40,
+  "topics": [
+    "communication",
+    "daily",
+    "emotion",
+    "food",
+    "health",
+    "money",
+    "nature",
+    "society",
+    "study",
+    "thinking",
+    "time",
+    "travel",
+    "work"
+  ],
+  "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "words": [
+    {
+      "id": "co-make-progress",
+      "word": "make progress",
+      "meaningVi": "tiến_bộ",
+      "defVi": "Ngày càng | giỏi hơn | nhờ /kiên_trì/ luyện_tập.",
+      "leadVi": "Động từ nào đi với progress | để nói /tiến_bộ/?",
+      "anticipateVi": "Tháng trước | còn ấp_úng, | giờ nói /trôi_chảy/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "You're _____ with your English.",
+          "vi": "Tiếng Anh của bạn đang tiến_bộ đấy.",
+          "fill": "making progress"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "progress",
+      "partner": "make",
+      "frame": "{partner} progress",
+      "pattern": "verb-noun",
+      "distractors": [
+        "do",
+        "get",
+        "take",
+        "have"
+      ],
+      "chars": 12,
+      "initial": "M",
+      "grammar": {
+        "tipVi": "Không nói do progress."
+      },
+      "shareCode": "NN3"
+    },
+    {
+      "id": "co-do-the-dishes",
+      "word": "do the dishes",
+      "meaningVi": "rửa bát",
+      "defVi": "Rửa sạch | bát_đĩa, nồi_niêu | sau /bữa_ăn/.",
+      "leadVi": "Động từ nào đi với dishes | để nói rửa /chén_bát/?",
+      "anticipateVi": "Cơm xong, | bồn rửa | đầy /xoong_nồi/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I'll _____ tonight.",
+          "vi": "Tối nay mình rửa bát cho.",
+          "fill": "do the dishes"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "dishes",
+      "partner": "do",
+      "frame": "{partner} the dishes",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "take",
+        "have",
+        "give"
+      ],
+      "chars": 11,
+      "initial": "D",
+      "grammar": {
+        "tipVi": "Không nói make the dishes."
+      },
+      "shareCode": "023"
+    },
+    {
+      "id": "co-keep-a-secret",
+      "word": "keep a secret",
+      "meaningVi": "giữ bí_mật",
+      "defVi": "Biết chuyện | mà không /tiết_lộ/ | cho bất_kỳ ai.",
+      "leadVi": "Động từ nào đi với secret | để nói giữ /bí_mật/?",
+      "anticipateVi": "Bạn thân dặn: | đừng kể | cho /người_ngoài/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Can you _____?",
+          "vi": "Bạn giữ bí_mật được không?",
+          "fill": "keep a secret"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "secret",
+      "partner": "keep",
+      "frame": "{partner} a secret",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "take",
+        "have",
+        "save"
+      ],
+      "chars": 11,
+      "initial": "K",
+      "grammar": {
+        "tipVi": "Không nói save a secret."
+      },
+      "shareCode": "9J9"
+    },
+    {
+      "id": "co-save-time",
+      "word": "save time",
+      "meaningVi": "tiết_kiệm thời_gian",
+      "defVi": "Làm cho nhanh | để còn /dư_dả/ | thời_gian cho việc khác.",
+      "leadVi": "Động từ nào đi với time | để nói /tiết_kiệm/ thời_gian?",
+      "anticipateVi": "Đặt đồ ăn | qua app | thay vì /xếp_hàng/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Taking the metro will _____.",
+          "vi": "Đi tàu_điện ngầm sẽ tiết_kiệm thời_gian.",
+          "fill": "save time"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "time",
+      "partner": "save",
+      "frame": "{partner} time",
+      "pattern": "verb-noun",
+      "distractors": [
+        "keep",
+        "hold",
+        "make",
+        "get"
+      ],
+      "chars": 8,
+      "initial": "S",
+      "shareCode": "XAX"
+    },
+    {
+      "id": "co-take-a-risk",
+      "word": "take a risk",
+      "meaningVi": "chấp_nhận rủi_ro",
+      "defVi": "Dám làm | dù biết | có thể /thất_bại/.",
+      "leadVi": "Động từ nào đi với risk | để nói /liều_lĩnh/?",
+      "anticipateVi": "Bỏ việc | ổn_định | để /khởi_nghiệp/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "Sometimes you have to _____.",
+          "vi": "Đôi_khi phải dám liều.",
+          "fill": "take a risk"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "risk",
+      "partner": "take",
+      "frame": "{partner} a risk",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "do",
+        "have",
+        "give"
+      ],
+      "chars": 9,
+      "initial": "T",
+      "grammar": {
+        "tipVi": "run a risk cũng đúng."
+      },
+      "shareCode": "202"
+    },
+    {
+      "id": "co-give-advice",
+      "word": "give advice",
+      "meaningVi": "cho lời khuyên",
+      "defVi": "Nói cho ai | nên làm gì | khi họ đang /bối_rối/.",
+      "leadVi": "Động từ nào đi với advice | để nói /khuyên_bảo/?",
+      "anticipateVi": "Em gái | sắp chọn ngành, | hỏi chị /kinh_nghiệm/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Can you _____ on this?",
+          "vi": "Bạn cho mình lời khuyên về chuyện này được không?",
+          "fill": "give advice"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "advice",
+      "partner": "give",
+      "frame": "{partner} advice",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "say",
+        "tell",
+        "do"
+      ],
+      "chars": 10,
+      "initial": "G",
+      "grammar": {
+        "tipVi": "Không nói say advice."
+      },
+      "shareCode": "J17"
+    },
+    {
+      "id": "co-set-an-alarm",
+      "word": "set an alarm",
+      "meaningVi": "đặt báo_thức",
+      "defVi": "Chỉnh đồng_hồ | để nó reo | đúng /giờ_giấc/ mình cần.",
+      "leadVi": "Động từ nào đi với alarm | để nói hẹn /báo_thức/?",
+      "anticipateVi": "Mai bay | chuyến 6 giờ sáng, | sợ /ngủ_quên/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Don't forget to _____.",
+          "vi": "Nhớ đặt báo_thức nhé.",
+          "fill": "set an alarm"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "alarm",
+      "partner": "set",
+      "frame": "{partner} an alarm",
+      "pattern": "verb-noun",
+      "distractors": [
+        "put",
+        "make",
+        "do",
+        "give"
+      ],
+      "chars": 10,
+      "initial": "S",
+      "grammar": {
+        "tipVi": "Không nói put an alarm."
+      },
+      "shareCode": "AB6"
+    },
+    {
+      "id": "co-break-the-ice",
+      "word": "break the ice",
+      "meaningVi": "phá_vỡ sự ngại_ngùng",
+      "defVi": "Nói hay làm gì đó | để buổi gặp | bớt /căng_thẳng/.",
+      "leadVi": "Động từ nào đi với ice | để nói phá /ngượng_ngùng/?",
+      "anticipateVi": "Buổi họp lớp | ai cũng im, | cần một câu /bông_đùa/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He told a joke to _____.",
+          "vi": "Anh ấy kể chuyện cười cho bớt ngại_ngùng.",
+          "fill": "break the ice"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "ice",
+      "partner": "break",
+      "frame": "{partner} the ice",
+      "pattern": "verb-noun",
+      "distractors": [
+        "cut",
+        "make",
+        "take",
+        "hold"
+      ],
+      "chars": 11,
+      "initial": "B",
+      "shareCode": "W6K"
+    },
+    {
+      "id": "co-make-friends",
+      "word": "make friends",
+      "meaningVi": "kết_bạn",
+      "defVi": "Làm quen | và trở_nên thân | với /người_lạ/.",
+      "leadVi": "Động từ nào đi với friends | để nói /kết_bạn/?",
+      "anticipateVi": "Ngày đầu | vào trường mới, | lòng /hồi_hộp/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "It's easy to _____ at university.",
+          "vi": "Ở đại_học kết_bạn dễ lắm.",
+          "fill": "make friends"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "friends",
+      "partner": "make",
+      "frame": "{partner} friends",
+      "pattern": "verb-noun",
+      "distractors": [
+        "do",
+        "get",
+        "take",
+        "have"
+      ],
+      "chars": 11,
+      "initial": "M",
+      "grammar": {
+        "tipVi": "Không nói do friends."
+      },
+      "shareCode": "NJJ"
+    },
+    {
+      "id": "co-pay-a-compliment",
+      "word": "pay a compliment",
+      "meaningVi": "khen",
+      "defVi": "Nói lời | /tán_dương/ | về ai đó hay việc họ làm.",
+      "leadVi": "Động từ nào đi với compliment | để nói /khen_ngợi/?",
+      "anticipateVi": "Bạn mặc áo mới, | mình buột miệng: | /dễ_thương/ quá?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He _____ to the chef.",
+          "vi": "Anh ấy khen đầu_bếp.",
+          "fill": "paid a compliment"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "compliment",
+      "partner": "pay",
+      "frame": "{partner} a compliment",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "say",
+        "tell",
+        "do"
+      ],
+      "chars": 14,
+      "initial": "P",
+      "grammar": {
+        "tipVi": "Không nói make a compliment."
+      },
+      "shareCode": "K5B"
+    },
+    {
+      "id": "co-keep-a-diary",
+      "word": "keep a diary",
+      "meaningVi": "viết nhật_ký",
+      "defVi": "Ghi lại | chuyện mỗi ngày | vào một cuốn /sổ_tay/.",
+      "leadVi": "Động từ nào đi với diary | để nói viết /nhật_ký/?",
+      "anticipateVi": "Tối nào | trước khi ngủ | cũng /nắn_nót/ vài dòng?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "She has _____ for ten years.",
+          "vi": "Cô ấy viết nhật_ký đã 10 năm.",
+          "fill": "kept a diary"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "diary",
+      "partner": "keep",
+      "frame": "{partner} a diary",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "do",
+        "take",
+        "have"
+      ],
+      "chars": 10,
+      "initial": "K",
+      "grammar": {
+        "tipVi": "write a diary là lỗi hay gặp."
+      },
+      "shareCode": "8Z8"
+    },
+    {
+      "id": "co-do-business",
+      "word": "do business",
+      "meaningVi": "làm ăn",
+      "defVi": "Mua bán, | hợp_tác | để kiếm /lợi_nhuận/.",
+      "leadVi": "Động từ nào đi với business | để nói /kinh_doanh/?",
+      "anticipateVi": "Gặp đối_tác | ở Hàn_Quốc | để /ký_kết/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "We _____ with companies in Japan.",
+          "vi": "Bọn mình làm ăn với các công_ty Nhật.",
+          "fill": "do business"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "business",
+      "partner": "do",
+      "frame": "{partner} business",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "take",
+        "have",
+        "get"
+      ],
+      "chars": 10,
+      "initial": "D",
+      "grammar": {
+        "tipVi": "Không nói make business."
+      },
+      "shareCode": "4VE"
+    },
+    {
+      "id": "co-take-notes",
+      "word": "take notes",
+      "meaningVi": "ghi_chép",
+      "defVi": "Viết nhanh | những ý chính | của một /bài_giảng/.",
+      "leadVi": "Động từ nào đi với notes | để nói /ghi_chép/?",
+      "anticipateVi": "Thầy nói | rất nhanh, | tay viết /lia_lịa/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Please _____ during the lecture.",
+          "vi": "Hãy ghi_chép trong giờ giảng.",
+          "fill": "take notes"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "notes",
+      "partner": "take",
+      "frame": "{partner} notes",
+      "pattern": "verb-noun",
+      "distractors": [
+        "do",
+        "have",
+        "get",
+        "give"
+      ],
+      "chars": 9,
+      "initial": "T",
+      "grammar": {
+        "tipVi": "make notes cũng đúng (Anh-Anh)."
+      },
+      "shareCode": "8BX"
+    },
+    {
+      "id": "co-make-an-effort",
+      "word": "make an effort",
+      "meaningVi": "cố_gắng",
+      "defVi": "Dồn sức | làm cho bằng được | dù /mệt_mỏi/.",
+      "leadVi": "Động từ nào đi với effort | để nói /cố_gắng/?",
+      "anticipateVi": "Chạy_bộ | mỗi sáng | dù trời /giá_rét/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Please _____ to be on time.",
+          "vi": "Hãy cố_gắng đến đúng giờ.",
+          "fill": "make an effort"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "effort",
+      "partner": "make",
+      "frame": "{partner} an effort",
+      "pattern": "verb-noun",
+      "distractors": [
+        "do",
+        "take",
+        "give",
+        "have"
+      ],
+      "chars": 12,
+      "initial": "M",
+      "grammar": {
+        "tipVi": "Không nói do an effort."
+      },
+      "shareCode": "CHJ"
+    },
+    {
+      "id": "co-catch-fire",
+      "word": "catch fire",
+      "meaningVi": "bén lửa",
+      "defVi": "Bén lửa | và cháy lên | một cách /đột_ngột/.",
+      "leadVi": "Động từ nào đi với fire | để nói /bốc_cháy/?",
+      "anticipateVi": "Chảo dầu | quá nóng, | khói bốc /nghi_ngút/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "The curtains _____.",
+          "vi": "Rèm cửa bị bén lửa.",
+          "fill": "caught fire"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "fire",
+      "partner": "catch",
+      "frame": "{partner} fire",
+      "pattern": "verb-noun",
+      "distractors": [
+        "get",
+        "have",
+        "make",
+        "hold"
+      ],
+      "chars": 9,
+      "initial": "C",
+      "shareCode": "WYK"
+    },
+    {
+      "id": "co-hold-a-meeting",
+      "word": "hold a meeting",
+      "meaningVi": "tổ_chức cuộc họp",
+      "defVi": "Gọi mọi người | ngồi lại | để /bàn_bạc/ công_việc.",
+      "leadVi": "Động từ nào đi với meeting | để nói /tổ_chức/ họp?",
+      "anticipateVi": "Sếp gửi lịch | 9 giờ sáng | ở /hội_trường/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "We _____ every Monday.",
+          "vi": "Thứ hai nào bọn mình cũng họp.",
+          "fill": "hold a meeting"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "meeting",
+      "partner": "hold",
+      "frame": "{partner} a meeting",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "do",
+        "take",
+        "give"
+      ],
+      "chars": 12,
+      "initial": "H",
+      "grammar": {
+        "tipVi": "have a meeting cũng đúng."
+      },
+      "shareCode": "KQV"
+    },
+    {
+      "id": "co-raise-a-question",
+      "word": "raise a question",
+      "meaningVi": "nêu câu hỏi",
+      "defVi": "Đưa ra | một điều | cần mọi người /suy_nghĩ/.",
+      "leadVi": "Động từ nào đi với question | để nói nêu /thắc_mắc/?",
+      "anticipateVi": "Cuối buổi hội_thảo, | một bạn | /rụt_rè/ đứng dậy?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "She _____ about the budget.",
+          "vi": "Cô ấy nêu câu hỏi về ngân_sách.",
+          "fill": "raised a question"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "question",
+      "partner": "raise",
+      "frame": "{partner} a question",
+      "pattern": "verb-noun",
+      "distractors": [
+        "make",
+        "do",
+        "give",
+        "set"
+      ],
+      "chars": 14,
+      "initial": "R",
+      "grammar": {
+        "tipVi": "ask a question cũng đúng."
+      },
+      "shareCode": "BJ5"
+    },
+    {
+      "id": "co-spend-money",
+      "word": "spend money",
+      "meaningVi": "tiêu tiền",
+      "defVi": "Dùng tiền | để mua_sắm | hay /chi_trả/ việc gì.",
+      "leadVi": "Động từ nào đi với money | để nói /tiêu_xài/?",
+      "anticipateVi": "Vừa nhận lương | đã ghé | /siêu_thị/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "money",
+      "topics": [
+        "money"
+      ],
+      "level": "A2",
+      "usage": [
+        {
+          "en": "Don't _____ on things you don't need.",
+          "vi": "Đừng tiêu tiền vào thứ không cần.",
+          "fill": "spend money"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "money",
+      "partner": "spend",
+      "frame": "{partner} money",
+      "pattern": "verb-noun",
+      "distractors": [
+        "give",
+        "take",
+        "make",
+        "do"
+      ],
+      "chars": 10,
+      "initial": "S",
+      "grammar": {
+        "tipVi": "Không nói pay money for things."
+      },
+      "shareCode": "K3W"
+    },
+    {
+      "id": "co-tell-a-lie",
+      "word": "tell a lie",
+      "meaningVi": "nói_dối",
+      "defVi": "Nói | điều không đúng | để /lừa_dối/ ai đó.",
+      "leadVi": "Động từ nào đi với lie | để nói /nói_dối/?",
+      "anticipateVi": "Hỏi bài | làm chưa, | em /ấp_úng/ gật đầu?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Don't _____ to me.",
+          "vi": "Đừng nói_dối mình.",
+          "fill": "tell a lie"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "lie",
+      "partner": "tell",
+      "frame": "{partner} a lie",
+      "pattern": "verb-noun",
+      "distractors": [
+        "say",
+        "speak",
+        "talk",
+        "make"
+      ],
+      "chars": 8,
+      "initial": "T",
+      "grammar": {
+        "tipVi": "Không nói say a lie."
+      },
+      "shareCode": "SS7"
+    },
+    {
+      "id": "co-strong-wind",
+      "word": "strong wind",
+      "meaningVi": "gió mạnh",
+      "defVi": "Gió thổi | rất mạnh, | làm cây /nghiêng_ngả/.",
+      "leadVi": "Tính từ nào đi với wind | để nói gió /dữ_dội/?",
+      "anticipateVi": "Ô vừa bung | đã bị | thổi /lộn_ngược/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "A _____ knocked down the tree.",
+          "vi": "Gió mạnh làm đổ cây.",
+          "fill": "strong wind"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "wind",
+      "partner": "strong",
+      "frame": "{partner} wind",
+      "pattern": "adj-noun",
+      "distractors": [
+        "heavy",
+        "big",
+        "thick",
+        "hard"
+      ],
+      "chars": 10,
+      "initial": "S",
+      "grammar": {
+        "tipVi": "high wind cũng đúng."
+      },
+      "shareCode": "SDT"
+    },
+    {
+      "id": "co-heavy-smoker",
+      "word": "heavy smoker",
+      "meaningVi": "người hút thuốc nặng",
+      "defVi": "Người hút | thuốc_lá | gần như /liên_tục/.",
+      "leadVi": "Tính từ nào đi với smoker | để nói /nghiện_ngập/ thuốc_lá?",
+      "anticipateVi": "Phòng khách | lúc nào cũng | /mù_mịt/ khói?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "My uncle was a _____.",
+          "vi": "Chú mình từng hút thuốc rất nặng.",
+          "fill": "heavy smoker"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "smoker",
+      "partner": "heavy",
+      "frame": "{partner} smoker",
+      "pattern": "adj-noun",
+      "distractors": [
+        "strong",
+        "thick",
+        "hard",
+        "large"
+      ],
+      "chars": 11,
+      "initial": "H",
+      "grammar": {
+        "tipVi": "Không nói strong smoker."
+      },
+      "shareCode": "E7A"
+    },
+    {
+      "id": "co-deep-sleep",
+      "word": "deep sleep",
+      "meaningVi": "giấc ngủ sâu",
+      "defVi": "Giấc ngủ | yên lặng, | khó bị /đánh_thức/.",
+      "leadVi": "Tính từ nào đi với sleep | để nói ngủ /say_sưa/?",
+      "anticipateVi": "Sấm nổ | ngoài trời | mà em bé | vẫn /ngon_giấc/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He fell into a _____.",
+          "vi": "Anh ấy chìm vào giấc ngủ sâu.",
+          "fill": "deep sleep"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "sleep",
+      "partner": "deep",
+      "frame": "{partner} sleep",
+      "pattern": "adj-noun",
+      "distractors": [
+        "thick",
+        "strong",
+        "hard",
+        "big"
+      ],
+      "chars": 9,
+      "initial": "D",
+      "grammar": {
+        "tipVi": "Không nói thick sleep."
+      },
+      "shareCode": "KR6"
+    },
+    {
+      "id": "co-high-temperature",
+      "word": "high temperature",
+      "meaningVi": "nhiệt_độ cao, sốt",
+      "defVi": "Thân nhiệt | vượt quá | mức /bình_thường/.",
+      "leadVi": "Tính từ nào đi với temperature | để nói /sốt_cao/?",
+      "anticipateVi": "Kẹp nhiệt_kế | thấy 39 độ, | mẹ /lo_lắng/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "The baby has a _____.",
+          "vi": "Em bé bị sốt cao.",
+          "fill": "high temperature"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "temperature",
+      "partner": "high",
+      "frame": "{partner} temperature",
+      "pattern": "adj-noun",
+      "distractors": [
+        "tall",
+        "big",
+        "strong",
+        "large"
+      ],
+      "chars": 15,
+      "initial": "H",
+      "grammar": {
+        "tipVi": "Không nói big temperature."
+      },
+      "shareCode": "17V"
+    },
+    {
+      "id": "co-bitter-cold",
+      "word": "bitter cold",
+      "meaningVi": "rét buốt",
+      "defVi": "Cái lạnh | thấm vào | tận /xương_tủy/.",
+      "leadVi": "Tính từ nào đi với cold | để nói rét /buốt_giá/?",
+      "anticipateVi": "Sáng mùa đông | ở Sa_Pa, | tay /tê_cóng/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "C1",
+      "usage": [
+        {
+          "en": "We walked home in the _____.",
+          "vi": "Bọn mình đi bộ về trong cái rét buốt.",
+          "fill": "bitter cold"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "cold",
+      "partner": "bitter",
+      "frame": "{partner} cold",
+      "pattern": "adj-noun",
+      "distractors": [
+        "strong",
+        "heavy",
+        "hard",
+        "thick"
+      ],
+      "chars": 10,
+      "initial": "B",
+      "shareCode": "MZW"
+    },
+    {
+      "id": "co-tall-building",
+      "word": "tall building",
+      "meaningVi": "nhà cao",
+      "defVi": "Tòa nhà | vươn cao | giữa /thành_phố/.",
+      "leadVi": "Tính từ nào đi với building | để nói nhà /cao_tầng/?",
+      "anticipateVi": "Đứng dưới | ngước mắt | đến /mỏi_cổ/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "They live in a _____.",
+          "vi": "Họ sống trong một tòa nhà cao.",
+          "fill": "tall building"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "building",
+      "partner": "tall",
+      "frame": "{partner} building",
+      "pattern": "adj-noun",
+      "distractors": [
+        "long",
+        "deep",
+        "thick",
+        "wide"
+      ],
+      "chars": 12,
+      "initial": "T",
+      "grammar": {
+        "tipVi": "high building ít dùng hơn."
+      },
+      "shareCode": "AG7"
+    },
+    {
+      "id": "co-light-meal",
+      "word": "light meal",
+      "meaningVi": "bữa ăn nhẹ",
+      "defVi": "Bữa ăn | ít món, | dễ /tiêu_hóa/.",
+      "leadVi": "Tính từ nào đi với meal | để nói bữa ăn /nhẹ_nhàng/?",
+      "anticipateVi": "Tối muộn | mới về, | chỉ muốn ăn /sữa_chua/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "food",
+      "topics": [
+        "food"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I just want a _____.",
+          "vi": "Mình chỉ muốn ăn nhẹ thôi.",
+          "fill": "light meal"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "meal",
+      "partner": "light",
+      "frame": "{partner} meal",
+      "pattern": "adj-noun",
+      "distractors": [
+        "thin",
+        "weak",
+        "soft",
+        "easy"
+      ],
+      "chars": 9,
+      "initial": "L",
+      "grammar": {
+        "tipVi": "Không nói thin meal."
+      },
+      "shareCode": "A6S"
+    },
+    {
+      "id": "co-great-success",
+      "word": "great success",
+      "meaningVi": "thành_công lớn",
+      "defVi": "Kết_quả | tốt đẹp | hơn cả /mong_đợi/.",
+      "leadVi": "Tính từ nào đi với success | để nói /thành_công/ vang_dội?",
+      "anticipateVi": "Buổi diễn | kết_thúc, | khán_giả /hò_reo/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "The concert was a _____.",
+          "vi": "Buổi hòa_nhạc thành_công rực_rỡ.",
+          "fill": "great success"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "success",
+      "partner": "great",
+      "frame": "{partner} success",
+      "pattern": "adj-noun",
+      "distractors": [
+        "high",
+        "tall",
+        "deep",
+        "wide"
+      ],
+      "chars": 12,
+      "initial": "G",
+      "grammar": {
+        "tipVi": "big success cũng đúng."
+      },
+      "shareCode": "DTV"
+    },
+    {
+      "id": "co-hard-work",
+      "word": "hard work",
+      "meaningVi": "sự chăm_chỉ",
+      "defVi": "Bỏ ra | nhiều /công_sức/ | và thời_gian.",
+      "leadVi": "Tính từ nào đi với work | để nói sự /chăm_chỉ/?",
+      "anticipateVi": "Học | đến khuya | suốt cả /học_kỳ/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Success comes from _____.",
+          "vi": "Thành_công đến từ sự chăm_chỉ.",
+          "fill": "hard work"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "work",
+      "partner": "hard",
+      "frame": "{partner} work",
+      "pattern": "adj-noun",
+      "distractors": [
+        "strong",
+        "thick",
+        "fast",
+        "deep"
+      ],
+      "chars": 8,
+      "initial": "H",
+      "shareCode": "EQY"
+    },
+    {
+      "id": "co-close-friend",
+      "word": "close friend",
+      "meaningVi": "bạn thân",
+      "defVi": "Người bạn | hiểu mình | và luôn /tin_tưởng/.",
+      "leadVi": "Tính từ nào đi với friend | để nói bạn /thân_thiết/?",
+      "anticipateVi": "Buồn chuyện nhà, | người đầu tiên | mình /tâm_sự/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "She's my _____.",
+          "vi": "Cô ấy là bạn thân của mình.",
+          "fill": "close friend"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "friend",
+      "partner": "close",
+      "frame": "{partner} friend",
+      "pattern": "adj-noun",
+      "distractors": [
+        "near",
+        "short",
+        "deep",
+        "small"
+      ],
+      "chars": 11,
+      "initial": "C",
+      "grammar": {
+        "tipVi": "Không nói near friend."
+      },
+      "shareCode": "SZT"
+    },
+    {
+      "id": "co-high-speed",
+      "word": "high speed",
+      "meaningVi": "tốc_độ cao",
+      "defVi": "Chạy | rất nhanh, | vượt xa /bình_thường/.",
+      "leadVi": "Tính từ nào đi với speed | để nói /tốc_độ/ lớn?",
+      "anticipateVi": "Tàu cao_tốc | lướt qua | chỉ trong /chớp_mắt/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "The train travels at _____.",
+          "vi": "Tàu chạy với tốc_độ cao.",
+          "fill": "high speed"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "speed",
+      "partner": "high",
+      "frame": "{partner} speed",
+      "pattern": "adj-noun",
+      "distractors": [
+        "fast",
+        "big",
+        "tall",
+        "strong"
+      ],
+      "chars": 9,
+      "initial": "H",
+      "grammar": {
+        "tipVi": "Không nói fast speed."
+      },
+      "shareCode": "CZD"
+    },
+    {
+      "id": "co-fast-asleep",
+      "word": "fast asleep",
+      "meaningVi": "ngủ say",
+      "defVi": "Ngủ rất say, | không nghe thấy | /tiếng_động/ gì.",
+      "leadVi": "Trạng từ nào đi với asleep | để nói ngủ /li_bì/?",
+      "anticipateVi": "Xe xóc | cả đường | mà bé vẫn /say_giấc/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "The kids were _____.",
+          "vi": "Bọn trẻ đã ngủ say.",
+          "fill": "fast asleep"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "asleep",
+      "partner": "fast",
+      "frame": "{partner} asleep",
+      "pattern": "adv-adj",
+      "distractors": [
+        "highly",
+        "strongly",
+        "heavily",
+        "quickly"
+      ],
+      "chars": 10,
+      "initial": "F",
+      "grammar": {
+        "tipVi": "fast ở đây không phải là nhanh."
+      },
+      "shareCode": "TV9"
+    },
+    {
+      "id": "co-fully-aware",
+      "word": "fully aware",
+      "meaningVi": "hoàn_toàn nhận_thức",
+      "defVi": "Biết rất rõ | mọi điều | mình đang /đối_mặt/.",
+      "leadVi": "Trạng từ nào đi với aware | để nói /hoàn_toàn/ biết rõ?",
+      "anticipateVi": "Ký hợp_đồng | sau khi | đọc kỹ /điều_khoản/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "I'm _____ of the risks.",
+          "vi": "Mình hoàn_toàn hiểu rõ rủi_ro.",
+          "fill": "fully aware"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "aware",
+      "partner": "fully",
+      "frame": "{partner} aware",
+      "pattern": "adv-adj",
+      "distractors": [
+        "deeply",
+        "strongly",
+        "heavily",
+        "bitterly"
+      ],
+      "chars": 10,
+      "initial": "F",
+      "shareCode": "CDS"
+    },
+    {
+      "id": "co-seriously-ill",
+      "word": "seriously ill",
+      "meaningVi": "ốm nặng",
+      "defVi": "Bệnh | rất nặng, | cần /điều_trị/ ngay.",
+      "leadVi": "Trạng từ nào đi với ill | để nói ốm /nguy_kịch/?",
+      "anticipateVi": "Phải nằm | phòng hồi_sức, | bác_sĩ /túc_trực/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "Her father is _____.",
+          "vi": "Bố cô ấy đang ốm nặng.",
+          "fill": "seriously ill"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "ill",
+      "partner": "seriously",
+      "frame": "{partner} ill",
+      "pattern": "adv-adj",
+      "distractors": [
+        "heavily",
+        "deeply",
+        "strongly",
+        "highly"
+      ],
+      "chars": 12,
+      "initial": "S",
+      "grammar": {
+        "tipVi": "Không nói heavily ill."
+      },
+      "shareCode": "FHF"
+    },
+    {
+      "id": "co-utterly-exhausted",
+      "word": "utterly exhausted",
+      "meaningVi": "kiệt_sức",
+      "defVi": "Mệt | đến mức | không còn chút /sức_lực/.",
+      "leadVi": "Trạng từ nào đi với exhausted | để nói /kiệt_sức/ hoàn_toàn?",
+      "anticipateVi": "Chạy xong | 42 km, | nằm vật ra /bãi_cỏ/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "C1",
+      "usage": [
+        {
+          "en": "After the marathon, I was _____.",
+          "vi": "Chạy marathon xong, mình kiệt_sức.",
+          "fill": "utterly exhausted"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "exhausted",
+      "partner": "utterly",
+      "frame": "{partner} exhausted",
+      "pattern": "adv-adj",
+      "distractors": [
+        "deeply",
+        "highly",
+        "strongly",
+        "heavily"
+      ],
+      "chars": 16,
+      "initial": "U",
+      "grammar": {
+        "tipVi": "completely exhausted cũng đúng."
+      },
+      "shareCode": "MP1"
+    },
+    {
+      "id": "co-highly-successful",
+      "word": "highly successful",
+      "meaningVi": "rất thành_công",
+      "defVi": "Đạt được | rất nhiều | /thành_tựu/ đáng nể.",
+      "leadVi": "Trạng từ nào đi với successful | để nói rất /thành_đạt/?",
+      "anticipateVi": "Công_ty | mở thêm | chi_nhánh /khắp_nơi/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "She runs a _____ company.",
+          "vi": "Cô ấy điều_hành một công_ty rất thành_công.",
+          "fill": "highly successful"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "successful",
+      "partner": "highly",
+      "frame": "{partner} successful",
+      "pattern": "adv-adj",
+      "distractors": [
+        "deeply",
+        "heavily",
+        "strongly",
+        "bitterly"
+      ],
+      "chars": 16,
+      "initial": "H",
+      "shareCode": "HT0"
+    },
+    {
+      "id": "co-sleep-soundly",
+      "word": "sleep soundly",
+      "meaningVi": "ngủ ngon lành",
+      "defVi": "Ngủ | một mạch | đến sáng, | không /trằn_trọc/.",
+      "leadVi": "Trạng từ nào đi với sleep | để nói ngủ /ngon_lành/?",
+      "anticipateVi": "Đi bộ | cả ngày | nên vừa nằm | đã /thiu_thiu/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "I _____ last night.",
+          "vi": "Tối_qua mình ngủ ngon lành.",
+          "fill": "slept soundly"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "sleep",
+      "partner": "soundly",
+      "frame": "sleep {partner}",
+      "pattern": "verb-adv",
+      "distractors": [
+        "heavily",
+        "strongly",
+        "highly",
+        "hard"
+      ],
+      "chars": 12,
+      "initial": "S",
+      "grammar": {
+        "tipVi": "sleep deeply cũng đúng."
+      },
+      "shareCode": "DPN"
+    },
+    {
+      "id": "co-drive-carefully",
+      "word": "drive carefully",
+      "meaningVi": "lái xe cẩn_thận",
+      "defVi": "Lái chậm, | quan_sát kỹ | và giữ /khoảng_cách/.",
+      "leadVi": "Trạng từ nào đi với drive | để nói lái xe /cẩn_thận/?",
+      "anticipateVi": "Đường đèo | trơn trượt, | sương mù /dày_đặc/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "_____ in the rain.",
+          "vi": "Trời mưa, lái xe cẩn_thận nhé.",
+          "fill": "drive carefully"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "drive",
+      "partner": "carefully",
+      "frame": "drive {partner}",
+      "pattern": "verb-adv",
+      "distractors": [
+        "hardly",
+        "strongly",
+        "highly",
+        "deeply"
+      ],
+      "chars": 14,
+      "initial": "D",
+      "shareCode": "ET1"
+    },
+    {
+      "id": "co-smile-warmly",
+      "word": "smile warmly",
+      "meaningVi": "cười trìu_mến",
+      "defVi": "Cười | với ánh mắt | thân_thiện, /ấm_áp/.",
+      "leadVi": "Trạng từ nào đi với smile | để nói cười /trìu_mến/?",
+      "anticipateVi": "Bà chủ quán | thấy khách quen | liền /niềm_nở/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "She _____ at the children.",
+          "vi": "Cô ấy mỉm cười trìu_mến với lũ trẻ.",
+          "fill": "smiled warmly"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "smile",
+      "partner": "warmly",
+      "frame": "smile {partner}",
+      "pattern": "verb-adv",
+      "distractors": [
+        "hotly",
+        "strongly",
+        "highly",
+        "deeply"
+      ],
+      "chars": 11,
+      "initial": "S",
+      "shareCode": "4G6"
+    },
+    {
+      "id": "co-apologize-sincerely",
+      "word": "apologize sincerely",
+      "meaningVi": "thành_thật xin_lỗi",
+      "defVi": "Nhận lỗi | từ tận đáy lòng, | không /vòng_vo/.",
+      "leadVi": "Trạng từ nào đi với apologize | để nói xin_lỗi /chân_thành/?",
+      "anticipateVi": "Đến muộn | 1 tiếng, | cúi đầu /ngượng_nghịu/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He _____ for the delay.",
+          "vi": "Anh ấy thành_thật xin_lỗi vì đến trễ.",
+          "fill": "apologized sincerely"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "apologize",
+      "partner": "sincerely",
+      "frame": "apologize {partner}",
+      "pattern": "verb-adv",
+      "distractors": [
+        "highly",
+        "strongly",
+        "heavily",
+        "hardly"
+      ],
+      "chars": 18,
+      "initial": "A",
+      "shareCode": "CXX"
+    },
+    {
+      "id": "co-rain-heavily",
+      "word": "rain heavily",
+      "meaningVi": "mưa to",
+      "defVi": "Mưa | rất to | và /liên_tục/ không ngớt.",
+      "leadVi": "Trạng từ nào đi với rain | để nói mưa /xối_xả/?",
+      "anticipateVi": "Nước | tràn vào | cả /tầng_hầm/?",
+      "pos": "collocation",
+      "ipa": "",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "It _____ all night.",
+          "vi": "Trời mưa to suốt đêm.",
+          "fill": "rained heavily"
+        }
+      ],
+      "kind": "collocation",
+      "anchor": "rain",
+      "partner": "heavily",
+      "frame": "rain {partner}",
+      "pattern": "verb-adv",
+      "distractors": [
+        "strongly",
+        "highly",
+        "deeply",
+        "thickly"
+      ],
+      "chars": 11,
+      "initial": "R",
+      "grammar": {
+        "tipVi": "rain hard cũng đúng."
+      },
+      "shareCode": "4WY"
+    }
+  ]
+}
