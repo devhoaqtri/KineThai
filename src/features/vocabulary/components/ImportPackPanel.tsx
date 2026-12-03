@@ -33,6 +33,17 @@ const SAMPLE_PACKS = [
   { file: "cong-so-nhieu-cap.json", label: "Công sở · A1–C1" },
 ] as const;
 
+/**
+ * Extra packs shipped in public/extra-packs: generator batches (WordCrawler, card prompt
+ * v4.x) of words the main deck lacks, kept OUT of the main deck until they have been tried.
+ * A tap imports one into the reader's own packs, like any upload; the deck is untouched.
+ */
+const EXTRA_PACKS = [
+  { file: "tu-moi-a1.json", label: "Từ mới · A1", words: 108 },
+  { file: "tu-moi-a2.json", label: "Từ mới · A2", words: 125 },
+  { file: "tu-moi-b1.json", label: "Từ mới · B1", words: 361 },
+] as const;
+
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
 
 export function ImportPackPanel() {
@@ -181,6 +192,27 @@ export function ImportPackPanel() {
                 }
               >
                 {sample.label}
+              </button>
+            ))}
+          </div>
+          <div className="vocab-import-samples">
+            <span>
+              <Sparkles size={13} aria-hidden="true" /> Gói bổ sung:
+            </span>
+            {EXTRA_PACKS.map((pack) => (
+              <button
+                key={pack.file}
+                type="button"
+                className="vocab-import-sample"
+                disabled={busy}
+                data-storage-off={importOff || undefined}
+                aria-disabled={importOff || undefined}
+                aria-label={`${pack.label}, ${pack.words} từ`}
+                onClick={() =>
+                  fromUrl(new URL(`/extra-packs/${pack.file}`, window.location.origin).href)
+                }
+              >
+                {pack.label} · {pack.words}
               </button>
             ))}
           </div>
