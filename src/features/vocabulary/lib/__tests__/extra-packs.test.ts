@@ -16,10 +16,11 @@ const EXPECTED = [
   { file: "tu-moi-b1-3.json", level: "B1", words: 119 },
   { file: "tu-moi-b1-4.json", level: "B1", words: 127 },
   { file: "tu-moi-b1-5.json", level: "B1", words: 127 },
-  { file: "tu-moi-b2-1.json", level: "B2", words: 107 },
-  { file: "tu-moi-b2-2.json", level: "B2", words: 107 },
-  { file: "tu-moi-b2-3.json", level: "B2", words: 107 },
-  { file: "tu-moi-b2-4.json", level: "B2", words: 108 },
+  { file: "tu-moi-b2-1.json", level: "B2", words: 103 },
+  { file: "tu-moi-b2-2.json", level: "B2", words: 103 },
+  { file: "tu-moi-b2-3.json", level: "B2", words: 103 },
+  { file: "tu-moi-b2-4.json", level: "B2", words: 104 },
+  { file: "tu-moi-b2-5.json", level: "B2", words: 104 },
 ];
 
 const mainDeck = new Set<string>();
