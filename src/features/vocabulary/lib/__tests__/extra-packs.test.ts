@@ -11,7 +11,9 @@ const PACKS = resolve(process.cwd(), "src/features/vocabulary/data/packs");
 const EXPECTED = [
   { file: "tu-moi-a1.json", level: "A1", words: 108 },
   { file: "tu-moi-a2.json", level: "A2", words: 125 },
-  { file: "tu-moi-b1.json", level: "B1", words: 361 },
+  { file: "tu-moi-b1-1.json", level: "B1", words: 121 },
+  { file: "tu-moi-b1-2.json", level: "B1", words: 121 },
+  { file: "tu-moi-b1-3.json", level: "B1", words: 119 },
 ];
 
 const mainDeck = new Set<string>();

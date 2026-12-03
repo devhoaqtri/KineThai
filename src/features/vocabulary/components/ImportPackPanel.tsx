@@ -41,7 +41,10 @@ const SAMPLE_PACKS = [
 const EXTRA_PACKS = [
   { file: "tu-moi-a1.json", label: "Từ mới · A1", words: 108 },
   { file: "tu-moi-a2.json", label: "Từ mới · A2", words: 125 },
-  { file: "tu-moi-b1.json", label: "Từ mới · B1", words: 361 },
+  // B1 in parts of about 120, so one pack is a session's worth rather than 361 words.
+  { file: "tu-moi-b1-1.json", label: "Từ mới · B1 (1)", words: 121 },
+  { file: "tu-moi-b1-2.json", label: "Từ mới · B1 (2)", words: 121 },
+  { file: "tu-moi-b1-3.json", label: "Từ mới · B1 (3)", words: 119 },
 ] as const;
 
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
