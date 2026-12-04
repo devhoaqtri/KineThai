@@ -1,5 +1,10 @@
 # Posting pipeline: handoff for the next agent
 
+> **Operating the pipeline? Start with [posting-runbook.md](posting-runbook.md)**: the daily check,
+> every known failure with its fix, and dated chores. This file explains how it was built as of
+> 2026-11-17. Its schedule, drafts and song-acceptance sections are out of date. TikTok is now posted
+> directly, songs are accepted at once, and Threads is a fifth platform.
+
 Read this first when asked to work on posting clips to TikTok, Facebook or Instagram, or on the
 songs under the Facebook Reels. It covers what exists, how a day runs, the rules the owner has set,
 where everything lives, and what is still open. As of 2026-11-17.
