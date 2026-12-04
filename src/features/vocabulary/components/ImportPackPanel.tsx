@@ -47,11 +47,16 @@ const EXTRA_PACKS = [
   { file: "tu-moi-b1-3.json", label: "Từ mới · B1 (3)", words: 119 },
   { file: "tu-moi-b1-4.json", label: "Từ mới · B1 (4)", words: 127 },
   { file: "tu-moi-b1-5.json", label: "Từ mới · B1 (5)", words: 127 },
-  { file: "tu-moi-b2-1.json", label: "Từ mới · B2 (1)", words: 103 },
-  { file: "tu-moi-b2-2.json", label: "Từ mới · B2 (2)", words: 103 },
-  { file: "tu-moi-b2-3.json", label: "Từ mới · B2 (3)", words: 103 },
-  { file: "tu-moi-b2-4.json", label: "Từ mới · B2 (4)", words: 104 },
-  { file: "tu-moi-b2-5.json", label: "Từ mới · B2 (5)", words: 104 },
+  { file: "tu-moi-b2-1.json", label: "Từ mới · B2 (1)", words: 106 },
+  { file: "tu-moi-b2-2.json", label: "Từ mới · B2 (2)", words: 106 },
+  { file: "tu-moi-b2-3.json", label: "Từ mới · B2 (3)", words: 106 },
+  { file: "tu-moi-b2-4.json", label: "Từ mới · B2 (4)", words: 106 },
+  { file: "tu-moi-b2-5.json", label: "Từ mới · B2 (5)", words: 107 },
+  { file: "tu-moi-b2-6.json", label: "Từ mới · B2 (6)", words: 107 },
+  { file: "tu-moi-b2-7.json", label: "Từ mới · B2 (7)", words: 107 },
+  { file: "tu-moi-b2-8.json", label: "Từ mới · B2 (8)", words: 107 },
+  { file: "tu-moi-b2-9.json", label: "Từ mới · B2 (9)", words: 107 },
+  { file: "tu-moi-b2-10.json", label: "Từ mới · B2 (10)", words: 107 },
 ] as const;
 
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
