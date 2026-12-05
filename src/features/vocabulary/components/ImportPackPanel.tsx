@@ -60,6 +60,8 @@ const EXTRA_PACKS = [
   { file: "tu-moi-c1-1.json", label: "Từ mới · C1 (1)", words: 94 },
   { file: "tu-moi-c1-2.json", label: "Từ mới · C1 (2)", words: 94 },
   { file: "tu-moi-c1-3.json", label: "Từ mới · C1 (3)", words: 93 },
+  { file: "tu-moi-c2-1.json", label: "Từ mới · C2 (1)", words: 81 },
+  { file: "tu-moi-c2-2.json", label: "Từ mới · C2 (2)", words: 81 },
 ] as const;
 
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
