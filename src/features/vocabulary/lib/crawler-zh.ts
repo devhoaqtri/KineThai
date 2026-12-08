@@ -1,5 +1,7 @@
 /**
  * Turn a WordCrawler Chinese batch into the deck shape the importer validates.
+ * New source batches follow docs/chinese-generation-handoff.md, including its S1 review
+ * of every reader-visible Chinese and Vietnamese field and its separate exclusion ledger.
  *
  * The crawler writes its own card keys, not the ones docs/word-grammar-fields.md
  * specifies for zh: the counter sits in `measureWord` as {mw, pinyin, example}, the
@@ -27,7 +29,10 @@ type CrawlerCard = {
   usageVi?: string;
   emphasisVi?: string[];
   measureWord?: { mw?: string; pinyin?: string; example?: string } | null;
+  traditional?: string | null;
   separable?: { split?: string; vi?: string } | null;
+  governs?: string | null;
+  reduplication?: string | null;
   collocations?: { zh?: string; vi?: string }[] | null;
   contrast?: { word?: string; noteVi?: string } | null;
   toneNoteVi?: string;

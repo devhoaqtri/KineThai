@@ -15,9 +15,6 @@
  * usual suspects (content-types/collocation-schema PARTNER_POOLS): the near misses should be
  * the words a learner reaches for.
  *
- * No collocation deck ships yet (the pilot follows tuning in /content-lab), so an empty deck
- * passes and says so.
- *
  * Usage: npm run check:collocation
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -31,6 +28,8 @@ import {
 } from "../src/features/vocabulary/lib/content-types/collocation-schema";
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), "../src/features/vocabulary/data");
+const PILOT = "packs/en-collocation.json";
+const PILOT_CARDS = 40;
 
 let failures = 0;
 const fail = (message: string) => {
@@ -51,6 +50,7 @@ function deckFiles(dir: string): string[] {
 }
 
 let cards = 0;
+let pilotCards = 0;
 const byPattern = new Map<string, number>();
 for (const file of deckFiles(DATA)) {
   const parsed = JSON.parse(readFileSync(file, "utf8")) as { words?: Record<string, unknown>[] };
@@ -58,6 +58,7 @@ for (const file of deckFiles(DATA)) {
   const found = parsed.words.filter((word) => word.kind === "collocation");
   if (!found.length) continue;
   const where = relative(DATA, file);
+  if (where === PILOT) pilotCards = found.length;
   if (!/^packs\/en-[^/]+\.json$/.test(where)) {
     fail(`${where}: collocation cards ship only in an English pack (data/packs/en-*.json)`);
   }
@@ -91,16 +92,16 @@ for (const file of deckFiles(DATA)) {
   }
 }
 
+if (!cards) fail("no collocation cards are shipped");
+if (pilotCards !== PILOT_CARDS) {
+  fail(`${PILOT}: expected ${PILOT_CARDS} pilot cards, found ${pilotCards}`);
+}
 for (const line of warnings) console.warn(`warn ${line}`);
 const patterns = [...byPattern].map(([pattern, count]) => `${pattern} ${count}`).join(", ");
-console.log(
-  cards
-    ? `${cards} collocation cards checked (${patterns}); ${warnings.length} pool warning(s)`
-    : "No collocation cards are shipped yet; nothing to check.",
-);
+console.log(`${cards} collocation cards checked (${patterns}); ${warnings.length} pool warning(s)`);
 if (failures) {
   console.error(`collocation guard FAILED (${failures})`);
   process.exitCode = 1;
-} else if (cards) {
+} else {
   console.log("OK — every collocation card is complete and spins 4 to 8 options.");
 }

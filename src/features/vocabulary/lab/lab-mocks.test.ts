@@ -52,14 +52,14 @@ describe("lab decks", () => {
     for (const kind of LAB_KINDS) expect(labCards(kind).length).toBe(20);
   });
 
-  it("repeats no card of the shipped phrasal pilot", () => {
+  it.each([
+    ["phrasal", "en-phrasal.json"],
+    ["collocation", "en-collocation.json"],
+  ] as const)("repeats no %s card from its shipped pilot", (kind, file) => {
     const pilot = JSON.parse(
-      readFileSync(
-        fileURLToPath(new URL("../data/packs/en-phrasal.json", import.meta.url)),
-        "utf8",
-      ),
+      readFileSync(fileURLToPath(new URL(`../data/packs/${file}`, import.meta.url)), "utf8"),
     ) as { words: { word: string }[] };
     const shipped = new Set(pilot.words.map((card) => card.word));
-    expect(labCards("phrasal").filter((card) => shipped.has(card.word))).toEqual([]);
+    expect(labCards(kind).filter((card) => shipped.has(card.word))).toEqual([]);
   });
 });

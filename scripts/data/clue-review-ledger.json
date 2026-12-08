@@ -1575,6 +1575,335 @@
       "text": "Em đàn /ghi_ta/ suốt_buổi tối?",
       "verdict": "ok",
       "note": "Whole sentence (đàn = to play); flagged only after the phrasal pilot shifted the corpus bigrams."
+    },
+    {
+      "id": "co-hold-a-meeting",
+      "field": "leadVi",
+      "text": "Động từ nào đi với meeting | để nói /tổ_chức/ cuộc_họp?",
+      "verdict": "ok",
+      "note": "Collocation pilot: a whole teaser question; the gap heuristic reconstructs the Vietnamese meaning across the marked phrase."
+    },
+    {
+      "id": "co-deliver-a-speech",
+      "field": "anticipateVi",
+      "text": "Đèn sân_khấu bật lên, | cả hội_trường | chờ bạn /lên_tiếng/?",
+      "verdict": "ok",
+      "note": "Collocation pilot: a whole situational question, with no words cut."
+    },
+    {
+      "id": "co-perfectly-clear",
+      "field": "defVi",
+      "text": "Dễ hiểu | đến mức | không còn điều gì /mơ_hồ/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: a complete definition; the gap heuristic expects the answer's gloss between clause boundaries."
+    },
+    {
+      "id": "co-apologize-sincerely",
+      "field": "defVi",
+      "text": "Nhận lỗi | bằng thái_độ | thật_lòng và /tôn_trọng/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: a complete definition; nothing is omitted between nhận lỗi and bằng thái độ."
+    },
+    {
+      "id": "co-disagree-strongly",
+      "field": "defVi",
+      "text": "Không đồng_tình | ở mức rõ_rệt | với một ý_kiến /quan_trọng/.",
+      "verdict": "ok",
+      "note": "Collocation pilot: a complete definition; the detected gap is the meaning root, not missing prose."
+    },
+    {
+      "id": "solitude",
+      "field": "defVi",
+      "text": "Trạng_thái ở /một_mình/, thường là khi muốn được yên.",
+      "verdict": "ok",
+      "note": "C207 review: a complete definition; the meaning phrase is already present."
+    },
+    {
+      "id": "solitude",
+      "field": "anticipateVi",
+      "text": "Giờ nào giúp cô tránh /ồn_ào/?",
+      "verdict": "ok",
+      "note": "C207 review: a complete situational question; no word is missing."
+    },
+    {
+      "id": "spatially",
+      "field": "leadVi",
+      "text": "Bản_đồ cho thấy hai nơi /gần_nhau/ đến mức nào.",
+      "verdict": "ok",
+      "note": "C207 review: a complete sentence describing spatial relation."
+    },
+    {
+      "id": "stipulate",
+      "field": "defVi",
+      "text": "Nêu rõ /điều_kiện/ phải làm theo trong một thỏa_thuận.",
+      "verdict": "ok",
+      "note": "C207 review: the verb phrase has its required object and complement."
+    },
+    {
+      "id": "substantiate",
+      "field": "anticipateVi",
+      "text": "Họ lấy gì để /xác_minh/ kết_luận?",
+      "verdict": "ok",
+      "note": "C207 review: a complete question; the heuristic only reconstructs the answer gloss."
+    },
+    {
+      "id": "teem",
+      "field": "leadVi",
+      "text": "Sau mưa, trong ao có côn_trùng /dày_đặc/ khắp nơi.",
+      "verdict": "ok",
+      "note": "C207 review: a complete scene with an explicit subject and location."
+    },
+    {
+      "id": "telescopic",
+      "field": "leadVi",
+      "text": "Tay_cầm kéo_dài khi cần, cất đi thì /gọn_nhẹ/.",
+      "verdict": "ok",
+      "note": "C207 review: both coordinated clauses are complete."
+    },
+    {
+      "id": "tetchy",
+      "field": "anticipateVi",
+      "text": "Ai trở_nên /gắt_gỏng/ vì chuyện nhỏ?",
+      "verdict": "ok",
+      "note": "C207 review: a complete question with no omitted predicate."
+    },
+    {
+      "id": "uncanny",
+      "field": "defVi",
+      "text": "Khác thường đến mức /kỳ_lạ/ hoặc khó giải_thích được.",
+      "verdict": "ok",
+      "note": "C207 review: a complete adjectival definition."
+    },
+    {
+      "id": "unequivocal",
+      "field": "anticipateVi",
+      "text": "Câu đáp nào /không/ còn mơ_hồ?",
+      "verdict": "ok",
+      "note": "C207 review: a complete question; the answer gloss need not appear."
+    },
+    {
+      "id": "unexcused",
+      "field": "defVi",
+      "text": "Lần vắng_mặt này | không có lý_do được /chấp_nhận/.",
+      "verdict": "ok",
+      "note": "C207 review: rewritten as a complete sentence before approval."
+    },
+    {
+      "id": "unfeasible",
+      "field": "defVi",
+      "text": "Không thể /thực_hiện/ với những nguồn_lực đang có.",
+      "verdict": "ok",
+      "note": "C207 review: a complete modal definition with its complement."
+    },
+    {
+      "id": "unobtrusive",
+      "field": "leadVi",
+      "text": "Đèn nhỏ đặt kín sau giá, hầu như /khó_thấy/.",
+      "verdict": "ok",
+      "note": "C207 review: a complete descriptive scene."
+    },
+    {
+      "id": "utilitarian",
+      "field": "leadVi",
+      "text": "Kệ không có hoa_văn, nhưng rất chắc và /tiện_dụng/.",
+      "verdict": "ok",
+      "note": "C207 review: a complete contrastive sentence."
+    },
+    {
+      "id": "veritable",
+      "field": "defVi",
+      "text": "Dùng để nhấn mạnh vật /thật_sự/ giống điều được ví.",
+      "verdict": "ok",
+      "note": "C207 review: a complete usage definition."
+    },
+    {
+      "id": "vindicate",
+      "field": "leadVi",
+      "text": "Từng bị chê, cách làm giờ có hiệu_quả /rõ_rệt/.",
+      "verdict": "ok",
+      "note": "C207 review: a complete sentence showing later proof."
+    },
+    {
+      "id": "vis-a-vis",
+      "field": "anticipateVi",
+      "text": "Hai mẫu /khác_nhau/ ở điểm nào?",
+      "verdict": "ok",
+      "note": "C207 review: a complete comparison question."
+    },
+    {
+      "id": "wane",
+      "field": "defVi",
+      "text": "Bớt /mạnh_mẽ/ hoặc giảm về mức_độ theo thời_gian.",
+      "verdict": "ok",
+      "note": "C207 review: a complete coordinated definition."
+    },
+    {
+      "id": "wayward",
+      "field": "anticipateVi",
+      "text": "Quả bóng nào lại /bay_lệch/?",
+      "verdict": "ok",
+      "note": "C207 review: a complete situational question."
+    },
+    {
+      "id": "whir",
+      "field": "defVi",
+      "text": "Phát tiếng /vù_vù/ đều như bộ_phận quay rất nhanh.",
+      "verdict": "ok",
+      "note": "C207 review: a complete sound definition with its source comparison."
+    },
+    {
+      "id": "vi-ice-cream",
+      "field": "defVi",
+      "text": "Đó là món lạnh | /chế_biến/ từ sữa, ăn bằng thìa.",
+      "verdict": "ok",
+      "note": "C207 corpus review: repaired as a complete definition; the answer gloss is intentionally omitted."
+    },
+    {
+      "id": "vi-terribly",
+      "field": "defVi",
+      "text": "Diễn_tả mức rất=cao, | thường với điều /tiêu_cực/.",
+      "verdict": "ok",
+      "note": "C207 corpus review: repaired as a complete verbal definition; no word is missing."
+    },
+    {
+      "id": "vi-genre",
+      "field": "defVi",
+      "text": "Đó là nhóm phim, nhạc, sách | có /đặc_điểm/ giống_nhau.",
+      "verdict": "ok",
+      "note": "C207 corpus review: repaired as a complete definition; the answer gloss is intentionally omitted."
+    },
+    {
+      "id": "attributive",
+      "field": "defVi",
+      "text": "Tả từ /bổ_nghĩa/ cho danh_từ ngay trong một cụm.",
+      "verdict": "ok",
+      "note": "C3 review: a complete grammatical definition."
+    },
+    {
+      "id": "bereftly",
+      "field": "leadVi",
+      "text": "Tiễn bạn xong, cô nhìn chỗ ngồi trống và /bâng_khuâng/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete situational sentence."
+    },
+    {
+      "id": "dissemble",
+      "field": "leadVi",
+      "text": "Cô biết trước món quà nhưng /tỏ_vẻ/ ngạc_nhiên.",
+      "verdict": "ok",
+      "note": "C3 review: a complete contrastive sentence."
+    },
+    {
+      "id": "elephantine",
+      "field": "defVi",
+      "text": "Rất to và có vẻ /nặng_nề/ như một con voi.",
+      "verdict": "ok",
+      "note": "C3 review: a complete comparative definition."
+    },
+    {
+      "id": "equable",
+      "field": "leadVi",
+      "text": "Dù lịch đổi gấp, cô vẫn giữ giọng /nhẹ_nhàng/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete concessive sentence."
+    },
+    {
+      "id": "fabulate",
+      "field": "defVi",
+      "text": "Tạo /hư_cấu/ bằng cách bịa ra chuyện và nhân_vật.",
+      "verdict": "ok",
+      "note": "C3 review: a complete action definition."
+    },
+    {
+      "id": "impresario",
+      "field": "leadVi",
+      "text": "Bà mời đoàn múa và thuê sân_khấu cho /đêm_diễn/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete event-organizing scene."
+    },
+    {
+      "id": "interrogatively",
+      "field": "anticipateVi",
+      "text": "Giọng cô hỏi lại | nghe /dò_hỏi/ thế nào?",
+      "verdict": "ok",
+      "note": "C3 review: a complete manner question."
+    },
+    {
+      "id": "leavening",
+      "field": "defVi",
+      "text": "Chất làm khối bột /nở_phồng/ để bánh nhẹ và xốp.",
+      "verdict": "ok",
+      "note": "C3 review: a complete material definition."
+    },
+    {
+      "id": "methodologically",
+      "field": "leadVi",
+      "text": "Hai nhóm hỏi một việc nhưng khác cách /thu_thập/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete methodological contrast."
+    },
+    {
+      "id": "moribund",
+      "field": "leadVi",
+      "text": "Câu_lạc_bộ đã nhiều tháng không có người /tham_gia/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete declining-activity scene."
+    },
+    {
+      "id": "physiologically",
+      "field": "defVi",
+      "text": "Xét theo cách /cơ_thể/ vận_hành hoặc phản_ứng.",
+      "verdict": "ok",
+      "note": "C3 review: a complete physiological definition."
+    },
+    {
+      "id": "polysyllabic",
+      "field": "leadVi",
+      "text": "Từ này dài, cô đọc chậm theo từng /nhịp_ngắn/.",
+      "verdict": "ok",
+      "note": "C3 review: a complete reading scene."
+    },
+    {
+      "id": "recumbent",
+      "field": "defVi",
+      "text": "Nằm hoặc /ngả_lưng/ ra sau thay vì đứng, ngồi thẳng.",
+      "verdict": "ok",
+      "note": "C3 review: a complete posture definition."
+    },
+    {
+      "id": "recumbent",
+      "field": "anticipateVi",
+      "text": "Dáng nào trông /nghiêng_ngả/ ra sau?",
+      "verdict": "ok",
+      "note": "C3 review: a complete posture question."
+    },
+    {
+      "id": "undemonstrative",
+      "field": "defVi",
+      "text": "Ít /bộc_lộ/ tình_cảm qua cử_chỉ hoặc qua lời.",
+      "verdict": "ok",
+      "note": "C3 review: a complete behavioral definition."
+    },
+    {
+      "id": "vestigial",
+      "field": "anticipateVi",
+      "text": "Phần nào chỉ là /tàn_tích/ cũ?",
+      "verdict": "ok",
+      "note": "C3 review: a complete remnant question."
+    },
+    {
+      "id": "vestigially",
+      "field": "defVi",
+      "text": "Nó chỉ còn /dấu_tích/ của thứ từng có.",
+      "verdict": "ok",
+      "note": "C3 review: a complete remnant definition."
+    },
+    {
+      "id": "vestigially",
+      "field": "anticipateVi",
+      "text": "Cấu_trúc nào chỉ còn /mờ_nhạt/?",
+      "verdict": "ok",
+      "note": "C3 review: a complete remnant question."
     }
   ]
 }

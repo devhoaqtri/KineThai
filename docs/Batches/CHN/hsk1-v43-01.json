@@ -1,0 +1,597 @@
+{
+  "HSK1": [
+    {
+      "word": "爱好",
+      "pos": "noun",
+      "ipa": "àihào",
+      "meaningVi": "sở_thích",
+      "defVi": "Đó là /hoạt_động/ mình thích làm lúc rảnh.",
+      "leadVi": "Có người thích /sưu_tầm/ tem, có người thích vẽ.",
+      "anticipateVi": "Bạn dành /thời_gian/ cho gì?",
+      "usageEn": "看书是我的_____。",
+      "usageVi": "Đọc=sách là sở_thích của tôi.",
+      "topics": [
+        "daily",
+        "general"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "hoạt động",
+        "sưu tầm",
+        "thời gian"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个爱好"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "ái hiếu",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "我的爱好",
+          "vi": "sở thích của tôi"
+        }
+      ],
+      "contrast": {
+        "word": "喜欢",
+        "noteVi": "爱好 ở đây là việc yêu thích; 喜欢 diễn tả cảm giác thích."
+      }
+    },
+    {
+      "word": "帮忙",
+      "pos": "verb",
+      "ipa": "bāngmáng",
+      "meaningVi": "giúp_đỡ",
+      "defVi": "Ta /giúp_đỡ/ ai đó khi họ cần mình.",
+      "leadVi": "Bạn cầm hộ mình /hành_lý/ này được không?",
+      "anticipateVi": "Bạn /đỡ_đần/ mình nhé?",
+      "usageEn": "请你来_____。",
+      "usageVi": "Mời=bạn đến giúp.",
+      "topics": [
+        "daily",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "giúp đỡ",
+        "hành lý",
+        "đỡ đần"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "bang mang",
+        "sameWord": false
+      },
+      "separable": {
+        "split": "帮了个忙",
+        "vi": "đã giúp một việc"
+      },
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "请帮忙",
+          "vi": "xin giúp một tay"
+        }
+      ],
+      "contrast": null
+    },
+    {
+      "word": "杯子",
+      "pos": "noun",
+      "ipa": "bēizi",
+      "meaningVi": "cái=cốc",
+      "defVi": "Đó là /đồ_dùng/ để đựng nước khi uống.",
+      "leadVi": "Tôi rót nước vào cái=cốc /trong_suốt/ này.",
+      "anticipateVi": "Mình lấy /cốc_chén/ ở đâu?",
+      "usageEn": "我用这个_____喝水。",
+      "usageVi": "Tôi dùng cái=cốc này để uống=nước.",
+      "topics": [
+        "daily",
+        "food"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "đồ dùng",
+        "trong suốt",
+        "cốc chén"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个杯子"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "bôi tử",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "大杯子",
+          "vi": "cốc lớn"
+        }
+      ],
+      "contrast": null
+    },
+    {
+      "word": "汉语",
+      "pos": "noun",
+      "ipa": "Hànyǔ",
+      "meaningVi": "tiếng=Hán",
+      "defVi": "Đây là /ngôn_ngữ/ có các thanh khác nhau.",
+      "leadVi": "Tôi đang /luyện_tập/ phát_âm để nói rõ.",
+      "anticipateVi": "Bạn nhận_ra /thanh_điệu/ chưa?",
+      "usageEn": "我和同_学说_____。",
+      "usageVi": "Tôi nói tiếng=Hán với bạn=cùng=lớp.",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "ngôn ngữ",
+        "luyện tập",
+        "thanh điệu"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "hán ngữ",
+        "sameWord": true
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "说汉语",
+          "vi": "nói tiếng Hán"
+        }
+      ],
+      "contrast": {
+        "word": "中文",
+        "noteVi": "Hai từ thường đều chỉ tiếng Hán; 中文 còn có thể chỉ nội dung viết bằng tiếng ấy."
+      }
+    },
+    {
+      "word": "汉字",
+      "pos": "noun",
+      "ipa": "Hànzì",
+      "meaningVi": "chữ=Hán",
+      "defVi": "Đây là /chữ_viết/ ghép từ các nét bút.",
+      "leadVi": "Tôi nhìn mẫu rồi viết từng /bộ_phận/ cho đúng.",
+      "anticipateVi": "Bạn nhận_ra /nét_chữ/ này không?",
+      "usageEn": "这个_____怎_么写？",
+      "usageVi": "Chữ=Hán này viết thế_nào?",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "chữ viết",
+        "bộ phận",
+        "nét chữ"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个汉字"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "hán tự",
+        "sameWord": true
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "写汉字",
+          "vi": "viết chữ Hán"
+        }
+      ],
+      "contrast": {
+        "word": "中文",
+        "noteVi": "汉字 là từng chữ; 中文 có thể nói về cả ngôn ngữ hoặc nội dung."
+      }
+    },
+    {
+      "word": "见面",
+      "pos": "verb",
+      "ipa": "jiànmiàn",
+      "meaningVi": "gặp_mặt",
+      "defVi": "Đó là gặp nhau /trực_tiếp/ ở cùng chỗ.",
+      "leadVi": "Nhắn=tin mãi, giờ mới có /cơ_hội/ gặp nhau.",
+      "anticipateVi": "Đến /điểm_hẹn/ chưa bạn?",
+      "usageEn": "我_们明_天_____吧。",
+      "usageVi": "Mai chúng=ta gặp_mặt nhé.",
+      "topics": [
+        "communication",
+        "daily"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "trực tiếp",
+        "cơ hội",
+        "điểm hẹn"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "kiến diện",
+        "sameWord": false
+      },
+      "separable": {
+        "split": "见过一次面",
+        "vi": "đã gặp 1 lần"
+      },
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "明天见面",
+          "vi": "mai gặp mặt"
+        }
+      ],
+      "contrast": {
+        "word": "看见",
+        "noteVi": "见面 là gặp nhau; 看见 là nhìn thấy ai hoặc vật gì."
+      }
+    },
+    {
+      "word": "老师",
+      "pos": "noun",
+      "ipa": "lǎoshī",
+      "meaningVi": "giáo_viên",
+      "defVi": "Người /giảng_dạy/ và giúp học_sinh hiểu bài là ai?",
+      "leadVi": "Hôm nay, ai đứng trên bục /hướng_dẫn/ cả=lớp?",
+      "anticipateVi": "Ai /giải_thích/ bài này nhỉ?",
+      "usageEn": "我问了_____。",
+      "usageVi": "Tôi đã=hỏi giáo_viên rồi.",
+      "topics": [
+        "study",
+        "daily"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "giảng dạy",
+        "hướng dẫn",
+        "giải thích"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个老师"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "lão sư",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "好老师",
+          "vi": "giáo viên giỏi"
+        }
+      ],
+      "contrast": null
+    },
+    {
+      "word": "男朋友",
+      "pos": "noun",
+      "ipa": "nánpéngyou",
+      "meaningVi": "bạn=trai",
+      "defVi": "Đó là người con trai mình đang /yêu_mến/.",
+      "leadVi": "Cô=ấy hay /trò_chuyện/ với anh=ấy cuối=tuần.",
+      "anticipateVi": "Cô=ấy đang /hẹn_hò/ với=ai?",
+      "usageEn": "她和_____一_起去。",
+      "usageVi": "Cô=ấy đi cùng bạn=trai.",
+      "topics": [
+        "emotion",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "yêu mến",
+        "trò chuyện",
+        "hẹn hò"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个男朋友"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "nam bằng hữu",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "有男朋友",
+          "vi": "có bạn trai"
+        }
+      ],
+      "contrast": {
+        "word": "朋友",
+        "noteVi": "男朋友 là bạn trai trong tình yêu; 朋友 chỉ bạn nói chung."
+      }
+    },
+    {
+      "word": "女朋友",
+      "pos": "noun",
+      "ipa": "nǚpéngyou",
+      "meaningVi": "bạn=gái",
+      "defVi": "Đó là người con gái trong /mối_tình/ ấy.",
+      "leadVi": "Anh=ấy với cô=ấy ngày càng /thân_thiết/.",
+      "anticipateVi": "Ai cùng anh=ấy /hẹn_hò/?",
+      "usageEn": "他和_____一_起回_家。",
+      "usageVi": "Anh=ấy cùng bạn=gái về=nhà.",
+      "topics": [
+        "emotion",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "mối tình",
+        "thân thiết",
+        "hẹn hò"
+      ],
+      "toneNoteVi": "",
+      "measureWord": {
+        "mw": "个",
+        "pinyin": "gè",
+        "example": "一个女朋友"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "nữ bằng hữu",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "有女朋友",
+          "vi": "có bạn gái"
+        }
+      ],
+      "contrast": {
+        "word": "朋友",
+        "noteVi": "女朋友 là bạn gái trong tình yêu; 朋友 chỉ bạn nói chung."
+      }
+    },
+    {
+      "word": "水果",
+      "pos": "noun",
+      "ipa": "shuǐguǒ",
+      "meaningVi": "trái_cây",
+      "defVi": "Đó là quả ăn được, thường dùng /tráng_miệng/.",
+      "leadVi": "Bạn thích quả nào có vị /chua_ngọt/?",
+      "anticipateVi": "Thử miếng /ngọt_lịm/ này nhé?",
+      "usageEn": "我想买一_些_____。",
+      "usageVi": "Tôi muốn mua ít=trái_cây.",
+      "topics": [
+        "food",
+        "daily"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "tráng miệng",
+        "chua ngọt",
+        "ngọt lịm"
+      ],
+      "toneNoteVi": "Đọc: shuíguǒ - thanh 3 đầu chuyển sang thanh 2 trước thanh 3.",
+      "measureWord": {
+        "mw": "点",
+        "pinyin": "diǎn",
+        "example": "一点水果"
+      },
+      "traditional": null,
+      "hanViet": {
+        "reading": "thủy quả",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "吃水果",
+          "vi": "ăn trái cây"
+        }
+      ],
+      "contrast": null
+    },
+    {
+      "word": "一起",
+      "pos": "adv",
+      "ipa": "yīqǐ",
+      "meaningVi": "cùng=nhau",
+      "defVi": "Ta /đồng_hành/ hoặc cùng làm một việc.",
+      "leadVi": "Bạn đi với mình cho /vui_vẻ/ hơn nhé.",
+      "anticipateVi": "Mình /hợp_tác/ nhé bạn?",
+      "usageEn": "我_们_____去学_校吧。",
+      "usageVi": "Chúng=ta cùng=nhau đến trường nhé.",
+      "topics": [
+        "daily",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "đồng hành",
+        "vui vẻ",
+        "hợp tác"
+      ],
+      "toneNoteVi": "Đọc: yìqǐ - 一 đổi sang thanh 4 trước thanh 3.",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "nhất khởi",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "一起去",
+          "vi": "đi cùng nhau"
+        }
+      ],
+      "contrast": null
+    },
+    {
+      "word": "早上",
+      "pos": "noun",
+      "ipa": "zǎoshang",
+      "meaningVi": "buổi=sáng",
+      "defVi": "Đây là lúc /thức_dậy/ khi ngày vừa bắt_đầu.",
+      "leadVi": "Tôi mở=cửa đón /ánh_nắng/ đầu=ngày mới.",
+      "anticipateVi": "Mấy=giờ mình ăn /điểm_tâm/ nhỉ?",
+      "usageEn": "我_____七点起_床。",
+      "usageVi": "Tôi thức_dậy lúc 7 giờ sáng.",
+      "topics": [
+        "time",
+        "daily"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "thức dậy",
+        "ánh nắng",
+        "điểm tâm"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "tảo thượng",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "早上起床",
+          "vi": "thức dậy vào buổi sáng"
+        }
+      ],
+      "contrast": {
+        "word": "上午",
+        "noteVi": "早上 thiên về lúc đầu ngày; 上午 bao gồm thời gian trước trưa."
+      }
+    },
+    {
+      "word": "知道",
+      "pos": "verb",
+      "ipa": "zhīdào",
+      "meaningVi": "biết",
+      "defVi": "Ai hiểu /thông_tin/ ấy sẽ trả_lời được ngay.",
+      "leadVi": "Bạn đã nghe /tin_tức/ này từ hôm=qua.",
+      "anticipateVi": "Bạn /vẫn/ nhớ chứ?",
+      "usageEn": "我_____他在学_校。",
+      "usageVi": "Tôi biết anh=ấy đang ở trường.",
+      "topics": [
+        "thinking",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "thông tin",
+        "tin tức",
+        "vẫn"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "tri đạo",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "不知道",
+          "vi": "không biết"
+        }
+      ],
+      "contrast": {
+        "word": "认识",
+        "noteVi": "知道 là biết thông tin; 认识 là quen người hoặc nhận ra chữ."
+      }
+    },
+    {
+      "word": "中文",
+      "pos": "noun",
+      "ipa": "Zhōngwén",
+      "meaningVi": "tiếng=Hoa",
+      "defVi": "Đó là /ngôn_ngữ/ ta đang tập đọc viết.",
+      "leadVi": "Bạn đọc vài dòng /văn_bản/ rồi kể lại.",
+      "anticipateVi": "Bạn tập /đọc_hiểu/ chưa?",
+      "usageEn": "我会读_____。",
+      "usageVi": "Tôi biết đọc tiếng=Hoa.",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "exams": [],
+      "emphasisVi": [
+        "ngôn ngữ",
+        "văn bản",
+        "đọc hiểu"
+      ],
+      "toneNoteVi": "",
+      "measureWord": null,
+      "traditional": null,
+      "hanViet": {
+        "reading": "trung văn",
+        "sameWord": false
+      },
+      "separable": null,
+      "governs": null,
+      "reduplication": null,
+      "collocations": [
+        {
+          "zh": "读中文",
+          "vi": "đọc tiếng Hoa"
+        }
+      ],
+      "contrast": {
+        "word": "汉语",
+        "noteVi": "中文 có thể chỉ tiếng nói hoặc nội dung viết; 汉语 gọi tên ngôn ngữ."
+      }
+    }
+  ]
+}
