@@ -1,0 +1,633 @@
+{
+  "revision": "a17ef2eb8b0e00c1cead28bf",
+  "name": "HSK3",
+  "count": 18,
+  "topics": [
+    "communication",
+    "daily",
+    "emotion",
+    "general",
+    "health",
+    "society",
+    "thinking",
+    "work"
+  ],
+  "levels": [
+    "HSK3"
+  ],
+  "words": [
+    {
+      "id": "budebu-ebee97",
+      "word": "不得不",
+      "meaningVi": "buộc=phải",
+      "defVi": "Không còn cách khác, mình /bắt_buộc/ phải làm vậy.",
+      "leadVi": "Trời đổ mưa, em /chấp_nhận/ bỏ buổi đi chơi.",
+      "anticipateVi": "Mình có /lựa_chọn/ khác không?",
+      "pos": "phrase",
+      "ipa": "bùdébù",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "雨太大，我_____回家。",
+          "vi": "Mưa to quá, tôi buộc phải về nhà."
+        }
+      ],
+      "chars": 3,
+      "initial": "不",
+      "grammar": {
+        "hanViet": "bất đắc bất",
+        "collocations": [
+          {
+            "text": "不得不走",
+            "vi": "đành phải đi"
+          }
+        ]
+      },
+      "shareCode": "ACV"
+    },
+    {
+      "id": "daibiaotuan-028c1f",
+      "word": "代表团",
+      "meaningVi": "đoàn=đại_biểu",
+      "defVi": "Đó là nhóm /đại_diện/ đến thay mặt tập_thể.",
+      "leadVi": "Nhà_trường /đón_tiếp/ đoàn khách thay mặt đội bạn.",
+      "anticipateVi": "Họ /thay_mặt/ nhóm nào nhỉ?",
+      "pos": "noun",
+      "ipa": "dàibiǎotuán",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "学_校的_____来了。",
+          "vi": "Đoàn=đại_biểu của trường đến rồi."
+        }
+      ],
+      "chars": 3,
+      "initial": "代",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "đại biểu đoàn",
+        "collocations": [
+          {
+            "text": "学校代表团",
+            "vi": "đoàn đại biểu của trường"
+          }
+        ]
+      },
+      "shareCode": "GAW"
+    },
+    {
+      "id": "haoqi-cb6c94",
+      "word": "好奇",
+      "meaningVi": "tò_mò",
+      "defVi": "Em /thắc_mắc/ vì muốn biết thêm về điều lạ.",
+      "leadVi": "Nghe tiếng nhẹ ngoài cửa, bé /háo_hức/ nhìn thử.",
+      "anticipateVi": "Em /tò_mò/ chuyện gì thế?",
+      "pos": "adj",
+      "ipa": "hàoqí",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我对这件事很_____。",
+          "vi": "Tôi rất tò_mò về việc này."
+        }
+      ],
+      "chars": 2,
+      "initial": "好",
+      "grammar": {
+        "hanViet": "hiếu kỳ",
+        "collocations": [
+          {
+            "text": "很好奇",
+            "vi": "rất tò mò"
+          }
+        ]
+      },
+      "shareCode": "6R8"
+    },
+    {
+      "id": "jieyue-c20781",
+      "word": "节约",
+      "meaningVi": "tiết_kiệm",
+      "defVi": "Mình /tiết_kiệm/ bằng cách không dùng quá mức cần.",
+      "leadVi": "Em không /lãng_phí/ nước khi rửa rau ở nhà.",
+      "anticipateVi": "Mình nên /tận_dụng/ gì nhỉ?",
+      "pos": "verb",
+      "ipa": "jiéyuē",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我_们要_____用水。",
+          "vi": "Chúng ta cần tiết_kiệm nước."
+        }
+      ],
+      "chars": 2,
+      "initial": "节",
+      "grammar": {
+        "hanViet": "tiết ước",
+        "collocations": [
+          {
+            "text": "节约用水",
+            "vi": "tiết kiệm nước"
+          }
+        ]
+      },
+      "shareCode": "HBE"
+    },
+    {
+      "id": "jingyan-6ff844",
+      "word": "经验",
+      "meaningVi": "kinh_nghiệm",
+      "defVi": "Qua nhiều lần /thực_hành/, mình biết cách làm tốt.",
+      "leadVi": "Chị ấy /thành_thạo/ nhờ đã làm nghề nhiều năm.",
+      "anticipateVi": "Bạn học gì nhờ /trải_nghiệm/?",
+      "pos": "noun",
+      "ipa": "jīngyàn",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "她有很多工_作_____。",
+          "vi": "Cô ấy có nhiều kinh_nghiệm làm_việc."
+        }
+      ],
+      "chars": 2,
+      "initial": "经",
+      "grammar": {
+        "counter": "点 diǎn",
+        "hanViet": "kinh nghiệm",
+        "collocations": [
+          {
+            "text": "工作经验",
+            "vi": "kinh nghiệm làm việc"
+          }
+        ]
+      },
+      "shareCode": "M7T"
+    },
+    {
+      "id": "leguan-35a5e7",
+      "word": "乐观",
+      "meaningVi": "lạc_quan",
+      "defVi": "Mình vẫn /hy_vọng/ mọi việc rồi sẽ tốt lên.",
+      "leadVi": "Dù làm sai, em vẫn /tin_tưởng/ lần sau sẽ tốt.",
+      "anticipateVi": "Bạn còn /lạc_quan/ không nhỉ?",
+      "pos": "adj",
+      "ipa": "lèguān",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "她对将_来很_____。",
+          "vi": "Cô ấy rất lạc_quan về tương_lai."
+        }
+      ],
+      "chars": 2,
+      "initial": "乐",
+      "grammar": {
+        "hanViet": "lạc quan",
+        "collocations": [
+          {
+            "text": "很乐观",
+            "vi": "rất lạc quan"
+          }
+        ]
+      },
+      "shareCode": "ZDQ"
+    },
+    {
+      "id": "lijie-a1efc4",
+      "word": "理解",
+      "meaningVi": "hiểu",
+      "defVi": "Mình /nắm_bắt/ được ý của người đang nói.",
+      "leadVi": "Bạn /thông_cảm/ khi biết vì sao em đến muộn.",
+      "anticipateVi": "Nghe lời /giải_thích/, bạn hiểu chưa?",
+      "pos": "verb",
+      "ipa": "lǐjiě",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我_____你的意_思。",
+          "vi": "Tôi hiểu ý bạn."
+        }
+      ],
+      "chars": 2,
+      "initial": "理",
+      "grammar": {
+        "hanViet": "lý giải",
+        "collocations": [
+          {
+            "text": "理解意思",
+            "vi": "hiểu ý"
+          }
+        ],
+        "tipVi": "líjiě - Thanh 3 đầu đổi sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "PRJ"
+    },
+    {
+      "id": "lingdao-5732ba",
+      "word": "领导",
+      "meaningVi": "dẫn_dắt",
+      "defVi": "Mình /dẫn_dắt/ một nhóm để cùng đạt mục_tiêu.",
+      "leadVi": "Bạn ấy /điều_hành/ nhóm đọc sách mỗi cuối tuần.",
+      "anticipateVi": "Ai /hướng_dẫn/ cả nhóm nhỉ?",
+      "pos": "verb",
+      "ipa": "lǐngdǎo",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "他_____一个学_习小_组。",
+          "vi": "Anh ấy dẫn_dắt một nhóm học_tập."
+        }
+      ],
+      "chars": 2,
+      "initial": "领",
+      "grammar": {
+        "hanViet": "lãnh đạo",
+        "collocations": [
+          {
+            "text": "领导小组",
+            "vi": "dẫn dắt nhóm"
+          }
+        ],
+        "tipVi": "língdǎo - Thanh 3 đầu đổi sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "N3B"
+    },
+    {
+      "id": "meiyong-53689a",
+      "word": "没用",
+      "meaningVi": "vô_ích",
+      "defVi": "Món đồ ấy chẳng còn /tác_dụng/ gì nữa.",
+      "leadVi": "Chiếc bút đã hết mực, em /vứt_bỏ/ nó đi.",
+      "anticipateVi": "Cách này /vô_ích/ rồi à?",
+      "pos": "adj",
+      "ipa": "méiyòng",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "这个方_法_____。",
+          "vi": "Cách này không có tác_dụng."
+        }
+      ],
+      "chars": 2,
+      "initial": "没",
+      "grammar": {
+        "hanViet": "một dụng",
+        "collocations": [
+          {
+            "text": "没用的东西",
+            "vi": "đồ không có tác dụng"
+          }
+        ]
+      },
+      "shareCode": "XTB"
+    },
+    {
+      "id": "paobu-090fd3",
+      "word": "跑步",
+      "meaningVi": "chạy_bộ",
+      "defVi": "Em /chạy_bộ/ quanh sân để rèn sức mỗi sáng.",
+      "leadVi": "Em /tăng_tốc/ quanh sân đến mức thở dốc.",
+      "anticipateVi": "Em /khởi_động/ để tập gì?",
+      "pos": "verb",
+      "ipa": "pǎobù",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我每天早_上都_____。",
+          "vi": "Sáng nào tôi cũng chạy_bộ."
+        }
+      ],
+      "chars": 2,
+      "initial": "跑",
+      "grammar": {
+        "hanViet": "bào bộ",
+        "verbInfo": {
+          "离合词": "跑…步 : 跑了五分钟步"
+        },
+        "collocations": [
+          {
+            "text": "每天跑步",
+            "vi": "chạy bộ hằng ngày"
+          }
+        ]
+      },
+      "shareCode": "X9N"
+    },
+    {
+      "id": "pohuai-14d79c",
+      "word": "破坏",
+      "meaningVi": "phá_hỏng",
+      "defVi": "Tác_động ấy làm đồ vật /hư_hỏng/ nhanh hơn.",
+      "leadVi": "Mưa lớn làm /đảo_lộn/ kế_hoạch của cả nhóm.",
+      "anticipateVi": "Điều gì làm /xáo_trộn/ kế_hoạch?",
+      "pos": "verb",
+      "ipa": "pòhuài",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "这场雨_____了我_们的计_划。",
+          "vi": "Cơn mưa này làm hỏng kế_hoạch của chúng tôi."
+        }
+      ],
+      "chars": 2,
+      "initial": "破",
+      "grammar": {
+        "hanViet": "phá hoại",
+        "collocations": [
+          {
+            "text": "破坏计划",
+            "vi": "phá hỏng kế hoạch"
+          }
+        ]
+      },
+      "shareCode": "ZQE"
+    },
+    {
+      "id": "sanbu-3d0ac8",
+      "word": "散步",
+      "meaningVi": "đi_dạo",
+      "defVi": "Mình /thong_thả/ bước quanh vườn để thư_giãn.",
+      "leadVi": "Sau bữa tối, cả nhà rủ nhau /tản_bộ/ ngoài sân.",
+      "anticipateVi": "Mình /thư_giãn/ bằng cách nào?",
+      "pos": "verb",
+      "ipa": "sànbù",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我_们吃完晚_饭就去_____。",
+          "vi": "Ăn tối xong, chúng tôi đi_dạo."
+        }
+      ],
+      "chars": 2,
+      "initial": "散",
+      "grammar": {
+        "hanViet": "tản bộ",
+        "verbInfo": {
+          "离合词": "散…步 : 散了一会儿步"
+        },
+        "collocations": [
+          {
+            "text": "出去散步",
+            "vi": "đi ra ngoài dạo"
+          }
+        ],
+        "tipVi": "散步 là đi dạo cho thoải mái; 走路 nói chung là di chuyển bằng chân."
+      },
+      "shareCode": "P2H"
+    },
+    {
+      "id": "shengli-614947",
+      "word": "胜利",
+      "meaningVi": "thắng_lợi",
+      "defVi": "Đó là /thành_quả/ khi đội mình thắng cuộc.",
+      "leadVi": "Trận đấu vừa xong, cả đội /ăn_mừng/ cùng nhau.",
+      "anticipateVi": "Cả đội /vui_mừng/ vì sao?",
+      "pos": "noun",
+      "ipa": "shènglì",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我_们取_得了_____。",
+          "vi": "Chúng tôi đã giành thắng_lợi."
+        }
+      ],
+      "chars": 2,
+      "initial": "胜",
+      "grammar": {
+        "counter": "次 cì",
+        "hanViet": "thắng lợi",
+        "collocations": [
+          {
+            "text": "取得胜利",
+            "vi": "giành thắng lợi"
+          }
+        ]
+      },
+      "shareCode": "WZ0"
+    },
+    {
+      "id": "sixiang-c525ac",
+      "word": "思想",
+      "meaningVi": "tư_tưởng",
+      "defVi": "Đây là lối /suy_nghĩ/ chi phối cách ta nhìn đời.",
+      "leadVi": "Mỗi tác_giả dùng câu chuyện để truyền /quan_điểm/ riêng.",
+      "anticipateVi": "Ta hiểu được /ý_tưởng/ gì?",
+      "pos": "noun",
+      "ipa": "sīxiǎng",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "这本书表_达了作_者的_____。",
+          "vi": "Cuốn sách bày_tỏ tư_tưởng của tác_giả."
+        }
+      ],
+      "chars": 2,
+      "initial": "思",
+      "grammar": {
+        "counter": "种 zhǒng",
+        "hanViet": "tư tưởng",
+        "collocations": [
+          {
+            "text": "作者的思想",
+            "vi": "tư tưởng của tác giả"
+          }
+        ],
+        "tipVi": "思想 chỉ lối suy nghĩ hoặc một hệ ý tưởng; 观点 là cách nhìn về một vấn đề cụ thể."
+      },
+      "shareCode": "PSY"
+    },
+    {
+      "id": "xuanchuan-7bd2bf",
+      "word": "宣传",
+      "meaningVi": "quảng_bá",
+      "defVi": "Mình /giới_thiệu/ rộng_rãi để nhiều người cùng biết.",
+      "leadVi": "Nhóm em /loan_báo/ về buổi đọc sách cuối tuần.",
+      "anticipateVi": "Làm sao /lan_tỏa/ tin này?",
+      "pos": "verb",
+      "ipa": "xuānchuán",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "我_们一_起_____这次活_动。",
+          "vi": "Chúng tôi cùng quảng_bá hoạt_động lần này."
+        }
+      ],
+      "chars": 2,
+      "initial": "宣",
+      "grammar": {
+        "hanViet": "tuyên truyền",
+        "collocations": [
+          {
+            "text": "宣传活动",
+            "vi": "quảng bá hoạt động"
+          }
+        ],
+        "tipVi": "宣传 chú trọng làm nhiều người biết; 推广 chú trọng đưa sản phẩm hoặc cách làm vào sử dụng rộng rãi."
+      },
+      "shareCode": "AAS"
+    },
+    {
+      "id": "yiwai-a47ce5",
+      "word": "意外",
+      "meaningVi": "bất_ngờ",
+      "defVi": "Em /ngạc_nhiên/ vì chuyện xảy ra ngoài dự_tính.",
+      "leadVi": "Thấy bạn đến không báo trước, em /sửng_sốt/ quá.",
+      "anticipateVi": "Cuộc gặp làm em /bất_ngờ/ à?",
+      "pos": "adj",
+      "ipa": "yìwài",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "你今_天能来，我很_____。",
+          "vi": "Bạn đến được hôm_nay, tôi rất bất_ngờ."
+        }
+      ],
+      "chars": 2,
+      "initial": "意",
+      "grammar": {
+        "hanViet": "ý ngoại",
+        "collocations": [
+          {
+            "text": "感到意外",
+            "vi": "thấy bất ngờ"
+          }
+        ]
+      },
+      "shareCode": "CT9"
+    },
+    {
+      "id": "youyong-a4bebc",
+      "word": "游泳",
+      "meaningVi": "bơi_lội",
+      "defVi": "Em /bơi_lội/ bằng cách đạp chân và quạt tay.",
+      "leadVi": "Xuống hồ, em tập /phối_hợp/ tay chân để bơi.",
+      "anticipateVi": "Em xuống hồ để /tập_luyện/ gì?",
+      "pos": "verb",
+      "ipa": "yóuyǒng",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "她每个星_期都去_____。",
+          "vi": "Tuần nào cô ấy cũng đi bơi."
+        }
+      ],
+      "chars": 2,
+      "initial": "游",
+      "grammar": {
+        "hanViet": "du vịnh",
+        "verbInfo": {
+          "离合词": "游…泳 : 游了一会儿泳"
+        },
+        "collocations": [
+          {
+            "text": "学游泳",
+            "vi": "học bơi"
+          }
+        ]
+      },
+      "shareCode": "T2V"
+    },
+    {
+      "id": "zhidu-074928",
+      "word": "制度",
+      "meaningVi": "chế_độ",
+      "defVi": "Đó là /quy_định/ chung để một nhóm vận_hành.",
+      "leadVi": "Công_ty đặt /nề_nếp/ rõ_ràng cho mọi buổi họp.",
+      "anticipateVi": "Nơi này có /quy_tắc/ gì?",
+      "pos": "noun",
+      "ipa": "zhìdù",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK3",
+      "usage": [
+        {
+          "en": "公_司有新的管_理_____。",
+          "vi": "Công_ty có chế_độ quản_lý mới."
+        }
+      ],
+      "chars": 2,
+      "initial": "制",
+      "grammar": {
+        "counter": "种 zhǒng",
+        "hanViet": "chế độ",
+        "collocations": [
+          {
+            "text": "管理制度",
+            "vi": "chế độ quản lý"
+          }
+        ]
+      },
+      "shareCode": "6QF"
+    }
+  ]
+}
