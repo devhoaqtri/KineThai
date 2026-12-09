@@ -1,0 +1,591 @@
+{
+  "revision": "a4cb060d55cd2253725b78fc",
+  "name": "HSK6",
+  "count": 17,
+  "topics": [
+    "communication",
+    "emotion",
+    "health",
+    "nature",
+    "perception",
+    "study",
+    "technology",
+    "work"
+  ],
+  "levels": [
+    "HSK6"
+  ],
+  "words": [
+    {
+      "id": "baofa-bf55b2",
+      "word": "爆发",
+      "meaningVi": "bùng=lên",
+      "defVi": "Tiếng vang /đột_ngột/ nổi lên từ khắp căn phòng.",
+      "leadVi": "Vừa nghe kết_quả, cả phòng /reo_hò/ ầm cả lên.",
+      "anticipateVi": "Tiếng gì vang lên /bất_ngờ/?",
+      "pos": "verb",
+      "ipa": "bàofā",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "教_室里_____出一阵掌_声。",
+          "vi": "Tiếng vỗ tay bùng lên trong lớp_học."
+        }
+      ],
+      "chars": 2,
+      "initial": "爆",
+      "grammar": {
+        "hanViet": "bạo phát",
+        "collocations": [
+          {
+            "text": "爆发出掌声",
+            "vi": "bùng lên tiếng vỗ tay"
+          }
+        ]
+      },
+      "shareCode": "X0R"
+    },
+    {
+      "id": "bentu-58c87e",
+      "word": "本土",
+      "meaningVi": "bản_địa",
+      "defVi": "Đó là nơi loài này /sinh_sống/ từ lâu đời.",
+      "leadVi": "Vườn giữ /cây_cối/ vốn mọc tự_nhiên ở vùng này.",
+      "anticipateVi": "Loài nào có nguồn_gốc /bản_địa/?",
+      "pos": "noun",
+      "ipa": "běntǔ",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这_里有很多_____植_物。",
+          "vi": "Ở đây có nhiều thực_vật bản_địa."
+        }
+      ],
+      "chars": 2,
+      "initial": "本",
+      "grammar": {
+        "hanViet": "bản thổ",
+        "collocations": [
+          {
+            "text": "本土植物",
+            "vi": "thực vật bản địa"
+          }
+        ]
+      },
+      "shareCode": "Y5C"
+    },
+    {
+      "id": "chongji-49af9b",
+      "word": "冲击",
+      "meaningVi": "xô=đập",
+      "defVi": "Sóng /va_đập/ mạnh vào một vật trên đường đi.",
+      "leadVi": "Mỗi đợt sóng /dồn_dập/ tạt vào mặt đá cao.",
+      "anticipateVi": "Sóng /va_chạm/ với gì nhỉ?",
+      "pos": "verb",
+      "ipa": "chōngjī",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "海_浪不_断_____着石_头。",
+          "vi": "Sóng biển liên_tục xô vào đá."
+        }
+      ],
+      "chars": 2,
+      "initial": "冲",
+      "grammar": {
+        "hanViet": "xung kích",
+        "collocations": [
+          {
+            "text": "冲击石头",
+            "vi": "xô vào đá"
+          }
+        ]
+      },
+      "shareCode": "PF4"
+    },
+    {
+      "id": "dapei-65afb3",
+      "word": "搭配",
+      "meaningVi": "phối=hợp",
+      "defVi": "Ta /kết_hợp/ nhiều thứ sao cho chúng hợp nhau.",
+      "leadVi": "Em chọn 2 màu /hài_hòa/ để vẽ cùng nhau.",
+      "anticipateVi": "Hai màu này có /ăn_ý/ không?",
+      "pos": "verb",
+      "ipa": "dāpèi",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "红_色和白_色_____得很好。",
+          "vi": "Màu đỏ và trắng phối với nhau rất đẹp."
+        }
+      ],
+      "chars": 2,
+      "initial": "搭",
+      "grammar": {
+        "hanViet": "đáp phối",
+        "collocations": [
+          {
+            "text": "搭配颜色",
+            "vi": "phối màu"
+          }
+        ],
+        "tipVi": "搭配 nói đến chọn những thứ hợp nhau; 配合 thường nói đến phối hợp hành động."
+      },
+      "shareCode": "EHZ"
+    },
+    {
+      "id": "daoqian-fa9840",
+      "word": "道歉",
+      "meaningVi": "xin=lỗi",
+      "defVi": "Mình /nhận_lỗi/ vì làm phiền người khác lúc nãy.",
+      "leadVi": "Bạn /áy_náy/ nên gặp em để nói lời xin lỗi.",
+      "anticipateVi": "Mình còn /hối_hận/ chuyện gì?",
+      "pos": "verb",
+      "ipa": "dàoqiàn",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "他为迟_到向大_家_____。",
+          "vi": "Anh ấy xin lỗi mọi người vì đến_muộn."
+        }
+      ],
+      "chars": 2,
+      "initial": "道",
+      "grammar": {
+        "hanViet": "đạo khiểm",
+        "verbInfo": {
+          "离合词": "道…歉 : 道个歉"
+        },
+        "collocations": [
+          {
+            "text": "主动道歉",
+            "vi": "chủ động xin lỗi"
+          }
+        ],
+        "tipVi": "道歉 là thực hiện việc xin lỗi; 抱歉 diễn tả cảm giác có lỗi hoặc dùng để nói lời xin lỗi."
+      },
+      "shareCode": "TKE"
+    },
+    {
+      "id": "dikang-dd1b26",
+      "word": "抵抗",
+      "meaningVi": "chống=lại",
+      "defVi": "Ta /chống_chọi/ để tác_động bên ngoài giảm đi.",
+      "leadVi": "Áo nhiều lớp /bảo_vệ/ em trước cái lạnh ngoài trời.",
+      "anticipateVi": "Mình /đối_phó/ cái lạnh thế nào?",
+      "pos": "verb",
+      "ipa": "dǐkàng",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "厚衣_服可_以帮我_们_____寒_冷。",
+          "vi": "Áo dày giúp chúng ta chống_chọi với cái lạnh."
+        }
+      ],
+      "chars": 2,
+      "initial": "抵",
+      "grammar": {
+        "hanViet": "để kháng",
+        "collocations": [
+          {
+            "text": "抵抗寒冷",
+            "vi": "chống chọi với cái lạnh"
+          }
+        ]
+      },
+      "shareCode": "SRP"
+    },
+    {
+      "id": "fayanren-7e2bf5",
+      "word": "发言人",
+      "meaningVi": "người=phát_ngôn",
+      "defVi": "Đó là người /đại_diện/ một nhóm trả lời công_khai.",
+      "leadVi": "Công_ty cử người /trình_bày/ tin mới trước báo_chí.",
+      "anticipateVi": "Ai /phát_ngôn/ cho công_ty?",
+      "pos": "noun",
+      "ipa": "fāyánrén",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她是这家公_司的_____。",
+          "vi": "Cô ấy là người=phát_ngôn của công_ty này."
+        }
+      ],
+      "chars": 3,
+      "initial": "发",
+      "grammar": {
+        "counter": "位 wèi",
+        "hanViet": "phát ngôn nhân",
+        "collocations": [
+          {
+            "text": "公司发言人",
+            "vi": "người phát ngôn của công ty"
+          }
+        ]
+      },
+      "shareCode": "8DY"
+    },
+    {
+      "id": "fayan-b8b0d7",
+      "word": "发炎",
+      "meaningVi": "viêm",
+      "defVi": "Khi bị viêm, chỗ đó /sưng_tấy/ và nóng lên.",
+      "leadVi": "Tai đau, em /kiểm_tra/ ở phòng_khám gần nhà.",
+      "anticipateVi": "Vì sao tai lại /khó_chịu/?",
+      "pos": "verb",
+      "ipa": "fāyán",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "医_生说她的耳_朵_____了。",
+          "vi": "Bác_sĩ nói tai cô ấy bị viêm rồi."
+        }
+      ],
+      "chars": 2,
+      "initial": "发",
+      "grammar": {
+        "hanViet": "phát viêm",
+        "collocations": [
+          {
+            "text": "耳朵发炎",
+            "vi": "tai bị viêm"
+          }
+        ]
+      },
+      "shareCode": "AK0"
+    },
+    {
+      "id": "fayu-afa330",
+      "word": "法语",
+      "meaningVi": "tiếng=Pháp",
+      "defVi": "Đó là thứ /ngôn_ngữ/ em đang học ở trường.",
+      "leadVi": "Cô phát /bản_thu/ bằng tiếng=Pháp cho cả lớp nghe.",
+      "anticipateVi": "Em học /ngoại_ngữ/ nào nhỉ?",
+      "pos": "noun",
+      "ipa": "Fǎyǔ",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她在大_学学_____。",
+          "vi": "Cô ấy học tiếng=Pháp ở đại_học."
+        }
+      ],
+      "chars": 2,
+      "initial": "法",
+      "grammar": {
+        "hanViet": "pháp ngữ",
+        "collocations": [
+          {
+            "text": "学法语",
+            "vi": "học tiếng Pháp"
+          }
+        ]
+      },
+      "shareCode": "AM5"
+    },
+    {
+      "id": "fan-ef824b",
+      "word": "番",
+      "meaningVi": "lượt",
+      "defVi": "Từ này tính 1 đợt /nỗ_lực/ của một người.",
+      "leadVi": "Cả nhóm /cố_gắng/ nhiều trước khi làm được việc ấy.",
+      "anticipateVi": "Đợt /tập_luyện/ ấy khó không?",
+      "pos": "noun",
+      "ipa": "fān",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "经_过一_____努_力，他_们成_功了。",
+          "vi": "Sau bao nỗ_lực, họ đã thành_công."
+        }
+      ],
+      "chars": 1,
+      "initial": "番",
+      "grammar": {
+        "hanViet": "phiên",
+        "collocations": [
+          {
+            "text": "一番努力",
+            "vi": "một đợt nỗ lực"
+          }
+        ]
+      },
+      "shareCode": "K13"
+    },
+    {
+      "id": "guochan-fab0c6",
+      "word": "国产",
+      "meaningVi": "sản_xuất=trong_nước",
+      "defVi": "Món này được /sản_xuất/ ngay ở trong nước mình.",
+      "leadVi": "Em muốn xem phim /nội_địa/ do hãng trong nước làm.",
+      "anticipateVi": "Ta /chế_tạo/ món này ở đâu?",
+      "pos": "adj",
+      "ipa": "guóchǎn",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这是一部_____电_影。",
+          "vi": "Đây là 1 bộ phim sản_xuất ở trong nước."
+        }
+      ],
+      "chars": 2,
+      "initial": "国",
+      "grammar": {
+        "hanViet": "quốc sản",
+        "collocations": [
+          {
+            "text": "国产电影",
+            "vi": "phim sản xuất trong nước"
+          }
+        ]
+      },
+      "shareCode": "ZFH"
+    },
+    {
+      "id": "hui-449748",
+      "word": "毁",
+      "meaningVi": "làm=hỏng",
+      "defVi": "Một điều /sai_sót/ khiến thứ đang tốt thành hỏng.",
+      "leadVi": "Màu quá gắt sẽ /phá_hỏng/ bố_cục bức tranh.",
+      "anticipateVi": "Màu nào làm mất /hài_hòa/?",
+      "pos": "verb",
+      "ipa": "huǐ",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "太亮的颜_色会_____了这幅画。",
+          "vi": "Màu quá sáng sẽ làm hỏng bức tranh này."
+        }
+      ],
+      "chars": 1,
+      "initial": "毁",
+      "grammar": {
+        "hanViet": "hủy",
+        "collocations": [
+          {
+            "text": "毁了画",
+            "vi": "làm hỏng bức tranh"
+          }
+        ]
+      },
+      "shareCode": "9E4"
+    },
+    {
+      "id": "jiguan-45c7f9",
+      "word": "机关",
+      "meaningVi": "cơ_cấu",
+      "defVi": "Bộ_phận ấy làm đồ_vật /chuyển_động/ theo cách riêng.",
+      "leadVi": "Em thử /kích_hoạt/ bộ_phận ẩn trong đồ_chơi.",
+      "anticipateVi": "Cái gì giúp nó /vận_hành/?",
+      "pos": "noun",
+      "ipa": "jīguān",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这个玩_具里有一个_____。",
+          "vi": "Trong đồ_chơi này có 1 cơ_cấu."
+        }
+      ],
+      "chars": 2,
+      "initial": "机",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "cơ quan",
+        "collocations": [
+          {
+            "text": "玩具里的机关",
+            "vi": "cơ cấu trong đồ chơi"
+          }
+        ]
+      },
+      "shareCode": "YKP"
+    },
+    {
+      "id": "jiezou-e93ed8",
+      "word": "节奏",
+      "meaningVi": "nhịp_điệu",
+      "defVi": "Cách âm_thanh /lặp_lại/ tạo nên nhịp nhanh hay chậm.",
+      "leadVi": "Khi đàn, em giữ /nhịp_điệu/ đều để cả nhóm theo.",
+      "anticipateVi": "Bài này có /tiết_tấu/ gì?",
+      "pos": "noun",
+      "ipa": "jiézòu",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这首歌的_____很快。",
+          "vi": "Bài hát này có nhịp_điệu rất nhanh."
+        }
+      ],
+      "chars": 2,
+      "initial": "节",
+      "grammar": {
+        "counter": "种 zhǒng",
+        "hanViet": "tiết tấu",
+        "collocations": [
+          {
+            "text": "音乐节奏",
+            "vi": "nhịp điệu âm nhạc"
+          }
+        ]
+      },
+      "shareCode": "XXN"
+    },
+    {
+      "id": "jingxi-5d1752",
+      "word": "惊喜",
+      "meaningVi": "niềm=vui=bất_ngờ",
+      "defVi": "Điều /bất_ngờ/ ấy làm em vui hơn mình tưởng.",
+      "leadVi": "Em mở hộp và /vui_mừng/ khi thấy món quà.",
+      "anticipateVi": "Ai nhận được /tin_vui/ nhỉ?",
+      "pos": "noun",
+      "ipa": "jīngxǐ",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这真是一个_____！",
+          "vi": "Đúng là 1 niềm vui bất_ngờ!"
+        }
+      ],
+      "chars": 2,
+      "initial": "惊",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "kinh hỉ",
+        "collocations": [
+          {
+            "text": "意外惊喜",
+            "vi": "niềm vui bất ngờ"
+          }
+        ]
+      },
+      "shareCode": "HTE"
+    },
+    {
+      "id": "lianmeng-75753c",
+      "word": "联盟",
+      "meaningVi": "liên_minh",
+      "defVi": "Nhiều nhóm /liên_kết/ để cùng đạt mục_tiêu.",
+      "leadVi": "Các trường /hợp_tác/ để tổ_chức thêm nhiều hoạt_động.",
+      "anticipateVi": "Họ lập /liên_minh/ để làm gì?",
+      "pos": "noun",
+      "ipa": "liánméng",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "几家公_司组_成了一个_____。",
+          "vi": "Vài công_ty lập 1 liên_minh."
+        }
+      ],
+      "chars": 2,
+      "initial": "联",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "liên minh",
+        "collocations": [
+          {
+            "text": "组成联盟",
+            "vi": "lập liên minh"
+          }
+        ]
+      },
+      "shareCode": "SXP"
+    },
+    {
+      "id": "mai-4e5214",
+      "word": "埋",
+      "meaningVi": "vùi",
+      "defVi": "Ta phủ đất để thứ ấy nằm /ẩn_kín/ bên dưới.",
+      "leadVi": "Em /gieo_trồng/ bằng cách phủ đất lên hạt giống.",
+      "anticipateVi": "Ta /che_phủ/ hạt bằng gì?",
+      "pos": "verb",
+      "ipa": "mái",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她把种_子_____在土里。",
+          "vi": "Cô ấy vùi hạt giống trong đất."
+        }
+      ],
+      "chars": 1,
+      "initial": "埋",
+      "grammar": {
+        "hanViet": "mai",
+        "collocations": [
+          {
+            "text": "埋种子",
+            "vi": "vùi hạt giống"
+          }
+        ]
+      },
+      "shareCode": "884"
+    }
+  ]
+}

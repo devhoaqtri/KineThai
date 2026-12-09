@@ -2,7 +2,7 @@
   "meta": {
     "rules": "zh-v4.3-s1",
     "source": "GF 0025-2021",
-    "updated": "2026-12-09"
+    "updated": "2026-12-10"
   },
   "words": [
     {
@@ -16,6 +16,18 @@
       "level": "HSK5",
       "category": "religion and belief",
       "reason": "The requested target sense is good luck or fate, which S1 explicitly excludes."
+    },
+    {
+      "word": "倒霉",
+      "level": "HSK7",
+      "category": "religion and belief",
+      "reason": "The requested target sense is bad luck or misfortune, which S1 excludes as luck or fate."
+    },
+    {
+      "word": "福气",
+      "level": "HSK7",
+      "category": "religion and belief",
+      "reason": "The requested target sense is good fortune or luck, which S1 excludes as luck or fate."
     }
   ]
 }
