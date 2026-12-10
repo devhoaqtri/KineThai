@@ -3,9 +3,9 @@
 Audit date: 2026-12-10
 
 The app targets the 11,092-entry vocabulary appendix in GF 0025-2021. The compiled
-Chinese deck contains 8,706 cards across 99 packs. Because the standard repeats some
-written forms for another band or sense, those cards cover 8,829 official rows. Four more
-official rows have reviewed S1 exclusions, so the repository accounts for 8,833 rows.
+Chinese deck contains 9,389 cards across 108 packs. Because the standard repeats some
+written forms for another band or sense, those cards cover 9,513 official rows. Five more
+official rows have reviewed S1 exclusions, so the repository accounts for 9,518 rows.
 
 The complete uncovered list is in
 [`remaining-official-words.json`](remaining-official-words.json). Every listed row remains
@@ -22,10 +22,10 @@ reviewed entry to `sensitive-exclusions.json`.
 | HSK4 | 1,000 | 954 | 1 | 45 | 95.5% |
 | HSK5 | 1,071 | 1,001 | 1 | 69 | 93.6% |
 | HSK6 | 1,140 | 994 | 0 | 146 | 87.2% |
-| HSK7-9 | 5,636 | 3,702 | 2 | 1,932 | 65.7% |
-| **Total** | **11,092** | **8,829** | **4** | **2,259** | **79.6%** |
+| HSK7-9 | 5,636 | 4,386 | 3 | 1,247 | 77.9% |
+| **Total** | **11,092** | **9,513** | **5** | **1,574** | **85.8%** |
 
-Physical card generation is 8,706 / 11,092 (78.5%). Official-row coverage is slightly
+Physical card generation is 9,389 / 11,092 (84.6%). Official-row coverage is slightly
 higher because one app card can cover repeated written forms in the standard. The app
 cannot store duplicate headwords within one content kind, so those two figures must not be
 treated as interchangeable.
@@ -40,14 +40,19 @@ treated as interchangeable.
 | HSK4 | 927 |
 | HSK5 | 989 |
 | HSK6 | 976 |
-| HSK7 | 3,671 |
-| **Total** | **8,706** |
+| HSK7 | 4,354 |
+| **Total** | **9,389** |
 
 ## Latest import
 
-The five `hsk7-9-v43-12` through `hsk7-9-v43-16` source batches add 398 compiled
-HSK7-9 cards and account for the same number of official rows. All 398 target senses and
-their reader-visible fields passed the v4.3 S1 review, so this import adds no exclusion.
+The nine `hsk7-9-v43-17` through `hsk7-9-v43-25` source batches add 683 compiled
+HSK7-9 cards and cover 684 official rows because `命` appears twice in the standard.
+`守株待兔` was not imported because its authored target sense is waiting passively for
+luck, which S1 excludes; the decision is recorded in `sensitive-exclusions.json`.
+
+The earlier five `hsk7-9-v43-12` through `hsk7-9-v43-16` source batches added 398
+compiled HSK7-9 cards and accounted for the same number of official rows. All 398 target
+senses and their reader-visible fields passed the v4.3 S1 review.
 
 The earlier two `hsk6-v43-*` and eleven `hsk7-9-v43-*` source batches added 849
 compiled cards: 29 HSK6 and 820 HSK7-9. They account for 850 official rows because
