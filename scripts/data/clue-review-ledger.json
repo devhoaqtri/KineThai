@@ -1617,6 +1617,132 @@
       "text": "Tính từ nào đi với speed | để nói /tốc_độ/ lớn?",
       "verdict": "ok",
       "note": "Collocation pilot: whole sentence, nothing cut; the gap heuristic expects the meaning word."
+    },
+    {
+      "id": "vi-lesson",
+      "field": "defVi",
+      "text": "Một buổi | hay một_phần dạy | về một /nội_dung/.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-actually",
+      "field": "anticipateVi",
+      "text": "Nhìn lạnh, /nói_chuyện/ lại hiền?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted word; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-quantity",
+      "field": "anticipateVi",
+      "text": "3 cân, /dư_thừa/ hay thiếu?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted word; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-advise",
+      "field": "defVi",
+      "text": "Nói cho ai | cách nên làm | để /tốt_đẹp/ hơn.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-imaginary",
+      "field": "anticipateVi",
+      "text": "Còn nhớ_tên người /bạn_thân/ ấy?",
+      "verdict": "ok",
+      "note": "Whole question whose context comes from the preceding clue; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-tune",
+      "field": "anticipateVi",
+      "text": "Bố khẽ hòa_theo /âm_nhạc/?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted word; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-persistent",
+      "field": "defVi",
+      "text": "Cứ tiếp_tục | dù gặp | nhiều /khó_khăn/.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-embarrassment",
+      "field": "leadVi",
+      "text": "/Gọi_nhầm/ | cô là mẹ, | anh đỏ lựng mặt.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-embarrassment",
+      "field": "anticipateVi",
+      "text": "Anh trốn sau sách /lặng_lẽ/?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted word; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-encompass",
+      "field": "leadVi",
+      "text": "/Đề_cương/ ôn | gồm cả Toán, Lý và Hóa.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-sensation",
+      "field": "leadVi",
+      "text": "Ngồi lâu, | chân tôi /tê_dại/ như kiến bò.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-reconstruction",
+      "field": "leadVi",
+      "text": "Sau lũ, | mình cùng /thanh_niên/ làng dựng lại cầu tre.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-deem",
+      "field": "leadVi",
+      "text": "Giám thị xem | /bút_xóa/ là được phép mang vào.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-developer",
+      "field": "defVi",
+      "text": "Người viết | /phần_mềm/, hoặc công_ty xây dự_án.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-footstep",
+      "field": "defVi",
+      "text": "Tiếng hay | /dấu_chân/ khi ai đó bước đi.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced only after the Chinese HSK7-9 import shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-hello",
+      "field": "defVi",
+      "text": "Câu /mở_lời/ đầu_tiên | khi gặp hay nhấc máy.",
+      "verdict": "ok",
+      "note": "Whole sentence; reviewed while restoring the whole-clue ratchet after the Chinese HSK7-9 import."
+    },
+    {
+      "id": "vi-home",
+      "field": "defVi",
+      "text": "Về hay ở | nơi /gia_đình/ mình sống.",
+      "verdict": "ok",
+      "note": "Whole sentence; reviewed while restoring the whole-clue ratchet after the Chinese HSK7-9 import."
+    },
+    {
+      "id": "vi-activity",
+      "field": "anticipateVi",
+      "text": "/Tham_gia/ đủ thứ, mệt mà vui?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted word; reviewed while restoring the whole-clue ratchet after the Chinese HSK7-9 import."
     }
   ]
 }

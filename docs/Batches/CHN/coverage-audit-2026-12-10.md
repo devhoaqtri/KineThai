@@ -3,9 +3,9 @@
 Audit date: 2026-12-10
 
 The app targets the 11,092-entry vocabulary appendix in GF 0025-2021. The compiled
-Chinese deck contains 8,308 cards across 94 packs. Because the standard repeats some
-written forms for another band or sense, those cards cover 8,431 official rows. Four more
-official rows have reviewed S1 exclusions, so the repository accounts for 8,435 rows.
+Chinese deck contains 8,706 cards across 99 packs. Because the standard repeats some
+written forms for another band or sense, those cards cover 8,829 official rows. Four more
+official rows have reviewed S1 exclusions, so the repository accounts for 8,833 rows.
 
 The complete uncovered list is in
 [`remaining-official-words.json`](remaining-official-words.json). Every listed row remains
@@ -22,10 +22,10 @@ reviewed entry to `sensitive-exclusions.json`.
 | HSK4 | 1,000 | 954 | 1 | 45 | 95.5% |
 | HSK5 | 1,071 | 1,001 | 1 | 69 | 93.6% |
 | HSK6 | 1,140 | 994 | 0 | 146 | 87.2% |
-| HSK7-9 | 5,636 | 3,304 | 2 | 2,330 | 58.7% |
-| **Total** | **11,092** | **8,431** | **4** | **2,657** | **76.0%** |
+| HSK7-9 | 5,636 | 3,702 | 2 | 1,932 | 65.7% |
+| **Total** | **11,092** | **8,829** | **4** | **2,259** | **79.6%** |
 
-Physical card generation is 8,308 / 11,092 (74.9%). Official-row coverage is slightly
+Physical card generation is 8,706 / 11,092 (78.5%). Official-row coverage is slightly
 higher because one app card can cover repeated written forms in the standard. The app
 cannot store duplicate headwords within one content kind, so those two figures must not be
 treated as interchangeable.
@@ -40,14 +40,18 @@ treated as interchangeable.
 | HSK4 | 927 |
 | HSK5 | 989 |
 | HSK6 | 976 |
-| HSK7 | 3,273 |
-| **Total** | **8,308** |
+| HSK7 | 3,671 |
+| **Total** | **8,706** |
 
 ## Latest import
 
-The two `hsk6-v43-*` and eleven `hsk7-9-v43-*` source batches add 849 compiled
-cards: 29 HSK6 and 820 HSK7-9. They account for 850 official rows because `大意`
-appears twice in the standard. `倒霉` and `福气` were not imported because their
+The five `hsk7-9-v43-12` through `hsk7-9-v43-16` source batches add 398 compiled
+HSK7-9 cards and account for the same number of official rows. All 398 target senses and
+their reader-visible fields passed the v4.3 S1 review, so this import adds no exclusion.
+
+The earlier two `hsk6-v43-*` and eleven `hsk7-9-v43-*` source batches added 849
+compiled cards: 29 HSK6 and 820 HSK7-9. They account for 850 official rows because
+`大意` appears twice in the standard. `倒霉` and `福气` were not imported because their
 target senses are luck or fate, which S1 explicitly excludes; both decisions are recorded
 in `sensitive-exclusions.json`.
 
