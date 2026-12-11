@@ -64,6 +64,9 @@ const EXTRA_PACKS = [
   { file: "tu-moi-c2-2.json", label: "Từ mới · C2 (2)", words: 81 },
 ] as const;
 
+// Keep the shipped packs and their validation intact while the catalog is under review.
+const SHOW_EXTRA_PACKS = false;
+
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
 
 export function ImportPackPanel() {
@@ -215,27 +218,29 @@ export function ImportPackPanel() {
               </button>
             ))}
           </div>
-          <div className="vocab-import-samples">
-            <span>
-              <Sparkles size={13} aria-hidden="true" /> Gói bổ sung:
-            </span>
-            {EXTRA_PACKS.map((pack) => (
-              <button
-                key={pack.file}
-                type="button"
-                className="vocab-import-sample"
-                disabled={busy}
-                data-storage-off={importOff || undefined}
-                aria-disabled={importOff || undefined}
-                aria-label={`${pack.label}, ${pack.words} từ`}
-                onClick={() =>
-                  fromUrl(new URL(`/extra-packs/${pack.file}`, window.location.origin).href)
-                }
-              >
-                {pack.label} · {pack.words}
-              </button>
-            ))}
-          </div>
+          {SHOW_EXTRA_PACKS ? (
+            <div className="vocab-import-samples">
+              <span>
+                <Sparkles size={13} aria-hidden="true" /> Gói bổ sung:
+              </span>
+              {EXTRA_PACKS.map((pack) => (
+                <button
+                  key={pack.file}
+                  type="button"
+                  className="vocab-import-sample"
+                  disabled={busy}
+                  data-storage-off={importOff || undefined}
+                  aria-disabled={importOff || undefined}
+                  aria-label={`${pack.label}, ${pack.words} từ`}
+                  onClick={() =>
+                    fromUrl(new URL(`/extra-packs/${pack.file}`, window.location.origin).href)
+                  }
+                >
+                  {pack.label} · {pack.words}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </>
       ) : (
         <div className="vocab-import-generate">
