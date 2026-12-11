@@ -1841,6 +1841,125 @@
       "text": "Tòa nhà | vươn cao | giữa /thành_phố/.",
       "verdict": "ok",
       "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 17-25 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-have",
+      "field": "leadVi",
+      "text": "Lên /đại_học/, tôi | sắm chiếc=laptop đầu_tiên.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-use",
+      "field": "anticipateVi",
+      "text": "Mỗi=tối 10 phút, /sử_dụng/ đều nổi?",
+      "verdict": "ok",
+      "note": "Whole colloquial question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-day",
+      "field": "defVi",
+      "text": "Khoảng 24 giờ, | từ sáng đến đêm /liên_tục/.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-any",
+      "field": "leadVi",
+      "text": "/Uống_thuốc/ rồi, | mình hỏi | đỡ sốt hơn tí nào?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-marketing",
+      "field": "leadVi",
+      "text": "Thực tập, | mình viết | /bài_đăng/ cho trang bán hàng.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-export",
+      "field": "leadVi",
+      "text": "Vườn nhà mình trồng | /thanh_long/ chuyên đi Nhật.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-trait",
+      "field": "leadVi",
+      "text": "Làm /trắc_nghiệm/, | tôi đọc | kết_quả mô_tả mình.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-vertical",
+      "field": "anticipateVi",
+      "text": "/Nheo_mắt/ ngắm lại?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-evaluate",
+      "field": "anticipateVi",
+      "text": "Điểm /chênh_lệch/ nhiều?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-concede",
+      "field": "leadVi",
+      "text": "Cãi một hồi, | tôi đành | nhận mình /nhớ_sai/.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-creator",
+      "field": "anticipateVi",
+      "text": "Bạn mượn /tác_phẩm/ đọc_trước tiên?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-filter",
+      "field": "anticipateVi",
+      "text": "Bạn uống_thử ngay /nước_lọc/?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-commence",
+      "field": "leadVi",
+      "text": "Trống vang | lên, lễ khai giảng chính_thức /mở_màn/.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-quest",
+      "field": "leadVi",
+      "text": "Mình lùng | khắp phố tìm quán /bánh_mì/ ngon nhất.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-blink",
+      "field": "defVi",
+      "text": "Lần nhắm | rồi mở mắt ra /thật_nhanh/ chóng.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-impossibility",
+      "field": "anticipateVi",
+      "text": "Bạn ấy /chia_nhỏ/ bài?",
+      "verdict": "ok",
+      "note": "Whole question, with no omitted answer word; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
+    },
+    {
+      "id": "vi-inheritance",
+      "field": "defVi",
+      "text": "Tiền của | hay /đồ_vật/ nhận lại từ người đã=mất.",
+      "verdict": "ok",
+      "note": "Whole sentence; surfaced after Chinese HSK7-9 batches 26-32 shifted the shared bigram corpus."
     }
   ]
 }

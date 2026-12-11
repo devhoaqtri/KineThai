@@ -1,7 +1,7 @@
 {
   "meta": {
     "standard": "GF 0025-2021",
-    "generatedOn": "2026-12-10",
+    "generatedOn": "2026-12-11",
     "source": {
       "repository": "https://github.com/ayman-ezz/hsk-3.0-word-list",
       "commit": "8c79c71915c25a80e5e68aacec940449b36060d8",
@@ -13,11 +13,11 @@
   },
   "summary": {
     "officialEntries": 11092,
-    "deckCards": 9389,
-    "officialRowsCovered": 9513,
+    "deckCards": 9862,
+    "officialRowsCovered": 9986,
     "reviewedSensitiveExclusions": 5,
-    "officialRowsAccounted": 9518,
-    "officialRowsRemaining": 1574,
+    "officialRowsAccounted": 9991,
+    "officialRowsRemaining": 1101,
     "deckCardsByLevel": {
       "HSK1": 498,
       "HSK2": 734,
@@ -25,7 +25,7 @@
       "HSK4": 927,
       "HSK5": 989,
       "HSK6": 976,
-      "HSK7": 4354
+      "HSK7": 4827
     },
     "coveredByBand": {
       "1": 492,
@@ -34,7 +34,7 @@
       "4": 954,
       "5": 1001,
       "6": 994,
-      "7-9": 4386
+      "7-9": 4859
     },
     "excludedByBand": {
       "4": 1,
@@ -48,7 +48,7 @@
       "4": 45,
       "5": 69,
       "6": 146,
-      "7-9": 1247
+      "7-9": 774
     },
     "legacyUncompiledOutsideStandard": [
       {
@@ -9273,56 +9273,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4456",
-      "band": "7-9",
-      "word": "下级",
-      "pinyin": "xiàjí",
-      "official_entry": "下级",
-      "official_pinyin": "xiàjí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4457",
-      "band": "7-9",
-      "word": "下决心",
-      "pinyin": "xià juéxīn",
-      "official_entry": "下决心",
-      "official_pinyin": "xià juéxīn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4460",
-      "band": "7-9",
-      "word": "下期",
-      "pinyin": "xià qī",
-      "official_entry": "下期",
-      "official_pinyin": "xià qī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4461",
-      "band": "7-9",
-      "word": "下棋",
-      "pinyin": "xiàqí",
-      "official_entry": "下棋",
-      "official_pinyin": "xiàqí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4462",
-      "band": "7-9",
-      "word": "下山",
-      "pinyin": "xiàshān",
-      "official_entry": "下山",
-      "official_pinyin": "xiàshān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4465",
       "band": "7-9",
       "word": "下台",
@@ -9333,62 +9283,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4466",
-      "band": "7-9",
-      "word": "下调",
-      "pinyin": "xiàtiáo",
-      "official_entry": "下调",
-      "official_pinyin": "xiàtiáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4467",
       "band": "7-9",
       "word": "下乡",
       "pinyin": "xiàxiāng",
       "official_entry": "下乡",
       "official_pinyin": "xiàxiāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4468",
-      "band": "7-9",
-      "word": "下旬",
-      "pinyin": "xiàxún",
-      "official_entry": "下旬",
-      "official_pinyin": "xiàxún",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4470",
-      "band": "7-9",
-      "word": "下意识",
-      "pinyin": "xiàyìshí",
-      "official_entry": "下意识",
-      "official_pinyin": "xiàyìshí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4471",
-      "band": "7-9",
-      "word": "下游",
-      "pinyin": "xiàyóu",
-      "official_entry": "下游",
-      "official_pinyin": "xiàyóu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4472",
-      "band": "7-9",
-      "word": "下坠",
-      "pinyin": "xiàzhuì",
-      "official_entry": "下坠",
-      "official_pinyin": "xiàzhuì",
       "status": "unreviewed",
       "decision": null
     },
@@ -9413,16 +9313,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4475",
-      "band": "7-9",
-      "word": "夏令营",
-      "pinyin": "xiàlìngyíng",
-      "official_entry": "夏令营",
-      "official_pinyin": "xiàlìngyíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4476",
       "band": "7-9",
       "word": "仙鹤",
@@ -9443,72 +9333,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4478",
-      "band": "7-9",
-      "word": "先例",
-      "pinyin": "xiānlì",
-      "official_entry": "先例",
-      "official_pinyin": "xiānlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4479",
-      "band": "7-9",
-      "word": "先天",
-      "pinyin": "xiāntiān",
-      "official_entry": "先天",
-      "official_pinyin": "xiāntiān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4481",
-      "band": "7-9",
-      "word": "掀",
-      "pinyin": "xiān",
-      "official_entry": "掀",
-      "official_pinyin": "xiān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4483",
-      "band": "7-9",
-      "word": "鲜活",
-      "pinyin": "xiānhuó",
-      "official_entry": "鲜活",
-      "official_pinyin": "xiānhuó",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4484",
-      "band": "7-9",
-      "word": "鲜美",
-      "pinyin": "xiānměi",
-      "official_entry": "鲜美",
-      "official_pinyin": "xiānměi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4485",
       "band": "7-9",
       "word": "鲜血",
       "pinyin": "xiānxuè",
       "official_entry": "鲜血",
       "official_pinyin": "xiānxuè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4487",
-      "band": "7-9",
-      "word": "衔接",
-      "pinyin": "xiánjiē",
-      "official_entry": "衔接",
-      "official_pinyin": "xiánjiē",
       "status": "unreviewed",
       "decision": null
     },
@@ -9533,72 +9363,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4491",
-      "band": "7-9",
-      "word": "显赫",
-      "pinyin": "xiǎnhè",
-      "official_entry": "显赫",
-      "official_pinyin": "xiǎnhè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4494",
-      "band": "7-9",
-      "word": "显眼",
-      "pinyin": "xiǎnyǎn",
-      "official_entry": "显眼",
-      "official_pinyin": "xiǎnyǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4495",
-      "band": "7-9",
-      "word": "现成",
-      "pinyin": "xiànchéng",
-      "official_entry": "现成",
-      "official_pinyin": "xiànchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4496",
-      "band": "7-9",
-      "word": "现任",
-      "pinyin": "xiànrèn",
-      "official_entry": "现任",
-      "official_pinyin": "xiànrèn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4499",
-      "band": "7-9",
-      "word": "限定",
-      "pinyin": "xiàndìng",
-      "official_entry": "限定",
-      "official_pinyin": "xiàndìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4503",
       "band": "7-9",
       "word": "宪法",
       "pinyin": "xiànfǎ",
       "official_entry": "宪法",
       "official_pinyin": "xiànfǎ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4506",
-      "band": "7-9",
-      "word": "馅儿",
-      "pinyin": "xiànr",
-      "official_entry": "馅儿",
-      "official_pinyin": "xiànr",
       "status": "unreviewed",
       "decision": null
     },
@@ -9633,112 +9403,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4513",
-      "band": "7-9",
-      "word": "相比之下",
-      "pinyin": "xiāngbǐ zhī xià",
-      "official_entry": "相比之下",
-      "official_pinyin": "xiāngbǐ zhī xià",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4515",
-      "band": "7-9",
-      "word": "相传",
-      "pinyin": "xiāngchuán",
-      "official_entry": "相传",
-      "official_pinyin": "xiāngchuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4516",
-      "band": "7-9",
-      "word": "相当于",
-      "pinyin": "xiāngdāngyú",
-      "official_entry": "相当于",
-      "official_pinyin": "xiāngdāngyú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4518",
-      "band": "7-9",
-      "word": "相对而言",
-      "pinyin": "xiāngduì-éryán",
-      "official_entry": "相对而言",
-      "official_pinyin": "xiāngduì-éryán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4519",
-      "band": "7-9",
-      "word": "相辅相成",
-      "pinyin": "xiāngfǔ-xiāngchéng",
-      "official_entry": "相辅相成",
-      "official_pinyin": "xiāngfǔ-xiāngchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4520",
-      "band": "7-9",
-      "word": "相继",
-      "pinyin": "xiāngjì",
-      "official_entry": "相继",
-      "official_pinyin": "xiāngjì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4523",
-      "band": "7-9",
-      "word": "相提并论",
-      "pinyin": "xiāngtí-bìnglùn",
-      "official_entry": "相提并论",
-      "official_pinyin": "xiāngtí-bìnglùn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4524",
-      "band": "7-9",
-      "word": "相通",
-      "pinyin": "xiāngtōng",
-      "official_entry": "相通",
-      "official_pinyin": "xiāngtōng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4525",
       "band": "7-9",
       "word": "相依为命",
       "pinyin": "xiāngyī-wéimìng",
       "official_entry": "相依为命",
       "official_pinyin": "xiāngyī-wéimìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4527",
-      "band": "7-9",
-      "word": "相约",
-      "pinyin": "xiāngyuē",
-      "official_entry": "相约",
-      "official_pinyin": "xiāngyuē",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4528",
-      "band": "7-9",
-      "word": "香料",
-      "pinyin": "xiāngliào",
-      "official_entry": "香料",
-      "official_pinyin": "xiāngliào",
       "status": "unreviewed",
       "decision": null
     },
@@ -9753,142 +9423,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4532",
-      "band": "7-9",
-      "word": "香油",
-      "pinyin": "xiāngyóu",
-      "official_entry": "香油",
-      "official_pinyin": "xiāngyóu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4533",
-      "band": "7-9",
-      "word": "镶",
-      "pinyin": "xiāng",
-      "official_entry": "镶",
-      "official_pinyin": "xiāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4534",
-      "band": "7-9",
-      "word": "镶嵌",
-      "pinyin": "xiāngqiàn",
-      "official_entry": "镶嵌",
-      "official_pinyin": "xiāngqiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4535",
-      "band": "7-9",
-      "word": "详尽",
-      "pinyin": "xiángjìn",
-      "official_entry": "详尽",
-      "official_pinyin": "xiángjìn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4536",
-      "band": "7-9",
-      "word": "祥和",
-      "pinyin": "xiánghé",
-      "official_entry": "祥和",
-      "official_pinyin": "xiánghé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4539",
-      "band": "7-9",
-      "word": "响亮",
-      "pinyin": "xiǎngliàng",
-      "official_entry": "响亮",
-      "official_pinyin": "xiǎngliàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4545",
-      "band": "7-9",
-      "word": "向着",
-      "pinyin": "xiàngzhe",
-      "official_entry": "向着",
-      "official_pinyin": "xiàngzhe",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4548",
-      "band": "7-9",
-      "word": "像样",
-      "pinyin": "xiàngyàng",
-      "official_entry": "像样",
-      "official_pinyin": "xiàngyàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4550",
-      "band": "7-9",
-      "word": "橡皮",
-      "pinyin": "xiàngpí",
-      "official_entry": "橡皮",
-      "official_pinyin": "xiàngpí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4553",
       "band": "7-9",
       "word": "消沉",
       "pinyin": "xiāochén",
       "official_entry": "消沉",
       "official_pinyin": "xiāochén",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4554",
-      "band": "7-9",
-      "word": "消遣",
-      "pinyin": "xiāoqiǎn",
-      "official_entry": "消遣",
-      "official_pinyin": "xiāoqiǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4555",
-      "band": "7-9",
-      "word": "萧条",
-      "pinyin": "xiāotiáo",
-      "official_entry": "萧条",
-      "official_pinyin": "xiāotiáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4561",
-      "band": "7-9",
-      "word": "小贩",
-      "pinyin": "xiǎofàn",
-      "official_entry": "小贩",
-      "official_pinyin": "xiǎofàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4562",
-      "band": "7-9",
-      "word": "小看",
-      "pinyin": "xiǎokàn",
-      "official_entry": "小看",
-      "official_pinyin": "xiǎokàn",
       "status": "unreviewed",
       "decision": null
     },
@@ -9913,16 +9453,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4568",
-      "band": "7-9",
-      "word": "小曲",
-      "pinyin": "xiǎoqǔ",
-      "official_entry": "小曲",
-      "official_pinyin": "xiǎoqǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4569",
       "band": "7-9",
       "word": "小人",
@@ -9933,72 +9463,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4571",
-      "band": "7-9",
-      "word": "小溪",
-      "pinyin": "xiǎoxī",
-      "official_entry": "小溪",
-      "official_pinyin": "xiǎoxī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4573",
       "band": "7-9",
       "word": "小卒",
       "pinyin": "xiǎozú",
       "official_entry": "小卒",
       "official_pinyin": "xiǎozú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4574",
-      "band": "7-9",
-      "word": "孝敬",
-      "pinyin": "xiàojìng",
-      "official_entry": "孝敬",
-      "official_pinyin": "xiàojìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4575",
-      "band": "7-9",
-      "word": "孝顺",
-      "pinyin": "xiàoshùn",
-      "official_entry": "孝顺",
-      "official_pinyin": "xiàoshùn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4576",
-      "band": "7-9",
-      "word": "肖像",
-      "pinyin": "xiàoxiàng",
-      "official_entry": "肖像",
-      "official_pinyin": "xiàoxiàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4577",
-      "band": "7-9",
-      "word": "效仿",
-      "pinyin": "xiàofǎng",
-      "official_entry": "效仿",
-      "official_pinyin": "xiàofǎng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4579",
-      "band": "7-9",
-      "word": "效益",
-      "pinyin": "xiàoyì",
-      "official_entry": "效益",
-      "official_pinyin": "xiàoyì",
       "status": "unreviewed",
       "decision": null
     },
@@ -10033,32 +9503,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4589",
-      "band": "7-9",
-      "word": "写照",
-      "pinyin": "xiězhào",
-      "official_entry": "写照",
-      "official_pinyin": "xiězhào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4593",
       "band": "7-9",
       "word": "泄密",
       "pinyin": "xièmì",
       "official_entry": "泄密",
       "official_pinyin": "xièmì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4594",
-      "band": "7-9",
-      "word": "泄气",
-      "pinyin": "xièqì",
-      "official_entry": "泄气",
-      "official_pinyin": "xièqì",
       "status": "unreviewed",
       "decision": null
     },
@@ -10073,16 +9523,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4598",
-      "band": "7-9",
-      "word": "心安理得",
-      "pinyin": "xīn'ān-lǐdé",
-      "official_entry": "心安理得",
-      "official_pinyin": "xīn'ān-lǐdé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4599",
       "band": "7-9",
       "word": "心病",
@@ -10093,92 +9533,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4600",
-      "band": "7-9",
-      "word": "心肠",
-      "pinyin": "xīncháng",
-      "official_entry": "心肠",
-      "official_pinyin": "xīncháng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4601",
-      "band": "7-9",
-      "word": "心得",
-      "pinyin": "xīndé",
-      "official_entry": "心得",
-      "official_pinyin": "xīndé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4602",
-      "band": "7-9",
-      "word": "心慌",
-      "pinyin": "xīnhuāng",
-      "official_entry": "心慌",
-      "official_pinyin": "xīnhuāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4603",
-      "band": "7-9",
-      "word": "心急如焚",
-      "pinyin": "xīnjí-rúfén",
-      "official_entry": "心急如焚",
-      "official_pinyin": "xīnjí-rúfén",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4604",
-      "band": "7-9",
-      "word": "心里话",
-      "pinyin": "xīnlǐhuà",
-      "official_entry": "心里话",
-      "official_pinyin": "xīnlǐhuà",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4605",
-      "band": "7-9",
-      "word": "心灵手巧",
-      "pinyin": "xīnlíng-shǒuqiǎo",
-      "official_entry": "心灵手巧",
-      "official_pinyin": "xīnlíng-shǒuqiǎo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4610",
       "band": "7-9",
       "word": "心酸",
       "pinyin": "xīnsuān",
       "official_entry": "心酸",
       "official_pinyin": "xīnsuān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4611",
-      "band": "7-9",
-      "word": "心想事成",
-      "pinyin": "xīnxiǎng-shìchéng",
-      "official_entry": "心想事成",
-      "official_pinyin": "xīnxiǎng-shìchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4612",
-      "band": "7-9",
-      "word": "心胸",
-      "pinyin": "xīnxiōng",
-      "official_entry": "心胸",
-      "official_pinyin": "xīnxiōng",
       "status": "unreviewed",
       "decision": null
     },
@@ -10203,142 +9563,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4620",
-      "band": "7-9",
-      "word": "欣喜",
-      "pinyin": "xīnxǐ",
-      "official_entry": "欣喜",
-      "official_pinyin": "xīnxǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4621",
-      "band": "7-9",
-      "word": "欣欣向荣",
-      "pinyin": "xīnxīn-xiàngróng",
-      "official_entry": "欣欣向荣",
-      "official_pinyin": "xīnxīn-xiàngróng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4622",
-      "band": "7-9",
-      "word": "新潮",
-      "pinyin": "xīncháo",
-      "official_entry": "新潮",
-      "official_pinyin": "xīncháo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4623",
-      "band": "7-9",
-      "word": "新陈代谢",
-      "pinyin": "xīnchén-dàixiè",
-      "official_entry": "新陈代谢",
-      "official_pinyin": "xīnchén-dàixiè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4624",
-      "band": "7-9",
-      "word": "新房",
-      "pinyin": "xīnfáng",
-      "official_entry": "新房",
-      "official_pinyin": "xīnfáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4625",
-      "band": "7-9",
-      "word": "新款",
-      "pinyin": "xīnkuǎn",
-      "official_entry": "新款",
-      "official_pinyin": "xīnkuǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4626",
-      "band": "7-9",
-      "word": "新奇",
-      "pinyin": "xīnqí",
-      "official_entry": "新奇",
-      "official_pinyin": "xīnqí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4628",
-      "band": "7-9",
-      "word": "新式",
-      "pinyin": "xīnshì",
-      "official_entry": "新式",
-      "official_pinyin": "xīnshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4630",
-      "band": "7-9",
-      "word": "新颖",
-      "pinyin": "xīnyǐng",
-      "official_entry": "新颖",
-      "official_pinyin": "xīnyǐng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4635",
       "band": "7-9",
       "word": "兴奋剂",
       "pinyin": "xīngfènjì",
       "official_entry": "兴奋剂",
       "official_pinyin": "xīngfènjì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4636",
-      "band": "7-9",
-      "word": "兴建",
-      "pinyin": "xīngjiàn",
-      "official_entry": "兴建",
-      "official_pinyin": "xīngjiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4638",
-      "band": "7-9",
-      "word": "星座",
-      "pinyin": "xīngzuò",
-      "official_entry": "星座",
-      "official_pinyin": "xīngzuò",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4639",
-      "band": "7-9",
-      "word": "猩猩",
-      "pinyin": "xīngxing",
-      "official_entry": "猩猩",
-      "official_pinyin": "xīngxing",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4640",
-      "band": "7-9",
-      "word": "腥",
-      "pinyin": "xīng",
-      "official_entry": "腥",
-      "official_pinyin": "xīng",
       "status": "unreviewed",
       "decision": null
     },
@@ -10363,56 +9593,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4645",
-      "band": "7-9",
-      "word": "形形色色",
-      "pinyin": "xíngxíngsèsè",
-      "official_entry": "形形色色",
-      "official_pinyin": "xíngxíngsèsè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4646",
-      "band": "7-9",
-      "word": "形影不离",
-      "pinyin": "xíngyǐng-bùlí",
-      "official_entry": "形影不离",
-      "official_pinyin": "xíngyǐng-bùlí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4649",
-      "band": "7-9",
-      "word": "醒悟",
-      "pinyin": "xǐngwù",
-      "official_entry": "醒悟",
-      "official_pinyin": "xǐngwù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4650",
-      "band": "7-9",
-      "word": "兴高采烈",
-      "pinyin": "xìnggāo-cǎiliè",
-      "official_entry": "兴高采烈",
-      "official_pinyin": "xìnggāo-cǎiliè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4651",
-      "band": "7-9",
-      "word": "兴致",
-      "pinyin": "xìngzhì",
-      "official_entry": "兴致",
-      "official_pinyin": "xìngzhì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4652",
       "band": "7-9",
       "word": "幸存",
@@ -10433,42 +9613,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4656",
-      "band": "7-9",
-      "word": "性价比",
-      "pinyin": "xìngjiàbǐ",
-      "official_entry": "性价比",
-      "official_pinyin": "xìngjiàbǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4657",
       "band": "7-9",
       "word": "性命",
       "pinyin": "xìngmìng",
       "official_entry": "性命",
       "official_pinyin": "xìngmìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4658",
-      "band": "7-9",
-      "word": "性情",
-      "pinyin": "xìngqíng",
-      "official_entry": "性情",
-      "official_pinyin": "xìngqíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4659",
-      "band": "7-9",
-      "word": "姓氏",
-      "pinyin": "xìngshì",
-      "official_entry": "姓氏",
-      "official_pinyin": "xìngshì",
       "status": "unreviewed",
       "decision": null
     },
@@ -10513,42 +9663,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4664",
-      "band": "7-9",
-      "word": "汹涌",
-      "pinyin": "xiōngyǒng",
-      "official_entry": "汹涌",
-      "official_pinyin": "xiōngyǒng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4665",
       "band": "7-9",
       "word": "胸膛",
       "pinyin": "xiōngtáng",
       "official_entry": "胸膛",
       "official_pinyin": "xiōngtáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4666",
-      "band": "7-9",
-      "word": "胸有成竹",
-      "pinyin": "xiōngyǒuchéngzhú",
-      "official_entry": "胸有成竹",
-      "official_pinyin": "xiōngyǒuchéngzhú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4667",
-      "band": "7-9",
-      "word": "雄厚",
-      "pinyin": "xiónghòu",
-      "official_entry": "雄厚",
-      "official_pinyin": "xiónghòu",
       "status": "unreviewed",
       "decision": null
     },
@@ -10563,122 +9683,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4669",
-      "band": "7-9",
-      "word": "休眠",
-      "pinyin": "xiūmián",
-      "official_entry": "休眠",
-      "official_pinyin": "xiūmián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4670",
-      "band": "7-9",
-      "word": "休想",
-      "pinyin": "xiūxiǎng",
-      "official_entry": "休想",
-      "official_pinyin": "xiūxiǎng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4671",
-      "band": "7-9",
-      "word": "休养",
-      "pinyin": "xiūyǎng",
-      "official_entry": "休养",
-      "official_pinyin": "xiūyǎng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4673",
       "band": "7-9",
       "word": "修长",
       "pinyin": "xiūcháng",
       "official_entry": "修长",
       "official_pinyin": "xiūcháng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4674",
-      "band": "7-9",
-      "word": "修订",
-      "pinyin": "xiūdìng",
-      "official_entry": "修订",
-      "official_pinyin": "xiūdìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4675",
-      "band": "7-9",
-      "word": "修路",
-      "pinyin": "xiūlù",
-      "official_entry": "修路",
-      "official_pinyin": "xiūlù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4677",
-      "band": "7-9",
-      "word": "羞愧",
-      "pinyin": "xiūkuì",
-      "official_entry": "羞愧",
-      "official_pinyin": "xiūkuì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4678",
-      "band": "7-9",
-      "word": "秀丽",
-      "pinyin": "xiùlì",
-      "official_entry": "秀丽",
-      "official_pinyin": "xiùlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4679",
-      "band": "7-9",
-      "word": "秀美",
-      "pinyin": "xiùměi",
-      "official_entry": "秀美",
-      "official_pinyin": "xiùměi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4680",
-      "band": "7-9",
-      "word": "袖手旁观",
-      "pinyin": "xiùshǒu-pángguān",
-      "official_entry": "袖手旁观",
-      "official_pinyin": "xiùshǒu-pángguān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4682",
-      "band": "7-9",
-      "word": "锈",
-      "pinyin": "xiù",
-      "official_entry": "锈",
-      "official_pinyin": "xiù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4683",
-      "band": "7-9",
-      "word": "嗅觉",
-      "pinyin": "xiùjué",
-      "official_entry": "嗅觉",
-      "official_pinyin": "xiùjué",
       "status": "unreviewed",
       "decision": null
     },
@@ -10693,62 +9703,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4693",
-      "band": "7-9",
-      "word": "徐徐",
-      "pinyin": "xúxú",
-      "official_entry": "徐徐",
-      "official_pinyin": "xúxú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4696",
-      "band": "7-9",
-      "word": "旭日",
-      "pinyin": "xùrì",
-      "official_entry": "旭日",
-      "official_pinyin": "xùrì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4698",
-      "band": "7-9",
-      "word": "序幕",
-      "pinyin": "xùmù",
-      "official_entry": "序幕",
-      "official_pinyin": "xùmù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4700",
       "band": "7-9",
       "word": "酗酒",
       "pinyin": "xùjiǔ",
       "official_entry": "酗酒",
       "official_pinyin": "xùjiǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4702",
-      "band": "7-9",
-      "word": "絮叨",
-      "pinyin": "xùdao",
-      "official_entry": "絮叨",
-      "official_pinyin": "xùdao",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4706",
-      "band": "7-9",
-      "word": "宣誓",
-      "pinyin": "xuānshì",
-      "official_entry": "宣誓",
-      "official_pinyin": "xuānshì",
       "status": "unreviewed",
       "decision": null
     },
@@ -10773,62 +9733,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4710",
-      "band": "7-9",
-      "word": "喧哗",
-      "pinyin": "xuānhuá",
-      "official_entry": "喧哗",
-      "official_pinyin": "xuānhuá",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4711",
-      "band": "7-9",
-      "word": "喧闹",
-      "pinyin": "xuānnào",
-      "official_entry": "喧闹",
-      "official_pinyin": "xuānnào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4713",
       "band": "7-9",
       "word": "玄机",
       "pinyin": "xuánjī",
       "official_entry": "玄机",
       "official_pinyin": "xuánjī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4714",
-      "band": "7-9",
-      "word": "悬挂",
-      "pinyin": "xuánguà",
-      "official_entry": "悬挂",
-      "official_pinyin": "xuánguà",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4716",
-      "band": "7-9",
-      "word": "悬殊",
-      "pinyin": "xuánshū",
-      "official_entry": "悬殊",
-      "official_pinyin": "xuánshū",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4719",
-      "band": "7-9",
-      "word": "旋涡",
-      "pinyin": "xuánwō",
-      "official_entry": "旋涡",
-      "official_pinyin": "xuánwō",
       "status": "unreviewed",
       "decision": null
     },
@@ -10843,72 +9753,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4722",
-      "band": "7-9",
-      "word": "选用",
-      "pinyin": "xuǎnyòng",
-      "official_entry": "选用",
-      "official_pinyin": "xuǎnyòng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4726",
       "band": "7-9",
       "word": "穴位",
       "pinyin": "xuéwèi",
       "official_entry": "穴位",
       "official_pinyin": "xuéwèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4728",
-      "band": "7-9",
-      "word": "学士",
-      "pinyin": "xuéshì",
-      "official_entry": "学士",
-      "official_pinyin": "xuéshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4729",
-      "band": "7-9",
-      "word": "学说",
-      "pinyin": "xuéshuō",
-      "official_entry": "学说",
-      "official_pinyin": "xuéshuō",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4730",
-      "band": "7-9",
-      "word": "学堂",
-      "pinyin": "xuétáng",
-      "official_entry": "学堂",
-      "official_pinyin": "xuétáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4732",
-      "band": "7-9",
-      "word": "学艺",
-      "pinyin": "xuéyì",
-      "official_entry": "学艺",
-      "official_pinyin": "xuéyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4733",
-      "band": "7-9",
-      "word": "学子",
-      "pinyin": "xuézǐ",
-      "official_entry": "学子",
-      "official_pinyin": "xuézǐ",
       "status": "unreviewed",
       "decision": null
     },
@@ -10963,52 +9813,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4742",
-      "band": "7-9",
-      "word": "熏陶",
-      "pinyin": "xūntáo",
-      "official_entry": "熏陶",
-      "official_pinyin": "xūntáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4745",
-      "band": "7-9",
-      "word": "寻觅",
-      "pinyin": "xúnmì",
-      "official_entry": "寻觅",
-      "official_pinyin": "xúnmì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4746",
       "band": "7-9",
       "word": "巡逻",
       "pinyin": "xúnluó",
       "official_entry": "巡逻",
       "official_pinyin": "xúnluó",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4747",
-      "band": "7-9",
-      "word": "循序渐进",
-      "pinyin": "xúnxù-jiànjìn",
-      "official_entry": "循序渐进",
-      "official_pinyin": "xúnxù-jiànjìn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4750",
-      "band": "7-9",
-      "word": "逊色",
-      "pinyin": "xùnsè",
-      "official_entry": "逊色",
-      "official_pinyin": "xùnsè",
       "status": "unreviewed",
       "decision": null
     },
@@ -11053,32 +9863,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4757",
-      "band": "7-9",
-      "word": "鸦雀无声",
-      "pinyin": "yāquè-wúshēng",
-      "official_entry": "鸦雀无声",
-      "official_pinyin": "yāquè-wúshēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4761",
       "band": "7-9",
       "word": "哑",
       "pinyin": "yǎ",
       "official_entry": "哑",
       "official_pinyin": "yǎ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4762",
-      "band": "7-9",
-      "word": "咽喉",
-      "pinyin": "yānhóu",
-      "official_entry": "咽喉",
-      "official_pinyin": "yānhóu",
       "status": "unreviewed",
       "decision": null
     },
@@ -11103,46 +9893,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4765",
-      "band": "7-9",
-      "word": "淹",
-      "pinyin": "yān",
-      "official_entry": "淹",
-      "official_pinyin": "yān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4767",
-      "band": "7-9",
-      "word": "延缓",
-      "pinyin": "yánhuǎn",
-      "official_entry": "延缓",
-      "official_pinyin": "yánhuǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4773",
-      "band": "7-9",
-      "word": "言辞",
-      "pinyin": "yáncí",
-      "official_entry": "言辞",
-      "official_pinyin": "yáncí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4777",
-      "band": "7-9",
-      "word": "炎热",
-      "pinyin": "yánrè",
-      "official_entry": "炎热",
-      "official_pinyin": "yánrè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4778",
       "band": "7-9",
       "word": "炎症",
@@ -11153,62 +9903,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4779",
-      "band": "7-9",
-      "word": "沿岸",
-      "pinyin": "yán'àn",
-      "official_entry": "沿岸",
-      "official_pinyin": "yán'àn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4780",
-      "band": "7-9",
-      "word": "沿途",
-      "pinyin": "yántú",
-      "official_entry": "沿途",
-      "official_pinyin": "yántú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4781",
-      "band": "7-9",
-      "word": "沿线",
-      "pinyin": "yánxiàn",
-      "official_entry": "沿线",
-      "official_pinyin": "yánxiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4782",
-      "band": "7-9",
-      "word": "研讨",
-      "pinyin": "yántǎo",
-      "official_entry": "研讨",
-      "official_pinyin": "yántǎo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4783",
       "band": "7-9",
       "word": "阎王",
       "pinyin": "Yánwang",
       "official_entry": "阎王",
       "official_pinyin": "Yánwang",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4784",
-      "band": "7-9",
-      "word": "衍生",
-      "pinyin": "yǎnshēng",
-      "official_entry": "衍生",
-      "official_pinyin": "yǎnshēng",
       "status": "unreviewed",
       "decision": null
     },
@@ -11233,92 +9933,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4789",
-      "band": "7-9",
-      "word": "眼界",
-      "pinyin": "yǎnjiè",
-      "official_entry": "眼界",
-      "official_pinyin": "yǎnjiè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4790",
       "band": "7-9",
       "word": "眼色",
       "pinyin": "yǎnsè",
       "official_entry": "眼色",
       "official_pinyin": "yǎnsè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4794",
-      "band": "7-9",
-      "word": "演播室",
-      "pinyin": "yǎnbōshì",
-      "official_entry": "演播室",
-      "official_pinyin": "yǎnbōshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4796",
-      "band": "7-9",
-      "word": "演练",
-      "pinyin": "yǎnliàn",
-      "official_entry": "演练",
-      "official_pinyin": "yǎnliàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4799",
-      "band": "7-9",
-      "word": "演习",
-      "pinyin": "yǎnxí",
-      "official_entry": "演习",
-      "official_pinyin": "yǎnxí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4801",
-      "band": "7-9",
-      "word": "演艺圈",
-      "pinyin": "yǎnyìquān",
-      "official_entry": "演艺圈",
-      "official_pinyin": "yǎnyìquān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4803",
-      "band": "7-9",
-      "word": "厌烦",
-      "pinyin": "yànfán",
-      "official_entry": "厌烦",
-      "official_pinyin": "yànfán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4806",
-      "band": "7-9",
-      "word": "艳丽",
-      "pinyin": "yànlì",
-      "official_entry": "艳丽",
-      "official_pinyin": "yànlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4808",
-      "band": "7-9",
-      "word": "验收",
-      "pinyin": "yànshōu",
-      "official_entry": "验收",
-      "official_pinyin": "yànshōu",
       "status": "unreviewed",
       "decision": null
     },
@@ -11333,26 +9953,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4811",
-      "band": "7-9",
-      "word": "燕子",
-      "pinyin": "yànzi",
-      "official_entry": "燕子",
-      "official_pinyin": "yànzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4812",
-      "band": "7-9",
-      "word": "秧歌",
-      "pinyin": "yāngge",
-      "official_entry": "秧歌",
-      "official_pinyin": "yāngge",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4814",
       "band": "7-9",
       "word": "阳性",
@@ -11363,102 +9963,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4815",
-      "band": "7-9",
-      "word": "杨树",
-      "pinyin": "yángshù",
-      "official_entry": "杨树",
-      "official_pinyin": "yángshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4816",
-      "band": "7-9",
-      "word": "洋溢",
-      "pinyin": "yángyì",
-      "official_entry": "洋溢",
-      "official_pinyin": "yángyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4819",
-      "band": "7-9",
-      "word": "养老院",
-      "pinyin": "yǎnglǎoyuàn",
-      "official_entry": "养老院",
-      "official_pinyin": "yǎnglǎoyuàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4820",
-      "band": "7-9",
-      "word": "养生",
-      "pinyin": "yǎngshēng",
-      "official_entry": "养生",
-      "official_pinyin": "yǎngshēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4821",
-      "band": "7-9",
-      "word": "养殖",
-      "pinyin": "yǎngzhí",
-      "official_entry": "养殖",
-      "official_pinyin": "yǎngzhí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4826",
       "band": "7-9",
       "word": "妖怪",
       "pinyin": "yāoguài",
       "official_entry": "妖怪",
       "official_pinyin": "yāoguài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4828",
-      "band": "7-9",
-      "word": "窑",
-      "pinyin": "yáo",
-      "official_entry": "窑",
-      "official_pinyin": "yáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4832",
-      "band": "7-9",
-      "word": "摇晃",
-      "pinyin": "yáohuàng",
-      "official_entry": "摇晃",
-      "official_pinyin": "yáohuàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4833",
-      "band": "7-9",
-      "word": "摇篮",
-      "pinyin": "yáolán",
-      "official_entry": "摇篮",
-      "official_pinyin": "yáolán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4834",
-      "band": "7-9",
-      "word": "摇摇欲坠",
-      "pinyin": "yáoyáo-yùzhuì",
-      "official_entry": "摇摇欲坠",
-      "official_pinyin": "yáoyáo-yùzhuì",
       "status": "unreviewed",
       "decision": null
     },
@@ -11483,72 +9993,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4840",
-      "band": "7-9",
-      "word": "要不是",
-      "pinyin": "yàobùshì",
-      "official_entry": "要不是",
-      "official_pinyin": "yàobùshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4844",
-      "band": "7-9",
-      "word": "要领",
-      "pinyin": "yàolǐng",
-      "official_entry": "要领",
-      "official_pinyin": "yàolǐng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4845",
       "band": "7-9",
       "word": "要命",
       "pinyin": "yàomìng",
       "official_entry": "要命",
       "official_pinyin": "yàomìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4846",
-      "band": "7-9",
-      "word": "要强",
-      "pinyin": "yàoqiáng",
-      "official_entry": "要强",
-      "official_pinyin": "yàoqiáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4849",
-      "band": "7-9",
-      "word": "椰子",
-      "pinyin": "yēzi",
-      "official_entry": "椰子",
-      "official_pinyin": "yēzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4851",
-      "band": "7-9",
-      "word": "野餐",
-      "pinyin": "yěcān",
-      "official_entry": "野餐",
-      "official_pinyin": "yěcān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4852",
-      "band": "7-9",
-      "word": "野炊",
-      "pinyin": "yěchuī",
-      "official_entry": "野炊",
-      "official_pinyin": "yěchuī",
       "status": "unreviewed",
       "decision": null
     },
@@ -11563,62 +10013,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4857",
-      "band": "7-9",
-      "word": "野营",
-      "pinyin": "yěyíng",
-      "official_entry": "野营",
-      "official_pinyin": "yěyíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4861",
-      "band": "7-9",
-      "word": "夜市",
-      "pinyin": "yèshì",
-      "official_entry": "夜市",
-      "official_pinyin": "yèshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4863",
-      "band": "7-9",
-      "word": "夜校",
-      "pinyin": "yèxiào",
-      "official_entry": "夜校",
-      "official_pinyin": "yèxiào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4864",
-      "band": "7-9",
-      "word": "夜以继日",
-      "pinyin": "yèyǐjìrì",
-      "official_entry": "夜以继日",
-      "official_pinyin": "yèyǐjìrì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4865",
       "band": "7-9",
       "word": "夜总会",
       "pinyin": "yèzǒnghuì",
       "official_entry": "夜总会",
       "official_pinyin": "yèzǒnghuì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4866",
-      "band": "7-9",
-      "word": "液晶",
-      "pinyin": "yèjīng",
-      "official_entry": "液晶",
-      "official_pinyin": "yèjīng",
       "status": "unreviewed",
       "decision": null
     },
@@ -11639,166 +10039,6 @@
       "pinyin": "Yīsīlánjiào",
       "official_entry": "伊斯兰教",
       "official_pinyin": "Yīsīlánjiào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4872",
-      "band": "7-9",
-      "word": "衣食住行",
-      "pinyin": "yī-shí-zhù-xíng",
-      "official_entry": "衣食住行",
-      "official_pinyin": "yī-shí-zhù-xíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4875",
-      "band": "7-9",
-      "word": "依托",
-      "pinyin": "yītuō",
-      "official_entry": "依托",
-      "official_pinyin": "yītuō",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4876",
-      "band": "7-9",
-      "word": "依依不舍",
-      "pinyin": "yīyī-bùshě",
-      "official_entry": "依依不舍",
-      "official_pinyin": "yīyī-bùshě",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4877",
-      "band": "7-9",
-      "word": "一不小心",
-      "pinyin": "yī bù xiǎoxīn",
-      "official_entry": "一不小心",
-      "official_pinyin": "yī bù xiǎoxīn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4878",
-      "band": "7-9",
-      "word": "一刹那",
-      "pinyin": "yīchànà",
-      "official_entry": "一刹那",
-      "official_pinyin": "yīchànà",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4880",
-      "band": "7-9",
-      "word": "一动不动",
-      "pinyin": "yīdòng-bùdòng",
-      "official_entry": "一动不动",
-      "official_pinyin": "yīdòng-bùdòng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4882",
-      "band": "7-9",
-      "word": "一概",
-      "pinyin": "yīgài",
-      "official_entry": "一概",
-      "official_pinyin": "yīgài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4883",
-      "band": "7-9",
-      "word": "一概而论",
-      "pinyin": "yīgài'érlùn",
-      "official_entry": "一概而论",
-      "official_pinyin": "yīgài'érlùn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4884",
-      "band": "7-9",
-      "word": "一个劲儿",
-      "pinyin": "yīgejìnr",
-      "official_entry": "一个劲儿",
-      "official_pinyin": "yīgejìnr",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4885",
-      "band": "7-9",
-      "word": "一晃",
-      "pinyin": "yīhuàng",
-      "official_entry": "一晃",
-      "official_pinyin": "yīhuàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4886",
-      "band": "7-9",
-      "word": "一技之长",
-      "pinyin": "yījìzhīcháng",
-      "official_entry": "一技之长",
-      "official_pinyin": "yījìzhīcháng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4888",
-      "band": "7-9",
-      "word": "一目了然",
-      "pinyin": "yīmù-liǎorán",
-      "official_entry": "一目了然",
-      "official_pinyin": "yīmù-liǎorán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4889",
-      "band": "7-9",
-      "word": "一事无成",
-      "pinyin": "yīshì-wúchéng",
-      "official_entry": "一事无成",
-      "official_pinyin": "yīshì-wúchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4891",
-      "band": "7-9",
-      "word": "一味",
-      "pinyin": "yīwèi",
-      "official_entry": "一味",
-      "official_pinyin": "yīwèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4892",
-      "band": "7-9",
-      "word": "一系列",
-      "pinyin": "yīxìliè",
-      "official_entry": "一系列",
-      "official_pinyin": "yīxìliè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4895",
-      "band": "7-9",
-      "word": "怡然自得",
-      "pinyin": "yírán-zìdé",
-      "official_entry": "怡然自得",
-      "official_pinyin": "yírán-zìdé",
       "status": "unreviewed",
       "decision": null
     },
@@ -11843,52 +10083,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4905",
-      "band": "7-9",
-      "word": "遗址",
-      "pinyin": "yízhǐ",
-      "official_entry": "遗址",
-      "official_pinyin": "yízhǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4906",
       "band": "7-9",
       "word": "遗嘱",
       "pinyin": "yízhǔ",
       "official_entry": "遗嘱",
       "official_pinyin": "yízhǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4907",
-      "band": "7-9",
-      "word": "疑点",
-      "pinyin": "yídiǎn",
-      "official_entry": "疑点",
-      "official_pinyin": "yídiǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4912",
-      "band": "7-9",
-      "word": "以身作则",
-      "pinyin": "yǐshēn-zuòzé",
-      "official_entry": "以身作则",
-      "official_pinyin": "yǐshēn-zuòzé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4916",
-      "band": "7-9",
-      "word": "倚",
-      "pinyin": "yǐ",
-      "official_entry": "倚",
-      "official_pinyin": "yǐ",
       "status": "unreviewed",
       "decision": null
     },
@@ -11903,56 +10103,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4918",
-      "band": "7-9",
-      "word": "一成不变",
-      "pinyin": "yīchéng-bùbiàn",
-      "official_entry": "一成不变",
-      "official_pinyin": "yīchéng-bùbiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4919",
-      "band": "7-9",
-      "word": "一筹莫展",
-      "pinyin": "yīchóu-mòzhǎn",
-      "official_entry": "一筹莫展",
-      "official_pinyin": "yīchóu-mòzhǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4920",
-      "band": "7-9",
-      "word": "一帆风顺",
-      "pinyin": "yīfān-fēngshùn",
-      "official_entry": "一帆风顺",
-      "official_pinyin": "yīfān-fēngshùn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4921",
-      "band": "7-9",
-      "word": "一干二净",
-      "pinyin": "yīgān-èrjìng",
-      "official_entry": "一干二净",
-      "official_pinyin": "yīgān-èrjìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4922",
-      "band": "7-9",
-      "word": "一鼓作气",
-      "pinyin": "yīgǔ-zuòqì",
-      "official_entry": "一鼓作气",
-      "official_pinyin": "yīgǔ-zuòqì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4923",
       "band": "7-9",
       "word": "一锅粥",
@@ -11963,152 +10113,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4925",
-      "band": "7-9",
-      "word": "一家人",
-      "pinyin": "yījiārén",
-      "official_entry": "一家人",
-      "official_pinyin": "yījiārén",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4926",
-      "band": "7-9",
-      "word": "一经",
-      "pinyin": "yījīng",
-      "official_entry": "一经",
-      "official_pinyin": "yījīng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4928",
-      "band": "7-9",
-      "word": "一举一动",
-      "pinyin": "yījǔ-yīdòng",
-      "official_entry": "一举一动",
-      "official_pinyin": "yījǔ-yīdòng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4929",
-      "band": "7-9",
-      "word": "一卡通",
-      "pinyin": "yīkǎtōng",
-      "official_entry": "一卡通",
-      "official_pinyin": "yīkǎtōng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4930",
-      "band": "7-9",
-      "word": "一揽子",
-      "pinyin": "yīlǎnzi",
-      "official_entry": "一揽子",
-      "official_pinyin": "yīlǎnzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4931",
-      "band": "7-9",
-      "word": "一连",
-      "pinyin": "yīlián",
-      "official_entry": "一连",
-      "official_pinyin": "yīlián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4933",
       "band": "7-9",
       "word": "一毛不拔",
       "pinyin": "yīmáo-bùbá",
       "official_entry": "一毛不拔",
       "official_pinyin": "yīmáo-bùbá",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4934",
-      "band": "7-9",
-      "word": "一年到头",
-      "pinyin": "yīnián-dàotóu",
-      "official_entry": "一年到头",
-      "official_pinyin": "yīnián-dàotóu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4937",
-      "band": "7-9",
-      "word": "一声不吭",
-      "pinyin": "yīshēng-bùkēng",
-      "official_entry": "一声不吭",
-      "official_pinyin": "yīshēng-bùkēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4941",
-      "band": "7-9",
-      "word": "一天到晚",
-      "pinyin": "yītiān-dàowǎn",
-      "official_entry": "一天到晚",
-      "official_pinyin": "yītiān-dàowǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4946",
-      "band": "7-9",
-      "word": "一心一意",
-      "pinyin": "yīxīn-yīyì",
-      "official_entry": "一心一意",
-      "official_pinyin": "yīxīn-yīyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4947",
-      "band": "7-9",
-      "word": "一言不发",
-      "pinyin": "yīyán-bùfā",
-      "official_entry": "一言不发",
-      "official_pinyin": "yīyán-bùfā",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4948",
-      "band": "7-9",
-      "word": "一言一行",
-      "pinyin": "yīyán-yīxíng",
-      "official_entry": "一言一行",
-      "official_pinyin": "yīyán-yīxíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4950",
-      "band": "7-9",
-      "word": "一应俱全",
-      "pinyin": "yīyīng-jùquán",
-      "official_entry": "一应俱全",
-      "official_pinyin": "yīyīng-jùquán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4952",
-      "band": "7-9",
-      "word": "义工",
-      "pinyin": "yìgōng",
-      "official_entry": "义工",
-      "official_pinyin": "yìgōng",
       "status": "unreviewed",
       "decision": null
     },
@@ -12133,52 +10143,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4957",
-      "band": "7-9",
-      "word": "屹立",
-      "pinyin": "yìlì",
-      "official_entry": "屹立",
-      "official_pinyin": "yìlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4959",
-      "band": "7-9",
-      "word": "异口同声",
-      "pinyin": "yìkǒu-tóngshēng",
-      "official_entry": "异口同声",
-      "official_pinyin": "yìkǒu-tóngshēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4960",
-      "band": "7-9",
-      "word": "异想天开",
-      "pinyin": "yìxiǎng-tiānkāi",
-      "official_entry": "异想天开",
-      "official_pinyin": "yìxiǎng-tiānkāi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4961",
       "band": "7-9",
       "word": "异性",
       "pinyin": "yìxìng",
       "official_entry": "异性",
       "official_pinyin": "yìxìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4963",
-      "band": "7-9",
-      "word": "抑扬顿挫",
-      "pinyin": "yìyáng-dùncuò",
-      "official_entry": "抑扬顿挫",
-      "official_pinyin": "yìyáng-dùncuò",
       "status": "unreviewed",
       "decision": null
     },
@@ -12203,92 +10173,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4968",
-      "band": "7-9",
-      "word": "易拉罐",
-      "pinyin": "yìlāguàn",
-      "official_entry": "易拉罐",
-      "official_pinyin": "yìlāguàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4969",
       "band": "7-9",
       "word": "疫苗",
       "pinyin": "yìmiáo",
       "official_entry": "疫苗",
       "official_pinyin": "yìmiáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4970",
-      "band": "7-9",
-      "word": "益处",
-      "pinyin": "yìchù",
-      "official_entry": "益处",
-      "official_pinyin": "yìchù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4972",
-      "band": "7-9",
-      "word": "意料之外",
-      "pinyin": "yìliào zhī wài",
-      "official_entry": "意料之外",
-      "official_pinyin": "yìliào zhī wài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4974",
-      "band": "7-9",
-      "word": "意向",
-      "pinyin": "yìxiàng",
-      "official_entry": "意向",
-      "official_pinyin": "yìxiàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4975",
-      "band": "7-9",
-      "word": "溢",
-      "pinyin": "yì",
-      "official_entry": "溢",
-      "official_pinyin": "yì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4976",
-      "band": "7-9",
-      "word": "毅力",
-      "pinyin": "yìlì",
-      "official_entry": "毅力",
-      "official_pinyin": "yìlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4977",
-      "band": "7-9",
-      "word": "毅然",
-      "pinyin": "yìrán",
-      "official_entry": "毅然",
-      "official_pinyin": "yìrán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4978",
-      "band": "7-9",
-      "word": "因人而异",
-      "pinyin": "yīnrén'éryì",
-      "official_entry": "因人而异",
-      "official_pinyin": "yīnrén'éryì",
       "status": "unreviewed",
       "decision": null
     },
@@ -12303,46 +10193,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4982",
-      "band": "7-9",
-      "word": "殷勤",
-      "pinyin": "yīnqín",
-      "official_entry": "殷勤",
-      "official_pinyin": "yīnqín",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4983",
-      "band": "7-9",
-      "word": "银幕",
-      "pinyin": "yínmù",
-      "official_entry": "银幕",
-      "official_pinyin": "yínmù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4985",
-      "band": "7-9",
-      "word": "引经据典",
-      "pinyin": "yǐnjīng-jùdiǎn",
-      "official_entry": "引经据典",
-      "official_pinyin": "yǐnjīng-jùdiǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4988",
-      "band": "7-9",
-      "word": "引人入胜",
-      "pinyin": "yǐnrén-rùshèng",
-      "official_entry": "引人入胜",
-      "official_pinyin": "yǐnrén-rùshèng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-4992",
       "band": "7-9",
       "word": "引诱",
@@ -12353,102 +10203,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-4993",
-      "band": "7-9",
-      "word": "饮水",
-      "pinyin": "yǐn shuǐ",
-      "official_entry": "饮水",
-      "official_pinyin": "yǐn shuǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4994",
-      "band": "7-9",
-      "word": "饮用水",
-      "pinyin": "yǐnyòngshuǐ",
-      "official_entry": "饮用水",
-      "official_pinyin": "yǐnyòngshuǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-4998",
-      "band": "7-9",
-      "word": "隐情",
-      "pinyin": "yǐnqíng",
-      "official_entry": "隐情",
-      "official_pinyin": "yǐnqíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5001",
-      "band": "7-9",
-      "word": "隐性",
-      "pinyin": "yǐnxìng",
-      "official_entry": "隐性",
-      "official_pinyin": "yǐnxìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5002",
-      "band": "7-9",
-      "word": "隐约",
-      "pinyin": "yǐnyuē",
-      "official_entry": "隐约",
-      "official_pinyin": "yǐnyuē",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5003",
       "band": "7-9",
       "word": "瘾",
       "pinyin": "yǐn",
       "official_entry": "瘾",
       "official_pinyin": "yǐn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5004",
-      "band": "7-9",
-      "word": "印刷术",
-      "pinyin": "yìnshuāshù",
-      "official_entry": "印刷术",
-      "official_pinyin": "yìnshuāshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5005",
-      "band": "7-9",
-      "word": "印章",
-      "pinyin": "yìnzhāng",
-      "official_entry": "印章",
-      "official_pinyin": "yìnzhāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5006",
-      "band": "7-9",
-      "word": "印证",
-      "pinyin": "yìnzhèng",
-      "official_entry": "印证",
-      "official_pinyin": "yìnzhèng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5007",
-      "band": "7-9",
-      "word": "应有尽有",
-      "pinyin": "yīngyǒu-jìnyǒu",
-      "official_entry": "应有尽有",
-      "official_pinyin": "yīngyǒu-jìnyǒu",
       "status": "unreviewed",
       "decision": null
     },
@@ -12473,52 +10233,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5013",
-      "band": "7-9",
-      "word": "迎合",
-      "pinyin": "yínghé",
-      "official_entry": "迎合",
-      "official_pinyin": "yínghé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5014",
-      "band": "7-9",
-      "word": "荧光",
-      "pinyin": "yíngguāng",
-      "official_entry": "荧光",
-      "official_pinyin": "yíngguāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5020",
       "band": "7-9",
       "word": "应酬",
       "pinyin": "yìngchou",
       "official_entry": "应酬",
       "official_pinyin": "yìngchou",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5023",
-      "band": "7-9",
-      "word": "应邀",
-      "pinyin": "yìngyāo",
-      "official_entry": "应邀",
-      "official_pinyin": "yìngyāo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5026",
-      "band": "7-9",
-      "word": "硬朗",
-      "pinyin": "yìnglang",
-      "official_entry": "硬朗",
-      "official_pinyin": "yìnglang",
       "status": "unreviewed",
       "decision": null
     },
@@ -12543,202 +10263,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5034",
-      "band": "7-9",
-      "word": "勇往直前",
-      "pinyin": "yǒngwǎng-zhíqián",
-      "official_entry": "勇往直前",
-      "official_pinyin": "yǒngwǎng-zhíqián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5037",
-      "band": "7-9",
-      "word": "涌入",
-      "pinyin": "yǒngrù",
-      "official_entry": "涌入",
-      "official_pinyin": "yǒngrù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5038",
-      "band": "7-9",
-      "word": "涌现",
-      "pinyin": "yǒngxiàn",
-      "official_entry": "涌现",
-      "official_pinyin": "yǒngxiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5039",
-      "band": "7-9",
-      "word": "踊跃",
-      "pinyin": "yǒngyuè",
-      "official_entry": "踊跃",
-      "official_pinyin": "yǒngyuè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5041",
-      "band": "7-9",
-      "word": "用功",
-      "pinyin": "yònggōng",
-      "official_entry": "用功",
-      "official_pinyin": "yònggōng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5043",
-      "band": "7-9",
-      "word": "用人",
-      "pinyin": "yòngrén",
-      "official_entry": "用人",
-      "official_pinyin": "yòngrén",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5044",
-      "band": "7-9",
-      "word": "用意",
-      "pinyin": "yòngyì",
-      "official_entry": "用意",
-      "official_pinyin": "yòngyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5046",
-      "band": "7-9",
-      "word": "优化",
-      "pinyin": "yōuhuà",
-      "official_entry": "优化",
-      "official_pinyin": "yōuhuà",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5050",
-      "band": "7-9",
-      "word": "忧愁",
-      "pinyin": "yōuchóu",
-      "official_entry": "忧愁",
-      "official_pinyin": "yōuchóu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5052",
       "band": "7-9",
       "word": "忧郁",
       "pinyin": "yōuyù",
       "official_entry": "忧郁",
       "official_pinyin": "yōuyù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5054",
-      "band": "7-9",
-      "word": "悠闲",
-      "pinyin": "yōuxián",
-      "official_entry": "悠闲",
-      "official_pinyin": "yōuxián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5055",
-      "band": "7-9",
-      "word": "尤为",
-      "pinyin": "yóuwéi",
-      "official_entry": "尤为",
-      "official_pinyin": "yóuwéi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5056",
-      "band": "7-9",
-      "word": "由此看来",
-      "pinyin": "yóucǐ-kànlái",
-      "official_entry": "由此看来",
-      "official_pinyin": "yóucǐ-kànlái",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5057",
-      "band": "7-9",
-      "word": "由此可见",
-      "pinyin": "yóucǐ-kějiàn",
-      "official_entry": "由此可见",
-      "official_pinyin": "yóucǐ-kějiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5058",
-      "band": "7-9",
-      "word": "由来",
-      "pinyin": "yóulái",
-      "official_entry": "由来",
-      "official_pinyin": "yóulái",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5059",
-      "band": "7-9",
-      "word": "由衷",
-      "pinyin": "yóuzhōng",
-      "official_entry": "由衷",
-      "official_pinyin": "yóuzhōng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5060",
-      "band": "7-9",
-      "word": "邮编",
-      "pinyin": "yóubiān",
-      "official_entry": "邮编",
-      "official_pinyin": "yóubiān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5063",
-      "band": "7-9",
-      "word": "犹豫不决",
-      "pinyin": "yóuyù-bùjué",
-      "official_entry": "犹豫不决",
-      "official_pinyin": "yóuyù-bùjué",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5065",
-      "band": "7-9",
-      "word": "游船",
-      "pinyin": "yóuchuán",
-      "official_entry": "游船",
-      "official_pinyin": "yóuchuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5068",
-      "band": "7-9",
-      "word": "友人",
-      "pinyin": "yǒurén",
-      "official_entry": "友人",
-      "official_pinyin": "yǒurén",
       "status": "unreviewed",
       "decision": null
     },
@@ -12753,122 +10283,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5073",
-      "band": "7-9",
-      "word": "有口无心",
-      "pinyin": "yǒukǒu-wúxīn",
-      "official_entry": "有口无心",
-      "official_pinyin": "yǒukǒu-wúxīn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5074",
-      "band": "7-9",
-      "word": "有两下子",
-      "pinyin": "yǒu liǎngxiàzi",
-      "official_entry": "有两下子",
-      "official_pinyin": "yǒu liǎngxiàzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5075",
-      "band": "7-9",
-      "word": "有声有色",
-      "pinyin": "yǒushēng-yǒusè",
-      "official_entry": "有声有色",
-      "official_pinyin": "yǒushēng-yǒusè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5079",
-      "band": "7-9",
-      "word": "有效期",
-      "pinyin": "yǒuxiàoqī",
-      "official_entry": "有效期",
-      "official_pinyin": "yǒuxiàoqī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5081",
-      "band": "7-9",
-      "word": "有序",
-      "pinyin": "yǒuxù",
-      "official_entry": "有序",
-      "official_pinyin": "yǒuxù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5084",
-      "band": "7-9",
-      "word": "有朝一日",
-      "pinyin": "yǒuzhāo-yīrì",
-      "official_entry": "有朝一日",
-      "official_pinyin": "yǒuzhāo-yīrì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5087",
       "band": "7-9",
       "word": "诱饵",
       "pinyin": "yòu'ěr",
       "official_entry": "诱饵",
       "official_pinyin": "yòu'ěr",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5088",
-      "band": "7-9",
-      "word": "诱发",
-      "pinyin": "yòufā",
-      "official_entry": "诱发",
-      "official_pinyin": "yòufā",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5089",
-      "band": "7-9",
-      "word": "诱惑",
-      "pinyin": "yòuhuò",
-      "official_entry": "诱惑",
-      "official_pinyin": "yòuhuò",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5093",
-      "band": "7-9",
-      "word": "余额",
-      "pinyin": "yú'é",
-      "official_entry": "余额",
-      "official_pinyin": "yú'é",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5094",
-      "band": "7-9",
-      "word": "渔船",
-      "pinyin": "yúchuán",
-      "official_entry": "渔船",
-      "official_pinyin": "yúchuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5095",
-      "band": "7-9",
-      "word": "渔民",
-      "pinyin": "yúmín",
-      "official_entry": "渔民",
-      "official_pinyin": "yúmín",
       "status": "unreviewed",
       "decision": null
     },
@@ -12913,82 +10333,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5102",
-      "band": "7-9",
-      "word": "与其",
-      "pinyin": "yǔqí",
-      "official_entry": "与其",
-      "official_pinyin": "yǔqí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5103",
-      "band": "7-9",
-      "word": "与日俱增",
-      "pinyin": "yǔrì-jùzēng",
-      "official_entry": "与日俱增",
-      "official_pinyin": "yǔrì-jùzēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5104",
-      "band": "7-9",
-      "word": "与时俱进",
-      "pinyin": "yǔshí-jùjìn",
-      "official_entry": "与时俱进",
-      "official_pinyin": "yǔshí-jùjìn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5115",
-      "band": "7-9",
-      "word": "预赛",
-      "pinyin": "yùsài",
-      "official_entry": "预赛",
-      "official_pinyin": "yùsài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5117",
-      "band": "7-9",
-      "word": "预售",
-      "pinyin": "yùshòu",
-      "official_entry": "预售",
-      "official_pinyin": "yùshòu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5121",
-      "band": "7-9",
-      "word": "预兆",
-      "pinyin": "yùzhào",
-      "official_entry": "预兆",
-      "official_pinyin": "yùzhào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5123",
       "band": "7-9",
       "word": "遇难",
       "pinyin": "yùnàn",
       "official_entry": "遇难",
       "official_pinyin": "yùnàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5124",
-      "band": "7-9",
-      "word": "遇上",
-      "pinyin": "yùshang",
-      "official_entry": "遇上",
-      "official_pinyin": "yùshang",
       "status": "unreviewed",
       "decision": null
     },
@@ -13003,72 +10353,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5126",
-      "band": "7-9",
-      "word": "寓言",
-      "pinyin": "yùyán",
-      "official_entry": "寓言",
-      "official_pinyin": "yùyán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5127",
-      "band": "7-9",
-      "word": "寓意",
-      "pinyin": "yùyì",
-      "official_entry": "寓意",
-      "official_pinyin": "yùyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5129",
-      "band": "7-9",
-      "word": "愈来愈",
-      "pinyin": "yù lái yù",
-      "official_entry": "愈来愈",
-      "official_pinyin": "yù lái yù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5130",
-      "band": "7-9",
-      "word": "愈演愈烈",
-      "pinyin": "yùyǎn-yùliè",
-      "official_entry": "愈演愈烈",
-      "official_pinyin": "yùyǎn-yùliè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5131",
       "band": "7-9",
       "word": "冤",
       "pinyin": "yuān",
       "official_entry": "冤",
       "official_pinyin": "yuān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5133",
-      "band": "7-9",
-      "word": "渊源",
-      "pinyin": "yuānyuán",
-      "official_entry": "渊源",
-      "official_pinyin": "yuānyuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5134",
-      "band": "7-9",
-      "word": "元老",
-      "pinyin": "yuánlǎo",
-      "official_entry": "元老",
-      "official_pinyin": "yuánlǎo",
       "status": "unreviewed",
       "decision": null
     },
@@ -13093,116 +10383,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5138",
-      "band": "7-9",
-      "word": "原材料",
-      "pinyin": "yuáncáiliào",
-      "official_entry": "原材料",
-      "official_pinyin": "yuáncáiliào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5139",
-      "band": "7-9",
-      "word": "原创",
-      "pinyin": "yuánchuàng",
-      "official_entry": "原创",
-      "official_pinyin": "yuánchuàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5142",
-      "band": "7-9",
-      "word": "原汁原味",
-      "pinyin": "yuánzhī-yuánwèi",
-      "official_entry": "原汁原味",
-      "official_pinyin": "yuánzhī-yuánwèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5143",
-      "band": "7-9",
-      "word": "原装",
-      "pinyin": "yuánzhuāng",
-      "official_entry": "原装",
-      "official_pinyin": "yuánzhuāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5145",
-      "band": "7-9",
-      "word": "缘分",
-      "pinyin": "yuánfèn",
-      "official_entry": "缘分",
-      "official_pinyin": "yuánfèn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5146",
-      "band": "7-9",
-      "word": "源泉",
-      "pinyin": "yuánquán",
-      "official_entry": "源泉",
-      "official_pinyin": "yuánquán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5149",
-      "band": "7-9",
-      "word": "源源不断",
-      "pinyin": "yuányuán-bùduàn",
-      "official_entry": "源源不断",
-      "official_pinyin": "yuányuán-bùduàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5151",
-      "band": "7-9",
-      "word": "远见",
-      "pinyin": "yuǎnjiàn",
-      "official_entry": "远见",
-      "official_pinyin": "yuǎnjiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5152",
-      "band": "7-9",
-      "word": "远近闻名",
-      "pinyin": "yuǎnjìn-wénmíng",
-      "official_entry": "远近闻名",
-      "official_pinyin": "yuǎnjìn-wénmíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5154",
-      "band": "7-9",
-      "word": "怨气",
-      "pinyin": "yuànqì",
-      "official_entry": "怨气",
-      "official_pinyin": "yuànqì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5155",
-      "band": "7-9",
-      "word": "怨言",
-      "pinyin": "yuànyán",
-      "official_entry": "怨言",
-      "official_pinyin": "yuànyán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5156",
       "band": "7-9",
       "word": "院士",
@@ -13219,96 +10399,6 @@
       "pinyin": "yuē",
       "official_entry": "曰",
       "official_pinyin": "yuē",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5158",
-      "band": "7-9",
-      "word": "约定俗成",
-      "pinyin": "yuēdìng-súchéng",
-      "official_entry": "约定俗成",
-      "official_pinyin": "yuēdìng-súchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5159",
-      "band": "7-9",
-      "word": "月初",
-      "pinyin": "yuèchū",
-      "official_entry": "月初",
-      "official_pinyin": "yuèchū",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5160",
-      "band": "7-9",
-      "word": "月票",
-      "pinyin": "yuèpiào",
-      "official_entry": "月票",
-      "official_pinyin": "yuèpiào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5162",
-      "band": "7-9",
-      "word": "岳父",
-      "pinyin": "yuèfù",
-      "official_entry": "岳父",
-      "official_pinyin": "yuèfù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5163",
-      "band": "7-9",
-      "word": "岳母",
-      "pinyin": "yuèmǔ",
-      "official_entry": "岳母",
-      "official_pinyin": "yuèmǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5164",
-      "band": "7-9",
-      "word": "阅历",
-      "pinyin": "yuèlì",
-      "official_entry": "阅历",
-      "official_pinyin": "yuèlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5165",
-      "band": "7-9",
-      "word": "悦耳",
-      "pinyin": "yuè'ěr",
-      "official_entry": "悦耳",
-      "official_pinyin": "yuè'ěr",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5166",
-      "band": "7-9",
-      "word": "越发",
-      "pinyin": "yuèfā",
-      "official_entry": "越发",
-      "official_pinyin": "yuèfā",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5169",
-      "band": "7-9",
-      "word": "陨石",
-      "pinyin": "yǔnshí",
-      "official_entry": "陨石",
-      "official_pinyin": "yǔnshí",
       "status": "unreviewed",
       "decision": null
     },
@@ -13333,16 +10423,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5172",
-      "band": "7-9",
-      "word": "运河",
-      "pinyin": "yùnhé",
-      "official_entry": "运河",
-      "official_pinyin": "yùnhé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5176",
       "band": "7-9",
       "word": "酝酿",
@@ -13353,152 +10433,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5177",
-      "band": "7-9",
-      "word": "韵味",
-      "pinyin": "yùnwèi",
-      "official_entry": "韵味",
-      "official_pinyin": "yùnwèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5178",
-      "band": "7-9",
-      "word": "蕴藏",
-      "pinyin": "yùncáng",
-      "official_entry": "蕴藏",
-      "official_pinyin": "yùncáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5179",
-      "band": "7-9",
-      "word": "蕴涵",
-      "pinyin": "yùnhán",
-      "official_entry": "蕴涵",
-      "official_pinyin": "yùnhán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5180",
-      "band": "7-9",
-      "word": "杂技",
-      "pinyin": "zájì",
-      "official_entry": "杂技",
-      "official_pinyin": "zájì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5181",
-      "band": "7-9",
-      "word": "杂交",
-      "pinyin": "zájiāo",
-      "official_entry": "杂交",
-      "official_pinyin": "zájiāo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5182",
-      "band": "7-9",
-      "word": "杂乱无章",
-      "pinyin": "záluàn-wúzhāng",
-      "official_entry": "杂乱无章",
-      "official_pinyin": "záluàn-wúzhāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5185",
-      "band": "7-9",
-      "word": "栽培",
-      "pinyin": "zāipéi",
-      "official_entry": "栽培",
-      "official_pinyin": "zāipéi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5186",
       "band": "7-9",
       "word": "宰",
       "pinyin": "zǎi",
       "official_entry": "宰",
       "official_pinyin": "zǎi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5191",
-      "band": "7-9",
-      "word": "在职",
-      "pinyin": "zàizhí",
-      "official_entry": "在职",
-      "official_pinyin": "zàizhí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5192",
-      "band": "7-9",
-      "word": "载体",
-      "pinyin": "zàitǐ",
-      "official_entry": "载体",
-      "official_pinyin": "zàitǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5194",
-      "band": "7-9",
-      "word": "暂",
-      "pinyin": "zàn",
-      "official_entry": "暂",
-      "official_pinyin": "zàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5195",
-      "band": "7-9",
-      "word": "赞不绝口",
-      "pinyin": "zànbùjuékǒu",
-      "official_entry": "赞不绝口",
-      "official_pinyin": "zànbùjuékǒu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5197",
-      "band": "7-9",
-      "word": "赞叹",
-      "pinyin": "zàntàn",
-      "official_entry": "赞叹",
-      "official_pinyin": "zàntàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5198",
-      "band": "7-9",
-      "word": "赞叹不已",
-      "pinyin": "zàntàn-bùyǐ",
-      "official_entry": "赞叹不已",
-      "official_pinyin": "zàntàn-bùyǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5200",
-      "band": "7-9",
-      "word": "赞许",
-      "pinyin": "zànxǔ",
-      "official_entry": "赞许",
-      "official_pinyin": "zànxǔ",
       "status": "unreviewed",
       "decision": null
     },
@@ -13533,46 +10473,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5205",
-      "band": "7-9",
-      "word": "凿",
-      "pinyin": "záo",
-      "official_entry": "凿",
-      "official_pinyin": "záo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5206",
-      "band": "7-9",
-      "word": "早年",
-      "pinyin": "zǎonián",
-      "official_entry": "早年",
-      "official_pinyin": "zǎonián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5208",
-      "band": "7-9",
-      "word": "枣",
-      "pinyin": "zǎo",
-      "official_entry": "枣",
-      "official_pinyin": "zǎo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5209",
-      "band": "7-9",
-      "word": "造福",
-      "pinyin": "zàofú",
-      "official_entry": "造福",
-      "official_pinyin": "zàofú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5210",
       "band": "7-9",
       "word": "造假",
@@ -13583,82 +10483,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5211",
-      "band": "7-9",
-      "word": "造价",
-      "pinyin": "zàojià",
-      "official_entry": "造价",
-      "official_pinyin": "zàojià",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5213",
-      "band": "7-9",
-      "word": "造纸术",
-      "pinyin": "zàozhǐshù",
-      "official_entry": "造纸术",
-      "official_pinyin": "zàozhǐshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5214",
-      "band": "7-9",
-      "word": "噪声",
-      "pinyin": "zàoshēng",
-      "official_entry": "噪声",
-      "official_pinyin": "zàoshēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5220",
       "band": "7-9",
       "word": "贼",
       "pinyin": "zéi",
       "official_entry": "贼",
       "official_pinyin": "zéi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5221",
-      "band": "7-9",
-      "word": "增收",
-      "pinyin": "zēngshōu",
-      "official_entry": "增收",
-      "official_pinyin": "zēngshōu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5223",
-      "band": "7-9",
-      "word": "扎根",
-      "pinyin": "zhāgēn",
-      "official_entry": "扎根",
-      "official_pinyin": "zhāgēn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5224",
-      "band": "7-9",
-      "word": "渣子",
-      "pinyin": "zhāzi",
-      "official_entry": "渣子",
-      "official_pinyin": "zhāzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5225",
-      "band": "7-9",
-      "word": "闸",
-      "pinyin": "zhá",
-      "official_entry": "闸",
-      "official_pinyin": "zhá",
       "status": "unreviewed",
       "decision": null
     },
@@ -13679,16 +10509,6 @@
       "pinyin": "zhānbǔ",
       "official_entry": "占卜",
       "official_pinyin": "zhānbǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5234",
-      "band": "7-9",
-      "word": "沾光",
-      "pinyin": "zhānguāng",
-      "official_entry": "沾光",
-      "official_pinyin": "zhānguāng",
       "status": "unreviewed",
       "decision": null
     },
@@ -13723,82 +10543,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5241",
-      "band": "7-9",
-      "word": "展览会",
-      "pinyin": "zhǎnlǎnhuì",
-      "official_entry": "展览会",
-      "official_pinyin": "zhǎnlǎnhuì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5247",
-      "band": "7-9",
-      "word": "蘸",
-      "pinyin": "zhàn",
-      "official_entry": "蘸",
-      "official_pinyin": "zhàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5248",
-      "band": "7-9",
-      "word": "张灯结彩",
-      "pinyin": "zhāngdēng-jiécǎi",
-      "official_entry": "张灯结彩",
-      "official_pinyin": "zhāngdēng-jiécǎi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5249",
-      "band": "7-9",
-      "word": "张贴",
-      "pinyin": "zhāngtiē",
-      "official_entry": "张贴",
-      "official_pinyin": "zhāngtiē",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5251",
-      "band": "7-9",
-      "word": "长辈",
-      "pinyin": "zhǎngbèi",
-      "official_entry": "长辈",
-      "official_pinyin": "zhǎngbèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5252",
       "band": "7-9",
       "word": "长相",
       "pinyin": "zhǎngxiàng",
       "official_entry": "长相",
       "official_pinyin": "zhǎngxiàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5253",
-      "band": "7-9",
-      "word": "掌管",
-      "pinyin": "zhǎngguǎn",
-      "official_entry": "掌管",
-      "official_pinyin": "zhǎngguǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5255",
-      "band": "7-9",
-      "word": "帐子",
-      "pinyin": "zhàngzi",
-      "official_entry": "帐子",
-      "official_pinyin": "zhàngzi",
       "status": "unreviewed",
       "decision": null
     },
@@ -13813,122 +10563,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5261",
-      "band": "7-9",
-      "word": "招待会",
-      "pinyin": "zhāodàihuì",
-      "official_entry": "招待会",
-      "official_pinyin": "zhāodàihuì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5262",
-      "band": "7-9",
-      "word": "招揽",
-      "pinyin": "zhāolǎn",
-      "official_entry": "招揽",
-      "official_pinyin": "zhāolǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5265",
-      "band": "7-9",
-      "word": "招收",
-      "pinyin": "zhāoshōu",
-      "official_entry": "招收",
-      "official_pinyin": "zhāoshōu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5266",
-      "band": "7-9",
-      "word": "招数",
-      "pinyin": "zhāoshù",
-      "official_entry": "招数",
-      "official_pinyin": "zhāoshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5267",
-      "band": "7-9",
-      "word": "朝气蓬勃",
-      "pinyin": "zhāoqì-péngbó",
-      "official_entry": "朝气蓬勃",
-      "official_pinyin": "zhāoqì-péngbó",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5268",
       "band": "7-9",
       "word": "朝三暮四",
       "pinyin": "zhāosān-mùsì",
       "official_entry": "朝三暮四",
       "official_pinyin": "zhāosān-mùsì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5269",
-      "band": "7-9",
-      "word": "朝夕相处",
-      "pinyin": "zhāoxī-xiāngchǔ",
-      "official_entry": "朝夕相处",
-      "official_pinyin": "zhāoxī-xiāngchǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5271",
-      "band": "7-9",
-      "word": "沼泽",
-      "pinyin": "zhǎozé",
-      "official_entry": "沼泽",
-      "official_pinyin": "zhǎozé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5273",
-      "band": "7-9",
-      "word": "兆头",
-      "pinyin": "zhàotou",
-      "official_entry": "兆头",
-      "official_pinyin": "zhàotou",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5274",
-      "band": "7-9",
-      "word": "照办",
-      "pinyin": "zhàobàn",
-      "official_entry": "照办",
-      "official_pinyin": "zhàobàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5275",
-      "band": "7-9",
-      "word": "照常",
-      "pinyin": "zhàocháng",
-      "official_entry": "照常",
-      "official_pinyin": "zhàocháng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5276",
-      "band": "7-9",
-      "word": "照例",
-      "pinyin": "zhàolì",
-      "official_entry": "照例",
-      "official_pinyin": "zhàolì",
       "status": "unreviewed",
       "decision": null
     },
@@ -13943,72 +10583,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5283",
-      "band": "7-9",
-      "word": "遮盖",
-      "pinyin": "zhēgài",
-      "official_entry": "遮盖",
-      "official_pinyin": "zhēgài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5284",
-      "band": "7-9",
-      "word": "折叠",
-      "pinyin": "zhédié",
-      "official_entry": "折叠",
-      "official_pinyin": "zhédié",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5285",
-      "band": "7-9",
-      "word": "折合",
-      "pinyin": "zhéhé",
-      "official_entry": "折合",
-      "official_pinyin": "zhéhé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5287",
       "band": "7-9",
       "word": "折磨",
       "pinyin": "zhémó",
       "official_entry": "折磨",
       "official_pinyin": "zhémó",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5288",
-      "band": "7-9",
-      "word": "折射",
-      "pinyin": "zhéshè",
-      "official_entry": "折射",
-      "official_pinyin": "zhéshè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5289",
-      "band": "7-9",
-      "word": "这会儿",
-      "pinyin": "zhèhuìr",
-      "official_entry": "这会儿",
-      "official_pinyin": "zhèhuìr",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5290",
-      "band": "7-9",
-      "word": "这样一来",
-      "pinyin": "zhèyàng-yīlái",
-      "official_entry": "这样一来",
-      "official_pinyin": "zhèyàng-yīlái",
       "status": "unreviewed",
       "decision": null
     },
@@ -14043,62 +10623,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5295",
-      "band": "7-9",
-      "word": "珍视",
-      "pinyin": "zhēnshì",
-      "official_entry": "珍视",
-      "official_pinyin": "zhēnshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5296",
-      "band": "7-9",
-      "word": "珍重",
-      "pinyin": "zhēnzhòng",
-      "official_entry": "珍重",
-      "official_pinyin": "zhēnzhòng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5297",
-      "band": "7-9",
-      "word": "真假",
-      "pinyin": "zhēnjiǎ",
-      "official_entry": "真假",
-      "official_pinyin": "zhēnjiǎ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5300",
       "band": "7-9",
       "word": "真是的",
       "pinyin": "zhēnshide",
       "official_entry": "真是的",
       "official_pinyin": "zhēnshide",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5302",
-      "band": "7-9",
-      "word": "真挚",
-      "pinyin": "zhēnzhì",
-      "official_entry": "真挚",
-      "official_pinyin": "zhēnzhì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5305",
-      "band": "7-9",
-      "word": "阵容",
-      "pinyin": "zhènróng",
-      "official_entry": "阵容",
-      "official_pinyin": "zhènróng",
       "status": "unreviewed",
       "decision": null
     },
@@ -14113,62 +10643,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5308",
-      "band": "7-9",
-      "word": "振兴",
-      "pinyin": "zhènxīng",
-      "official_entry": "振兴",
-      "official_pinyin": "zhènxīng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5315",
       "band": "7-9",
       "word": "争端",
       "pinyin": "zhēngduān",
       "official_entry": "争端",
       "official_pinyin": "zhēngduān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5316",
-      "band": "7-9",
-      "word": "争分夺秒",
-      "pinyin": "zhēngfēn-duómiǎo",
-      "official_entry": "争分夺秒",
-      "official_pinyin": "zhēngfēn-duómiǎo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5317",
-      "band": "7-9",
-      "word": "争光",
-      "pinyin": "zhēngguāng",
-      "official_entry": "争光",
-      "official_pinyin": "zhēngguāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5318",
-      "band": "7-9",
-      "word": "争气",
-      "pinyin": "zhēngqì",
-      "official_entry": "争气",
-      "official_pinyin": "zhēngqì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5319",
-      "band": "7-9",
-      "word": "争先恐后",
-      "pinyin": "zhēngxiān-kǒnghòu",
-      "official_entry": "争先恐后",
-      "official_pinyin": "zhēngxiān-kǒnghòu",
       "status": "unreviewed",
       "decision": null
     },
@@ -14183,62 +10663,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5322",
-      "band": "7-9",
-      "word": "征集",
-      "pinyin": "zhēngjí",
-      "official_entry": "征集",
-      "official_pinyin": "zhēngjí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5323",
       "band": "7-9",
       "word": "征收",
       "pinyin": "zhēngshōu",
       "official_entry": "征收",
       "official_pinyin": "zhēngshōu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5325",
-      "band": "7-9",
-      "word": "症结",
-      "pinyin": "zhēngjié",
-      "official_entry": "症结",
-      "official_pinyin": "zhēngjié",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5331",
-      "band": "7-9",
-      "word": "整数",
-      "pinyin": "zhěngshù",
-      "official_entry": "整数",
-      "official_pinyin": "zhěngshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5333",
-      "band": "7-9",
-      "word": "正能量",
-      "pinyin": "zhèngnéngliàng",
-      "official_entry": "正能量",
-      "official_pinyin": "zhèngnéngliàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5334",
-      "band": "7-9",
-      "word": "正视",
-      "pinyin": "zhèngshì",
-      "official_entry": "正视",
-      "official_pinyin": "zhèngshì",
       "status": "unreviewed",
       "decision": null
     },
@@ -14253,26 +10683,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5349",
-      "band": "7-9",
-      "word": "知识分子",
-      "pinyin": "zhīshi fènzǐ",
-      "official_entry": "知识分子",
-      "official_pinyin": "zhīshi fènzǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5350",
-      "band": "7-9",
-      "word": "知足",
-      "pinyin": "zhīzú",
-      "official_entry": "知足",
-      "official_pinyin": "zhīzú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5353",
       "band": "7-9",
       "word": "执法",
@@ -14283,62 +10693,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5354",
-      "band": "7-9",
-      "word": "执意",
-      "pinyin": "zhíyì",
-      "official_entry": "执意",
-      "official_pinyin": "zhíyì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5358",
-      "band": "7-9",
-      "word": "直达",
-      "pinyin": "zhídá",
-      "official_entry": "直达",
-      "official_pinyin": "zhídá",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5359",
-      "band": "7-9",
-      "word": "直观",
-      "pinyin": "zhíguān",
-      "official_entry": "直观",
-      "official_pinyin": "zhíguān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5362",
-      "band": "7-9",
-      "word": "直视",
-      "pinyin": "zhíshì",
-      "official_entry": "直视",
-      "official_pinyin": "zhíshì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5366",
       "band": "7-9",
       "word": "职业病",
       "pinyin": "zhíyèbìng",
       "official_entry": "职业病",
       "official_pinyin": "zhíyèbìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5368",
-      "band": "7-9",
-      "word": "止步",
-      "pinyin": "zhǐbù",
-      "official_entry": "止步",
-      "official_pinyin": "zhǐbù",
       "status": "unreviewed",
       "decision": null
     },
@@ -14363,36 +10723,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5371",
-      "band": "7-9",
-      "word": "旨在",
-      "pinyin": "zhǐzài",
-      "official_entry": "旨在",
-      "official_pinyin": "zhǐzài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5373",
-      "band": "7-9",
-      "word": "指教",
-      "pinyin": "zhǐjiào",
-      "official_entry": "指教",
-      "official_pinyin": "zhǐjiào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5376",
-      "band": "7-9",
-      "word": "指南针",
-      "pinyin": "zhǐnánzhēn",
-      "official_entry": "指南针",
-      "official_pinyin": "zhǐnánzhēn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5377",
       "band": "7-9",
       "word": "指手画脚",
@@ -14403,72 +10733,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5383",
-      "band": "7-9",
-      "word": "志气",
-      "pinyin": "zhìqì",
-      "official_entry": "志气",
-      "official_pinyin": "zhìqì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5385",
       "band": "7-9",
       "word": "制裁",
       "pinyin": "zhìcái",
       "official_entry": "制裁",
       "official_pinyin": "zhìcái",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5389",
-      "band": "7-9",
-      "word": "质地",
-      "pinyin": "zhìdì",
-      "official_entry": "质地",
-      "official_pinyin": "zhìdì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5390",
-      "band": "7-9",
-      "word": "质朴",
-      "pinyin": "zhìpǔ",
-      "official_entry": "质朴",
-      "official_pinyin": "zhìpǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5393",
-      "band": "7-9",
-      "word": "治学",
-      "pinyin": "zhìxué",
-      "official_entry": "治学",
-      "official_pinyin": "zhìxué",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5396",
-      "band": "7-9",
-      "word": "致辞",
-      "pinyin": "zhìcí",
-      "official_entry": "致辞",
-      "official_pinyin": "zhìcí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5397",
-      "band": "7-9",
-      "word": "致富",
-      "pinyin": "zhìfù",
-      "official_entry": "致富",
-      "official_pinyin": "zhìfù",
       "status": "unreviewed",
       "decision": null
     },
@@ -14493,72 +10763,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5405",
-      "band": "7-9",
-      "word": "滞后",
-      "pinyin": "zhìhòu",
-      "official_entry": "滞后",
-      "official_pinyin": "zhìhòu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5406",
-      "band": "7-9",
-      "word": "滞留",
-      "pinyin": "zhìliú",
-      "official_entry": "滞留",
-      "official_pinyin": "zhìliú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5408",
       "band": "7-9",
       "word": "中国画",
       "pinyin": "zhōngguóhuà",
       "official_entry": "中国画",
       "official_pinyin": "zhōngguóhuà",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5409",
-      "band": "7-9",
-      "word": "中立",
-      "pinyin": "zhōnglì",
-      "official_entry": "中立",
-      "official_pinyin": "zhōnglì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5411",
-      "band": "7-9",
-      "word": "中型",
-      "pinyin": "zhōngxíng",
-      "official_entry": "中型",
-      "official_pinyin": "zhōngxíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5412",
-      "band": "7-9",
-      "word": "中性",
-      "pinyin": "zhōngxìng",
-      "official_entry": "中性",
-      "official_pinyin": "zhōngxìng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5413",
-      "band": "7-9",
-      "word": "中旬",
-      "pinyin": "zhōngxún",
-      "official_entry": "中旬",
-      "official_pinyin": "zhōngxún",
       "status": "unreviewed",
       "decision": null
     },
@@ -14613,32 +10823,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5429",
-      "band": "7-9",
-      "word": "众志成城",
-      "pinyin": "zhòngzhì-chéngchéng",
-      "official_entry": "众志成城",
-      "official_pinyin": "zhòngzhì-chéngchéng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5430",
       "band": "7-9",
       "word": "重创",
       "pinyin": "zhòngchuāng",
       "official_entry": "重创",
       "official_pinyin": "zhòngchuāng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5432",
-      "band": "7-9",
-      "word": "重任",
-      "pinyin": "zhòngrèn",
-      "official_entry": "重任",
-      "official_pinyin": "zhòngrèn",
       "status": "unreviewed",
       "decision": null
     },
@@ -14653,162 +10843,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5435",
-      "band": "7-9",
-      "word": "重型",
-      "pinyin": "zhòngxíng",
-      "official_entry": "重型",
-      "official_pinyin": "zhòngxíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5436",
-      "band": "7-9",
-      "word": "重中之重",
-      "pinyin": "zhòngzhōngzhīzhòng",
-      "official_entry": "重中之重",
-      "official_pinyin": "zhòngzhōngzhīzhòng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5439",
-      "band": "7-9",
-      "word": "周密",
-      "pinyin": "zhōumì",
-      "official_entry": "周密",
-      "official_pinyin": "zhōumì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5440",
-      "band": "7-9",
-      "word": "周旋",
-      "pinyin": "zhōuxuán",
-      "official_entry": "周旋",
-      "official_pinyin": "zhōuxuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5441",
-      "band": "7-9",
-      "word": "昼夜",
-      "pinyin": "zhòuyè",
-      "official_entry": "昼夜",
-      "official_pinyin": "zhòuyè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5443",
-      "band": "7-9",
-      "word": "骤然",
-      "pinyin": "zhòurán",
-      "official_entry": "骤然",
-      "official_pinyin": "zhòurán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5444",
-      "band": "7-9",
-      "word": "朱红",
-      "pinyin": "zhūhóng",
-      "official_entry": "朱红",
-      "official_pinyin": "zhūhóng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5447",
-      "band": "7-9",
-      "word": "诸如此类",
-      "pinyin": "zhūrú-cǐlèi",
-      "official_entry": "诸如此类",
-      "official_pinyin": "zhūrú-cǐlèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5448",
-      "band": "7-9",
-      "word": "竹竿",
-      "pinyin": "zhúgān",
-      "official_entry": "竹竿",
-      "official_pinyin": "zhúgān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5449",
-      "band": "7-9",
-      "word": "逐年",
-      "pinyin": "zhúnián",
-      "official_entry": "逐年",
-      "official_pinyin": "zhúnián",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5452",
-      "band": "7-9",
-      "word": "主妇",
-      "pinyin": "zhǔfù",
-      "official_entry": "主妇",
-      "official_pinyin": "zhǔfù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5453",
-      "band": "7-9",
-      "word": "主力",
-      "pinyin": "zhǔlì",
-      "official_entry": "主力",
-      "official_pinyin": "zhǔlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5454",
       "band": "7-9",
       "word": "主权",
       "pinyin": "zhǔquán",
       "official_entry": "主权",
       "official_pinyin": "zhǔquán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5456",
-      "band": "7-9",
-      "word": "主食",
-      "pinyin": "zhǔshí",
-      "official_entry": "主食",
-      "official_pinyin": "zhǔshí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5457",
-      "band": "7-9",
-      "word": "主题歌",
-      "pinyin": "zhǔtígē",
-      "official_entry": "主题歌",
-      "official_pinyin": "zhǔtígē",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5459",
-      "band": "7-9",
-      "word": "主页",
-      "pinyin": "zhǔyè",
-      "official_entry": "主页",
-      "official_pinyin": "zhǔyè",
       "status": "unreviewed",
       "decision": null
     },
@@ -14823,116 +10863,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5462",
-      "band": "7-9",
-      "word": "拄",
-      "pinyin": "zhǔ",
-      "official_entry": "拄",
-      "official_pinyin": "zhǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5463",
-      "band": "7-9",
-      "word": "嘱咐",
-      "pinyin": "zhǔfù",
-      "official_entry": "嘱咐",
-      "official_pinyin": "zhǔfù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5465",
-      "band": "7-9",
-      "word": "助威",
-      "pinyin": "zhùwēi",
-      "official_entry": "助威",
-      "official_pinyin": "zhùwēi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5469",
-      "band": "7-9",
-      "word": "住址",
-      "pinyin": "zhùzhǐ",
-      "official_entry": "住址",
-      "official_pinyin": "zhùzhǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5470",
-      "band": "7-9",
-      "word": "贮藏",
-      "pinyin": "zhùcáng",
-      "official_entry": "贮藏",
-      "official_pinyin": "zhùcáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5474",
-      "band": "7-9",
-      "word": "铸造",
-      "pinyin": "zhùzào",
-      "official_entry": "铸造",
-      "official_pinyin": "zhùzào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5478",
-      "band": "7-9",
-      "word": "专长",
-      "pinyin": "zhuāncháng",
-      "official_entry": "专长",
-      "official_pinyin": "zhuāncháng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5480",
-      "band": "7-9",
-      "word": "专柜",
-      "pinyin": "zhuānguì",
-      "official_entry": "专柜",
-      "official_pinyin": "zhuānguì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5482",
-      "band": "7-9",
-      "word": "专卖店",
-      "pinyin": "zhuānmàidiàn",
-      "official_entry": "专卖店",
-      "official_pinyin": "zhuānmàidiàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5483",
-      "band": "7-9",
-      "word": "专人",
-      "pinyin": "zhuānrén",
-      "official_entry": "专人",
-      "official_pinyin": "zhuānrén",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5484",
-      "band": "7-9",
-      "word": "专职",
-      "pinyin": "zhuānzhí",
-      "official_entry": "专职",
-      "official_pinyin": "zhuānzhí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5485",
       "band": "7-9",
       "word": "专制",
@@ -14943,142 +10873,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5487",
-      "band": "7-9",
-      "word": "专著",
-      "pinyin": "zhuānzhù",
-      "official_entry": "专著",
-      "official_pinyin": "zhuānzhù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5490",
-      "band": "7-9",
-      "word": "转达",
-      "pinyin": "zhuǎndá",
-      "official_entry": "转达",
-      "official_pinyin": "zhuǎndá",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5492",
-      "band": "7-9",
-      "word": "转交",
-      "pinyin": "zhuǎnjiāo",
-      "official_entry": "转交",
-      "official_pinyin": "zhuǎnjiāo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5494",
-      "band": "7-9",
-      "word": "转学",
-      "pinyin": "zhuǎnxué",
-      "official_entry": "转学",
-      "official_pinyin": "zhuǎnxué",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5495",
-      "band": "7-9",
-      "word": "转眼",
-      "pinyin": "zhuǎnyǎn",
-      "official_entry": "转眼",
-      "official_pinyin": "zhuǎnyǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5496",
-      "band": "7-9",
-      "word": "转载",
-      "pinyin": "zhuǎnzǎi",
-      "official_entry": "转载",
-      "official_pinyin": "zhuǎnzǎi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5497",
-      "band": "7-9",
-      "word": "转折",
-      "pinyin": "zhuǎnzhé",
-      "official_entry": "转折",
-      "official_pinyin": "zhuǎnzhé",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5498",
-      "band": "7-9",
-      "word": "转折点",
-      "pinyin": "zhuǎnzhédiǎn",
-      "official_entry": "转折点",
-      "official_pinyin": "zhuǎnzhédiǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5500",
-      "band": "7-9",
-      "word": "传记",
-      "pinyin": "zhuànjì",
-      "official_entry": "传记",
-      "official_pinyin": "zhuànjì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5502",
-      "band": "7-9",
-      "word": "撰写",
-      "pinyin": "zhuànxiě",
-      "official_entry": "撰写",
-      "official_pinyin": "zhuànxiě",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5503",
-      "band": "7-9",
-      "word": "庄稼",
-      "pinyin": "zhuāngjia",
-      "official_entry": "庄稼",
-      "official_pinyin": "zhuāngjia",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5508",
       "band": "7-9",
       "word": "壮",
       "pinyin": "zhuàng",
       "official_entry": "壮",
       "official_pinyin": "zhuàng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5510",
-      "band": "7-9",
-      "word": "壮胆",
-      "pinyin": "zhuàngdǎn",
-      "official_entry": "壮胆",
-      "official_pinyin": "zhuàngdǎn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5511",
-      "band": "7-9",
-      "word": "壮丽",
-      "pinyin": "zhuànglì",
-      "official_entry": "壮丽",
-      "official_pinyin": "zhuànglì",
       "status": "unreviewed",
       "decision": null
     },
@@ -15123,92 +10923,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5525",
-      "band": "7-9",
-      "word": "准许",
-      "pinyin": "zhǔnxǔ",
-      "official_entry": "准许",
-      "official_pinyin": "zhǔnxǔ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5527",
       "band": "7-9",
       "word": "拙劣",
       "pinyin": "zhuōliè",
       "official_entry": "拙劣",
       "official_pinyin": "zhuōliè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5528",
-      "band": "7-9",
-      "word": "捉迷藏",
-      "pinyin": "zhuōmícáng",
-      "official_entry": "捉迷藏",
-      "official_pinyin": "zhuōmícáng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5529",
-      "band": "7-9",
-      "word": "灼热",
-      "pinyin": "zhuórè",
-      "official_entry": "灼热",
-      "official_pinyin": "zhuórè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5531",
-      "band": "7-9",
-      "word": "酌情",
-      "pinyin": "zhuóqíng",
-      "official_entry": "酌情",
-      "official_pinyin": "zhuóqíng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5532",
-      "band": "7-9",
-      "word": "着力",
-      "pinyin": "zhuólì",
-      "official_entry": "着力",
-      "official_pinyin": "zhuólì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5533",
-      "band": "7-9",
-      "word": "着落",
-      "pinyin": "zhuóluò",
-      "official_entry": "着落",
-      "official_pinyin": "zhuóluò",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5538",
-      "band": "7-9",
-      "word": "着眼于",
-      "pinyin": "zhuóyǎn yú",
-      "official_entry": "着眼于",
-      "official_pinyin": "zhuóyǎn yú",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5539",
-      "band": "7-9",
-      "word": "着重",
-      "pinyin": "zhuózhòng",
-      "official_entry": "着重",
-      "official_pinyin": "zhuózhòng",
       "status": "unreviewed",
       "decision": null
     },
@@ -15223,132 +10943,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5544",
-      "band": "7-9",
-      "word": "资历",
-      "pinyin": "zīlì",
-      "official_entry": "资历",
-      "official_pinyin": "zīlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5549",
-      "band": "7-9",
-      "word": "子弟",
-      "pinyin": "zǐdì",
-      "official_entry": "子弟",
-      "official_pinyin": "zǐdì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5550",
-      "band": "7-9",
-      "word": "子孙",
-      "pinyin": "zǐsūn",
-      "official_entry": "子孙",
-      "official_pinyin": "zǐsūn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5551",
       "band": "7-9",
       "word": "自卑",
       "pinyin": "zìbēi",
       "official_entry": "自卑",
       "official_pinyin": "zìbēi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5553",
-      "band": "7-9",
-      "word": "自发",
-      "pinyin": "zìfā",
-      "official_entry": "自发",
-      "official_pinyin": "zìfā",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5554",
-      "band": "7-9",
-      "word": "自费",
-      "pinyin": "zìfèi",
-      "official_entry": "自费",
-      "official_pinyin": "zìfèi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5556",
-      "band": "7-9",
-      "word": "自理",
-      "pinyin": "zìlǐ",
-      "official_entry": "自理",
-      "official_pinyin": "zìlǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5557",
-      "band": "7-9",
-      "word": "自力更生",
-      "pinyin": "zìlì-gēngshēng",
-      "official_entry": "自力更生",
-      "official_pinyin": "zìlì-gēngshēng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5558",
-      "band": "7-9",
-      "word": "自立",
-      "pinyin": "zìlì",
-      "official_entry": "自立",
-      "official_pinyin": "zìlì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5559",
-      "band": "7-9",
-      "word": "自强不息",
-      "pinyin": "zìqiáng-bùxī",
-      "official_entry": "自强不息",
-      "official_pinyin": "zìqiáng-bùxī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5560",
-      "band": "7-9",
-      "word": "自然而然",
-      "pinyin": "zìrán'érrán",
-      "official_entry": "自然而然",
-      "official_pinyin": "zìrán'érrán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5561",
-      "band": "7-9",
-      "word": "自然界",
-      "pinyin": "zìránjiè",
-      "official_entry": "自然界",
-      "official_pinyin": "zìránjiè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5563",
-      "band": "7-9",
-      "word": "自始至终",
-      "pinyin": "zìshǐ-zhìzhōng",
-      "official_entry": "自始至终",
-      "official_pinyin": "zìshǐ-zhìzhōng",
       "status": "unreviewed",
       "decision": null
     },
@@ -15383,176 +10983,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5567",
-      "band": "7-9",
-      "word": "自相矛盾",
-      "pinyin": "zìxiāng-máodùn",
-      "official_entry": "自相矛盾",
-      "official_pinyin": "zìxiāng-máodùn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5568",
-      "band": "7-9",
-      "word": "自信心",
-      "pinyin": "zìxìnxīn",
-      "official_entry": "自信心",
-      "official_pinyin": "zìxìnxīn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5571",
-      "band": "7-9",
-      "word": "自由自在",
-      "pinyin": "zìyóu-zìzài",
-      "official_entry": "自由自在",
-      "official_pinyin": "zìyóu-zìzài",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5575",
-      "band": "7-9",
-      "word": "自尊心",
-      "pinyin": "zìzūnxīn",
-      "official_entry": "自尊心",
-      "official_pinyin": "zìzūnxīn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5576",
-      "band": "7-9",
-      "word": "字迹",
-      "pinyin": "zìjì",
-      "official_entry": "字迹",
-      "official_pinyin": "zìjì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5578",
-      "band": "7-9",
-      "word": "字体",
-      "pinyin": "zìtǐ",
-      "official_entry": "字体",
-      "official_pinyin": "zìtǐ",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5580",
-      "band": "7-9",
-      "word": "宗",
-      "pinyin": "zōng",
-      "official_entry": "宗",
-      "official_pinyin": "zōng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5582",
-      "band": "7-9",
-      "word": "综上所述",
-      "pinyin": "zōngshàng-suǒshù",
-      "official_entry": "综上所述",
-      "official_pinyin": "zōngshàng-suǒshù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5585",
-      "band": "7-9",
-      "word": "总而言之",
-      "pinyin": "zǒng'éryánzhī",
-      "official_entry": "总而言之",
-      "official_pinyin": "zǒng'éryánzhī",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5586",
-      "band": "7-9",
-      "word": "总计",
-      "pinyin": "zǒngjì",
-      "official_entry": "总计",
-      "official_pinyin": "zǒngjì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5587",
-      "band": "7-9",
-      "word": "纵观",
-      "pinyin": "zòngguān",
-      "official_entry": "纵观",
-      "official_pinyin": "zòngguān",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5588",
-      "band": "7-9",
-      "word": "纵横交错",
-      "pinyin": "zònghéng-jiāocuò",
-      "official_entry": "纵横交错",
-      "official_pinyin": "zònghéng-jiāocuò",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5589",
-      "band": "7-9",
-      "word": "纵然",
-      "pinyin": "zòngrán",
-      "official_entry": "纵然",
-      "official_pinyin": "zòngrán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5590",
-      "band": "7-9",
-      "word": "纵容",
-      "pinyin": "zòngróng",
-      "official_entry": "纵容",
-      "official_pinyin": "zòngróng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5591",
-      "band": "7-9",
-      "word": "纵深",
-      "pinyin": "zòngshēn",
-      "official_entry": "纵深",
-      "official_pinyin": "zòngshēn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5592",
-      "band": "7-9",
-      "word": "粽子",
-      "pinyin": "zòngzi",
-      "official_entry": "粽子",
-      "official_pinyin": "zòngzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5593",
-      "band": "7-9",
-      "word": "走过场",
-      "pinyin": "zǒu guòchǎng",
-      "official_entry": "走过场",
-      "official_pinyin": "zǒu guòchǎng",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5594",
       "band": "7-9",
       "word": "走后门",
@@ -15573,16 +11003,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5598",
-      "band": "7-9",
-      "word": "走弯路",
-      "pinyin": "zǒu wānlù",
-      "official_entry": "走弯路",
-      "official_pinyin": "zǒu wānlù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5600",
       "band": "7-9",
       "word": "揍",
@@ -15593,82 +11013,12 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5603",
-      "band": "7-9",
-      "word": "足智多谋",
-      "pinyin": "zúzhì-duōmóu",
-      "official_entry": "足智多谋",
-      "official_pinyin": "zúzhì-duōmóu",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5605",
-      "band": "7-9",
-      "word": "阻拦",
-      "pinyin": "zǔlán",
-      "official_entry": "阻拦",
-      "official_pinyin": "zǔlán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5607",
-      "band": "7-9",
-      "word": "阻挠",
-      "pinyin": "zǔnáo",
-      "official_entry": "阻挠",
-      "official_pinyin": "zǔnáo",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5610",
-      "band": "7-9",
-      "word": "祖传",
-      "pinyin": "zǔchuán",
-      "official_entry": "祖传",
-      "official_pinyin": "zǔchuán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5611",
-      "band": "7-9",
-      "word": "祖籍",
-      "pinyin": "zǔjí",
-      "official_entry": "祖籍",
-      "official_pinyin": "zǔjí",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5613",
-      "band": "7-9",
-      "word": "祖宗",
-      "pinyin": "zǔzong",
-      "official_entry": "祖宗",
-      "official_pinyin": "zǔzong",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5614",
       "band": "7-9",
       "word": "钻空子",
       "pinyin": "zuān kòngzi",
       "official_entry": "钻空子",
       "official_pinyin": "zuān kòngzi",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5615",
-      "band": "7-9",
-      "word": "钻研",
-      "pinyin": "zuānyán",
-      "official_entry": "钻研",
-      "official_pinyin": "zuānyán",
       "status": "unreviewed",
       "decision": null
     },
@@ -15693,36 +11043,6 @@
       "decision": null
     },
     {
-      "id": "hsk30-b79-5623",
-      "band": "7-9",
-      "word": "遵照",
-      "pinyin": "zūnzhào",
-      "official_entry": "遵照",
-      "official_pinyin": "zūnzhào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5625",
-      "band": "7-9",
-      "word": "左顾右盼",
-      "pinyin": "zuǒgù-yòupàn",
-      "official_entry": "左顾右盼",
-      "official_pinyin": "zuǒgù-yòupàn",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5626",
-      "band": "7-9",
-      "word": "佐料",
-      "pinyin": "zuǒliào",
-      "official_entry": "佐料",
-      "official_pinyin": "zuǒliào",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
       "id": "hsk30-b79-5627",
       "band": "7-9",
       "word": "作弊",
@@ -15739,56 +11059,6 @@
       "pinyin": "zuòduì",
       "official_entry": "作对",
       "official_pinyin": "zuòduì",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5630",
-      "band": "7-9",
-      "word": "作客",
-      "pinyin": "zuòkè",
-      "official_entry": "作客",
-      "official_pinyin": "zuòkè",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5631",
-      "band": "7-9",
-      "word": "作物",
-      "pinyin": "zuòwù",
-      "official_entry": "作物",
-      "official_pinyin": "zuòwù",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5632",
-      "band": "7-9",
-      "word": "坐落",
-      "pinyin": "zuòluò",
-      "official_entry": "坐落",
-      "official_pinyin": "zuòluò",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5633",
-      "band": "7-9",
-      "word": "座谈",
-      "pinyin": "zuòtán",
-      "official_entry": "座谈",
-      "official_pinyin": "zuòtán",
-      "status": "unreviewed",
-      "decision": null
-    },
-    {
-      "id": "hsk30-b79-5634",
-      "band": "7-9",
-      "word": "座右铭",
-      "pinyin": "zuòyòumíng",
-      "official_entry": "座右铭",
-      "official_pinyin": "zuòyòumíng",
       "status": "unreviewed",
       "decision": null
     },
