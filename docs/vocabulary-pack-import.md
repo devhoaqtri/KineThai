@@ -116,11 +116,14 @@ npm run vocab:import -- <jlpt batch>.json --pack jlpt-n3 --locale ja
   one band, so its cards take the HSK7 floor. Before writing, check for collisions with the
   existing deck and between batches. Afterwards run `npm run build:hanzi`: the spelling coda
   needs a stroke file in `public/hanzi/` for every new character. Then run
-  `npm run check:hanzi`.
+  `npm run check:hanzi`. Before import, run the source file through
+  `npx tsx docs/Batches/CHN/recheck-generated.ts <file>`; see that folder's `RECHECK.md`.
 - **Korean** is in `HIDDEN_LOCALES`: readers never see it, but it is still kept correct.
   Each headword lives once, in the lowest TOPIK level that has it. A release that overlaps
   the old files means rebuilding one file per level, not stacking files (commit 79405e6).
-  Repeated ids would give two words one share code.
+  Repeated ids would give two words one share code. Run all incoming K-series files together
+  through `npx tsx docs/Batches/KOR/recheck-generated.ts <K files...>` first; the checker
+  validates Korean inflection fields before the importer folds them away.
 - **Japanese** uses the same pattern with `fromJaCrawler`. Run `npm run build:hanzi` for its
   kanji too. The same few shinjitai have no stroke data, which is expected.
 

@@ -1,5 +1,9 @@
 # Chinese source batches
 
+Before accepting or importing a generated batch, run the language-specific checker in
+[RECHECK.md](RECHECK.md). It checks every source card and can write a complete per-word JSON
+handoff for another reviewing agent.
+
 Future Chinese generation uses `docs/card-prompt-v4.3-zh.txt` as the exact paste-in prompt
 and follows `docs/chinese-generation-handoff.md` before import. The archived v3.8 prompt is
 not an accepted source for a new batch.
