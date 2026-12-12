@@ -107,7 +107,8 @@ anticipateVi), plain, with a space where the text has the connector: /quan_trọ
 "quan trọng". It repeats the inline marks and never replaces them.
 
 RULE 8. EVERY CLUE IS A WHOLE SENTENCE. NEVER DELETE A WORD TO HIDE THE ANSWER.
-- A clue may contain the Vietnamese meaning. If you would rather not use it, write a
+- A clue may contain the Vietnamese meaning, and its /…/ highlight mark should sit on that
+  specific word (still using the / symbol). If you would rather not use it, write a
   different sentence that does not need it. Never take a sentence and cut the word out.
 - Clue fields have no blanks. The usage sentence's _____ is the only blank, and only in
   English.

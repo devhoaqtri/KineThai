@@ -29,7 +29,7 @@ const SUBDOMAINS: Record<string, TargetLocale> = {
 };
 
 /** Languages readers cannot reach yet: their addresses serve English in production. */
-export const HIDDEN_LOCALES: ReadonlySet<TargetLocale> = new Set<TargetLocale>(["ko"]);
+export const HIDDEN_LOCALES: ReadonlySet<TargetLocale> = new Set<TargetLocale>();
 
 /** A dev server (vite) shows hidden languages; a production build and plain node do not. */
 const SHOW_HIDDEN = Boolean(import.meta.env?.DEV);

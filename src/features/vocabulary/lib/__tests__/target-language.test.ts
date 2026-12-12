@@ -97,17 +97,15 @@ describe("hidden languages", () => {
     vi.resetModules();
   });
 
-  it("withholds Korean from readers: a production build serves han.* in English", async () => {
+  it("serves Korean in production now that HIDDEN_LOCALES is empty", async () => {
     vi.stubEnv("DEV", false);
     vi.resetModules();
     const target = await import("../target-language");
-    expect(target.HIDDEN_LOCALES.has("ko")).toBe(true);
-    expect(target.isLocaleShown("ko")).toBe(false);
-    expect(target.resolveTarget("han.chayla.app")).toBe("en");
-    expect(target.resolveTarget("xn--hn-ula.chayla.app")).toBe("en");
-    // The address still names its language, for tooling that drives a dev server.
+    expect(target.HIDDEN_LOCALES.has("ko")).toBe(false);
+    expect(target.isLocaleShown("ko")).toBe(true);
+    expect(target.resolveTarget("han.chayla.app")).toBe("ko");
+    expect(target.resolveTarget("xn--hn-ula.chayla.app")).toBe("ko");
     expect(target.addressLocale("han.chayla.app")).toBe("ko");
-    // Every other language is untouched.
     expect(target.resolveTarget("anh.chayla.app")).toBe("en");
     expect(target.resolveTarget("hoa.chayla.app")).toBe("zh");
     expect(target.resolveTarget("nhat.chayla.app")).toBe("ja");
