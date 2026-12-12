@@ -89,4 +89,5 @@ export type Presentation = {
   pace?: ReadingPace;
   dialect?: VisualDialect;
   expandGrammar?: boolean;
+  shortClues?: boolean;
 };

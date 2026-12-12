@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { posLabelEn, posLabelVi } from "../i18n";
+import { posLabelEn, posLabelFor, posLabelVi } from "../i18n";
 
 const PACKS = join(__dirname, "../../data/packs");
 
@@ -33,5 +33,16 @@ describe("part-of-speech labels", () => {
     }
     const unlabelled = [...codes].filter((code) => posLabelVi(code) === code);
     expect(unlabelled).toEqual([]);
+  });
+
+  it("provides native part-of-speech names for every target language", () => {
+    expect(posLabelFor("verb", "ko")).toBe("동사");
+    expect(posLabelFor("adj", "ko")).toBe("형용사");
+    expect(posLabelFor("noun", "zh")).toBe("名词");
+    expect(posLabelFor("verb", "ja")).toBe("動詞");
+    expect(posLabelFor("noun", "fr")).toBe("nom");
+    expect(posLabelFor("verb", "de")).toBe("Verb");
+    expect(posLabelFor("adj", "es")).toBe("adjetivo");
+    expect(posLabelFor("v", "en")).toBe("verb");
   });
 });

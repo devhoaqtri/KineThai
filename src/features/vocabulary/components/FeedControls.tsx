@@ -43,6 +43,7 @@ import { levelLadderFor } from "../lib/level-ladder";
 import { activateCustomPack } from "../lib/custom-pack";
 import { useCustomPacks } from "../hooks/useCustomPacks";
 import { levelsFor, type NarrativeStyle } from "../lib/schema";
+import { hasShortCluesSetting } from "../lib/short-clues";
 import {
   historyEntries,
   scopeOfCell,
@@ -1687,6 +1688,21 @@ export function FeedControls({
                 })}
               </div>
             </div>
+            {locale && hasShortCluesSetting(locale) && (
+              <label className="vocab-autoplay vocab-dialect">
+                <input
+                  type="checkbox"
+                  checked={!presentation.shortClues}
+                  onChange={(event) =>
+                    onPresentation({ ...presentation, shortClues: !event.target.checked })
+                  }
+                />{" "}
+                Gợi ý đủ đầy
+                <small className="vocab-dialect-note">
+                  7 bước tạo dấu ấn đậm hơn, nhớ mau hơn
+                </small>
+              </label>
+            )}
             {/* Grammar only exists on the language decks; the English deck has none. */}
             {locale && locale !== "en" && (
               <label className="vocab-autoplay vocab-dialect">

@@ -40,7 +40,7 @@ import { DeckLocaleContext } from "../lib/deck-locale";
 import type { SafeInsets } from "../lib/export-presets";
 import type { CardStill } from "../lib/export-layout";
 import { grammarRows } from "../lib/grammar";
-import { posLabelEn, posLabelVi } from "../lib/i18n";
+import { posLabelFor, posLabelVi } from "../lib/i18n";
 import { choosePresentation } from "../lib/presets";
 import {
   PRONUNCIATION_FONT,
@@ -198,8 +198,8 @@ export function CarouselFramePage() {
       word.meaningVi ?? "",
       word.defVi,
       word.ipa ?? "",
-      // Both the English label beside the phonetic and the Vietnamese tag beside the gloss.
-      word.pos ? posLabelEn(word.pos) : "",
+      // Both the target-language label beside the phonetic and the Vietnamese tag beside the gloss.
+      word.pos ? posLabelFor(word.pos, locale) : "",
       word.pos ? posLabelVi(word.pos) : "",
       ...word.usage.map((example) => example.en),
       ...FIXED_TEXT,
@@ -218,7 +218,7 @@ export function CarouselFramePage() {
     // face's, while the Latin "· verb" / "· noun" suffix belongs to PRONUNCIATION_FONT.
     const rawPronunciation = [
       word.ipa ?? "",
-      word.pos ? `${word.ipa ? "· " : ""}${posLabelEn(word.pos)}` : "",
+      word.pos ? `${word.ipa ? "· " : ""}${posLabelFor(word.pos, locale)}` : "",
     ]
       .filter(Boolean)
       .join(" ");

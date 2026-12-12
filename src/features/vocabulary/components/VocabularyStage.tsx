@@ -2,6 +2,7 @@
 import {
   Suspense,
   lazy,
+  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -17,7 +18,8 @@ import type { VocabularyWord } from "../lib/schema";
 import type { LearningStage } from "../lib/stages";
 import { VOCAB_LINE_SPACING_SCALE } from "../lib/presets";
 import { pickBurstVariant } from "../lib/burst-variants";
-import { posLabelEn, posLabelVi } from "../lib/i18n";
+import { DeckLocaleContext } from "../lib/deck-locale";
+import { posLabelFor, posLabelVi } from "../lib/i18n";
 import { ANSWER_HEAD_PX, allocateAnswer, type AnswerAllocation } from "../lib/answer-allocation";
 import { FilledUsage, MarkedText } from "./MarkedText";
 import { RevealBurst } from "./RevealBurst";
@@ -358,6 +360,7 @@ export function VocabularyStage({
   onGrammarHold?: (held: boolean) => void;
 }) {
   const details = useRef<HTMLDivElement>(null);
+  const locale = useContext(DeckLocaleContext);
   const panelRef = useRef<HTMLDivElement>(null);
   const meaningRef = useRef<HTMLParagraphElement>(null);
   usePosChipPlacement(
@@ -736,13 +739,13 @@ export function VocabularyStage({
             {(word.ipa || word.pos) && (
               <p
                 className="vocab-pronunciation"
-                lang={stage.lang === "ja" || stage.lang === "ko" ? stage.lang : "en"}
+                lang={stage.lang === "ja" || stage.lang === "ko" ? stage.lang : locale}
               >
                 {word.ipa}
                 {word.pos && (
                   <span>
                     {word.ipa ? " · " : ""}
-                    {posLabelEn(word.pos)}
+                    {posLabelFor(word.pos, locale)}
                   </span>
                 )}
               </p>

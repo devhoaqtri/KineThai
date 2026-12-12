@@ -44,6 +44,7 @@ import {
 import { HANDOVER_CHROME_MS, HANDOVER_RECEDE_MS, pickerEntrance } from "../lib/picker-entrance";
 import { readDialectChoice, writeDialectChoice } from "../lib/dialect-choice";
 import { readGrammarExpand, writeGrammarExpand } from "../lib/grammar-expand";
+import { readShortClues, writeShortClues } from "../lib/short-clues";
 import type { TargetLocale } from "../lib/target-language";
 import { CUSTOM_PACK_EVENT, clearCustomPack, readCustomPack } from "../lib/custom-pack";
 import { DeckLocaleContext } from "../lib/deck-locale";
@@ -110,6 +111,7 @@ export function VocabularyFeedPage({
     // other address renders the default visuals even on a device that switched.
     dialect: locale === "zh" ? readDialectChoice() : "default",
     expandGrammar: readGrammarExpand(),
+    shortClues: readShortClues(locale ?? "en"),
   }));
   // The dialect is a device-level preference: remember it the moment it flips so
   // the next visit to this host opens in the same visual language.
@@ -119,9 +121,12 @@ export function VocabularyFeedPage({
       if (next.expandGrammar !== presentation.expandGrammar) {
         writeGrammarExpand(!!next.expandGrammar);
       }
+      if (next.shortClues !== presentation.shortClues) {
+        writeShortClues(locale ?? "en", !!next.shortClues);
+      }
       setPresentation(next);
     },
-    [presentation.dialect, presentation.expandGrammar],
+    [locale, presentation.dialect, presentation.expandGrammar, presentation.shortClues],
   );
   const [metadata, setMetadata] = useState<FeedPage>();
   // "pending" until the stored choice has been read (storage is not readable while the
