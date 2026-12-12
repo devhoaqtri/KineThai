@@ -607,8 +607,11 @@ function pageLayoutKeys(words: string[], emphasized: Set<number>, dataEmphasis?:
     for (const w of JSON.parse(readFileSync(join(packDir, f), "utf8")).words as Record<
       string,
       unknown
-    >[])
+    >[]) {
+      // Proofreading cards start with a marked English sentence, not Vietnamese clues.
+      if (w.kind === "error-marking") continue;
       for (const field of FIELDS) if (classifyField(String(w[field] ?? "")) !== "ok") weak += 1;
+    }
   }
   check(
     `English clue fields with a missing or weak mark (${weak} of at most ${MAX_WEAK_EN_FIELDS})`,

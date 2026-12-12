@@ -1,0 +1,2835 @@
+{
+  "revision": "a62e4c7f481464e63ae16543",
+  "name": "Sửa lỗi tiếng Anh 01",
+  "count": 60,
+  "topics": [
+    "general"
+  ],
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "words": [
+    {
+      "id": "error-library-opens",
+      "word": "The library opens at eight.",
+      "meaningVi": "giờ mở cửa thư_viện",
+      "defVi": "Thư_viện mở cửa lúc 8 giờ.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "The library "
+        },
+        {
+          "wrong": "open",
+          "right": "opens",
+          "stroke": "double",
+          "explanationVi": "“The library” là chủ_ngữ số ít, nên ở hiện tại đơn ta dùng “opens”.",
+          "exampleEn": "The shop closes at six."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "on",
+          "right": "at",
+          "stroke": "circle",
+          "explanationVi": "Dùng “at” trước giờ trên đồng_hồ.",
+          "exampleEn": "The bus leaves at seven."
+        },
+        {
+          "text": " eight."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 22,
+      "initial": "T",
+      "shareCode": "2S8"
+    },
+    {
+      "id": "error-pay-by-card",
+      "word": "Does your aunt pay by card?",
+      "meaningVi": "trả tiền bằng thẻ",
+      "defVi": "Dì bạn có trả bằng thẻ không?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "wrong": "Do",
+          "right": "Does",
+          "stroke": "double",
+          "explanationVi": "Trong câu hỏi hiện tại đơn, “your aunt” là số ít nên đi với “does”.",
+          "exampleEn": "Does your brother drive?"
+        },
+        {
+          "text": " your aunt "
+        },
+        {
+          "wrong": "pays",
+          "right": "pay",
+          "stroke": "wave",
+          "explanationVi": "Sau trợ_động_từ “does”, dùng “pay”, không thêm “s”.",
+          "exampleEn": "Does Maya work here?"
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "in",
+          "right": "by",
+          "stroke": "circle",
+          "explanationVi": "Nói “by card” khi muốn nêu cách trả tiền.",
+          "exampleEn": "We paid by card."
+        },
+        {
+          "text": " card?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 21,
+      "initial": "D",
+      "shareCode": "X77"
+    },
+    {
+      "id": "error-shelf-yesterday",
+      "word": "Yesterday I fixed a shelf in the hall.",
+      "meaningVi": "sửa kệ ngoài hành_lang",
+      "defVi": "Hôm_qua tôi sửa một cái kệ ngoài hành_lang.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "Yesterday I "
+        },
+        {
+          "wrong": "fix",
+          "right": "fixed",
+          "stroke": "double",
+          "explanationVi": "Việc sửa kệ đã xong hôm_qua, nên “fix” chuyển sang quá_khứ đơn.",
+          "exampleEn": "Yesterday I fixed my bike."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "",
+          "right": "a ",
+          "stroke": "caret",
+          "explanationVi": "Dùng “a” trước “shelf” khi chưa nói đến chiếc kệ nào cụ_thể.",
+          "exampleEn": "I put up a shelf."
+        },
+        {
+          "text": "shelf in the hall."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 30,
+      "initial": "Y",
+      "shareCode": "ZYZ"
+    },
+    {
+      "id": "error-market-peaches",
+      "word": "We went to the market and bought three peaches.",
+      "meaningVi": "đi chợ mua đào",
+      "defVi": "Chúng_tôi đi chợ và mua 3 quả đào.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "We "
+        },
+        {
+          "wrong": "goed",
+          "right": "went",
+          "stroke": "double",
+          "explanationVi": "“Go” có dạng quá_khứ bất_quy_tắc là “went”, không phải “goed”.",
+          "exampleEn": "I went home early."
+        },
+        {
+          "text": " to the market and "
+        },
+        {
+          "wrong": "buyed",
+          "right": "bought",
+          "stroke": "wave",
+          "explanationVi": "Dạng quá_khứ của “buy” là “bought”.",
+          "exampleEn": "She bought a loaf of bread."
+        },
+        {
+          "text": " three "
+        },
+        {
+          "wrong": "peach",
+          "right": "peaches",
+          "stroke": "circle",
+          "explanationVi": "Đếm 3 quả thì cần số nhiều. “Peach” kết_thúc bằng “ch” nên thêm “es”.",
+          "exampleEn": "I sliced two peaches."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 38,
+      "initial": "W",
+      "shareCode": "TBV"
+    },
+    {
+      "id": "error-didnt-ticket",
+      "word": "I didn't bring a ticket, so I waited outside.",
+      "meaningVi": "đợi ngoài vì không mang vé",
+      "defVi": "Tôi không mang vé nên đợi bên_ngoài.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "I didn't "
+        },
+        {
+          "wrong": "brought",
+          "right": "bring",
+          "stroke": "double",
+          "explanationVi": "“Didn't” đã mang dấu quá_khứ, nên động_từ theo sau giữ dạng “bring”.",
+          "exampleEn": "I didn't bring my phone."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "",
+          "right": "a ",
+          "stroke": "caret",
+          "explanationVi": "“Ticket” là danh_từ đếm được số ít; ở đây cần “a”.",
+          "exampleEn": "I need a ticket."
+        },
+        {
+          "text": "ticket, so I "
+        },
+        {
+          "wrong": "wait",
+          "right": "waited",
+          "stroke": "wave",
+          "explanationVi": "Vế sau kể việc đã xảy ra và không có “did” đi kèm, nên dùng “waited”.",
+          "exampleEn": "I waited by the gate."
+        },
+        {
+          "text": " outside."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 34,
+      "initial": "I",
+      "shareCode": "SJD"
+    },
+    {
+      "id": "error-mixing-paint",
+      "word": "They are mixing paint in the yard.",
+      "meaningVi": "pha sơn ngoài sân",
+      "defVi": "Họ đang pha sơn ngoài sân.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "They "
+        },
+        {
+          "wrong": "",
+          "right": "are ",
+          "stroke": "caret",
+          "explanationVi": "Để nói việc đang diễn_ra, đặt “are” sau “they” rồi dùng dạng “mixing”.",
+          "exampleEn": "They are packing boxes."
+        },
+        {
+          "text": "mixing paint "
+        },
+        {
+          "wrong": "to",
+          "right": "in",
+          "stroke": "circle",
+          "explanationVi": "“In the yard” nói việc diễn_ra trong sân. “To” chỉ hướng đi.",
+          "exampleEn": "The dog is in the yard."
+        },
+        {
+          "text": " the yard."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 27,
+      "initial": "T",
+      "shareCode": "D66"
+    },
+    {
+      "id": "error-know-key",
+      "word": "I know where the new key is.",
+      "meaningVi": "biết chỗ cất chìa_khóa",
+      "defVi": "Tôi biết chìa_khóa mới ở đâu.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "I "
+        },
+        {
+          "wrong": "am knowing",
+          "right": "know",
+          "stroke": "double",
+          "explanationVi": "Khi nói mình biết một việc, thường dùng hiện tại đơn “know”.",
+          "exampleEn": "I know the answer."
+        },
+        {
+          "text": " where the "
+        },
+        {
+          "wrong": "key new",
+          "right": "new key",
+          "stroke": "swap",
+          "explanationVi": "Tính_từ “new” đứng trước danh_từ “key” trong cụm này.",
+          "exampleEn": "I lost my new key."
+        },
+        {
+          "text": " is."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 21,
+      "initial": "I",
+      "shareCode": "GYJ"
+    },
+    {
+      "id": "error-worked-since-june",
+      "word": "We have worked here since June.",
+      "meaningVi": "làm việc từ tháng 6",
+      "defVi": "Chúng_tôi làm ở đây từ tháng 6 đến giờ.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "We "
+        },
+        {
+          "wrong": "work",
+          "right": "have worked",
+          "stroke": "double",
+          "explanationVi": "Việc bắt đầu vào tháng 6 và còn tiếp_diễn, nên dùng hiện tại hoàn_thành.",
+          "exampleEn": "I have lived here since 2020."
+        },
+        {
+          "text": " here "
+        },
+        {
+          "wrong": "for",
+          "right": "since",
+          "stroke": "circle",
+          "explanationVi": "“June” là mốc bắt đầu nên dùng “since”; “for” đi với khoảng thời_gian.",
+          "exampleEn": "They have worked here since March."
+        },
+        {
+          "text": " June."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 25,
+      "initial": "W",
+      "shareCode": "DHT"
+    },
+    {
+      "id": "error-if-it-rains",
+      "word": "If it rains, we'll move the tables indoors.",
+      "meaningVi": "chuyển bàn vào nếu mưa",
+      "defVi": "Nếu trời mưa, chúng_tôi sẽ chuyển bàn vào trong nhà.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "If it "
+        },
+        {
+          "wrong": "will rain",
+          "right": "rains",
+          "stroke": "double",
+          "explanationVi": "Với điều_kiện có_thể xảy ra, vế “if” ở đây dùng hiện tại đơn; vế kết_quả dùng “will”.",
+          "exampleEn": "If it rains, we'll stay home."
+        },
+        {
+          "text": ", we'll "
+        },
+        {
+          "wrong": "moving",
+          "right": "move",
+          "stroke": "wave",
+          "explanationVi": "“We'll” là “we will”. Sau “will”, dùng động_từ nguyên dạng.",
+          "exampleEn": "We'll move the chairs first."
+        },
+        {
+          "text": " the tables indoors."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 33,
+      "initial": "I",
+      "shareCode": "J5G"
+    },
+    {
+      "id": "error-lights-went-out",
+      "word": "I was reading when the lights suddenly went out.",
+      "meaningVi": "mất điện lúc đang đọc",
+      "defVi": "Tôi đang đọc thì đèn bỗng tắt.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "I "
+        },
+        {
+          "wrong": "am reading",
+          "right": "was reading",
+          "stroke": "double",
+          "explanationVi": "Việc đọc đang diễn_ra vào lúc đó trong quá_khứ, nên dùng “was reading”.",
+          "exampleEn": "I was cooking when you called."
+        },
+        {
+          "text": " when the lights suddenly "
+        },
+        {
+          "wrong": "go",
+          "right": "went",
+          "stroke": "wave",
+          "explanationVi": "Đèn tắt là sự_việc chen vào lúc đó, nên dùng quá_khứ đơn “went out”.",
+          "exampleEn": "The alarm suddenly went off."
+        },
+        {
+          "text": " out."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 39,
+      "initial": "I",
+      "shareCode": "Y41"
+    },
+    {
+      "id": "error-umbrella-front-door",
+      "word": "There's an umbrella by the front door.",
+      "meaningVi": "ô cạnh cửa trước",
+      "defVi": "Có một chiếc ô cạnh cửa trước.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "There's "
+        },
+        {
+          "wrong": "a",
+          "right": "an",
+          "stroke": "circle",
+          "explanationVi": "“Umbrella” bắt đầu bằng âm nguyên_âm, nên chọn “an”.",
+          "exampleEn": "I brought an umbrella."
+        },
+        {
+          "text": " umbrella by the "
+        },
+        {
+          "wrong": "door front",
+          "right": "front door",
+          "stroke": "swap",
+          "explanationVi": "Trong cụm “front door”, “front” đứng trước “door”.",
+          "exampleEn": "Please use the front door."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 30,
+      "initial": "T",
+      "shareCode": "8PK"
+    },
+    {
+      "id": "error-blue-path-shorter",
+      "word": "The blue path is shorter than the red one.",
+      "meaningVi": "lối màu xanh ngắn hơn",
+      "defVi": "Lối đi màu xanh ngắn hơn lối màu đỏ.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "The blue path is "
+        },
+        {
+          "wrong": "more ",
+          "right": "",
+          "stroke": "strike",
+          "explanationVi": "“Shorter” đã là dạng so_sánh hơn của “short”, nên không thêm “more”.",
+          "exampleEn": "This road is shorter."
+        },
+        {
+          "text": "shorter "
+        },
+        {
+          "wrong": "as",
+          "right": "than",
+          "stroke": "circle",
+          "explanationVi": "Sau dạng so_sánh hơn “shorter”, dùng “than” để đưa ra đối_tượng còn lại.",
+          "exampleEn": "This road is shorter than that one."
+        },
+        {
+          "text": " the red one."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 33,
+      "initial": "T",
+      "shareCode": "TVX"
+    },
+    {
+      "id": "error-bees-plants",
+      "word": "In spring, bees help many plants grow.",
+      "meaningVi": "ong giúp cây lớn",
+      "defVi": "Mùa xuân, ong giúp nhiều loài cây sinh_trưởng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "In spring, "
+        },
+        {
+          "wrong": "the ",
+          "right": "",
+          "stroke": "strike",
+          "explanationVi": "Đang nói về loài ong nói chung, không chỉ một đàn ong cụ_thể, nên bỏ “the”.",
+          "exampleEn": "In spring, bees visit flowers."
+        },
+        {
+          "text": "bees help many "
+        },
+        {
+          "wrong": "plant",
+          "right": "plants",
+          "stroke": "double",
+          "explanationVi": "Sau “many”, dùng danh_từ đếm được ở số nhiều.",
+          "exampleEn": "Many plants need direct sunlight."
+        },
+        {
+          "text": " grow."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 30,
+      "initial": "I",
+      "shareCode": "GVA"
+    },
+    {
+      "id": "error-two-lockers",
+      "word": "We need two lockers for these bags.",
+      "meaningVi": "cần ngăn tủ để túi",
+      "defVi": "Chúng_tôi cần 2 ngăn tủ để cất mấy chiếc túi này.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "We need two "
+        },
+        {
+          "wrong": "locker",
+          "right": "lockers",
+          "stroke": "double",
+          "explanationVi": "Sau “two”, danh_từ đếm được “locker” chuyển sang số nhiều.",
+          "exampleEn": "We booked two rooms."
+        },
+        {
+          "text": " for "
+        },
+        {
+          "wrong": "this",
+          "right": "these",
+          "stroke": "circle",
+          "explanationVi": "“Bags” là số nhiều, nên dùng “these” để chỉ những chiếc túi này.",
+          "exampleEn": "These bags are heavy."
+        },
+        {
+          "text": " bags."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 28,
+      "initial": "W",
+      "shareCode": "AYK"
+    },
+    {
+      "id": "error-childrens-boots",
+      "word": "The children took their boots off.",
+      "meaningVi": "bọn trẻ cởi ủng",
+      "defVi": "Bọn trẻ cởi ủng ra.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "The "
+        },
+        {
+          "wrong": "childs",
+          "right": "children",
+          "stroke": "double",
+          "explanationVi": "Dạng số nhiều của “child” là “children”, không phải “childs”.",
+          "exampleEn": "The children are outside."
+        },
+        {
+          "text": " took "
+        },
+        {
+          "wrong": "them",
+          "right": "their",
+          "stroke": "circle",
+          "explanationVi": "Đứng trước “boots” để chỉ ủng của bọn trẻ, dùng “their”.",
+          "exampleEn": "They put on their coats."
+        },
+        {
+          "text": " boots off."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 28,
+      "initial": "T",
+      "shareCode": "BYF"
+    },
+    {
+      "id": "error-those-trains",
+      "word": "Those trains all stop here.",
+      "meaningVi": "tàu kia đều dừng ở đây",
+      "defVi": "Những chuyến tàu kia đều dừng ở đây.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "wrong": "That",
+          "right": "Those",
+          "stroke": "circle",
+          "explanationVi": "Chỉ nhiều chuyến tàu ở phía xa thì dùng “those”, không dùng “that”.",
+          "exampleEn": "Those trains are full."
+        },
+        {
+          "text": " trains all "
+        },
+        {
+          "wrong": "stops",
+          "right": "stop",
+          "stroke": "double",
+          "explanationVi": "Chủ_ngữ “trains” là số nhiều, nên dùng “stop” không có “s”.",
+          "exampleEn": "The buses stop here."
+        },
+        {
+          "text": " here."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 22,
+      "initial": "T",
+      "shareCode": "93G"
+    },
+    {
+      "id": "error-chairs-upstairs",
+      "word": "There are two chairs upstairs.",
+      "meaningVi": "ghế đặt trên lầu",
+      "defVi": "Trên lầu có 2 cái ghế.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "There "
+        },
+        {
+          "wrong": "is",
+          "right": "are",
+          "stroke": "double",
+          "explanationVi": "Trong câu viết chuẩn, “there are” đi với “two chairs”, một cụm số nhiều.",
+          "exampleEn": "There are two cups on the table."
+        },
+        {
+          "text": " two "
+        },
+        {
+          "wrong": "chair",
+          "right": "chairs",
+          "stroke": "wave",
+          "explanationVi": "Đếm 2 cái ghế thì dùng dạng số nhiều “chairs”.",
+          "exampleEn": "We moved two chairs."
+        },
+        {
+          "text": " upstairs."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 25,
+      "initial": "T",
+      "shareCode": "RNP"
+    },
+    {
+      "id": "error-can-carry-box",
+      "word": "My cousin can carry the heavy box.",
+      "meaningVi": "khiêng được hộp nặng",
+      "defVi": "Anh họ tôi có_thể khiêng cái hộp nặng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "basic-grammar",
+      "segments": [
+        {
+          "text": "My cousin can "
+        },
+        {
+          "wrong": "to ",
+          "right": "",
+          "stroke": "strike",
+          "explanationVi": "Sau “can”, động_từ “carry” không đi với “to”.",
+          "exampleEn": "My cousin can lift it."
+        },
+        {
+          "text": "carry the "
+        },
+        {
+          "wrong": "box heavy",
+          "right": "heavy box",
+          "stroke": "swap",
+          "explanationVi": "Khi bổ_nghĩa cho “box” trong cụm này, “heavy” đứng trước danh_từ.",
+          "exampleEn": "We moved a heavy table."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 27,
+      "initial": "M",
+      "shareCode": "JN9"
+    },
+    {
+      "id": "error-discuss-delivery",
+      "word": "Yesterday we discussed the delivery after lunch.",
+      "meaningVi": "bàn về việc giao hàng",
+      "defVi": "Hôm_qua, sau bữa trưa, chúng_tôi bàn về việc giao hàng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "Yesterday we "
+        },
+        {
+          "wrong": "discuss",
+          "right": "discussed",
+          "stroke": "double",
+          "explanationVi": "Ở đây đang kể lại một cuộc bàn_bạc đã xong, nên dùng “discussed”.",
+          "exampleEn": "We discussed it yesterday."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "about ",
+          "right": "",
+          "stroke": "strike",
+          "explanationVi": "Sau “discuss”, nêu ngay chủ_đề; không cần “about”.",
+          "exampleEn": "Let's discuss the price."
+        },
+        {
+          "text": "the delivery after lunch."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 41,
+      "initial": "Y",
+      "shareCode": "T9A"
+    },
+    {
+      "id": "error-explain-steps",
+      "word": "Please explain the first two steps to me.",
+      "meaningVi": "giải_thích 2 bước đầu",
+      "defVi": "Giải_thích giúp tôi 2 bước đầu nhé.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "Please explain the first two "
+        },
+        {
+          "wrong": "step",
+          "right": "steps",
+          "stroke": "double",
+          "explanationVi": "Có 2 bước nên “step” ở số nhiều: “steps”.",
+          "exampleEn": "Read the first two steps."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "",
+          "right": "to ",
+          "stroke": "caret",
+          "explanationVi": "Với “explain”, nêu điều cần giải_thích rồi dùng “to” trước người nghe.",
+          "exampleEn": "Explain the rule to me."
+        },
+        {
+          "text": "me."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 33,
+      "initial": "P",
+      "shareCode": "K3Y"
+    },
+    {
+      "id": "error-suggest-earlier-train",
+      "word": "Mai suggested taking an earlier train on Friday.",
+      "meaningVi": "đề_nghị đi tàu sớm hơn",
+      "defVi": "Mai đề_nghị đi chuyến tàu sớm hơn vào thứ Sáu.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "Mai suggested "
+        },
+        {
+          "wrong": "to take",
+          "right": "taking",
+          "stroke": "wave",
+          "explanationVi": "Khi nêu hành_động ngay sau “suggested”, dùng “taking” thay cho “to take”.",
+          "exampleEn": "He suggested leaving early."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "a",
+          "right": "an",
+          "stroke": "double",
+          "explanationVi": "“Earlier” bắt đầu bằng âm nguyên_âm, nên dùng “an”.",
+          "exampleEn": "We caught an earlier flight."
+        },
+        {
+          "text": " earlier train "
+        },
+        {
+          "wrong": "in",
+          "right": "on",
+          "stroke": "circle",
+          "explanationVi": "Dùng “on” trước tên một ngày trong tuần.",
+          "exampleEn": "I'm free on Friday."
+        },
+        {
+          "text": " Friday."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 40,
+      "initial": "M",
+      "shareCode": "H23"
+    },
+    {
+      "id": "error-enjoy-sketching",
+      "word": "My sister enjoys sketching birds in the park.",
+      "meaningVi": "thích vẽ chim",
+      "defVi": "Chị tôi thích vẽ phác_họa chim trong công_viên.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "My sister "
+        },
+        {
+          "wrong": "enjoy",
+          "right": "enjoys",
+          "stroke": "double",
+          "explanationVi": "Chủ_ngữ “my sister” là số ít, nên dùng “enjoys” ở hiện tại đơn.",
+          "exampleEn": "My sister enjoys music."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "to sketch",
+          "right": "sketching",
+          "stroke": "wave",
+          "explanationVi": "Động_từ đứng ngay sau “enjoy” dùng dạng “-ing”.",
+          "exampleEn": "I enjoy sketching flowers."
+        },
+        {
+          "text": " birds in the park."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 37,
+      "initial": "M",
+      "shareCode": "M4P"
+    },
+    {
+      "id": "error-decided-rent-kayak",
+      "word": "We decided to rent a kayak for two hours.",
+      "meaningVi": "quyết_định thuê thuyền kayak",
+      "defVi": "Chúng_tôi quyết_định thuê một chiếc thuyền kayak trong 2 giờ.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "We decided "
+        },
+        {
+          "wrong": "renting",
+          "right": "to rent",
+          "stroke": "wave",
+          "explanationVi": "Sau “decided”, dùng “to” rồi đến động_từ nguyên dạng để nêu quyết_định.",
+          "exampleEn": "We decided to stay."
+        },
+        {
+          "text": " a kayak "
+        },
+        {
+          "wrong": "since",
+          "right": "for",
+          "stroke": "circle",
+          "explanationVi": "Dùng “for” với khoảng thời_gian thuê, không dùng “since”.",
+          "exampleEn": "We rented a bike for two hours."
+        },
+        {
+          "text": " two hours."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 32,
+      "initial": "W",
+      "shareCode": "03X"
+    },
+    {
+      "id": "error-buy-stamps",
+      "word": "I went to the post office to buy some stamps.",
+      "meaningVi": "đến bưu_điện mua tem",
+      "defVi": "Tôi đến bưu_điện để mua vài con tem.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "I went "
+        },
+        {
+          "wrong": "at",
+          "right": "to",
+          "stroke": "circle",
+          "explanationVi": "Dùng “go to” để nói mình đi đến một địa_điểm.",
+          "exampleEn": "I went to the bank."
+        },
+        {
+          "text": " the post office "
+        },
+        {
+          "wrong": "for buying",
+          "right": "to buy",
+          "stroke": "wave",
+          "explanationVi": "Dùng “to buy” để nêu vì sao tôi đến bưu_điện.",
+          "exampleEn": "I left early to buy milk."
+        },
+        {
+          "text": " some stamps."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 35,
+      "initial": "I",
+      "shareCode": "SSB"
+    },
+    {
+      "id": "error-where-platform-is",
+      "word": "Could you tell me where the next platform is?",
+      "meaningVi": "hỏi vị_trí sân_ga",
+      "defVi": "Bạn chỉ giúp tôi sân_ga tiếp_theo ở đâu được không?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "Could you "
+        },
+        {
+          "wrong": "say",
+          "right": "tell",
+          "stroke": "circle",
+          "explanationVi": "Với “me” là người nghe đứng ngay sau động_từ, dùng “tell me”.",
+          "exampleEn": "Could you tell me the time?"
+        },
+        {
+          "text": " me where the next "
+        },
+        {
+          "wrong": "is platform",
+          "right": "platform is",
+          "stroke": "swap",
+          "explanationVi": "Trong câu hỏi gián_tiếp, cụm chủ_ngữ “the next platform” đứng trước “is”.",
+          "exampleEn": "Do you know where the library is?"
+        },
+        {
+          "text": "?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 36,
+      "initial": "C",
+      "shareCode": "361"
+    },
+    {
+      "id": "error-advice-apply-job",
+      "word": "She gave me some advice before I applied for the job.",
+      "meaningVi": "lời khuyên trước khi xin việc",
+      "defVi": "Cô ấy cho tôi vài lời khuyên trước khi tôi nộp_đơn xin việc.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "She gave me "
+        },
+        {
+          "wrong": "an",
+          "right": "some",
+          "stroke": "circle",
+          "explanationVi": "“Advice” không đếm trực_tiếp được. Ở đây dùng “some advice”, không dùng “an advice”.",
+          "exampleEn": "Can you give me some advice?"
+        },
+        {
+          "text": " advice before I applied "
+        },
+        {
+          "wrong": "",
+          "right": "for ",
+          "stroke": "caret",
+          "explanationVi": "Dùng “apply for” trước công_việc hoặc vị_trí mình muốn ứng_tuyển.",
+          "exampleEn": "He applied for the role."
+        },
+        {
+          "text": "the job."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 42,
+      "initial": "S",
+      "shareCode": "275"
+    },
+    {
+      "id": "error-equipment-ready",
+      "word": "All the equipment is ready for the workshop.",
+      "meaningVi": "thiết_bị đã sẵn_sàng",
+      "defVi": "Mọi thiết_bị cho buổi thực_hành đều đã sẵn_sàng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "All the "
+        },
+        {
+          "wrong": "equipments",
+          "right": "equipment",
+          "stroke": "wave",
+          "explanationVi": "“Equipment” là danh_từ không đếm được, nên không thêm “s”.",
+          "exampleEn": "We bought some equipment."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "are",
+          "right": "is",
+          "stroke": "double",
+          "explanationVi": "“Equipment” vẫn đi với động_từ số ít dù chỉ nhiều thiết_bị.",
+          "exampleEn": "The equipment is new."
+        },
+        {
+          "text": " ready for the workshop."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 36,
+      "initial": "A",
+      "shareCode": "Z5M"
+    },
+    {
+      "id": "error-fewer-bottles",
+      "word": "We used fewer bottles and less water this time.",
+      "meaningVi": "dùng ít chai và nước hơn",
+      "defVi": "Lần này chúng_tôi dùng ít chai hơn và ít nước hơn.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "We used "
+        },
+        {
+          "wrong": "less",
+          "right": "fewer",
+          "stroke": "circle",
+          "explanationVi": "Trong văn viết chuẩn, dùng “fewer” với thứ có_thể đếm, như chai.",
+          "exampleEn": "We packed fewer boxes."
+        },
+        {
+          "text": " bottles and "
+        },
+        {
+          "wrong": "fewer",
+          "right": "less",
+          "stroke": "wave",
+          "explanationVi": "Nước ở đây được tính theo lượng, không theo số món, nên dùng “less”.",
+          "exampleEn": "The recipe needs less oil."
+        },
+        {
+          "text": " water this time."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 38,
+      "initial": "W",
+      "shareCode": "4SF"
+    },
+    {
+      "id": "error-many-olives",
+      "word": "How many olives and how much oil do we need?",
+      "meaningVi": "hỏi số ô_liu và lượng dầu",
+      "defVi": "Chúng_ta cần bao_nhiêu quả ô_liu và bao_nhiêu dầu?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "How "
+        },
+        {
+          "wrong": "much",
+          "right": "many",
+          "stroke": "circle",
+          "explanationVi": "Hỏi số quả ô_liu bằng “how many” vì đếm được từng quả.",
+          "exampleEn": "How many tomatoes do we need?"
+        },
+        {
+          "text": " olives and how "
+        },
+        {
+          "wrong": "many",
+          "right": "much",
+          "stroke": "wave",
+          "explanationVi": "Hỏi lượng dầu bằng “how much” vì “oil” ở đây không đếm từng đơn_vị.",
+          "exampleEn": "How much oil is left?"
+        },
+        {
+          "text": " oil do we need?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 34,
+      "initial": "H",
+      "shareCode": "SJH"
+    },
+    {
+      "id": "error-every-cabin",
+      "word": "Every cabin has a small balcony.",
+      "meaningVi": "mỗi căn có một ban_công",
+      "defVi": "Căn nhà gỗ nào cũng có một ban_công nhỏ.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "common-misconception",
+      "segments": [
+        {
+          "text": "Every "
+        },
+        {
+          "wrong": "cabins",
+          "right": "cabin",
+          "stroke": "circle",
+          "explanationVi": "“Every” xét từng căn một nên đi với danh_từ số ít “cabin”.",
+          "exampleEn": "Every room has a window."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "have",
+          "right": "has",
+          "stroke": "double",
+          "explanationVi": "Cụm “every cabin” là chủ_ngữ số ít, vì_thế dùng “has”.",
+          "exampleEn": "Every cabin has a key."
+        },
+        {
+          "text": " a small balcony."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 26,
+      "initial": "E",
+      "shareCode": "BQ1"
+    },
+    {
+      "id": "error-borrow-tape-measure",
+      "word": "Can I borrow your tape measure for an hour?",
+      "meaningVi": "xin mượn thước_dây",
+      "defVi": "Tôi mượn thước_dây của bạn trong 1 giờ được không?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "Can I "
+        },
+        {
+          "wrong": "lend",
+          "right": "borrow",
+          "stroke": "circle",
+          "explanationVi": "Người nhận đồ dùng tạm nói “borrow”; người đưa đồ cho mượn nói “lend”.",
+          "exampleEn": "Can I borrow a pen?"
+        },
+        {
+          "text": " your tape measure for "
+        },
+        {
+          "wrong": "a",
+          "right": "an",
+          "stroke": "double",
+          "explanationVi": "“Hour” có chữ “h” câm. Âm đầu là nguyên_âm, nên dùng “an”.",
+          "exampleEn": "It took an hour."
+        },
+        {
+          "text": " hour?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 34,
+      "initial": "C",
+      "shareCode": "15Y"
+    },
+    {
+      "id": "error-bring-charger-here",
+      "word": "Please bring the charger here before you leave.",
+      "meaningVi": "mang bộ sạc đến đây",
+      "defVi": "Vui_lòng mang bộ sạc đến đây trước khi bạn đi.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "Please "
+        },
+        {
+          "wrong": "take",
+          "right": "bring",
+          "stroke": "circle",
+          "explanationVi": "“Here” là chỗ người nói muốn đồ được mang đến. Dùng “bring” cho hướng đó.",
+          "exampleEn": "Bring your bag here."
+        },
+        {
+          "text": " the charger here before you "
+        },
+        {
+          "wrong": "will leave",
+          "right": "leave",
+          "stroke": "wave",
+          "explanationVi": "Sau “before” để chỉ việc sắp xảy ra, dùng hiện tại đơn “leave” trong câu này.",
+          "exampleEn": "Call me before you go."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 39,
+      "initial": "P",
+      "shareCode": "1ND"
+    },
+    {
+      "id": "error-told-us-address",
+      "word": "He told us his new address on Tuesday.",
+      "meaningVi": "báo địa_chỉ mới",
+      "defVi": "Anh ấy cho chúng_tôi biết địa_chỉ mới vào thứ Ba.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "He "
+        },
+        {
+          "wrong": "said",
+          "right": "told",
+          "stroke": "circle",
+          "explanationVi": "Để nêu người nghe ngay sau động_từ, dùng “told us”.",
+          "exampleEn": "She told me her name."
+        },
+        {
+          "text": " us his new address "
+        },
+        {
+          "wrong": "at",
+          "right": "on",
+          "stroke": "wave",
+          "explanationVi": "Trước tên ngày trong tuần dùng “on”.",
+          "exampleEn": "We met on Tuesday."
+        },
+        {
+          "text": " Tuesday."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 30,
+      "initial": "H",
+      "shareCode": "H1C"
+    },
+    {
+      "id": "error-speaks-french-fluently",
+      "word": "Lan speaks French fluently and talks to visitors every morning.",
+      "meaningVi": "nói tiếng Pháp trôi_chảy",
+      "defVi": "Lan nói tiếng Pháp trôi_chảy và trò_chuyện với khách mỗi sáng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "Lan "
+        },
+        {
+          "wrong": "says",
+          "right": "speaks",
+          "stroke": "circle",
+          "explanationVi": "Dùng “speak French” để nói ai đó biết và sử_dụng tiếng Pháp.",
+          "exampleEn": "He speaks Korean fluently."
+        },
+        {
+          "text": " French fluently and "
+        },
+        {
+          "wrong": "tells",
+          "right": "talks",
+          "stroke": "wave",
+          "explanationVi": "Dùng “talks to visitors” để nói Lan trò_chuyện với khách.",
+          "exampleEn": "She talks to visitors daily."
+        },
+        {
+          "text": " to visitors every morning."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 53,
+      "initial": "L",
+      "shareCode": "JDD"
+    },
+    {
+      "id": "error-schedule-affects-mood",
+      "word": "The new schedule affects sleep and has a noticeable effect on mood.",
+      "meaningVi": "ảnh_hưởng giấc_ngủ và tâm_trạng",
+      "defVi": "Lịch mới ảnh_hưởng đến giấc_ngủ và tác_động rõ đến tâm_trạng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "The new schedule "
+        },
+        {
+          "wrong": "effects",
+          "right": "affects",
+          "stroke": "circle",
+          "explanationVi": "Ở đây cần động_từ nghĩa là gây ảnh_hưởng, tức “affects”.",
+          "exampleEn": "Noise affects sleep."
+        },
+        {
+          "text": " sleep and has a noticeable "
+        },
+        {
+          "wrong": "affect",
+          "right": "effect",
+          "stroke": "wave",
+          "explanationVi": "Sau “a noticeable”, cần danh_từ. “Effect” ở đây nghĩa là tác_động.",
+          "exampleEn": "Music has an effect on mood."
+        },
+        {
+          "text": " on mood."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 55,
+      "initial": "T",
+      "shareCode": "2R7"
+    },
+    {
+      "id": "error-accept-coins",
+      "word": "The machine accepts all coins except one-cent coins.",
+      "meaningVi": "máy nhận tiền_xu",
+      "defVi": "Máy nhận mọi loại tiền_xu trừ xu 1 cent.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "The machine "
+        },
+        {
+          "wrong": "excepts",
+          "right": "accepts",
+          "stroke": "circle",
+          "explanationVi": "“Accepts” ở đây nghĩa là máy nhận những đồng_xu đó.",
+          "exampleEn": "This machine accepts cash."
+        },
+        {
+          "text": " all coins "
+        },
+        {
+          "wrong": "accept",
+          "right": "except",
+          "stroke": "wave",
+          "explanationVi": "Dùng “except” để nêu trường_hợp bị loại_trừ.",
+          "exampleEn": "We take all cards except that one."
+        },
+        {
+          "text": " one-cent coins."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 43,
+      "initial": "T",
+      "shareCode": "BPE"
+    },
+    {
+      "id": "error-loose-screw",
+      "word": "Don't lose the screw just because it feels loose.",
+      "meaningVi": "đừng làm mất vít",
+      "defVi": "Đừng để mất con vít chỉ vì nó có vẻ lỏng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "Don't "
+        },
+        {
+          "wrong": "loose",
+          "right": "lose",
+          "stroke": "circle",
+          "explanationVi": "Khi nói làm mất một vật gì, dùng động_từ “lose”.",
+          "exampleEn": "Be careful not to lose the lid."
+        },
+        {
+          "text": " the screw just because it feels "
+        },
+        {
+          "wrong": "lose",
+          "right": "loose",
+          "stroke": "wave",
+          "explanationVi": "Sau “feels”, dùng tính_từ “loose” để tả con vít bị lỏng.",
+          "exampleEn": "The handle feels loose."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 39,
+      "initial": "D",
+      "shareCode": "PZQ"
+    },
+    {
+      "id": "error-advice-tenants",
+      "word": "We advise tenants to read the guide; it contains useful advice.",
+      "meaningVi": "khuyên người thuê đọc hướng_dẫn",
+      "defVi": "Chúng_tôi khuyên người thuê đọc hướng_dẫn vì có lời khuyên hữu_ích.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "We "
+        },
+        {
+          "wrong": "advice",
+          "right": "advise",
+          "stroke": "circle",
+          "explanationVi": "Sau “we” cần động_từ. “Advise” nghĩa là đưa ra lời khuyên.",
+          "exampleEn": "We advise clients to book early."
+        },
+        {
+          "text": " tenants "
+        },
+        {
+          "wrong": "",
+          "right": "to ",
+          "stroke": "caret",
+          "explanationVi": "Theo mẫu “advise someone to do something”, thêm “to” trước “read”.",
+          "exampleEn": "They advised us to wait."
+        },
+        {
+          "text": "read the guide; it contains useful "
+        },
+        {
+          "wrong": "advise",
+          "right": "advice",
+          "stroke": "wave",
+          "explanationVi": "Sau “useful” ở đây cần danh_từ: “advice” là lời khuyên.",
+          "exampleEn": "That was useful advice."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 51,
+      "initial": "W",
+      "shareCode": "GEK"
+    },
+    {
+      "id": "error-bored-rehearsal",
+      "word": "I felt bored because the rehearsal was boring.",
+      "meaningVi": "chán vì buổi tập tẻ_nhạt",
+      "defVi": "Tôi thấy chán vì buổi tập thật tẻ_nhạt.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "A2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "look-alike",
+      "segments": [
+        {
+          "text": "I felt "
+        },
+        {
+          "wrong": "boring",
+          "right": "bored",
+          "stroke": "circle",
+          "explanationVi": "“Bored” tả cảm_giác chán của người trải_nghiệm.",
+          "exampleEn": "I felt bored on the bus."
+        },
+        {
+          "text": " because the rehearsal was "
+        },
+        {
+          "wrong": "bored",
+          "right": "boring",
+          "stroke": "wave",
+          "explanationVi": "“Boring” tả điều gây chán, ở đây là buổi tập.",
+          "exampleEn": "The rehearsal was boring."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 38,
+      "initial": "I",
+      "shareCode": "89K"
+    },
+    {
+      "id": "error-make-decision-noon",
+      "word": "Let's make a decision by noon.",
+      "meaningVi": "quyết_định trước buổi trưa",
+      "defVi": "Ta quyết_định trước 12 giờ trưa nhé.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "text": "Let's "
+        },
+        {
+          "wrong": "come to",
+          "right": "make",
+          "stroke": "wave",
+          "explanationVi": "“Come to a decision” đúng; “make a decision” ngắn và hợp lời nhắc nhanh.",
+          "exampleEn": "We need to make a decision today."
+        },
+        {
+          "text": " a decision "
+        },
+        {
+          "wrong": "no later than",
+          "right": "by",
+          "stroke": "circle",
+          "explanationVi": "“By noon” gọn hơn và vẫn cho biết hạn chót là 12 giờ trưa.",
+          "exampleEn": "Reply by noon."
+        },
+        {
+          "text": " noon."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 23,
+      "initial": "L",
+      "shareCode": "X23"
+    },
+    {
+      "id": "error-do-dishes-tonight",
+      "word": "I'll do the dishes after dinner tonight.",
+      "meaningVi": "rửa bát tối nay",
+      "defVi": "Tối nay tôi rửa bát sau bữa tối.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "I will",
+          "right": "I'll",
+          "stroke": "circle",
+          "explanationVi": "Trong lời nhắn thân_mật, có_thể rút_gọn “I will” thành “I'll”.",
+          "exampleEn": "I'll lock the door."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "wash",
+          "right": "do",
+          "stroke": "wave",
+          "explanationVi": "“Do the dishes” là cách nói quen_thuộc. “Wash the dishes” cũng đúng.",
+          "exampleEn": "I did the dishes last night."
+        },
+        {
+          "text": " the dishes after dinner "
+        },
+        {
+          "wrong": "this evening",
+          "right": "tonight",
+          "stroke": "double",
+          "explanationVi": "“Tonight” cũng chỉ tối nay và gọn hơn trong câu này.",
+          "exampleEn": "I'll cook tonight."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 32,
+      "initial": "I",
+      "shareCode": "HGN"
+    },
+    {
+      "id": "error-heavy-rain-traffic",
+      "word": "Heavy rain and heavy traffic slowed us down.",
+      "meaningVi": "đi chậm vì mưa và xe đông",
+      "defVi": "Mưa lớn và xe_cộ đông khiến chúng_tôi đi chậm lại.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "Very intense rain",
+          "right": "Heavy rain",
+          "stroke": "wave",
+          "explanationVi": "“Heavy rain” là cụm quen_thuộc để nói mưa to trong lời kể thường ngày.",
+          "exampleEn": "Heavy rain flooded the road."
+        },
+        {
+          "text": " and "
+        },
+        {
+          "wrong": "a lot of traffic",
+          "right": "heavy traffic",
+          "stroke": "circle",
+          "explanationVi": "“Heavy traffic” cũng tả đường đông xe và gọn hơn trong câu này.",
+          "exampleEn": "Expect heavy traffic near the bridge."
+        },
+        {
+          "text": " slowed us down."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 36,
+      "initial": "H",
+      "shareCode": "4NY"
+    },
+    {
+      "id": "error-strong-coffee",
+      "word": "I'd like strong coffee with a little milk.",
+      "meaningVi": "gọi cà_phê đậm thêm sữa",
+      "defVi": "Tôi muốn cà_phê đậm với một chút sữa.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "I would like",
+          "right": "I'd like",
+          "stroke": "circle",
+          "explanationVi": "“I'd like” vẫn lịch_sự khi gọi đồ uống và thường gặp trong lời nói.",
+          "exampleEn": "I'd like a tea, please."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "coffee with a strong taste",
+          "right": "strong coffee",
+          "stroke": "wave",
+          "explanationVi": "“Strong coffee” là cách gọi gọn và quen_thuộc cho cà_phê đậm.",
+          "exampleEn": "I prefer strong coffee."
+        },
+        {
+          "text": " with a little milk."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 33,
+      "initial": "I",
+      "shareCode": "7T8"
+    },
+    {
+      "id": "error-took-photo-harbor",
+      "word": "We took a photo of the harbor before we left.",
+      "meaningVi": "chụp ảnh bến_cảng",
+      "defVi": "Chúng_tôi chụp một tấm ảnh bến_cảng trước khi đi.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "text": "We "
+        },
+        {
+          "wrong": "captured a photograph",
+          "right": "took a photo",
+          "stroke": "wave",
+          "explanationVi": "Khi kể chuyện đi chơi, “took a photo” nghe tự_nhiên và gần_gũi hơn.",
+          "exampleEn": "I took a photo of the pier."
+        },
+        {
+          "text": " of the harbor "
+        },
+        {
+          "wrong": "prior to our departure",
+          "right": "before we left",
+          "stroke": "circle",
+          "explanationVi": "“Before we left” giữ nguyên ý nhưng bớt trang_trọng trong lời kể.",
+          "exampleEn": "We called before we left."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 35,
+      "initial": "W",
+      "shareCode": "WK5"
+    },
+    {
+      "id": "error-catch-bus",
+      "word": "Let's catch the bus and get off at the museum.",
+      "meaningVi": "đi xe_buýt đến bảo_tàng",
+      "defVi": "Ta đón xe_buýt rồi xuống ở bảo_tàng nhé.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "text": "Let's "
+        },
+        {
+          "wrong": "travel on",
+          "right": "catch",
+          "stroke": "wave",
+          "explanationVi": "“Catch the bus” là cách nói quen_thuộc khi rủ ai đón xe_buýt.",
+          "exampleEn": "Let's catch the next bus."
+        },
+        {
+          "text": " the bus and "
+        },
+        {
+          "wrong": "exit",
+          "right": "get off",
+          "stroke": "circle",
+          "explanationVi": "Trong lời chỉ đường hằng ngày, “get off” thường dùng để nói xuống xe.",
+          "exampleEn": "Get off at the next stop."
+        },
+        {
+          "text": " at the museum."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 35,
+      "initial": "L",
+      "shareCode": "D00"
+    },
+    {
+      "id": "error-missed-last-train",
+      "word": "We missed the last train and got a taxi.",
+      "meaningVi": "lỡ chuyến tàu cuối",
+      "defVi": "Chúng_tôi lỡ chuyến tàu cuối và bắt taxi.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "text": "We "
+        },
+        {
+          "wrong": "did not catch",
+          "right": "missed",
+          "stroke": "wave",
+          "explanationVi": "“Missed” diễn_đạt trực_tiếp việc lỡ chuyến, thay cho một cụm phủ_định dài hơn.",
+          "exampleEn": "I missed my flight."
+        },
+        {
+          "text": " the last train and "
+        },
+        {
+          "wrong": "arranged for",
+          "right": "got",
+          "stroke": "circle",
+          "explanationVi": "“Got a taxi” là cách kể gọn khi chi_tiết đặt xe không quan_trọng.",
+          "exampleEn": "We got a taxi home."
+        },
+        {
+          "text": " a taxi."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 31,
+      "initial": "W",
+      "shareCode": "DYA"
+    },
+    {
+      "id": "error-spent-afternoon-repairing",
+      "word": "I spent the afternoon fixing the bike in the yard.",
+      "meaningVi": "dành buổi_chiều sửa xe_đạp",
+      "defVi": "Tôi dành cả buổi_chiều để sửa xe_đạp ngoài sân.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "text": "I "
+        },
+        {
+          "wrong": "used the afternoon to fix",
+          "right": "spent the afternoon fixing",
+          "stroke": "wave",
+          "explanationVi": "“Spend time doing” là mẫu quen_thuộc khi kể mình làm gì suốt một khoảng thời_gian.",
+          "exampleEn": "I spent the morning painting."
+        },
+        {
+          "text": " the bike "
+        },
+        {
+          "wrong": "within",
+          "right": "in",
+          "stroke": "circle",
+          "explanationVi": "Ở đây chỉ cần “in” để nói việc sửa xe diễn_ra trong sân.",
+          "exampleEn": "The kids played in the yard."
+        },
+        {
+          "text": " the yard."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 40,
+      "initial": "I",
+      "shareCode": "TSX"
+    },
+    {
+      "id": "error-reschedule-checkup",
+      "word": "Could we reschedule my checkup for next week?",
+      "meaningVi": "dời lịch khám",
+      "defVi": "Mình có_thể dời lịch khám của tôi sang tuần sau không?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "Would it be possible to",
+          "right": "Could we",
+          "stroke": "circle",
+          "explanationVi": "“Could we” giữ lời hỏi lịch_sự mà vào thẳng việc cần làm.",
+          "exampleEn": "Could we meet tomorrow?"
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "change the date of",
+          "right": "reschedule",
+          "stroke": "wave",
+          "explanationVi": "“Reschedule” gom ý đổi lịch vào một từ.",
+          "exampleEn": "Can we reschedule the meeting?"
+        },
+        {
+          "text": " my checkup "
+        },
+        {
+          "wrong": "to sometime during",
+          "right": "for",
+          "stroke": "double",
+          "explanationVi": "“For next week” chỉ tuần cần dời đến mà không nêu ngày cụ_thể.",
+          "exampleEn": "Let's reschedule it for next week."
+        },
+        {
+          "text": " next week?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 37,
+      "initial": "C",
+      "shareCode": "9BW"
+    },
+    {
+      "id": "error-get-back-later",
+      "word": "I'll get back to you later today.",
+      "meaningVi": "hẹn trả_lời trong ngày",
+      "defVi": "Tôi sẽ trả_lời bạn trong hôm_nay.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "I will",
+          "right": "I'll",
+          "stroke": "double",
+          "explanationVi": "“I'll” hợp một tin_nhắn ngắn, thân_thiện.",
+          "exampleEn": "I'll check the figures."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "provide a response",
+          "right": "get back",
+          "stroke": "wave",
+          "explanationVi": "“Get back to you” nói tự_nhiên rằng mình sẽ trả_lời sau khi xem lại.",
+          "exampleEn": "I'll get back to you tomorrow."
+        },
+        {
+          "text": " to you "
+        },
+        {
+          "wrong": "at a later time",
+          "right": "later",
+          "stroke": "circle",
+          "explanationVi": "“Later today” đã nêu rõ khoảng thời_gian, không cần một cụm dài hơn.",
+          "exampleEn": "We can talk later today."
+        },
+        {
+          "text": " today."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 25,
+      "initial": "I",
+      "shareCode": "MSH"
+    },
+    {
+      "id": "error-thanks-watering-plants",
+      "word": "Thanks for watering the plants while I was away.",
+      "meaningVi": "cảm_ơn đã tưới cây",
+      "defVi": "Cảm_ơn bạn đã tưới cây lúc tôi đi vắng.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "I would like to thank you",
+          "right": "Thanks",
+          "stroke": "wave",
+          "explanationVi": "Với người quen, có_thể cảm_ơn trực_tiếp bằng “Thanks” thay vì mở lời dài.",
+          "exampleEn": "Thanks for feeding the fish."
+        },
+        {
+          "text": " for watering the plants "
+        },
+        {
+          "wrong": "during my absence",
+          "right": "while I was away",
+          "stroke": "circle",
+          "explanationVi": "“While I was away” hợp lời cảm_ơn thân_mật hơn cách nói trang_trọng ban đầu.",
+          "exampleEn": "It rained while I was away."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 39,
+      "initial": "T",
+      "shareCode": "0Q4"
+    },
+    {
+      "id": "error-ask-send-receipt",
+      "word": "Could you send me the receipt by Friday?",
+      "meaningVi": "xin biên_lai trước hạn",
+      "defVi": "Bạn gửi tôi biên_lai muộn nhất là thứ Sáu được không?",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "natural-usage",
+      "segments": [
+        {
+          "wrong": "Would you be able to",
+          "right": "Could you",
+          "stroke": "circle",
+          "explanationVi": "“Could you” là lời nhờ gọn, vẫn lịch_sự khi yêu_cầu đơn_giản.",
+          "exampleEn": "Could you email me the link?"
+        },
+        {
+          "text": " send me the receipt "
+        },
+        {
+          "wrong": "no later than",
+          "right": "by",
+          "stroke": "wave",
+          "explanationVi": "“By Friday” nêu rõ hạn chót mà không cần dùng cách nói trang_trọng hơn.",
+          "exampleEn": "Could you reply by Friday?"
+        },
+        {
+          "text": " Friday?"
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 32,
+      "initial": "C",
+      "shareCode": "3KY"
+    },
+    {
+      "id": "error-ridership-rose-to",
+      "word": "Monthly ridership rose by 200 to 800.",
+      "meaningVi": "lượt đi tăng lên 800",
+      "defVi": "Lượt đi lại hằng tháng tăng thêm 200, lên 800.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "Monthly ridership "
+        },
+        {
+          "wrong": "saw an increase",
+          "right": "rose",
+          "stroke": "wave",
+          "explanationVi": "“Rose” nêu trực_tiếp chiều thay_đổi và tránh một cụm danh_từ dài.",
+          "exampleEn": "Ridership rose in June."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "of 200, reaching a total of",
+          "right": "by 200 to",
+          "stroke": "circle",
+          "explanationVi": "“By 200” là phần tăng thêm; “to 800” sẽ cho biết mức cuối.",
+          "exampleEn": "The count rose by 50 to 350."
+        },
+        {
+          "text": " 800."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 24,
+      "initial": "M",
+      "shareCode": "M12"
+    },
+    {
+      "id": "error-percentage-point-rise",
+      "word": "Recycling rose by 10 percentage points, from 40% to 50%.",
+      "meaningVi": "tăng 10 điểm phần_trăm",
+      "defVi": "Tỷ_lệ tái_chế tăng 10 điểm phần_trăm, từ 40% lên 50%.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "Recycling "
+        },
+        {
+          "wrong": "went up",
+          "right": "rose",
+          "stroke": "wave",
+          "explanationVi": "“Rose” gọn và hợp mô_tả biểu_đồ; “went up” không sai.",
+          "exampleEn": "The rate rose in May."
+        },
+        {
+          "text": " by "
+        },
+        {
+          "wrong": "10 points",
+          "right": "10 percentage points",
+          "stroke": "circle",
+          "explanationVi": "Từ 40% lên 50% là 10 điểm phần_trăm; nếu tính tương_đối thì tăng 25%.",
+          "exampleEn": "The rate rose by 5 percentage points, from 20% to 25%."
+        },
+        {
+          "text": ", from 40% to 50%."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 37,
+      "initial": "R",
+      "shareCode": "1JS"
+    },
+    {
+      "id": "error-just-under-two-thirds",
+      "word": "Just under two-thirds of respondents chose the bus.",
+      "meaningVi": "gần 2 phần 3 chọn xe_buýt",
+      "defVi": "Gần 2 phần 3 số người trả_lời chọn xe_buýt.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "wrong": "Most of the people who replied",
+          "right": "Just under two-thirds of respondents",
+          "stroke": "wave",
+          "explanationVi": "Nếu biểu_đồ cho mức 65%, “just under two-thirds” cụ_thể hơn “most”.",
+          "exampleEn": "Just under two-thirds chose the bus."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "picked",
+          "right": "chose",
+          "stroke": "circle",
+          "explanationVi": "“Chose” có sắc_thái trung_tính, hợp báo_cáo hơn “picked”.",
+          "exampleEn": "Most respondents chose the bus."
+        },
+        {
+          "text": " the bus."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 42,
+      "initial": "J",
+      "shareCode": "X7J"
+    },
+    {
+      "id": "error-share-solar-homes",
+      "word": "The share of homes with solar panels fell slightly in 2024.",
+      "meaningVi": "tỷ_lệ lắp pin giảm nhẹ",
+      "defVi": "Tỷ_lệ nhà có tấm_pin mặt_trời giảm nhẹ vào năm 2024.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "The "
+        },
+        {
+          "wrong": "figure for",
+          "right": "share of",
+          "stroke": "wave",
+          "explanationVi": "Nếu trục ghi %, dùng “share” để phân_biệt tỷ_lệ với số căn nhà.",
+          "exampleEn": "The share of rented homes fell."
+        },
+        {
+          "text": " homes with solar panels "
+        },
+        {
+          "wrong": "went down a bit",
+          "right": "fell slightly",
+          "stroke": "circle",
+          "explanationVi": "“Fell slightly” gọn và trung_tính hơn khi mô_tả mức giảm nhỏ.",
+          "exampleEn": "The share fell slightly in July."
+        },
+        {
+          "text": " in 2024."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 44,
+      "initial": "T",
+      "shareCode": "GVP"
+    },
+    {
+      "id": "error-comparable-bus-counts",
+      "word": "In May, Norwood recorded 800 bus trips, compared with 600 in Easton.",
+      "meaningVi": "so_sánh lượt xe_buýt trong tháng 5",
+      "defVi": "Trong tháng 5, Norwood ghi_nhận 800 lượt đi xe_buýt, so với 600 ở Easton.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "In May, Norwood "
+        },
+        {
+          "wrong": "had",
+          "right": "recorded",
+          "stroke": "circle",
+          "explanationVi": "“Recorded” làm rõ đây là số_lượt được ghi_nhận.",
+          "exampleEn": "Easton recorded 600 monthly bus trips."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "800 trips",
+          "right": "800 bus trips",
+          "stroke": "wave",
+          "explanationVi": "Nêu rõ lượt xe_buýt. Cả 800 và 600 cùng chỉ lượt xe_buýt của tháng 5.",
+          "exampleEn": "The table compares monthly bus trips."
+        },
+        {
+          "text": ", compared with 600 in Easton."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 48,
+      "initial": "I",
+      "shareCode": "ABK"
+    },
+    {
+      "id": "error-output-from-to",
+      "word": "Output rose from 500 units in May to 700 in June.",
+      "meaningVi": "sản_lượng tăng từ 500 lên 700",
+      "defVi": "Sản_lượng tăng từ 500 đơn_vị vào tháng 5 lên 700 vào tháng 6.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "B2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "Output "
+        },
+        {
+          "wrong": "experienced a rise",
+          "right": "rose",
+          "stroke": "wave",
+          "explanationVi": "Dùng “rose” để nêu trực_tiếp điều xảy ra với sản_lượng.",
+          "exampleEn": "Output rose in June."
+        },
+        {
+          "text": " from 500 units "
+        },
+        {
+          "wrong": "at first",
+          "right": "in May",
+          "stroke": "circle",
+          "explanationVi": "Nếu biểu_đồ ghi tháng 5, nêu tên tháng rõ hơn “at first”.",
+          "exampleEn": "Output reached 500 units in May."
+        },
+        {
+          "text": " to 700 "
+        },
+        {
+          "wrong": "later on",
+          "right": "in June",
+          "stroke": "double",
+          "explanationVi": "Nêu tháng 6 giúp người đọc xác_định mốc cuối của mức tăng.",
+          "exampleEn": "Output reached 700 units in June."
+        },
+        {
+          "text": "."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 32,
+      "initial": "O",
+      "shareCode": "137"
+    },
+    {
+      "id": "error-attendance-fluctuated",
+      "word": "Weekly attendance fluctuated between 70 and 90 throughout June.",
+      "meaningVi": "lượt dự dao_động trong tháng 6",
+      "defVi": "Số người tham_dự mỗi tuần dao_động từ 70 đến 90 trong suốt tháng 6.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "Weekly attendance "
+        },
+        {
+          "wrong": "went up and down",
+          "right": "fluctuated",
+          "stroke": "wave",
+          "explanationVi": "“Fluctuated” gói ý tăng giảm nhiều lần, không gợi một xu_hướng tăng đều.",
+          "exampleEn": "Attendance fluctuated each week."
+        },
+        {
+          "text": " between 70 and 90 "
+        },
+        {
+          "wrong": "the whole of",
+          "right": "throughout",
+          "stroke": "circle",
+          "explanationVi": "“Throughout June” gọn và cho biết nhận_xét áp_dụng suốt tháng 6.",
+          "exampleEn": "Sales stayed steady throughout June."
+        },
+        {
+          "text": " June."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 50,
+      "initial": "W",
+      "shareCode": "E4J"
+    },
+    {
+      "id": "error-tree-cover-link",
+      "word": "The observations indicate a possible link between tree cover and lower temperatures.",
+      "meaningVi": "liên_hệ giữa cây xanh và nhiệt_độ",
+      "defVi": "Các quan_sát gợi_ý rằng độ che_phủ cây xanh có_thể liên_hệ với nhiệt_độ thấp hơn.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C1",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "The observations "
+        },
+        {
+          "wrong": "demonstrate",
+          "right": "indicate",
+          "stroke": "wave",
+          "explanationVi": "“Indicate” hợp quan_sát ban đầu hơn khi bằng_chứng chưa mang tính kết_luận.",
+          "exampleEn": "The findings indicate a trend."
+        },
+        {
+          "text": " "
+        },
+        {
+          "wrong": "a direct causal link",
+          "right": "a possible link",
+          "stroke": "circle",
+          "explanationVi": "“A possible link” không quy kết cây xanh là nguyên_nhân duy_nhất hoặc chắc_chắn.",
+          "exampleEn": "The study found a possible link."
+        },
+        {
+          "text": " between tree cover and lower temperatures."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 72,
+      "initial": "T",
+      "shareCode": "4MX"
+    },
+    {
+      "id": "error-students-in-sample",
+      "word": "Most students in the sample reported using digital notes for revision.",
+      "meaningVi": "sinh_viên báo dùng ghi_chú điện_tử",
+      "defVi": "Đa_số sinh_viên trong mẫu cho_biết họ dùng ghi_chú điện_tử để ôn_tập.",
+      "leadVi": "",
+      "anticipateVi": "",
+      "pos": "",
+      "ipa": "",
+      "topic": "general",
+      "level": "C2",
+      "usage": [],
+      "kind": "error-marking",
+      "focus": "ielts-precision",
+      "segments": [
+        {
+          "text": "Most students "
+        },
+        {
+          "wrong": "",
+          "right": "in the sample ",
+          "stroke": "caret",
+          "explanationVi": "Thêm “in the sample” để giới_hạn kết_luận ở những sinh_viên đã được khảo_sát.",
+          "exampleEn": "Most adults in the sample used a phone."
+        },
+        {
+          "wrong": "used",
+          "right": "reported using",
+          "stroke": "wave",
+          "explanationVi": "“Reported using” cho biết đây là điều sinh_viên tự báo_cáo, không phải quan_sát trực_tiếp.",
+          "exampleEn": "Participants reported using paper notes."
+        },
+        {
+          "text": " digital notes for revision."
+        }
+      ],
+      "topics": [
+        "general"
+      ],
+      "chars": 59,
+      "initial": "M",
+      "shareCode": "GQ2"
+    }
+  ]
+}

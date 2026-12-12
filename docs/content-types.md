@@ -112,9 +112,10 @@ feed, with skill and CEFR filters in Settings. Flicks move between lessons and t
 left/right tap zones turn scenes. Timed playback follows the regular feed settings;
 there is no early reveal button on an error-marking lesson. The stream orders the
 matching lessons from easier to harder and cycles through them.
-The deck is not included in the usual word stream or the mix. Edit the source in
-`docs/Batches/en/error-marking-pilot.json` and compile with
-`npm run vocab:import -- docs/Batches/en/error-marking-pilot.json --pack en-error-marking`.
+The deck is not included in the usual word stream or the mix. The original
+22-card pilot and the first 60-card batch ship as separate packs. See the
+[Error Marking curriculum](error-marking-curriculum.md) for the 125-pattern map,
+batch coverage, and import instructions.
 
 ## Checks
 
