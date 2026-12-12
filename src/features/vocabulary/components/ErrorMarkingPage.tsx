@@ -21,7 +21,7 @@ import {
   explanationRuns,
   type ErrorMarkingScene,
 } from "../lib/content-types/error-marking";
-import type { ErrorStroke, SentenceEdit } from "../lib/content-types/error-marking-schema";
+import type { ErrorStroke, SentenceEdit, SentencePart } from "../lib/content-types/error-marking-schema";
 import { errorStrokePath } from "../lib/error-marking-strokes";
 import "./error-marking.css";
 
@@ -305,6 +305,39 @@ function InlineCorrection({ edit, animate, calm, scale }: EditMotion & { edit: S
 
 const linePieces = (text: string) => text.match(/\s+|\S+/g) ?? [];
 
+type MarkedPiece = { text: string; stroke?: ErrorStroke; caret?: true };
+type ContextPiece = string | MarkedPiece;
+const isSpace = (piece: ContextPiece | null | undefined) =>
+  typeof piece === "string" && /^\s+$/.test(piece);
+
+function pendingPieces(parts: readonly SentencePart[]): ContextPiece[] {
+  const pieces: ContextPiece[] = [];
+  let caret = false;
+  const push = (text: string, stroke?: ErrorStroke) => {
+    if (!text) return;
+    if (isSpace(text) || (!caret && !stroke)) {
+      pieces.push(text);
+    } else {
+      pieces.push({ text, stroke, caret: caret || undefined });
+      caret = false;
+    }
+  };
+  for (const part of parts) {
+    if ("text" in part) {
+      for (const token of linePieces(part.text)) push(token);
+    } else if (part.stroke === "caret") {
+      push(part.wrong);
+      caret = true;
+    } else {
+      push(part.wrong.match(/^\s*/)?.[0] ?? "");
+      push(part.wrong.trim(), part.stroke);
+      push(part.wrong.match(/\s*$/)?.[0] ?? "");
+    }
+  }
+  if (caret) pieces.push({ text: "", caret: true });
+  return pieces;
+}
+
 function CorrectionSentence({
   scene: { before, after, edit },
   ...motionProps
@@ -312,12 +345,25 @@ function CorrectionSentence({
   const measure = useRef<HTMLParagraphElement>(null);
   const [breaks, setBreaks] = useState<number[]>([]);
   const swap = edit.stroke === "swap";
-  const attached =
-    (edit.wrong.trim() ? after.match(/^\p{P}+/u) : after.match(/^\s*\S+/))?.[0] ?? "";
-  const pieces = useMemo(
-    () => [...linePieces(before), null, ...linePieces(after.slice(attached.length))],
-    [before, after, attached],
-  );
+  const hasSwap = swap || after.some((part) => "stroke" in part && part.stroke === "swap");
+  const { pieces, attached } = useMemo(() => {
+    const following = pendingPieces(after);
+    const attached: ContextPiece[] = [];
+    if (!edit.wrong.trim()) {
+      // Keep the opening insertion gap on the same line as the word it precedes.
+      const first = following.findIndex((piece) => !isSpace(piece));
+      if (first >= 0) attached.push(...following.splice(0, first + 1));
+    } else if (typeof following[0] === "string") {
+      const punctuation = following[0].match(/^\p{P}+/u)?.[0];
+      if (punctuation) {
+        attached.push(punctuation);
+        const rest = following[0].slice(punctuation.length);
+        if (rest) following[0] = rest;
+        else following.shift();
+      }
+    }
+    return { pieces: [...linePieces(before), null, ...following], attached };
+  }, [before, after, edit.wrong]);
 
   useLayoutEffect(() => {
     const ruler = measure.current;
@@ -353,19 +399,56 @@ function CorrectionSentence({
   const active = next < 0 ? starts.length - 1 : next - 1;
   const begin = starts[active] ?? 0;
   const end = starts[active + 1] ?? pieces.length;
-  const left = pieces.slice(begin, editIndex).join("").trimStart();
-  const right = pieces
-    .slice(editIndex + 1, end)
-    .join("")
-    .trimEnd();
-  const lineEdit = {
-    ...edit,
-    wrong: left ? edit.wrong : edit.wrong.trimStart(),
-    right: left ? edit.right : edit.right.trimStart(),
+  const left = pieces.slice(begin, editIndex);
+  const right = pieces.slice(editIndex + 1, end);
+  const lineEdit = left.some((piece) => !isSpace(piece))
+    ? edit
+    : { ...edit, wrong: edit.wrong.trimStart(), right: edit.right.trimStart() };
+
+  const ink = (piece: ContextPiece | null, measuring = false) => {
+    if (piece === null || typeof piece === "string") return piece;
+    const mark = (stroke: ErrorStroke) =>
+      !measuring && <Stroke {...motionProps} stroke={stroke} animate={false} delay={0} />;
+    return (
+      <>
+        {piece.caret && (
+          <span
+            className="error-marking-target"
+            data-insertion
+            data-pending-mark={measuring ? undefined : "caret"}
+          >
+            {mark("caret")}
+          </span>
+        )}
+        {piece.stroke ? (
+          <span
+            className="error-marking-target"
+            data-swap={piece.stroke === "swap" || undefined}
+            data-pending-mark={measuring ? undefined : piece.stroke}
+          >
+            {piece.text}
+            {mark(piece.stroke)}
+          </span>
+        ) : (
+          piece.text
+        )}
+      </>
+    );
   };
+  const renderLine = (
+    line: (ContextPiece | null)[],
+    trimStart: boolean,
+    trimEnd: boolean,
+    measuring = false,
+  ) =>
+    line.map((piece, index) =>
+      ((trimStart && index === 0) || (trimEnd && index === line.length - 1)) && isSpace(piece)
+        ? null
+        : <Fragment key={index}>{ink(piece, measuring)}</Fragment>,
+    );
 
   return (
-    <div className="error-marking-correction" lang="en" data-swap={swap || undefined}>
+    <div className="error-marking-correction" lang="en" data-swap={hasSwap || undefined}>
       {/* Only this ruler wraps. Its inline grid takes the larger of the old and new edits. */}
       <p ref={measure} className="error-marking-measure" aria-hidden="true">
         {pieces.map((piece, index) =>
@@ -375,13 +458,13 @@ function CorrectionSentence({
                 <span>{edit.wrong}</span>
                 <span>{edit.right}</span>
               </span>
-              {attached}
+              {renderLine(attached, false, false, true)}
             </span>
-          ) : /^\s+$/.test(piece) ? (
+          ) : typeof piece === "string" && isSpace(piece) ? (
             piece
           ) : (
             <span key={index} className="error-marking-anchor" data-correction-piece={index}>
-              {piece}
+              {ink(piece, true)}
             </span>
           ),
         )}
@@ -392,28 +475,22 @@ function CorrectionSentence({
       >
         {starts.slice(0, active).map((start, index) => (
           <span className="error-marking-line" key={start}>
-            {pieces
-              .slice(start, starts[index + 1])
-              .join("")
-              .trim()}
+            {renderLine(pieces.slice(start, starts[index + 1]), true, true)}
           </span>
         ))}
         <span className="error-marking-line">
-          {left}
+          {renderLine(left, true, false)}
           {swap ? (
             <SwapCorrection edit={lineEdit} {...motionProps} />
           ) : (
             <InlineCorrection edit={lineEdit} {...motionProps} />
           )}
-          {attached}
-          {right}
+          {renderLine(attached, false, false)}
+          {renderLine(right, false, true)}
         </span>
         {starts.slice(active + 1).map((start, index) => (
           <span className="error-marking-line" key={start}>
-            {pieces
-              .slice(start, starts[active + index + 2])
-              .join("")
-              .trim()}
+            {renderLine(pieces.slice(start, starts[active + index + 2]), true, true)}
           </span>
         ))}
       </p>

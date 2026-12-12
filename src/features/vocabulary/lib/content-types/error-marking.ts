@@ -14,7 +14,7 @@ export type ErrorMarkingScene =
       phase: "explain";
       edit: SentenceEdit;
       before: string;
-      after: string;
+      after: SentencePart[];
       index: number;
       total: number;
     };
@@ -96,8 +96,6 @@ export function buildErrorMarkingStages(card: ErrorMarkingCard) {
   const edits = card.segments.flatMap((part, position) =>
     "wrong" in part ? [{ edit: part, position }] : [],
   );
-  const context = (parts: SentencePart[], side: "wrong" | "right") =>
-    parts.map((part) => ("text" in part ? part.text : part[side])).join("");
   const wrong = joinSentence(card.segments, "wrong");
   return paginateStages([
     {
@@ -121,8 +119,11 @@ export function buildErrorMarkingStages(card: ErrorMarkingCard) {
       errorScene: {
         phase: "explain" as const,
         edit,
-        before: context(card.segments.slice(0, position), "right"),
-        after: context(card.segments.slice(position + 1), "wrong"),
+        before: card.segments
+          .slice(0, position)
+          .map((part) => ("text" in part ? part.text : part.right))
+          .join(""),
+        after: card.segments.slice(position + 1),
         index,
         total: edits.length,
       },

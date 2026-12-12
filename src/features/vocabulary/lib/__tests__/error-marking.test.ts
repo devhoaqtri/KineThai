@@ -77,6 +77,11 @@ describe("error-marking pilot", () => {
       { phase: "explain", index: 1, edit: { wrong: "enjoys", right: "enjoy", stroke: "wave" } },
       { phase: "explain", index: 2, edit: { wrong: "in", right: "on", stroke: "circle" } },
     ]);
+    expect(rest.slice(0, 3).map(({ errorScene }) =>
+      errorScene?.phase === "explain"
+        ? errorScene.after.flatMap((part) => ("stroke" in part ? [part.stroke] : []))
+        : null,
+    )).toEqual([["wave", "circle"], ["circle"], []]);
     expect(rest.at(-1)).toMatchObject({ reveal: true, text: card.word });
     expect(cardCoda(card)).toBe("none");
     expect(isFeedKind(card.kind)).toBe(true);
@@ -106,10 +111,10 @@ describe("error-marking pilot", () => {
       errorScene?.phase === "explain" ? [errorScene] : [],
     );
     expect(
-      edits.map(({ before, after, edit }) => [
-        before + edit.wrong + after,
-        before + edit.right + after,
-      ]),
+      edits.map(({ before, after, edit }) => {
+        const pending = after.map((part) => ("text" in part ? part.text : part.wrong)).join("");
+        return [before + edit.wrong + pending, before + edit.right + pending];
+      }),
     ).toEqual([
       ["She is teacher and can to swim.", "She is a teacher and can to swim."],
       ["She is a teacher and can to swim.", "She is a teacher and can swim."],

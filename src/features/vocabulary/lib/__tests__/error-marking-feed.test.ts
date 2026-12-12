@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { buildErrorMarkingStages } from "../content-types/error-marking";
 import { ERROR_FOCUSES, ERROR_STROKES, joinSentence } from "../content-types/error-marking-schema";
 import { widenFilters } from "../feed-fallback";
 import { readCatalogPage } from "../paging";
@@ -14,8 +15,9 @@ const compiled = (suffix: string): Catalog =>
   read(new URL(`../../data/packs/en-error-marking${suffix}.json`, import.meta.url));
 const pilot = compiled("");
 const firstBatch = compiled("-01");
-const pack = mergeCatalogs(pilot, firstBatch);
-const total = 82;
+const secondBatch = compiled("-02");
+const pack = mergeCatalogs(pilot, firstBatch, secondBatch);
+const total = 147;
 const ledger = read(new URL("../../data/share-codes.json", import.meta.url)) as {
   en: Record<string, string>;
 };
@@ -35,8 +37,13 @@ describe("dedicated error-marking feed", () => {
   it("publishes the validated practice deck with English share codes", () => {
     expect(pilot.words).toHaveLength(22);
     expect(firstBatch.words).toHaveLength(60);
+    expect(secondBatch.words).toHaveLength(65);
     expect(pack.words).toHaveLength(total);
-    for (const [compiledPack, source] of [[pilot, "pilot"], [firstBatch, "01"]] as const) {
+    for (const [compiledPack, source] of [
+      [pilot, "pilot"],
+      [firstBatch, "01"],
+      [secondBatch, "02"],
+    ] as const) {
       expect(compiledPack.words.map(({ shareCode: _code, ...word }) => word)).toEqual(
         normalizeDeck(batch(source)).words,
       );
@@ -50,28 +57,53 @@ describe("dedicated error-marking feed", () => {
     }
   });
 
-  it("maps 125 distinct patterns and covers 60 of them across all categories and marks", () => {
+  it("covers all 125 primary patterns exactly once across the two tracked batches", () => {
     const patterns = batch("patterns") as Record<string, Record<string, string>>;
-    const first = batch("01") as { words: { id: string; focus: string; pattern: string }[] };
+    const sources = ["01", "02"].map(
+      (name) => batch(name).words as { id: string; focus: string; pattern: string }[],
+    );
     expect(Object.keys(patterns)).toEqual([...ERROR_FOCUSES]);
     expect(Object.values(patterns).map((group) => Object.keys(group).length)).toEqual([
       35, 25, 20, 25, 20,
     ]);
-    expect(new Set(Object.values(patterns).flatMap(Object.keys)).size).toBe(125);
-    expect(new Set(first.words.map(({ pattern }) => pattern)).size).toBe(60);
-    expect(ERROR_FOCUSES.map((focus) => first.words.filter((word) => word.focus === focus).length))
-      .toEqual([18, 12, 9, 12, 9]);
-    for (const word of first.words) expect(patterns[word.focus]?.[word.pattern]).toBeTruthy();
+    expect(Object.values(patterns).flatMap(Object.keys)).toHaveLength(125);
+    expect(sources.flat().map(({ pattern }) => pattern).sort()).toEqual(
+      Object.values(patterns).flatMap(Object.keys).sort(),
+    );
+    expect(sources.map((words) => ERROR_FOCUSES.map((focus) =>
+      words.filter((word) => word.focus === focus).length,
+    ))).toEqual([[18, 12, 9, 12, 9], [17, 13, 11, 13, 11]]);
+    for (const word of sources.flat()) expect(patterns[word.focus]?.[word.pattern]).toBeTruthy();
+  });
 
-    const cards = firstBatch.words.filter((word) => word.kind === "error-marking");
-    const marks = cards.flatMap(({ segments }) =>
-      segments.flatMap((part) => ("stroke" in part ? [part.stroke] : [])),
+  it("keeps the second batch distinct and uses every proofreader mark", () => {
+    const marks = secondBatch.words.flatMap((card) =>
+      card.kind === "error-marking"
+        ? card.segments.flatMap((part) => ("stroke" in part ? [part.stroke] : []))
+        : [],
     );
     expect(new Set(marks)).toEqual(new Set(ERROR_STROKES));
     const originals = pack.words.flatMap((word) =>
       word.kind === "error-marking" ? [joinSentence(word.segments, "wrong").toLowerCase()] : [],
     );
     expect(new Set(originals).size).toBe(total);
+  });
+
+  it("presents conversational and IELTS refinements as suggestions", () => {
+    const refinements = secondBatch.words.filter((card) =>
+      card.kind === "error-marking" &&
+      (card.focus === "natural-usage" || card.focus === "ielts-precision"),
+    );
+    expect(refinements).toHaveLength(24);
+    for (const card of refinements) {
+      if (card.kind !== "error-marking") throw new Error("Expected a proofreader card");
+      const stages = buildErrorMarkingStages(card);
+      expect(stages[0]?.text).toContain("Gợi ý:");
+      const explanations = stages.filter((stage) => stage.id.startsWith("error-explain-"));
+      expect(explanations.length).toBeGreaterThanOrEqual(2);
+      for (const stage of explanations) expect(stage.label).toMatch(/^Gợi ý /);
+      expect(stages.at(-1)?.label).toBe("Câu đã tinh chỉnh");
+    }
   });
 
   it("pages from A1 to C2 without repeats before cycling to the first batch", () => {
@@ -99,7 +131,7 @@ describe("dedicated error-marking feed", () => {
       difficulty: "",
     } as const;
     const filtered = page(0, filters);
-    expect(filtered.matching).toBe(7);
+    expect(filtered.matching).toBe(13);
     expect(
       filtered.entries.every(
         ({ word }) =>

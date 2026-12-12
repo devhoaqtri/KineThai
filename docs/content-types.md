@@ -101,7 +101,8 @@ idiomatic or less precise. IELTS levels here are teaching levels, not predicted 
 The card list and playback order run from A1 to C2, including when filtered by skill.
 Ordered segments reconstruct the incorrect and corrected sentences without looking up words
 by spelling. Marks draw in sentence order after the words arrive. Each explanation keeps
-earlier fixes, marks the active error, then edits that part of the sentence in place. Its
+earlier fixes clean and leaves the original strokes on the upcoming errors. The active mark
+draws before its edit plays in place. Its
 line layout reserves the wider form of the edit before playback. English correction
 highlights use one word or value per correction, including on the final sentence; the
 Vietnamese clue gate is unchanged.
@@ -113,7 +114,7 @@ left/right tap zones turn scenes. Timed playback follows the regular feed settin
 there is no early reveal button on an error-marking lesson. The stream orders the
 matching lessons from easier to harder and cycles through them.
 The deck is not included in the usual word stream or the mix. The original
-22-card pilot and the first 60-card batch ship as separate packs. See the
+22-card pilot and the 60- and 65-card batches ship as separate packs. See the
 [Error Marking curriculum](error-marking-curriculum.md) for the 125-pattern map,
 batch coverage, and import instructions.
 
