@@ -12,11 +12,12 @@
  */
 
 /** Every kind a card can be. A new kind is added here first, then registered in ./index. */
-export const CONTENT_KINDS = ["word", "phrasal", "collocation"] as const;
+export const CONTENT_KINDS = ["word", "phrasal", "collocation", "error-marking"] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 
 /** What a stream can ask for: one kind, or the mix that interleaves them (lib/paging). */
-export const FEED_KINDS = [...CONTENT_KINDS, "mix"] as const;
+// Error marking has a dedicated feed and never joins the regular vocabulary stream.
+export const FEED_KINDS = ["word", "phrasal", "collocation", "mix"] as const;
 export type FeedKind = (typeof FEED_KINDS)[number];
 
 /**

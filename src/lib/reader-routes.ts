@@ -24,7 +24,7 @@ export const ACCOUNT_FEATURES_ENABLED = false;
 /** Pages of the reader's experience, plus the owner's PIN-gated admin. */
 export const READER_PAGES: readonly RegExp[] = [
   /^\/$/,
-  /^\/feed(\/(about|library|saved))?\/?$/,
+  /^\/feed(\/(about|library|saved|error-marking))?\/?$/,
   /^\/w\/[^/]+\/?$/,
   /^\/privacy\/?$/,
   /^\/terms\/?$/,

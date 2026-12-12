@@ -10,12 +10,19 @@
  * Exports: LAB_DECKS, LabKind, LAB_KINDS, labCards
  * Depends on: ../lib/schema, ../lib/word-joiner, ./phrasal-mock, ./collocation-mock
  */
-import { normalizeDeck, type VocabularyWord } from "../lib/schema";
+import {
+  CEFR_LEVELS,
+  normalizeDeck,
+  type ErrorMarkingCard,
+  type VocabularyWord,
+} from "../lib/schema";
+import type { ErrorFocus } from "../lib/content-types/error-marking-schema";
 import { withWordJoiners } from "../lib/word-joiner";
 import { PHRASAL_MOCK } from "./phrasal-mock";
 import { COLLOCATION_MOCK } from "./collocation-mock";
+import { ERROR_MARKING_MOCK } from "./error-marking-mock";
 
-export const LAB_KINDS = ["phrasal", "collocation"] as const;
+export const LAB_KINDS = ["phrasal", "collocation", "error-marking"] as const;
 export type LabKind = (typeof LAB_KINDS)[number];
 
 /** Compile a mock deck as an import would, then as a catalog load would. */
@@ -26,6 +33,7 @@ function compile(words: unknown[]): VocabularyWord[] {
 export const LAB_DECKS: Record<LabKind, { label: string; build: () => VocabularyWord[] }> = {
   phrasal: { label: "Cụm động từ", build: () => compile(PHRASAL_MOCK) },
   collocation: { label: "Cụm từ cố định", build: () => compile(COLLOCATION_MOCK) },
+  "error-marking": { label: "Sửa lỗi", build: () => compile(ERROR_MARKING_MOCK) },
 };
 
 const built = new Map<LabKind, VocabularyWord[]>();
@@ -38,4 +46,17 @@ export function labCards(kind: LabKind): VocabularyWord[] {
     built.set(kind, cards);
   }
   return cards;
+}
+
+export type ErrorLabFilters = { focus?: ErrorFocus; level?: (typeof CEFR_LEVELS)[number] };
+
+export function errorLabCards({ focus, level }: ErrorLabFilters = {}): ErrorMarkingCard[] {
+  return labCards("error-marking")
+    .filter(
+      (card): card is ErrorMarkingCard =>
+        card.kind === "error-marking" &&
+        (!focus || card.focus === focus) &&
+        (!level || card.level === level),
+    )
+    .sort((a, b) => CEFR_LEVELS.indexOf(a.level) - CEFR_LEVELS.indexOf(b.level));
 }

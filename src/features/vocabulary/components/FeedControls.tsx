@@ -1,6 +1,6 @@
 /** Public navigation and stream/presentation controls. Exports: FeedControls. Depends on: router, presets, difficulty tracks, transport types. */
 import { CONTENT_KINDS, CONTENT_TYPES, DEFAULT_FEED_KIND, isFeedKind } from "../lib/content-types";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   useCallback,
   useEffect,
@@ -1160,6 +1160,7 @@ export function FeedControls({
   locale?: TargetLocale;
 }) {
   const panelId = useId();
+  const navigate = useNavigate();
   // An imported pack plays only its own words, so the card-type choice is hidden under it.
   const packPlaying = !!useCustomPacks().active;
   const toggleButton = useRef<HTMLButtonElement>(null);
@@ -1603,9 +1604,10 @@ export function FeedControls({
                     label="Loại thẻ"
                     value={filters.kind ?? DEFAULT_FEED_KIND}
                     options={FEED_KIND_OPTIONS}
-                    onChange={(kind) =>
-                      onFilters({ ...filters, kind: isFeedKind(kind) ? kind : DEFAULT_FEED_KIND })
-                    }
+                    onChange={(kind) => {
+                      if (kind === "error-marking") void navigate({ to: "/feed/error-marking" });
+                      else onFilters({ ...filters, kind: isFeedKind(kind) ? kind : DEFAULT_FEED_KIND });
+                    }}
                   />
                 )}
                 {SHOW_TOPIC_AND_STYLE_PICKERS && (

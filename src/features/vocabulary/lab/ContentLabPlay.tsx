@@ -18,7 +18,7 @@ import { useEffect, useMemo, useState } from "react";
 import { VocabularyCard } from "../components/VocabularyCard";
 import { DeckLocaleContext } from "../lib/deck-locale";
 import type { FeedEntry, Presentation, ReadingPace } from "../types";
-import { labCards, type LabKind } from "./lab-decks";
+import { errorLabCards, labCards, type ErrorLabFilters, type LabKind } from "./lab-decks";
 import { setTuningOverride, type TuningOverride } from "../lib/content-types/tuning";
 
 /** @returns The override the lab sent, or null for none or anything unreadable. */
@@ -34,7 +34,7 @@ function parseOverride(raw: string | undefined): TuningOverride | null {
 import "../vocabulary.css";
 import "./content-lab.css";
 
-export type LabPlaySearch = {
+export type LabPlaySearch = ErrorLabFilters & {
   kind: LabKind;
   /** A tuning override from the lab's "Tinh chỉnh" panel, as JSON (lib/content-types/tuning). */
   t?: string;
@@ -48,13 +48,33 @@ export type LabPlaySearch = {
 };
 
 export function ContentLabPlay({ search }: { search: LabPlaySearch }) {
+  const { kind, focus, level } = search;
+  const cards = useMemo(
+    () => (kind === "error-marking" ? errorLabCards({ focus, level }) : labCards(kind)),
+    [kind, focus, level],
+  );
+  if (!cards.length)
+    return (
+      <main className="vocabulary-shell vocab-lab-play" role="status">
+        Không có thẻ phù hợp.
+      </main>
+    );
+  return <ContentLabPlayer key={JSON.stringify(search)} search={search} cards={cards} />;
+}
+
+function ContentLabPlayer({
+  search,
+  cards,
+}: {
+  search: LabPlaySearch;
+  cards: ReturnType<typeof labCards>;
+}) {
   // The override is laid over the kind's tuning file before anything reads it. The frame
   // reloads for every change, so it never needs clearing.
   useState(() => {
-    setTuningOverride(search.kind, parseOverride(search.t));
+    if (search.kind !== "error-marking") setTuningOverride(search.kind, parseOverride(search.t));
     return null;
   });
-  const cards = useMemo(() => labCards(search.kind), [search.kind]);
   const [index, setIndex] = useState(() =>
     Math.max(
       0,

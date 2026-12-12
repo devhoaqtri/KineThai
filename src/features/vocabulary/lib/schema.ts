@@ -14,6 +14,7 @@ import { answerPattern } from "./answer-pattern";
 import { kindOf, type ContentKind } from "./content-types/kinds";
 import { phrasalErrors, phrasalFields } from "./content-types/phrasal-schema";
 import { collocationErrors, collocationFields } from "./content-types/collocation-schema";
+import { errorMarkingErrors, errorMarkingFields } from "./content-types/error-marking-schema";
 
 export { answerPattern };
 
@@ -167,6 +168,11 @@ const collocationCardSchema = envelopeSchema.extend({
   kind: z.literal("collocation"),
   ...collocationFields,
 });
+const errorMarkingCardSchema = envelopeSchema.extend({
+  kind: z.literal("error-marking"),
+  level: z.enum(CEFR_LEVELS),
+  ...errorMarkingFields,
+});
 /**
  * A card as a deck writes it: the grammar fields may sit flat on it, and a card that names
  * no kind is a word.
@@ -180,6 +186,7 @@ const deckCardSchema = z.preprocess(
     wordCardSchema.extend({ kind: z.literal("word") }).extend(deckGrammarFields),
     phrasalCardSchema.extend(deckGrammarFields),
     collocationCardSchema.extend(deckGrammarFields),
+    errorMarkingCardSchema.extend(deckGrammarFields),
   ]),
 );
 const deckSchema = z.object({
@@ -192,8 +199,9 @@ const deckSchema = z.object({
 export type WordCard = z.infer<typeof wordCardSchema>;
 export type PhrasalCard = z.infer<typeof phrasalCardSchema>;
 export type CollocationCard = z.infer<typeof collocationCardSchema>;
+export type ErrorMarkingCard = z.infer<typeof errorMarkingCardSchema>;
 /** Any card a catalog serves. Code that is not kind-specific reads only envelope fields. */
-export type VocabularyWord = WordCard | PhrasalCard | CollocationCard;
+export type VocabularyWord = WordCard | PhrasalCard | CollocationCard | ErrorMarkingCard;
 /** A headword's dedupe key: the same text may be a word in one kind and a card in another. */
 function headKey(card: { kind?: ContentKind; word: string }): string {
   return `${kindOf(card)}:${card.word.toLowerCase()}`;
@@ -285,6 +293,9 @@ export function normalizeDeck(input: unknown): Omit<Catalog, "revision"> {
       errors.push(...phrasalErrors({ ...entry, word }, `words.${index}`));
     if (entry.kind === "collocation") {
       errors.push(...collocationErrors({ ...entry, word }, `words.${index}`));
+    }
+    if (entry.kind === "error-marking") {
+      errors.push(...errorMarkingErrors({ ...entry, word }, `words.${index}`));
     }
     ids.add(id);
     targets.add(target);

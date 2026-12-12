@@ -17,11 +17,18 @@
  *   countsForLevelProgress, cardCoda, kinds and tuning re-exports
  * Depends on: ./kinds, ./tuning, ./phrasal, ./collocation, ../stages, ../slot-reel, ../schema
  */
-import type { CollocationCard, NarrativeStyle, PhrasalCard, VocabularyWord } from "../schema";
+import type {
+  CollocationCard,
+  ErrorMarkingCard,
+  NarrativeStyle,
+  PhrasalCard,
+  VocabularyWord,
+} from "../schema";
 import { buildStages, type LearningStage } from "../stages";
 import { spinPageSeconds } from "../slot-reel";
 import { buildPhrasalStages } from "./phrasal";
 import { buildCollocationStages } from "./collocation";
+import { buildErrorMarkingStages, errorSceneTiming } from "./error-marking";
 import { kindOf, type ContentKind } from "./kinds";
 import { getTuning, type QuizKind } from "./tuning";
 
@@ -45,6 +52,7 @@ export type ContentType = {
   countsForLevelProgress: boolean;
   /** The kind's tuning file, when it has one (the spinning quizzes). */
   tuning?: QuizKind;
+  coda?: "none";
 };
 
 export const CONTENT_TYPES: Record<ContentKind, ContentType> = {
@@ -76,6 +84,15 @@ export const CONTENT_TYPES: Record<ContentKind, ContentType> = {
     countsForLevelProgress: false,
     tuning: "collocation",
   },
+  "error-marking": {
+    kind: "error-marking",
+    label: "Sửa lỗi",
+    stages: (card) => buildErrorMarkingStages(card as ErrorMarkingCard),
+    clueFields: [],
+    renders: ["error-marking"],
+    countsForLevelProgress: false,
+    coda: "none",
+  },
 };
 
 /** @returns The card's pages, from its kind's builder. */
@@ -101,6 +118,9 @@ export function cardClueTexts(card: VocabularyWord): { field: ClueField; text: s
  * @returns Milliseconds, or undefined for a text page (timed from its words)
  */
 export function stageDurationMs(stage: LearningStage, reducedMotion: boolean): number | undefined {
+  if (stage.render === "error-marking" && stage.errorScene) {
+    return Math.round(errorSceneTiming(stage.errorScene).duration * 1000);
+  }
   if (stage.render === "slot-spin" && stage.spin) {
     const { reel } = getTuning(stage.spin.kind);
     return Math.round(spinPageSeconds(stage.spin.options.length, reducedMotion, reel) * 1000);
@@ -118,6 +138,6 @@ export function countsForLevelProgress(card: { kind?: ContentKind }): boolean {
  * spell; a quiz kind says so in its tuning.
  */
 export function cardCoda(card: { kind?: ContentKind }): "spelling" | "none" {
-  const tuning = CONTENT_TYPES[kindOf(card)].tuning;
-  return tuning ? getTuning(tuning).coda : "spelling";
+  const { tuning, coda } = CONTENT_TYPES[kindOf(card)];
+  return tuning ? getTuning(tuning).coda : (coda ?? "spelling");
 }

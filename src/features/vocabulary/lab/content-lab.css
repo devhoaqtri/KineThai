@@ -90,6 +90,22 @@
   border-color: var(--lab-accent);
   color: var(--lab-accent);
 }
+.content-lab-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.content-lab-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--lab-soft);
+  font-size: 12px;
+}
+.content-lab-filters select {
+  min-width: 0;
+  width: 100%;
+}
 .content-lab-cards {
   display: grid;
   gap: 4px;
@@ -104,6 +120,11 @@
   justify-content: space-between;
   width: 100%;
   text-align: left;
+  gap: 8px;
+}
+.content-lab-card-copy {
+  display: grid;
+  min-width: 0;
 }
 .content-lab-cards button[data-selected] {
   border-color: var(--lab-accent);

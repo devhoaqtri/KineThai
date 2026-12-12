@@ -26,6 +26,7 @@ way out so a word deck compiles byte for byte as before.
 | `word`        | none                                                         | lead, definition, letters, usage, anticipation, reveal | spelling |
 | `phrasal`     | `base`, `particle`, `distractors` (3–7)                      | teaser, definition, slot spin, anticipation, reveal    | spelling |
 | `collocation` | `anchor`, `partner`, `frame`, `pattern`, `distractors` (3–7) | teaser, definition, slot spin, anticipation, reveal    | none     |
+| `error-marking` (dedicated feed) | proficiency, skill focus and ordered `segments` with 2–4 edits | sentence and proofreader marks, one explanation per edit, corrected sentence | none |
 
 ## Where each piece lives
 
@@ -92,6 +93,26 @@ mocks pass normalizeDeck and the highlight checks (`lab-mocks.test.ts`), and the
 them distinct from each shipped pilot; nothing in the lab is served or recorded. The Tinh
 chỉnh panel edits only the selected kind's live tuning and copies a TypeScript object for its
 own tuning file.
+
+The **Sửa lỗi** tab filters cards by CEFR level and primary focus: basic grammar, common
+misconceptions, look-alike words, natural English and IELTS Writing precision. The last two
+treat edits as suggestions; a grammatical sentence is not marked incorrect for being less
+idiomatic or less precise. IELTS levels here are teaching levels, not predicted band scores.
+The card list and playback order run from A1 to C2, including when filtered by skill.
+Ordered segments reconstruct the incorrect and corrected sentences without looking up words
+by spelling. Marks draw in sentence order after the words arrive. Each explanation keeps
+earlier fixes, marks the active error, then edits that part of the sentence in place. Its
+line layout reserves the wider form of the edit before playback. English correction
+highlights can stand on a single written word; the Vietnamese clue gate is unchanged.
+
+On the English host, Settings → Loại thẻ → Sửa lỗi opens `/feed/error-marking`. The
+dedicated feed loads batches from the served English catalog, orders each filter from
+easier to harder, and wraps after its last card. Flick up/down to turn pages; only a
+forward gesture from the last page moves to the next lesson. Entrances still animate
+on the shared clock, but there are no timed page turns or early reveal button in this feed.
+The deck is not included in the usual word stream or the mix. Edit the source in
+`docs/Batches/en/error-marking-pilot.json` and compile with
+`npm run vocab:import -- docs/Batches/en/error-marking-pilot.json --pack en-error-marking`.
 
 ## Checks
 

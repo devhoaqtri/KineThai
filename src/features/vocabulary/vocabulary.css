@@ -3093,6 +3093,9 @@
   position: absolute;
   inset: 0;
 }
+.vocab-card[data-page-axis="vertical"] {
+  touch-action: pinch-zoom;
+}
 .vocab-stage-label {
   position: absolute;
   z-index: 3;

@@ -23,6 +23,7 @@ import { FilledUsage, MarkedText } from "./MarkedText";
 import { RevealBurst } from "./RevealBurst";
 import { ShareChallengeButton } from "./ShareChallengeButton";
 import { WordGrammar } from "./WordGrammar";
+import { ErrorMarkingPage } from "./ErrorMarkingPage";
 
 /**
  * A quiz card's slot spin (phrasal verb, collocation), a page of its own kind
@@ -159,7 +160,7 @@ function tabAlignedPanelTop(panel: HTMLElement): number | null {
   return tabMid - offset;
 }
 
-type PageMotion = { direction: number; reveal: boolean };
+type PageMotion = { direction: number; reveal: boolean; axis: "x" | "y" };
 
 /**
  * A clue page slides in from the side the reader is heading towards and leaves
@@ -171,22 +172,27 @@ type PageMotion = { direction: number; reveal: boolean };
  * an overshooting spring.
  */
 const PAGE_VARIANTS: Variants = {
-  enter: ({ direction, reveal }: PageMotion) =>
-    reveal ? { opacity: 0, scale: 0.72 } : { opacity: 0, x: direction * PAGE_ENTER_OFFSET },
+  enter: ({ direction, reveal, axis }: PageMotion) =>
+    reveal
+      ? { opacity: 0, scale: 0.72 }
+      : axis === "y"
+        ? { opacity: 0, y: direction * PAGE_ENTER_OFFSET }
+        : { opacity: 0, x: direction * PAGE_ENTER_OFFSET },
   center: ({ reveal }: PageMotion) => ({
     opacity: 1,
     x: 0,
+    y: 0,
     scale: 1,
     transition: reveal
       ? {
           scale: { ...SPRING.bouncy, delay: REVEAL_HOLD_SECONDS },
           opacity: { duration: 0.16, delay: REVEAL_HOLD_SECONDS },
         }
-      : { x: SPRING.gentle, opacity: { duration: 0.22, ease: EASE.out } },
+      : { x: SPRING.gentle, y: SPRING.gentle, opacity: { duration: 0.22, ease: EASE.out } },
   }),
-  exit: ({ direction }: PageMotion) => ({
+  exit: ({ direction, axis }: PageMotion) => ({
     opacity: 0,
-    x: direction * -PAGE_EXIT_OFFSET,
+    ...(axis === "y" ? { y: direction * -PAGE_EXIT_OFFSET } : { x: direction * -PAGE_EXIT_OFFSET }),
     transition: { duration: 0.18, ease: EASE.in },
   }),
 };
@@ -300,7 +306,8 @@ export function VocabularyStage({
   still = false,
   playKey,
   direction,
-  dragX,
+  pageDrag,
+  pageAxis,
   allowFrameEmphasis,
   emphasisPool,
   accentColor,
@@ -329,8 +336,9 @@ export function VocabularyStage({
   playKey: number;
   /** 1 when the reader moved forward to this page, -1 when they stepped back. */
   direction: number;
-  /** Live horizontal offset while a finger is dragging the page. */
-  dragX: MotionValue<number>;
+  /** Live offset while a finger is dragging along the card's paging axis. */
+  pageDrag: MotionValue<number>;
+  pageAxis: PageMotion["axis"];
   /** False on a landscape card, where the boxed highlight is drawn as an underline. */
   allowFrameEmphasis: boolean;
   /** The highlight effects the reveal style authored for itself. */
@@ -569,12 +577,12 @@ export function VocabularyStage({
     scroll: details,
     enabled: !!stage.reveal && !still,
   });
-  const pageMotion: PageMotion = { direction, reveal: !!stage.reveal };
+  const pageMotion: PageMotion = { direction, reveal: !!stage.reveal, axis: pageAxis };
   return (
     <motion.div
       ref={stageRef}
       className="vocab-stage"
-      style={{ x: dragX }}
+      style={pageAxis === "y" ? { y: pageDrag } : { x: pageDrag }}
       aria-live={active ? "polite" : "off"}
       aria-atomic="true"
     >
@@ -651,6 +659,17 @@ export function VocabularyStage({
                     timeScale={timeScale}
                   />
                 </Suspense>
+              ) : stage.render === "error-marking" && stage.errorScene ? (
+                <ErrorMarkingPage
+                  scene={stage.errorScene}
+                  spec={spec}
+                  playing={playing}
+                  reducedMotion={reducedMotion}
+                  still={still}
+                  playKey={playKey}
+                  timeScale={timeScale}
+                  insets={clueInsets ?? { top: 72, bottom: 132 }}
+                />
               ) : (
                 <StageText
                   spec={{
@@ -659,7 +678,8 @@ export function VocabularyStage({
                     // chrome at its foot; a band with its own margins (clueInsets, the TikTok
                     // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
                     y: stage.reveal ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
-                    loop: stage.reveal && !still ? spec.loop : "none",
+                    loop:
+                      stage.reveal && !still && word.kind !== "error-marking" ? spec.loop : "none",
                   }}
                   playKey={playKey}
                   playing={playing}
@@ -670,7 +690,7 @@ export function VocabularyStage({
                   // other rhythm arrives the way its reveal style says.
                   entranceSeed={word.id}
                   entrance={spec.entrance}
-                  fitAsUnit={!!stage.reveal}
+                  fitAsUnit={!!stage.reveal && word.kind !== "error-marking"}
                   dataEmphasis={stage.dataEmphasis}
                   boundPhrases={stage.boundPhrases}
                   secondaryEmphasis={stage.secondaryEmphasis}

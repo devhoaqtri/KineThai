@@ -52,6 +52,7 @@ import { Route as CarouselCodeRouteImport } from './routes/carousel.$code'
 import { Route as ExportCodeRouteImport } from './routes/export.$code'
 import { Route as FeedIndexRouteImport } from './routes/feed/index'
 import { Route as FeedAboutRouteImport } from './routes/feed/about'
+import { Route as FeedErrorMarkingRouteImport } from './routes/feed/error-marking'
 import { Route as FeedLibraryRouteImport } from './routes/feed/library'
 import { Route as FeedSavedRouteImport } from './routes/feed/saved'
 import { Route as WCodeRouteImport } from './routes/w.$code'
@@ -285,6 +286,11 @@ const FeedAboutRoute = FeedAboutRouteImport.update({
   path: '/feed/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedErrorMarkingRoute = FeedErrorMarkingRouteImport.update({
+  id: '/feed/error-marking',
+  path: '/feed/error-marking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedLibraryRoute = FeedLibraryRouteImport.update({
   id: '/feed/library',
   path: '/feed/library',
@@ -408,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
   '/w/$code': typeof WCodeRoute
@@ -467,6 +474,7 @@ export interface FileRoutesByTo {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
   '/w/$code': typeof WCodeRoute
@@ -529,6 +537,7 @@ export interface FileRoutesById {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
   '/w/$code': typeof WCodeRoute
@@ -591,6 +600,7 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
     | '/w/$code'
@@ -650,6 +660,7 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
     | '/w/$code'
@@ -711,6 +722,7 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
     | '/w/$code'
@@ -751,6 +763,7 @@ export interface RootRouteChildren {
   CarouselCodeRoute: typeof CarouselCodeRoute
   ExportCodeRoute: typeof ExportCodeRoute
   FeedAboutRoute: typeof FeedAboutRoute
+  FeedErrorMarkingRoute: typeof FeedErrorMarkingRoute
   FeedLibraryRoute: typeof FeedLibraryRoute
   FeedSavedRoute: typeof FeedSavedRoute
   WCodeRoute: typeof WCodeRoute
@@ -1071,6 +1084,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed/error-marking': {
+      id: '/feed/error-marking'
+      path: '/feed/error-marking'
+      fullPath: '/feed/error-marking'
+      preLoaderRoute: typeof FeedErrorMarkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feed/library': {
       id: '/feed/library'
       path: '/feed/library'
@@ -1275,6 +1295,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarouselCodeRoute: CarouselCodeRoute,
   ExportCodeRoute: ExportCodeRoute,
   FeedAboutRoute: FeedAboutRoute,
+  FeedErrorMarkingRoute: FeedErrorMarkingRoute,
   FeedLibraryRoute: FeedLibraryRoute,
   FeedSavedRoute: FeedSavedRoute,
   WCodeRoute: WCodeRoute,

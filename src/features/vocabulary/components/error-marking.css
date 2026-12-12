@@ -1,0 +1,170 @@
+.error-marking-safe {
+  position: absolute;
+  inset-inline: 8%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: var(--vocab-ink);
+}
+
+.error-marking-copy {
+  width: min(100%, 650px);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.22em 0.14em;
+  line-height: 1.32;
+}
+
+.error-marking-sentence {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.error-marking-word {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.error-marking-target,
+.error-marking-anchor {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.error-marking-target[data-insertion] {
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+}
+
+.error-marking-stroke {
+  position: absolute;
+  inset: 9% -0.05em 0;
+  width: calc(100% + 0.1em);
+  height: 96%;
+  overflow: visible;
+  color: var(--vocab-accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.error-marking-sentence:has([data-swap]),
+.error-marking-correction[data-swap] {
+  line-height: 1.64;
+}
+
+.error-marking-stroke[data-stroke="swap"] {
+  inset-block-start: 14%;
+  height: 70%;
+}
+
+.error-marking-swap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 0.25em;
+  white-space: nowrap;
+}
+
+.error-marking-swap-arrows {
+  position: absolute;
+  inset: 0;
+}
+
+.error-marking-target[data-insertion] .error-marking-stroke {
+  inset-inline-start: -0.24em;
+  width: 0.36em;
+  transform: translateY(0.2em);
+}
+
+.error-marking-correction {
+  position: relative;
+  font-size: 0.86em;
+  padding-block-end: 0.15em;
+}
+
+.error-marking-correction > p {
+  min-width: 0;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.error-marking-measure {
+  visibility: hidden;
+}
+
+.error-marking-reservation {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+
+.error-marking-reservation > span {
+  grid-area: 1 / 1;
+  white-space: pre;
+}
+
+.error-marking-correction[data-swap] .error-marking-reservation {
+  padding-inline-end: 0.05em;
+}
+
+.error-marking-lines {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.error-marking-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.error-marking-slot {
+  position: relative;
+  display: inline-block;
+}
+
+.error-marking-slot::before {
+  content: "\200b";
+}
+
+.error-marking-fragment {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: max-content;
+  white-space: pre;
+}
+
+.error-marking-slot > [data-insertion] {
+  position: absolute;
+  inset-block-start: 0.15em;
+  inset-inline-start: 0;
+}
+
+.error-marking-right[data-highlight],
+.error-marking-term {
+  color: var(--vocab-accent);
+}
+
+.error-marking-reason,
+.error-marking-example {
+  margin: 0;
+  font:
+    600 0.55em/1.43 Inter,
+    sans-serif;
+}
+
+.error-marking-reason {
+  margin-top: 0.82em;
+  padding-top: 0.65em;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.error-marking-example {
+  margin-top: 0.7em;
+  font-size: 0.48em;
+  font-style: italic;
+}

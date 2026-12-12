@@ -1,0 +1,93 @@
+.vocabulary-shell.error-feed {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  accent-color: #a6e879;
+}
+
+.error-feed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 9px;
+  background: #151718;
+  color: #f5f7f5;
+  border-bottom: 1px solid #ffffff21;
+}
+
+.error-feed-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error-feed-heading h1 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.error-feed-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+  min-width: min(100%, 270px);
+}
+
+.error-feed-filters label {
+  display: grid;
+  gap: 3px;
+  color: #bdc5bf;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.error-feed-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 33px;
+  padding: 4px 8px;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  background: #262b28;
+  color: #f5f7f5;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 13px;
+}
+
+.error-feed-stage {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.error-feed-card {
+  position: absolute;
+  inset: 0;
+}
+
+.error-feed-state {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.error-feed-retry {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  top: 12px;
+}
+
+@media (max-width: 560px) {
+  .error-feed-filters {
+    width: 100%;
+  }
+}

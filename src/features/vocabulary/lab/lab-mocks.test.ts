@@ -49,7 +49,8 @@ describe.each(Object.entries(MOCKS))("%s mock", (kind, mock) => {
 
 describe("lab decks", () => {
   it("has a deck for every lab kind", () => {
-    for (const kind of LAB_KINDS) expect(labCards(kind).length).toBe(20);
+    for (const kind of LAB_KINDS)
+      expect(labCards(kind).length).toBe(kind === "error-marking" ? 22 : 20);
   });
 
   it.each([

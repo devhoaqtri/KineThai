@@ -41,9 +41,9 @@ const phrasal = (overrides: Record<string, unknown> = {}) =>
   compile(deckCard(overrides))[0] as PhrasalCard;
 
 describe("the registry", () => {
-  it("has an entry for every kind, and the feed can ask for each kind or the mix", () => {
+  it("has an entry for every kind, but keeps the error-marking pilot out of the feed", () => {
     expect(Object.keys(CONTENT_TYPES).sort()).toEqual([...CONTENT_KINDS].sort());
-    expect(FEED_KINDS).toEqual([...CONTENT_KINDS, "mix"]);
+    expect(FEED_KINDS).toEqual(["word", "phrasal", "collocation", "mix"]);
     for (const kind of CONTENT_KINDS) expect(CONTENT_TYPES[kind].kind).toBe(kind);
   });
 

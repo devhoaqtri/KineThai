@@ -10,6 +10,7 @@ describe("isAllowedPage", () => {
       "/feed/about",
       "/feed/saved",
       "/feed/library",
+      "/feed/error-marking",
       "/w/QJR",
       "/privacy",
       "/terms",

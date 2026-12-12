@@ -6,6 +6,7 @@ import { gateHighlight } from "./highlight-gate";
 import { paginateText } from "@/features/post-player";
 import { splitWordJoiners, stripWordJoiners } from "./word-joiner";
 import type { QuizKind } from "./content-types/tuning";
+import type { ErrorMarkingScene } from "./content-types/error-marking";
 
 /**
  * The stages written from a deck's Vietnamese clue fields, whose highlight passes the
@@ -73,7 +74,8 @@ export type LearningStage = {
    * How the page is drawn: kinetic text (the default) or a page component of a content kind
    * (./content-types). A page that is not text is never paginated or gated.
    */
-  render?: "text" | "slot-spin";
+  render?: "text" | "slot-spin" | "error-marking";
+  errorScene?: ErrorMarkingScene;
   /**
    * The slot-spin page's content: whose tuning draws it, the fixed words either side of the
    * slot, and every option in reel order (components/SlotSpinPage).

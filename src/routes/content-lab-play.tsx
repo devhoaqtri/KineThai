@@ -1,5 +1,7 @@
 import { createFileRoute, lazyRouteComponent, notFound } from "@tanstack/react-router";
 import { z } from "zod";
+import { ERROR_FOCUSES } from "@/features/vocabulary/lib/content-types/error-marking-schema";
+import { CEFR_LEVELS } from "@/features/vocabulary/lib/schema";
 
 /**
  * The frame /content-lab plays its mock cards in: full screen, so the card lays out for the
@@ -7,10 +9,12 @@ import { z } from "zod";
  */
 const searchSchema = () =>
   z.object({
-    kind: z.enum(["phrasal", "collocation"]).catch("phrasal"),
+    kind: z.enum(["phrasal", "collocation", "error-marking"]).catch("phrasal"),
     /** The lab's tuning override, as JSON. */
     t: z.string().max(4000).optional(),
     card: z.string().max(80).optional(),
+    focus: z.enum(ERROR_FOCUSES).optional().catch(undefined),
+    level: z.enum(CEFR_LEVELS).optional().catch(undefined),
     pace: z.enum(["slow", "normal", "fast"]).optional(),
     theme: z.string().max(80).optional(),
     reduced: z.coerce.boolean().optional(),

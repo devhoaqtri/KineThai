@@ -240,6 +240,7 @@ export function VocabularyCard({
   exportLayout,
   revealButtonLabel,
   onToggleAutoplay,
+  manualPages = false,
   clueInsets,
 }: {
   entry: FeedEntry;
@@ -290,6 +291,8 @@ export function VocabularyCard({
   revealButtonLabel?: string;
   /** Toggle autoplay from the center tap zone; threads up to the page-level presentation state. */
   onToggleAutoplay?: () => void;
+  /** Play the scene, but leave page and card changes to the reader. */
+  manualPages?: boolean;
   /**
    * The clue band's own margins, replacing the fit solver's 72px / 132px, which leave room
    * for the feed's chrome inside the band. Only a surface whose band already stops short of
@@ -302,6 +305,7 @@ export function VocabularyCard({
   const locale = useContext(DeckLocaleContext);
   const brand = siteBrand(locale);
   const still = exportLayout?.still;
+  const verticalPages = entry.word.kind === "error-marking";
   // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
   const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
   const hasSpin = stages.some((item) => item.render === "slot-spin");
@@ -523,6 +527,7 @@ export function VocabularyCard({
     reducedMotion,
     durations: pageDurations,
     canAdvance,
+    manualPages,
     revealPage,
     loop: looping,
     initialPage: still?.page,
@@ -808,35 +813,36 @@ export function VocabularyCard({
       : {}),
   } as CSSProperties;
 
-  // Gesture handling: tap left/right + horizontal swipe for clue navigation.
+  // Tap left/right or swipe on this card kind's paging axis.
   // One tap is one gesture, whichever events the browser reports it with (lib/tap-gesture):
   // a touch's compatibility mouse events are not a second tap.
   const [gesture] = useState(createTapGesture);
-  // The page follows the finger while it is dragged sideways and springs back on
+  // The page follows the finger along its paging axis and springs back on
   // release, so a swipe is felt before it commits rather than jumping at a threshold.
-  const dragX = useMotionValue(0);
+  const pageDrag = useMotionValue(0);
   const handlePointerMove = useCallback(
     (clientX: number, clientY: number) => {
       const start = gesture.current();
       if (!start || reducedMotion) return;
       const dx = clientX - start.x;
       const dy = clientY - start.y;
-      // Only a clearly horizontal drag moves the page; vertical travel belongs to the
-      // stream's own scroll and must not wobble the text.
-      if (Math.abs(dx) > DRAG_SLOP_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        dragX.set(dx * DRAG_FOLLOW);
+      const along = verticalPages ? dy : dx;
+      const across = verticalPages ? dx : dy;
+      if (Math.abs(along) > DRAG_SLOP_PX && Math.abs(along) > Math.abs(across) * 1.2) {
+        pageDrag.set(along * DRAG_FOLLOW);
       }
     },
-    [dragX, reducedMotion, gesture],
+    [pageDrag, reducedMotion, gesture, verticalPages],
   );
   const releaseDrag = useCallback(() => {
-    if (dragX.get() !== 0) animate(dragX, 0, SPRING.snappy);
-  }, [dragX]);
+    if (pageDrag.get() !== 0) animate(pageDrag, 0, SPRING.snappy);
+  }, [pageDrag]);
   const handlePointerStart = useCallback(
     (clientX: number, clientY: number, target: EventTarget | null, source: TapSource) => {
       if (
         target instanceof Element &&
-        target.closest("button, a, input, select, textarea, [data-no-gesture]")
+        (target.closest("button, a, input, select, textarea, [data-no-gesture]") ||
+          (verticalPages && target.closest(".vocab-reveal-scroll")))
       ) {
         // Element (not HTMLElement): taps land on SVG icons inside buttons, and
         // SVGElement must be excluded or reaction taps would also flip pages.
@@ -845,7 +851,7 @@ export function VocabularyCard({
       }
       gesture.begin(source, clientX, clientY, Date.now());
     },
-    [gesture],
+    [gesture, verticalPages],
   );
   const handlePointerEnd = useCallback(
     (clientX: number, clientY: number, source: TapSource) => {
@@ -859,16 +865,17 @@ export function VocabularyCard({
       const dt = ended.t - start.t;
       const ax = Math.abs(dx);
       const ay = Math.abs(dy);
-      // Forward skips share one limiter; once it trips, the gesture is swallowed silently.
-      const canSkip = () => sceneSkipLimiter.tryConsume();
+      // Manual lessons only move on a gesture, so a page turn there is not an autoplay skip.
+      const canSkip = () => manualPages || sceneSkipLimiter.tryConsume();
       // Rewinding or skipping is a request to watch, so it ends a pause: the page must
       // never move on while the resting play button still says the stream is stopped.
       const resume = () => {
         if (!presentation.autoplay && !reducedMotion) onToggleAutoplay?.();
       };
-      // Horizontal swipe
-      if ((ax > 44 || ay > 44) && ax > ay) {
-        if (dx < -44) {
+      const along = verticalPages ? dy : dx;
+      const across = verticalPages ? dx : dy;
+      if (Math.abs(along) > 44 && Math.abs(along) > Math.abs(across)) {
+        if (along < 0) {
           if (onLastPage) {
             if (canSkip()) {
               resume();
@@ -879,14 +886,12 @@ export function VocabularyCard({
             resume();
             playback.next();
           }
-        } else if (dx > 44) {
+        } else {
           resume();
           playback.previous();
         }
         return;
       }
-      // Vertical swipe is handled by VocabularyStream for word navigation; ignore here.
-      if (ay > 44 && ay > ax) return;
       // Tap
       if (dt < 600 && ax < 16 && ay < 16) {
         const rect = cardRef.current?.getBoundingClientRect();
@@ -932,6 +937,8 @@ export function VocabularyCard({
       presentation.autoplay,
       reducedMotion,
       stage.reveal,
+      verticalPages,
+      manualPages,
     ],
   );
 
@@ -1087,6 +1094,7 @@ export function VocabularyCard({
       data-export-progress={exportLayout?.showProgress || undefined}
       data-still={still ? "" : undefined}
       data-stage={isSpelling ? "spelling" : stage.id}
+      data-page-axis={verticalPages ? "vertical" : undefined}
       // Development only: names the word for the feed log's page-font records. A production
       // card must not carry its answer in the DOM while the clue pages are up.
       data-word={DEV_BUILD ? entry.word.word : undefined}
@@ -1210,7 +1218,8 @@ export function VocabularyCard({
           still={!!still}
           playKey={playKey}
           direction={nav.direction}
-          dragX={dragX}
+          pageDrag={pageDrag}
+          pageAxis={verticalPages ? "y" : "x"}
           allowFrameEmphasis={!landscape}
           // The highlight comes from the reveal style's own short pool, so the effect is a
           // property of the style and not of whichever word happened to land there. A pale
@@ -1291,8 +1300,11 @@ export function VocabularyCard({
       {!isSpelling && <p className="vocab-stage-label">{stage.label}</p>}
       <div className="vocab-progress" aria-label={`Trang ${playback.page + 1} / ${pageCount}`}>
         {pageKeys.map((key, index) => (
-          <span key={key} data-complete={index < playback.page}>
-            {index === playback.page && (
+          <span
+            key={key}
+            data-complete={index < playback.page || (manualPages && index === playback.page)}
+          >
+            {index === playback.page && !manualPages && (
               <i
                 // Keyed on the page and on each arming of its clock, and started at the
                 // clock's own offset (a negative delay), so a resume draws exactly the time
@@ -1471,7 +1483,7 @@ export function VocabularyCard({
                     animate={entered || exportLayout ? "shown" : "hidden"}
                     exit="hidden"
                   >
-                    {!stage.reveal && (
+                    {!stage.reveal && !verticalPages && (
                       <motion.span className="vocab-motion-item" variants={rowItemVariants}>
                         <button
                           type="button"

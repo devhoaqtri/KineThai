@@ -19,13 +19,15 @@
  * Depends on: ./lab-decks, ../lib/content-types (+ tuning), ../lib/presets, ../lib/slot-reel
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildCardStages, stageDurationMs } from "../lib/content-types";
+import { buildCardStages, cardCoda, stageDurationMs } from "../lib/content-types";
 import {
   baseTuning,
   mergeTuning,
+  QUIZ_KINDS,
   setTuningOverride,
   tuningSource,
   type KindTuning,
+  type QuizKind,
   type ReelTuning,
   type SpinLook,
   type TuningOverride,
@@ -33,7 +35,16 @@ import {
 import { THEMES } from "../lib/presets";
 import { reelSeconds, readingDwellSeconds } from "../lib/slot-reel";
 import type { ReadingPace } from "../types";
-import { LAB_DECKS, LAB_KINDS, labCards, type LabKind } from "./lab-decks";
+import { ERROR_FOCUSES, ERROR_FOCUS_LABELS } from "../lib/content-types/error-marking-schema";
+import { CEFR_LEVELS } from "../lib/schema";
+import {
+  LAB_DECKS,
+  LAB_KINDS,
+  errorLabCards,
+  labCards,
+  type ErrorLabFilters,
+  type LabKind,
+} from "./lab-decks";
 import "./content-lab.css";
 
 const FRAMES = {
@@ -96,7 +107,7 @@ const TEASER_VARIANTS = [
 const STORE_KEY = "kinemedia.content-lab.tuning";
 
 /** @returns What `draft` changes against the kind's file, section by section. */
-function diffTuning(kind: LabKind, draft: KindTuning): TuningOverride {
+function diffTuning(kind: QuizKind, draft: KindTuning): TuningOverride {
   const base = baseTuning(kind);
   const out: Record<string, unknown> = {};
   for (const key of Object.keys(draft) as (keyof KindTuning)[]) {
@@ -134,7 +145,16 @@ function writeStore(value: Partial<Record<LabKind, TuningOverride>>) {
 
 export function ContentLabPage() {
   const [kind, setKind] = useState<LabKind>("phrasal");
-  const cards = useMemo(() => labCards(kind), [kind]);
+  const [errorFilters, setErrorFilters] = useState<ErrorLabFilters>({});
+  const spinKind = kind === "error-marking" ? null : kind;
+  const cards = useMemo(
+    () => (kind === "error-marking" ? errorLabCards(errorFilters) : labCards(kind)),
+    [kind, errorFilters],
+  );
+  const availableLevels = useMemo(() => {
+    const levels = new Set(errorLabCards({ focus: errorFilters.focus }).map((card) => card.level));
+    return CEFR_LEVELS.filter((level) => levels.has(level));
+  }, [errorFilters.focus]);
   const [selected, setSelected] = useState(cards[0]!.id);
   const [onScreen, setOnScreen] = useState<string | null>(null);
   const [playing, setPlaying] = useState(true);
@@ -145,6 +165,14 @@ export function ContentLabPage() {
   const [frame, setFrame] = useState<FrameId>("phone");
   const [nonce, setNonce] = useState(0);
   const iframe = useRef<HTMLIFrameElement>(null);
+  const changeErrorFilters = (next: ErrorLabFilters) => {
+    const matches = errorLabCards(next);
+    const filters = matches.length ? next : { focus: next.focus };
+    const first = matches[0] ?? errorLabCards(filters)[0]!;
+    setErrorFilters(filters);
+    setSelected(first.id);
+    setOnScreen(null);
+  };
 
   // Tuning: what the panel shows (draft, per kind) and what the frame plays (applied), which
   // follows the draft a moment after the last edit so a slider drag reloads the frame once.
@@ -163,23 +191,32 @@ export function ContentLabPage() {
     }, 450);
     return () => clearTimeout(timer);
   }, [overrides]);
-  const draft = useMemo(() => mergeTuning(baseTuning(kind), overrides[kind]), [kind, overrides]);
-  const live = useMemo(() => mergeTuning(baseTuning(kind), applied[kind]), [kind, applied]);
+  const base = baseTuning(spinKind ?? "phrasal");
+  const draft = useMemo(
+    () => mergeTuning(base, spinKind ? overrides[spinKind] : null),
+    [base, spinKind, overrides],
+  );
+  const live = useMemo(
+    () => mergeTuning(base, spinKind ? applied[spinKind] : null),
+    [base, spinKind, applied],
+  );
   // This page's own copy of the tuning (for the page list below) follows what the frame plays.
-  for (const each of LAB_KINDS) setTuningOverride(each, applied[each] ?? null);
-  const appliedOverride = applied[kind];
+  for (const each of QUIZ_KINDS) setTuningOverride(each, applied[each] ?? null);
+  const appliedOverride = spinKind ? applied[spinKind] : null;
   const changedCount = useMemo(() => {
-    const diff = diffTuning(kind, draft) as Record<string, unknown>;
+    if (!spinKind) return 0;
+    const diff = diffTuning(spinKind, draft) as Record<string, unknown>;
     return Object.values(diff).reduce<number>(
       (sum, value) => sum + (value && typeof value === "object" ? Object.keys(value).length : 1),
       0,
     );
-  }, [kind, draft]);
+  }, [spinKind, draft]);
 
   const edit = (next: KindTuning) => {
+    if (!spinKind) return;
     if (onScreen) setSelected(onScreen);
     setCopied(false);
-    setOverrides((all) => ({ ...all, [kind]: diffTuning(kind, next) }));
+    setOverrides((all) => ({ ...all, [spinKind]: diffTuning(spinKind, next) }));
   };
   const editReel = (key: keyof ReelTuning, value: number) =>
     edit({ ...draft, reel: { ...draft.reel, [key]: value } });
@@ -190,7 +227,12 @@ export function ContentLabPage() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       const data = event.data as { type?: string; id?: string; playing?: boolean } | null;
-      if (event.origin !== window.location.origin || data?.type !== "content-lab-card") return;
+      if (
+        event.origin !== window.location.origin ||
+        event.source !== iframe.current?.contentWindow ||
+        data?.type !== "content-lab-card"
+      )
+        return;
       if (data.id) setOnScreen(data.id);
       if (typeof data.playing === "boolean") setPlaying(data.playing);
     };
@@ -219,12 +261,14 @@ export function ContentLabPage() {
       n: String(nonce),
       ...(reduced ? { reduced: "true" } : {}),
       ...(loop ? { loop: "true" } : {}),
+      ...(kind === "error-marking" && errorFilters.focus ? { focus: errorFilters.focus } : {}),
+      ...(kind === "error-marking" && errorFilters.level ? { level: errorFilters.level } : {}),
       ...(appliedOverride && Object.keys(appliedOverride).length
         ? { t: JSON.stringify(appliedOverride) }
         : {}),
     });
     return `/content-lab-play?${query}`;
-  }, [kind, selected, pace, theme, reduced, loop, nonce, appliedOverride]);
+  }, [kind, selected, pace, theme, reduced, loop, nonce, appliedOverride, errorFilters]);
 
   const shown = cards.find((card) => card.id === (onScreen ?? selected)) ?? cards[0]!;
   // The page list reads the tuning the frame is playing.
@@ -249,7 +293,9 @@ export function ContentLabPage() {
               aria-selected={kind === id}
               onClick={() => {
                 setKind(id);
-                setSelected(labCards(id)[0]!.id);
+                setSelected(
+                  (id === "error-marking" ? errorLabCards(errorFilters) : labCards(id))[0]!.id,
+                );
                 setOnScreen(null);
                 setCopied(false);
               }}
@@ -258,6 +304,46 @@ export function ContentLabPage() {
             </button>
           ))}
         </div>
+        {kind === "error-marking" && (
+          <div className="content-lab-filters">
+            <label>
+              Nhóm kỹ năng
+              <select
+                value={errorFilters.focus ?? ""}
+                onChange={(event) =>
+                  changeErrorFilters({
+                    ...errorFilters,
+                    focus: ERROR_FOCUSES.find((focus) => focus === event.target.value),
+                  })
+                }
+              >
+                <option value="">Tất cả</option>
+                {ERROR_FOCUSES.map((focus) => (
+                  <option key={focus} value={focus}>
+                    {ERROR_FOCUS_LABELS[focus]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Trình độ CEFR
+              <select
+                value={errorFilters.level ?? ""}
+                onChange={(event) =>
+                  changeErrorFilters({
+                    ...errorFilters,
+                    level: availableLevels.find((level) => level === event.target.value),
+                  })
+                }
+              >
+                <option value="">Tất cả</option>
+                {availableLevels.map((level) => (
+                  <option key={level}>{level}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
         <ol className="content-lab-cards">
           {cards.map((card) => (
             <li key={card.id}>
@@ -270,7 +356,10 @@ export function ContentLabPage() {
                   setNonce((value) => value + 1);
                 }}
               >
-                <span>{card.word}</span>
+                <span className="content-lab-card-copy">
+                  <span>{card.word}</span>
+                  {card.kind === "error-marking" && <small>{ERROR_FOCUS_LABELS[card.focus]}</small>}
+                </span>
                 <small>{card.level}</small>
               </button>
             </li>
@@ -383,134 +472,137 @@ export function ContentLabPage() {
           Lặp lại thẻ này
         </label>
 
-        <details className="content-lab-tuning" open>
-          <summary>
-            Tinh chỉnh: {LAB_DECKS[kind].label}{" "}
-            <small>
-              ({changedCount ? `${changedCount} giá trị đã đổi` : "đang dùng file"} ·{" "}
-              <code>{kind}-tuning.ts</code>)
-            </small>
-          </summary>
-          <div className="content-lab-tuning-actions">
-            <button
-              type="button"
-              disabled={!changedCount}
-              onClick={() => {
-                restartHere();
-                setCopied(false);
-                setOverrides((all) => ({ ...all, [kind]: {} }));
-              }}
-            >
-              Về mặc định
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                void navigator.clipboard
-                  ?.writeText(tuningSource(kind, draft))
-                  .then(() => setCopied(true))
-                  .catch(() => setCopied(true));
-              }}
-            >
-              Chép cấu hình
-            </button>
-          </div>
-          {copied && (
-            <textarea
-              className="content-lab-source"
-              readOnly
-              rows={8}
-              value={tuningSource(kind, draft)}
-              onFocus={(event) => event.target.select()}
-            />
-          )}
-
-          <h3>Vòng quay</h3>
-          {REEL_FIELDS.map((field) => (
-            <Slider
-              key={field.key}
-              field={field}
-              value={draft.reel[field.key]}
-              changed={draft.reel[field.key] !== baseTuning(kind).reel[field.key]}
-              onChange={(value) => editReel(field.key, value)}
-            />
-          ))}
-          <h3>Giao diện vòng quay</h3>
-          {LOOK_FIELDS.map((field) => (
-            <Slider
-              key={field.key}
-              field={field}
-              value={draft.look[field.key]}
-              changed={draft.look[field.key] !== baseTuning(kind).look[field.key]}
-              onChange={(value) => editLook(field.key, value)}
-            />
-          ))}
-          <h3>Trang và nhãn</h3>
-          {LABEL_FIELDS.map((field) => (
-            <label
-              key={field.key}
-              data-changed={
-                draft.labels[field.key] !== baseTuning(kind).labels[field.key] || undefined
-              }
-            >
-              {field.label}
-              <input
-                type="text"
-                value={draft.labels[field.key]}
-                onChange={(event) =>
-                  edit({ ...draft, labels: { ...draft.labels, [field.key]: event.target.value } })
-                }
+        {spinKind && (
+          <details className="content-lab-tuning" open>
+            <summary>
+              Tinh chỉnh: {LAB_DECKS[kind].label}{" "}
+              <small>
+                ({changedCount ? `${changedCount} giá trị đã đổi` : "đang dùng file"} ·{" "}
+                <code>{kind}-tuning.ts</code>)
+              </small>
+            </summary>
+            <div className="content-lab-tuning-actions">
+              <button
+                type="button"
+                disabled={!changedCount}
+                onClick={() => {
+                  restartHere();
+                  setCopied(false);
+                  setOverrides((all) => ({ ...all, [kind]: {} }));
+                }}
+              >
+                Về mặc định
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void navigator.clipboard
+                    ?.writeText(tuningSource(spinKind, draft))
+                    .then(() => setCopied(true))
+                    .catch(() => setCopied(true));
+                }}
+              >
+                Chép cấu hình
+              </button>
+            </div>
+            {copied && (
+              <textarea
+                className="content-lab-source"
+                readOnly
+                rows={8}
+                value={tuningSource(spinKind, draft)}
+                onFocus={(event) => event.target.select()}
               />
+            )}
+
+            <h3>Vòng quay</h3>
+            {REEL_FIELDS.map((field) => (
+              <Slider
+                key={field.key}
+                field={field}
+                value={draft.reel[field.key]}
+                changed={draft.reel[field.key] !== base.reel[field.key]}
+                onChange={(value) => editReel(field.key, value)}
+              />
+            ))}
+            <h3>Giao diện vòng quay</h3>
+            {LOOK_FIELDS.map((field) => (
+              <Slider
+                key={field.key}
+                field={field}
+                value={draft.look[field.key]}
+                changed={draft.look[field.key] !== base.look[field.key]}
+                onChange={(value) => editLook(field.key, value)}
+              />
+            ))}
+            <h3>Trang và nhãn</h3>
+            {LABEL_FIELDS.map((field) => (
+              <label
+                key={field.key}
+                data-changed={draft.labels[field.key] !== base.labels[field.key] || undefined}
+              >
+                {field.label}
+                <input
+                  type="text"
+                  value={draft.labels[field.key]}
+                  onChange={(event) =>
+                    edit({ ...draft, labels: { ...draft.labels, [field.key]: event.target.value } })
+                  }
+                />
+              </label>
+            ))}
+            <label>
+              Cách làm nổi từ tiếng Anh ở trang gợi ý
+              <select
+                value={draft.teaserVariant}
+                onChange={(event) =>
+                  edit({
+                    ...draft,
+                    teaserVariant: event.target.value as KindTuning["teaserVariant"],
+                  })
+                }
+              >
+                {TEASER_VARIANTS.map((variant) => (
+                  <option key={variant} value={variant}>
+                    {variant}
+                  </option>
+                ))}
+              </select>
             </label>
-          ))}
-          <label>
-            Cách làm nổi từ tiếng Anh ở trang gợi ý
-            <select
-              value={draft.teaserVariant}
-              onChange={(event) =>
-                edit({ ...draft, teaserVariant: event.target.value as KindTuning["teaserVariant"] })
-              }
-            >
-              {TEASER_VARIANTS.map((variant) => (
-                <option key={variant} value={variant}>
-                  {variant}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="content-lab-check">
-            <input
-              type="checkbox"
-              checked={draft.litAnswerPart}
-              onChange={(event) => edit({ ...draft, litAnswerPart: event.target.checked })}
+            <label className="content-lab-check">
+              <input
+                type="checkbox"
+                checked={draft.litAnswerPart}
+                onChange={(event) => edit({ ...draft, litAnswerPart: event.target.checked })}
+              />
+              Đáp án làm sáng từ được hỏi
+            </label>
+            <label>
+              Sau đáp án
+              <select
+                value={draft.coda}
+                onChange={(event) =>
+                  edit({ ...draft, coda: event.target.value as KindTuning["coda"] })
+                }
+              >
+                <option value="spelling">Đánh vần từng chữ</option>
+                <option value="none">Không có, sang thẻ sau</option>
+              </select>
+            </label>
+            <Slider
+              field={{
+                key: "mixEvery",
+                label: "Trong luồng trộn: 1 thẻ mỗi … thẻ (0 = không trộn)",
+                min: 0,
+                max: 20,
+                step: 1,
+              }}
+              value={draft.mixEvery}
+              changed={draft.mixEvery !== base.mixEvery}
+              onChange={(value) => edit({ ...draft, mixEvery: value })}
             />
-            Đáp án làm sáng từ được hỏi
-          </label>
-          <label>
-            Sau đáp án
-            <select
-              value={draft.coda}
-              onChange={(event) =>
-                edit({ ...draft, coda: event.target.value as KindTuning["coda"] })
-              }
-            >
-              <option value="spelling">Đánh vần từng chữ</option>
-              <option value="none">Không có, sang thẻ sau</option>
-            </select>
-          </label>
-          <Slider
-            field={{
-              key: "mixEvery",
-              label: "Trong luồng trộn: 1 thẻ mỗi … thẻ (0 = không trộn)",
-              min: 0,
-              max: 20,
-              step: 1,
-            }}
-            value={draft.mixEvery}
-            changed={draft.mixEvery !== baseTuning(kind).mixEvery}
-            onChange={(value) => edit({ ...draft, mixEvery: value })}
-          />
-        </details>
+          </details>
+        )}
 
         <h2>
           {shown.word} <small>{shown.id}</small>
@@ -542,6 +634,8 @@ export function ContentLabPage() {
                     {stage.text}
                     {stage.dataEmphasis?.length ? (
                       <small> · sáng: {stage.dataEmphasis.join(", ")}</small>
+                    ) : stage.errorScene && own ? (
+                      <small> · {(own / 1000).toFixed(2)} s × tốc độ</small>
                     ) : stage.reveal ? null : (
                       <small className="content-lab-dark"> · không có từ sáng</small>
                     )}
@@ -556,7 +650,7 @@ export function ContentLabPage() {
               </li>
             );
           })}
-          {live.coda === "spelling" && (
+          {cardCoda(shown) === "spelling" && (
             <li>
               <b>Đánh vần</b> <code>spelling</code>
             </li>
