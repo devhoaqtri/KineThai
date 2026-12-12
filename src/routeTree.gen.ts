@@ -23,6 +23,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TeacherTemplateLabRouteImport } from './routes/teacher-template-lab'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TiktokLabRouteImport } from './routes/tiktok-lab'
 import { Route as AuthenticatedAboutRouteImport } from './routes/_authenticated/about'
@@ -137,6 +138,11 @@ const ShowcaseRoute = ShowcaseRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeacherTemplateLabRoute = TeacherTemplateLabRouteImport.update({
+  id: '/teacher-template-lab',
+  path: '/teacher-template-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -387,6 +393,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/about': typeof AuthenticatedAboutRoute
@@ -447,6 +454,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/about': typeof AuthenticatedAboutRoute
@@ -510,6 +518,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/_authenticated/about': typeof AuthenticatedAboutRoute
@@ -573,6 +582,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/about'
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/about'
@@ -695,6 +706,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/_authenticated/about'
@@ -758,6 +770,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowcaseRoute: typeof ShowcaseRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TeacherTemplateLabRoute: typeof TeacherTemplateLabRoute
   TermsRoute: typeof TermsRoute
   TiktokLabRoute: typeof TiktokLabRoute
   CarouselCodeRoute: typeof CarouselCodeRoute
@@ -879,6 +892,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teacher-template-lab': {
+      id: '/teacher-template-lab'
+      path: '/teacher-template-lab'
+      fullPath: '/teacher-template-lab'
+      preLoaderRoute: typeof TeacherTemplateLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1290,6 +1310,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShowcaseRoute: ShowcaseRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TeacherTemplateLabRoute: TeacherTemplateLabRoute,
   TermsRoute: TermsRoute,
   TiktokLabRoute: TiktokLabRoute,
   CarouselCodeRoute: CarouselCodeRoute,

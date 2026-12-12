@@ -50,6 +50,7 @@ describe("isAllowedPage", () => {
       "/burst-lab",
       "/badge-lab",
       "/tiktok-lab",
+      "/teacher-template-lab",
       "/showcase",
       "/posting",
       "/export/QJR",

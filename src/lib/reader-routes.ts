@@ -36,7 +36,7 @@ export const READER_PAGES: readonly RegExp[] = [
 
 /** Local tools, each also gated by import.meta.env.DEV in its own route. */
 export const DEV_TOOL_PAGES: readonly RegExp[] = [
-  /^\/(badge-lab|burst-lab|tiktok-lab|showcase|posting|content-lab|content-lab-play)\/?$/,
+  /^\/(badge-lab|burst-lab|tiktok-lab|showcase|posting|content-lab|content-lab-play|teacher-template-lab)\/?$/,
   /^\/(export|carousel)\/[^/]+\/?$/,
 ];
 
