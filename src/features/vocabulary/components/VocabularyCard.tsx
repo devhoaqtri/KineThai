@@ -84,6 +84,7 @@ import { HangulAssembly } from "./HangulAssembly";
 import { SpellingAnimation } from "./SpellingAnimation";
 import { VocabularyStage } from "./VocabularyStage";
 import { WordReportButton, WordReportPanel } from "./WordReportControl";
+import { ShareChallengeButton } from "./ShareChallengeButton";
 import { feedLog } from "../lib/feed-log";
 
 /** Development builds only; Vite replaces this at build time. */
@@ -222,6 +223,7 @@ const WIDE_PANEL_COLUMN = 0.35;
 const DRAG_SLOP_PX = 10;
 /** Share of the finger's travel the page follows — under 1 so it feels held, not loose. */
 const DRAG_FOLLOW = 0.42;
+const CORRECTION_EMPHASIS = ["color"] as const;
 
 /** Play a single occurrence, keeping answer content hidden until reveal. @param props Entry/display settings. @returns Full-height card. */
 export function VocabularyCard({
@@ -240,7 +242,7 @@ export function VocabularyCard({
   exportLayout,
   revealButtonLabel,
   onToggleAutoplay,
-  manualPages = false,
+  streamGestures = false,
   clueInsets,
 }: {
   entry: FeedEntry;
@@ -291,8 +293,8 @@ export function VocabularyCard({
   revealButtonLabel?: string;
   /** Toggle autoplay from the center tap zone; threads up to the page-level presentation state. */
   onToggleAutoplay?: () => void;
-  /** Play the scene, but leave page and card changes to the reader. */
-  manualPages?: boolean;
+  /** The scrollable reader, rather than the card, handles vertical flicks. */
+  streamGestures?: boolean;
   /**
    * The clue band's own margins, replacing the fit solver's 72px / 132px, which leave room
    * for the feed's chrome inside the band. Only a surface whose band already stops short of
@@ -305,7 +307,8 @@ export function VocabularyCard({
   const locale = useContext(DeckLocaleContext);
   const brand = siteBrand(locale);
   const still = exportLayout?.still;
-  const verticalPages = entry.word.kind === "error-marking";
+  const errorMarking = entry.word.kind === "error-marking";
+  const verticalPages = errorMarking && !streamGestures;
   // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
   const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
   const hasSpin = stages.some((item) => item.render === "slot-spin");
@@ -407,7 +410,9 @@ export function VocabularyCard({
           // A page that is not text (the slot spin) is timed by its own animation's length.
           (stageDurationMs(stage, reducedMotion) ??
             getPageDuration(
-              [stage.text, stage.reveal ? entry.word.defVi : ""].filter(Boolean).join(" "),
+              [stage.text, stage.reveal && !errorMarking ? entry.word.defVi : ""]
+                .filter(Boolean)
+                .join(" "),
               style.tempo,
               style.rhythm,
             )) *
@@ -421,6 +426,7 @@ export function VocabularyCard({
       stages,
       hasCoda,
       entry.word.defVi,
+      errorMarking,
       style.tempo,
       style.rhythm,
       spellingDuration,
@@ -527,7 +533,6 @@ export function VocabularyCard({
     reducedMotion,
     durations: pageDurations,
     canAdvance,
-    manualPages,
     revealPage,
     loop: looping,
     initialPage: still?.page,
@@ -736,13 +741,15 @@ export function VocabularyCard({
   // Only a SHORT landscape card goes two-column: a landscape desktop window is tall
   // enough that the stacked proportional split still reads well, and splitting it
   // would leave both columns half empty.
-  const twoColumn = wideCard && isShortViewport(height) && width >= TWO_COLUMN_MIN_WIDTH;
+  const twoColumn =
+    !errorMarking && wideCard && isShortViewport(height) && width >= TWO_COLUMN_MIN_WIDTH;
   // A wide card's answer band is stretched by the fit solver's uneven margins (72px
   // above, 132px below), so the middle of the room the word is given is NOT the middle
   // of the band; it is derived from the same geometry the stylesheet lays out, which is
   // also where the celebration burst is aimed.
   const revealY =
-    still?.revealY ?? (wideCard ? getWideRevealY(height, twoColumn) : PORTRAIT_REVEAL_Y);
+    still?.revealY ??
+    (errorMarking ? 46 : wideCard ? getWideRevealY(height, twoColumn) : PORTRAIT_REVEAL_Y);
   // The export frame carries its own safe box; everywhere else the text lives inside the
   // band, so the side inset comes off both edges before anything is fitted to it.
   const textWidth = exportBox?.textWidth ?? Math.max(1, width - 2 * chromeSide);
@@ -771,16 +778,21 @@ export function VocabularyCard({
   // solved together inside these limits: never larger than the card's uniform size, never
   // taller than the room the estimate was budgeting for.
   const textBudgetHeight = getVocabularyTextHeightBudget(textWidth, textHeight, textReserve);
+  const sentenceAnswer = errorMarking && stage.reveal;
+  // Size a corrected sentence independently of the longer explanation pages.
+  const maxMeasuredTextSize = sentenceAnswer
+    ? Math.min(96, textWidth * 0.17, still?.maxTextSize ?? Infinity)
+    : uniformTextSize;
   const textBudget = useMemo(
     () => ({
-      maxSize: uniformTextSize,
+      maxSize: maxMeasuredTextSize,
       budgetHeight: textBudgetHeight,
       budgetLineEm: VOCAB_TEXT_BUDGET_LINE_EM,
       // Each site keeps its own threshold for loosening a cramped page (lib/line-relax).
       relaxBelow: relaxBelowFor(locale),
       safeInsets: clueInsets,
     }),
-    [uniformTextSize, textBudgetHeight, locale, clueInsets],
+    [maxMeasuredTextSize, textBudgetHeight, locale, clueInsets],
   );
   // Every role comes from one validated palette. `--vocab-button-ink` is the
   // palette's on-accent color, which the audit already proved clears 4.5:1 against
@@ -865,8 +877,7 @@ export function VocabularyCard({
       const dt = ended.t - start.t;
       const ax = Math.abs(dx);
       const ay = Math.abs(dy);
-      // Manual lessons only move on a gesture, so a page turn there is not an autoplay skip.
-      const canSkip = () => manualPages || sceneSkipLimiter.tryConsume();
+      const canSkip = () => sceneSkipLimiter.tryConsume();
       // Rewinding or skipping is a request to watch, so it ends a pause: the page must
       // never move on while the resting play button still says the stream is stopped.
       const resume = () => {
@@ -938,7 +949,6 @@ export function VocabularyCard({
       reducedMotion,
       stage.reveal,
       verticalPages,
-      manualPages,
     ],
   );
 
@@ -1208,7 +1218,11 @@ export function VocabularyCard({
         <VocabularyStage
           stage={stage}
           word={entry.word}
-          spec={{ ...canvas, text: stage.text, size: stage.reveal ? 128 : textSize }}
+          spec={{
+            ...canvas,
+            text: stage.text,
+            size: sentenceAnswer ? maxMeasuredTextSize : stage.reveal ? 128 : textSize,
+          }}
           background={theme.background}
           canvasWidth={stage.reveal ? revealCanvasWidth : textWidth}
           active={active}
@@ -1225,8 +1239,10 @@ export function VocabularyCard({
           // property of the style and not of whichever word happened to land there. A pale
           // card trades the pool's light effects for an accent underline or box, and colours
           // the word in its own accent (lib/card-emphasis).
-          emphasisPool={cardEmphasisPool(style.emphasis, theme.tone)}
-          accentColor={cardEmphasisColor(theme)}
+          emphasisPool={
+            sentenceAnswer ? CORRECTION_EMPHASIS : cardEmphasisPool(style.emphasis, theme.tone)
+          }
+          accentColor={sentenceAnswer ? theme.accent : cardEmphasisColor(theme)}
           textBudget={textBudget}
           clueInsets={clueInsets}
           revealY={revealY}
@@ -1300,11 +1316,8 @@ export function VocabularyCard({
       {!isSpelling && <p className="vocab-stage-label">{stage.label}</p>}
       <div className="vocab-progress" aria-label={`Trang ${playback.page + 1} / ${pageCount}`}>
         {pageKeys.map((key, index) => (
-          <span
-            key={key}
-            data-complete={index < playback.page || (manualPages && index === playback.page)}
-          >
-            {index === playback.page && !manualPages && (
+          <span key={key} data-complete={index < playback.page}>
+            {index === playback.page && (
               <i
                 // Keyed on the page and on each arming of its clock, and started at the
                 // clock's own offset (a negative delay), so a resume draws exactly the time
@@ -1340,6 +1353,9 @@ export function VocabularyCard({
           className="vocab-action-bar"
           ref={actionBarRef}
           data-anticipation={showEmojiStrip || undefined}
+          data-share-action={
+            (sentenceAnswer && !!entry.word.shareCode && !exportLayout) || undefined
+          }
           data-no-gesture
         >
           {/* The report button keeps the left end of the row to itself and stays put
@@ -1473,6 +1489,15 @@ export function VocabularyCard({
                         </span>
                       </button>
                     </motion.span>
+                    {sentenceAnswer && entry.word.shareCode && !exportLayout && (
+                      <motion.span
+                        className="vocab-motion-item"
+                        variants={stripItemVariants}
+                        custom={EMOJI_PALETTE.length + 3}
+                      >
+                        <ShareChallengeButton code={entry.word.shareCode} inActionStrip />
+                      </motion.span>
+                    )}
                   </motion.div>
                 ) : (
                   <motion.div
@@ -1483,7 +1508,7 @@ export function VocabularyCard({
                     animate={entered || exportLayout ? "shown" : "hidden"}
                     exit="hidden"
                   >
-                    {!stage.reveal && !verticalPages && (
+                    {!stage.reveal && !errorMarking && (
                       <motion.span className="vocab-motion-item" variants={rowItemVariants}>
                         <button
                           type="button"

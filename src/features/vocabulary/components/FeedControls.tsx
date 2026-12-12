@@ -1,5 +1,7 @@
 /** Public navigation and stream/presentation controls. Exports: FeedControls. Depends on: router, presets, difficulty tracks, transport types. */
 import { CONTENT_KINDS, CONTENT_TYPES, DEFAULT_FEED_KIND, isFeedKind } from "../lib/content-types";
+import { ERROR_FOCUSES, ERROR_FOCUS_LABELS } from "../lib/content-types/error-marking-schema";
+import { CEFR_LEVELS } from "../lib/schema";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   useCallback,
@@ -1162,7 +1164,8 @@ export function FeedControls({
   const panelId = useId();
   const navigate = useNavigate();
   // An imported pack plays only its own words, so the card-type choice is hidden under it.
-  const packPlaying = !!useCustomPacks().active;
+  const errorMarking = filters.kind === "error-marking";
+  const packPlaying = !!useCustomPacks().active && !errorMarking;
   const toggleButton = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
@@ -1438,7 +1441,9 @@ export function FeedControls({
         <div className="vocab-toolbar-left">
           <DifficultyDropdown
             value={filters.difficulty}
-            onChange={(difficulty) => onFilters({ ...filters, difficulty })}
+            onChange={(difficulty) =>
+              onFilters({ ...filters, difficulty, level: errorMarking ? "" : filters.level })
+            }
             open={difficultyOpen}
             onOpenChange={setDifficultyOpen}
             levelCounts={metadata?.levelCounts}
@@ -1605,12 +1610,50 @@ export function FeedControls({
                     value={filters.kind ?? DEFAULT_FEED_KIND}
                     options={FEED_KIND_OPTIONS}
                     onChange={(kind) => {
-                      if (kind === "error-marking") void navigate({ to: "/feed/error-marking" });
-                      else onFilters({ ...filters, kind: isFeedKind(kind) ? kind : DEFAULT_FEED_KIND });
+                      const next = isFeedKind(kind) ? kind : DEFAULT_FEED_KIND;
+                      if (next === filters.kind) return;
+                      if (next === "error-marking") void navigate({ to: "/feed/error-marking" });
+                      else if (errorMarking)
+                        void navigate({
+                          to: "/feed",
+                          search: next === "word" ? {} : { kind: next },
+                        });
+                      else onFilters({ ...filters, kind: next });
                     }}
                   />
                 )}
-                {SHOW_TOPIC_AND_STYLE_PICKERS && (
+                {errorMarking && (
+                  <>
+                    <OptionPicker
+                      label="Nhóm kỹ năng"
+                      value={filters.topic}
+                      options={[
+                        { id: "", label: "Mọi nhóm kỹ năng" },
+                        ...ERROR_FOCUSES.map((focus) => ({
+                          id: focus,
+                          label: ERROR_FOCUS_LABELS[focus],
+                        })),
+                      ]}
+                      onChange={(topic) => onFilters({ ...filters, topic })}
+                    />
+                    <OptionPicker
+                      label="Trình độ CEFR"
+                      value={filters.level}
+                      options={[
+                        { id: "", label: "Mọi trình độ" },
+                        ...CEFR_LEVELS.map((level) => ({ id: level, label: level })),
+                      ]}
+                      onChange={(level) =>
+                        onFilters({
+                          ...filters,
+                          level: CEFR_LEVELS.find((value) => value === level) ?? "",
+                          difficulty: "",
+                        })
+                      }
+                    />
+                  </>
+                )}
+                {SHOW_TOPIC_AND_STYLE_PICKERS && !errorMarking && (
                   <OptionPicker
                     label="Chủ đề"
                     value={filters.topic}

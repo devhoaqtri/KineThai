@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { errorFeedRequest, readErrorMarkingFeed } from "../error-marking-feed";
+import { widenFilters } from "../feed-fallback";
+import { readCatalogPage } from "../paging";
+import type { FeedRequest } from "../../types";
 import { CEFR_LEVELS, normalizeDeck, type Catalog } from "../schema";
 import { isShareCode } from "../share-code";
 
@@ -12,10 +14,17 @@ const source = read(
 const ledger = read(new URL("../../data/share-codes.json", import.meta.url)) as {
   en: Record<string, string>;
 };
-const page = (
-  offset: number,
-  filters: Partial<Omit<ReturnType<typeof errorFeedRequest.parse>, "offset">> = {},
-) => readErrorMarkingFeed(pack, errorFeedRequest.parse({ offset, ...filters }));
+const page = (position: number, filters: Partial<FeedRequest> = {}) =>
+  readCatalogPage(pack, {
+    seed: "error-marking-test",
+    kind: "error-marking",
+    topic: "",
+    level: "",
+    difficulty: "",
+    limit: 22,
+    position,
+    ...filters,
+  });
 
 describe("dedicated error-marking feed", () => {
   it("publishes the validated practice deck with English share codes", () => {
@@ -32,27 +41,37 @@ describe("dedicated error-marking feed", () => {
   });
 
   it("pages from A1 to C2 without repeats before cycling to the first batch", () => {
-    const first = page(0);
-    const second = page(first.nextOffset);
-    const third = page(second.nextOffset);
-    const fourth = page(third.nextOffset);
-    const all = [...first.entries, ...second.entries, ...third.entries, ...fourth.entries];
-    expect(first.entries).toHaveLength(6);
-    expect(first.total).toBe(22);
-    expect(new Set(all.map(({ id }) => id)).size).toBe(22);
-    expect(fourth.nextOffset).toBe(0);
-    const ranks = all.map(({ level }) => CEFR_LEVELS.indexOf(level));
+    const first = page(0, { limit: 12 });
+    const second = page(first.nextPosition!, { limit: 12 });
+    const all = [...first.entries, ...second.entries];
+    expect(first.matching).toBe(22);
+    expect(new Set(all.slice(0, 22).map(({ word }) => word.id)).size).toBe(22);
+    expect(all[22]?.word.id).toBe(all[0]?.word.id);
+    expect(all[22]?.cycle).toBe(1);
+    const ranks = all
+      .slice(0, 22)
+      .map(({ word }) => CEFR_LEVELS.findIndex((level) => level === word.level));
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   });
 
   it("intersects level and category without falling back to unrelated lessons", () => {
-    const filtered = page(0, { focus: "ielts-precision", level: "C1" });
-    expect(filtered.entries).toHaveLength(2);
+    const filters = {
+      kind: "error-marking",
+      topic: "ielts-precision",
+      level: "C1",
+      difficulty: "",
+    } as const;
+    const filtered = page(0, filters);
+    expect(filtered.matching).toBe(2);
     expect(
-      filtered.entries.every((word) => word.focus === "ielts-precision" && word.level === "C1"),
+      filtered.entries.every(
+        ({ word }) =>
+          word.kind === "error-marking" && word.focus === "ielts-precision" && word.level === "C1",
+      ),
     ).toBe(true);
-    expect(filtered.levelsByFocus["ielts-precision"]).toEqual(["B2", "C1", "C2"]);
-    expect(page(0, { focus: "ielts-precision", level: "A1" }).total).toBe(0);
-    expect(page(999, { focus: "ielts-precision" }).offset).toBe(0);
+    expect(filtered.levels).toEqual(["B2", "C1", "C2"]);
+    expect(page(0, { ...filters, level: "A1" }).matching).toBe(0);
+    expect(widenFilters(filters)).toEqual([]);
+    expect(page(0, { kind: "mix" }).matching).toBe(0);
   });
 });

@@ -7,7 +7,7 @@ import {
   EDIT_TIMING,
   errorSceneTiming,
   explanationRuns,
-  isEnglishHighlightWord,
+  correctionAccent,
 } from "../content-types/error-marking";
 import { CEFR_LEVELS, normalizeDeck } from "../schema";
 
@@ -15,12 +15,26 @@ const mock = ERROR_MARKING_MOCK[0]!;
 const compile = (overrides = {}) => normalizeDeck({ words: [{ ...mock, ...overrides }] });
 
 describe("error-marking pilot", () => {
-  it("lets a single English word stand out without pairing it with a neighbor", () => {
-    expect(isEnglishHighlightWord("has")).toBe(true);
-    expect(isEnglishHighlightWord("doesn't")).toBe(true);
-    expect(isEnglishHighlightWord("rose slightly")).toBe(false);
+  it("accents one meaningful word or value per correction", () => {
+    expect(correctionAccent({ wrong: "have", right: "has", stroke: "wave" })?.text).toBe("has");
+    expect(
+      correctionAccent({ wrong: "cause", right: "are associated with", stroke: "circle" }),
+    ).toEqual({
+      text: "associated",
+      start: 4,
+    });
+    expect(correctionAccent({ wrong: "", right: " by 30%", stroke: "caret" })?.text).toBe("30%");
+    expect(correctionAccent({ wrong: "was she", right: "she was", stroke: "swap" })?.text).toBe(
+      "she",
+    );
+    expect(correctionAccent({ wrong: "to", right: "", stroke: "strike" })).toBeUndefined();
     const chairs = errorLabCards().find(({ id }) => id === "lab-error-two-chairs")!;
     expect(buildCardStages(chairs, "detective").at(-1)?.dataEmphasis).toEqual(["are", "chairs"]);
+    const survey = errorLabCards().find(({ id }) => id === "lab-error-survey-claims")!;
+    expect(buildCardStages(survey, "detective").at(-1)?.dataEmphasis).toEqual([
+      "suggests",
+      "associated",
+    ]);
   });
   it("accents quoted phrases without showing delimiters or losing word joins", () => {
     expect(explanationRuns('Đổi “doesn’t” thành "does not", nghĩa là ‘không_thể’.')).toEqual([
@@ -65,7 +79,7 @@ describe("error-marking pilot", () => {
     ]);
     expect(rest.at(-1)).toMatchObject({ reveal: true, text: card.word });
     expect(cardCoda(card)).toBe("none");
-    expect(isFeedKind(card.kind)).toBe(false);
+    expect(isFeedKind(card.kind)).toBe(true);
   });
 
   it("holds the scan through the last stroke and allots time for the explanations", () => {

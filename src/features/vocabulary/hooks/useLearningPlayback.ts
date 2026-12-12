@@ -21,8 +21,6 @@ export function useLearningPlayback(options: {
   reducedMotion: boolean;
   durations: number[];
   canAdvance: boolean;
-  /** Keep playing entrances on this page without letting a timer turn the page. */
-  manualPages?: boolean;
   /**
    * Page that `reveal()` jumps to. Defaults to the last page; the vocabulary
    * card passes the reveal stage index because it appends a spelling coda after
@@ -77,7 +75,7 @@ export function useLearningPlayback(options: {
       elapsed.current = 0;
     }
     wasPlaying.current = playing;
-    if (!playing || !options.autoplay || options.manualPages) return;
+    if (!playing || !options.autoplay) return;
     // Wait for a buffered next word; retry/reconnect must not strand the reveal.
     if (isLast && !options.loop && !options.canAdvance) return;
     const startedAt = performance.now();
@@ -119,7 +117,6 @@ export function useLearningPlayback(options: {
   }, [
     playing,
     options.autoplay,
-    options.manualPages,
     options.loop,
     options.count,
     options.canAdvance,

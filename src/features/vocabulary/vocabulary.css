@@ -3565,14 +3565,20 @@
   container-type: inline-size;
   --action-gap: 8px;
   --strip-gap: 6px;
+  --strip-buttons: 9;
+  --strip-intervals: 8;
   /* Nine buttons (report + six emoji + heart + bookmark), eight gaps inside the
      strip, the 5px divider and the gap after the report button. */
   --strip-size: 40px;
   --strip-size: min(
     40px,
     var(--vocab-chrome-bar),
-    calc((100cqi - 8 * var(--strip-gap) - 5px - var(--action-gap)) / 9)
+    calc((100cqi - var(--strip-intervals) * var(--strip-gap) - 5px - var(--action-gap)) / var(--strip-buttons))
   );
+}
+.vocab-action-bar[data-share-action] {
+  --strip-buttons: 10;
+  --strip-intervals: 9;
 }
 /* Everything but the report button — the reveal / heart / bookmark group, or the
    emoji strip once the answer is out — packed against the row's right end. Whatever

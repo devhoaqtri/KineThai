@@ -16,22 +16,14 @@ import {
 } from "@/features/post-player/hooks/usePausableEntrance";
 import {
   EDIT_TIMING,
+  correctionAccent,
   errorSceneTiming,
   explanationRuns,
-  isEnglishHighlightWord,
   type ErrorMarkingScene,
 } from "../lib/content-types/error-marking";
 import type { ErrorStroke, SentenceEdit } from "../lib/content-types/error-marking-schema";
+import { errorStrokePath } from "../lib/error-marking-strokes";
 import "./error-marking.css";
-
-const STROKES: Record<ErrorStroke, string> = {
-  double: "M2 26 Q50 24 98 25 M9 30 Q50 28 92 29",
-  wave: "M2 27 Q10 22 18 27 T34 27 T50 27 T66 27 T82 27 T98 27",
-  circle: "M80 2 C123 5 93 29 52 29 C-10 31 -15 7 24 3 Q60 -2 86 5",
-  strike: "M0 17 Q47 14 100 11",
-  caret: "M5 30 L50 17 L95 30",
-  swap: "M17 1 C33 -9 66 -9 83 1 L71 1 M83 1 L79 -5 M83 29 C67 39 34 39 17 29 L29 29 M17 29 L21 35",
-};
 
 type EditMotion = { animate: boolean; calm: boolean; scale: number };
 
@@ -77,22 +69,27 @@ function Stroke({
   calm: boolean;
   scale: number;
 }) {
+  const svg = useRef<SVGSVGElement>(null);
+  const [path, setPath] = useState("");
+  useLayoutEffect(() => {
+    const element = svg.current;
+    if (!element) return;
+    const measure = () =>
+      setPath(errorStrokePath(stroke, element.clientWidth, element.clientHeight));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [stroke]);
   const controls = usePausableEntrance(
     calm ? { opacity: 1 } : { opacity: 1, pathLength: 1 },
     { delay: delay * scale, duration: (calm ? 0.2 : EDIT_TIMING.markFor) * scale, ease: "easeOut" },
     animate,
   );
   return (
-    <svg
-      className="error-marking-stroke"
-      data-stroke={stroke}
-      viewBox="0 0 100 30"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
+    <svg ref={svg} className="error-marking-stroke" data-stroke={stroke} aria-hidden="true">
       <motion.path
-        d={STROKES[stroke]}
-        vectorEffect="non-scaling-stroke"
+        d={path}
         initial={animate ? (calm ? { opacity: 0 } : { opacity: 0, pathLength: 0 }) : false}
         animate={animate ? controls : undefined}
       />
@@ -114,6 +111,9 @@ function SwapCorrection({ edit, animate, calm, scale }: EditMotion & { edit: Sen
   const moving = animate && !calm;
   const text = moving ? edit.wrong : edit.right;
   const [left, right] = text.trim().split(/\s+/);
+  const accentWord = correctionAccent(edit)?.text;
+  const accent = useMotionValue("inherit");
+  const fixedColor = moving ? accent : "var(--vocab-accent)";
   const arrowsOut = usePausableEntrance(
     { opacity: 0 },
     { delay: editAt * scale, duration: 0.18 * scale },
@@ -127,6 +127,7 @@ function SwapCorrection({ edit, animate, calm, scale }: EditMotion & { edit: Sen
     trailX.set(-distances.current.back * progress);
     leadY.set(`${-arc}em`);
     trailY.set(`${arc}em`);
+    accent.set(raw >= 1 ? "var(--vocab-accent)" : "inherit");
   };
   useLayoutEffect(() => {
     const frame = pair.current;
@@ -156,10 +157,18 @@ function SwapCorrection({ edit, animate, calm, scale }: EditMotion & { edit: Sen
     <>
       {text.match(/^\s*/)?.[0]}
       <span ref={pair} className="error-marking-swap" data-swap>
-        <motion.span ref={first} style={{ x: leadX, y: leadY }}>
+        <motion.span
+          ref={first}
+          data-correction-accent={left === accentWord || undefined}
+          style={{ x: leadX, y: leadY, color: left === accentWord ? fixedColor : undefined }}
+        >
           {left}
         </motion.span>
-        <motion.span ref={second} style={{ x: trailX, y: trailY }}>
+        <motion.span
+          ref={second}
+          data-correction-accent={right === accentWord || undefined}
+          style={{ x: trailX, y: trailY, color: right === accentWord ? fixedColor : undefined }}
+        >
           {right}
         </motion.span>
         {moving && (
@@ -240,7 +249,7 @@ function InlineCorrection({ edit, animate, calm, scale }: EditMotion & { edit: S
   });
   const edges = (text: string) => [text.match(/^\s*/)?.[0], text.match(/\s*$/)?.[0]];
   const [oldLead, oldTail] = edges(edit.wrong);
-  const [newLead, newTail] = edges(edit.right);
+  const accent = correctionAccent(edit);
   return (
     <motion.span className="error-marking-slot" style={{ width }}>
       {wrong && (
@@ -274,13 +283,20 @@ function InlineCorrection({ edit, animate, calm, scale }: EditMotion & { edit: S
         <motion.span
           ref={newText}
           className="error-marking-fragment error-marking-right"
-          data-highlight={isEnglishHighlightWord(right) || undefined}
           initial={animate ? { opacity: 0, y: calm || wrong ? 0 : "0.45em" } : false}
           animate={animate ? newIn : undefined}
         >
-          {newLead}
-          {right}
-          {newTail}
+          {accent ? (
+            <>
+              {edit.right.slice(0, accent.start)}
+              <span className="error-marking-accent" data-correction-accent>
+                {accent.text}
+              </span>
+              {edit.right.slice(accent.start + accent.text.length)}
+            </>
+          ) : (
+            edit.right
+          )}
         </motion.span>
       )}
     </motion.span>

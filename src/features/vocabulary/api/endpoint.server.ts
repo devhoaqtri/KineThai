@@ -111,6 +111,11 @@ export async function vocabularyResponse(request: Request): Promise<Response> {
       { status: 400, headers },
     );
   const locale = resolveTarget(request.headers.get("host") ?? url.host);
+  if (parsed.data.kind === "error-marking" && locale !== "en")
+    return Response.json(
+      { code: "NOT_FOUND", error: "This deck is not available here." },
+      { status: 404, headers },
+    );
   // Before the revision is compared or a page is cut: both have to be taken against the
   // same pool, and the pool is whatever is not currently blocked.
   await refreshBlockedWordIds();

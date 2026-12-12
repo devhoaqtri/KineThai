@@ -33,9 +33,21 @@ const WORD_STEP = 0.105;
 const MARK_BEAT = 0.65;
 const MARK_STEP = 0.58;
 
-/** English corrections emphasize a whole word, not a bonded pair of syllables. */
-export function isEnglishHighlightWord(source: string): boolean {
-  return /^\p{L}+(?:['’-]\p{L}+)*$/u.test(source.trim());
+/** Accent one changed word or value, with its exact location inside the corrected text. */
+export function correctionAccent(edit: Pick<SentenceEdit, "right" | "wrong" | "stroke">) {
+  const terms = (text: string) =>
+    Array.from(text.matchAll(/\p{L}+(?:['’-]\p{L}+)*|\p{N}+(?:[.,]\p{N}+)*%?/gu), (match) => ({
+      text: match[0],
+      start: match.index,
+    }));
+  const corrected = terms(edit.right);
+  if (edit.stroke === "swap") return corrected[0];
+  const original = new Set(terms(edit.wrong).map(({ text }) => text.toLowerCase()));
+  const changed = corrected.filter(({ text }) => !original.has(text.toLowerCase()));
+  return (changed.length ? changed : corrected).reduce<(typeof corrected)[number] | undefined>(
+    (best, term) => (!best || term.text.length > best.text.length ? term : best),
+    undefined,
+  );
 }
 
 export function explanationRuns(source: string): { text: string; quoted: boolean }[] {
@@ -121,9 +133,10 @@ export function buildErrorMarkingStages(card: ErrorMarkingCard) {
       text: card.word,
       lang: "en",
       reveal: true,
-      dataEmphasis: edits.flatMap(({ edit }) =>
-        isEnglishHighlightWord(edit.right) ? [edit.right.trim()] : [],
-      ),
+      dataEmphasis: edits.flatMap(({ edit }) => {
+        const accent = correctionAccent(edit);
+        return accent ? [accent.text] : [];
+      }),
     },
   ]);
 }

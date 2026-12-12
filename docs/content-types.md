@@ -103,13 +103,15 @@ Ordered segments reconstruct the incorrect and corrected sentences without looki
 by spelling. Marks draw in sentence order after the words arrive. Each explanation keeps
 earlier fixes, marks the active error, then edits that part of the sentence in place. Its
 line layout reserves the wider form of the edit before playback. English correction
-highlights can stand on a single written word; the Vietnamese clue gate is unchanged.
+highlights use one word or value per correction, including on the final sentence; the
+Vietnamese clue gate is unchanged.
 
 On the English host, Settings → Loại thẻ → Sửa lỗi opens `/feed/error-marking`. The
-dedicated feed loads batches from the served English catalog, orders each filter from
-easier to harder, and wraps after its last card. Flick up/down to turn pages; only a
-forward gesture from the last page moves to the next lesson. Entrances still animate
-on the shared clock, but there are no timed page turns or early reveal button in this feed.
+dedicated route uses the same reader, sound and playback controls as the vocabulary
+feed, with skill and CEFR filters in Settings. Flicks move between lessons and the
+left/right tap zones turn scenes. Timed playback follows the regular feed settings;
+there is no early reveal button on an error-marking lesson. The stream orders the
+matching lessons from easier to harder and cycles through them.
 The deck is not included in the usual word stream or the mix. Edit the source in
 `docs/Batches/en/error-marking-pilot.json` and compile with
 `npm run vocab:import -- docs/Batches/en/error-marking-pilot.json --pack en-error-marking`.

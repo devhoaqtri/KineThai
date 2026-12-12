@@ -126,6 +126,8 @@ export function VocabularyStream({
   onLeadTaken?: () => void;
 }) {
   const query = useVocabularyFeed(seed, filters, demo?.deck);
+  // Practice lessons can be repeated immediately, even if their pool is small.
+  const repeatLessons = filters.kind === "error-marking";
   // The shared word leads, as one extra occurrence outside every server page, and the
   // stream's own copy of it (if it has one) is dropped so it never plays twice.
   const [leadWord] = useState(lead);
@@ -182,13 +184,15 @@ export function VocabularyStream({
   const loadStalled = query.entries.length > 0 && (query.isError || query.isPaused);
   const visibleEntries = useMemo(
     () =>
-      selectVisibleEntries(
-        entries,
-        admitted.current,
-        (id) => isWordAllowed(history, id, now),
-        loadStalled,
-      ),
-    [entries, history, now, loadStalled],
+      repeatLessons
+        ? entries
+        : selectVisibleEntries(
+            entries,
+            admitted.current,
+            (id) => isWordAllowed(history, id, now),
+            loadStalled,
+          ),
+    [entries, history, now, loadStalled, repeatLessons],
   );
   const visibleIds = useMemo(
     () => new Set(visibleEntries.map((entry) => entry.occurrenceId)),
@@ -267,8 +271,9 @@ export function VocabularyStream({
   // read, each then blocked for a day. Recorded once per occurrence.
   const recorded = useRef(new Set<string>());
   const recordViewed = (entry: FeedEntry) => {
-    if (recorded.current.has(entry.occurrenceId)) return;
-    recorded.current.add(entry.occurrenceId);
+    const key = repeatLessons ? entry.word.id : entry.occurrenceId;
+    if (recorded.current.has(key)) return;
+    recorded.current.add(key);
     onRecordView(entry.word);
   };
   const activeEntry = visibleEntries[activeIndex];
@@ -278,6 +283,11 @@ export function VocabularyStream({
   }, [activeOccurrenceId]);
   // The music counts a word that held the screen for a moment, read or not.
   const shown = useRef(new Set<string>());
+  useEffect(() => {
+    if (!repeatLessons) return;
+    const buffered = new Set(entries.map((entry) => entry.occurrenceId));
+    for (const id of shown.current) if (!buffered.has(id)) shown.current.delete(id);
+  }, [entries, repeatLessons]);
   useEffect(() => {
     if (!activeOccurrenceId || suspended || !onWordShown) return;
     if (shown.current.has(activeOccurrenceId)) return;
@@ -539,6 +549,7 @@ export function VocabularyStream({
                   onWordFinished={onWordFinished}
                   onViewed={() => recordViewed(entry)}
                   revealButtonLabel={revealButtonLabel}
+                  streamGestures
                   onToggleAutoplay={onToggleAutoplay}
                 />
               </div>

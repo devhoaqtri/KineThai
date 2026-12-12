@@ -30,7 +30,13 @@ function shareText(url: string): string {
  * @param props.code The word's share code; absent, nothing renders.
  * @returns The button, or null when the word has no code yet.
  */
-export function ShareChallengeButton({ code }: { code?: string }): React.ReactElement | null {
+export function ShareChallengeButton({
+  code,
+  inActionStrip = false,
+}: {
+  code?: string;
+  inActionStrip?: boolean;
+}): React.ReactElement | null {
   const [done, setDone] = useState(false);
   const timer = useRef<number | null>(null);
   useEffect(
@@ -75,22 +81,32 @@ export function ShareChallengeButton({ code }: { code?: string }): React.ReactEl
     }
   }
 
-  return (
-    <div className="vocab-share-dock">
-      <button
-        type="button"
-        className="vocab-share-button"
-        data-done={done || undefined}
-        onClick={share}
-        aria-label={done ? "Đã chép link tới từ này" : "Chia sẻ link tới từ này"}
-        title="Chia sẻ link tới từ này"
-      >
-        <span className="vocab-share-face-bg" aria-hidden="true" />
-        <span className="vocab-share-face">
-          {done ? <Check size={15} /> : <Share size={15} />}
-          <span className="vocab-share-label">{done ? "Đã chép!" : "Chia sẻ"}</span>
-        </span>
-      </button>
-    </div>
+  const icon = done ? (
+    <Check size={inActionStrip ? 16 : 15} />
+  ) : (
+    <Share size={inActionStrip ? 16 : 15} />
   );
+  const button = (
+    <button
+      type="button"
+      className={inActionStrip ? "vocab-emoji-strip-btn" : "vocab-share-button"}
+      data-done={done || undefined}
+      onClick={share}
+      aria-label={done ? "Đã chép link tới từ này" : "Chia sẻ link tới từ này"}
+      title="Chia sẻ link tới từ này"
+    >
+      {inActionStrip ? (
+        icon
+      ) : (
+        <>
+          <span className="vocab-share-face-bg" aria-hidden="true" />
+          <span className="vocab-share-face">
+            {icon}
+            <span className="vocab-share-label">{done ? "Đã chép!" : "Chia sẻ"}</span>
+          </span>
+        </>
+      )}
+    </button>
+  );
+  return inActionStrip ? button : <div className="vocab-share-dock">{button}</div>;
 }

@@ -2,6 +2,8 @@
 import type { Catalog, VocabularyLevel } from "./schema";
 import { kindOf, type ContentKind, type FeedKind } from "./content-types/kinds";
 import { mixWeights } from "./content-types/tuning";
+import { ERROR_FOCUSES } from "./content-types/error-marking-schema";
+import { CEFR_LEVELS } from "./schema";
 import { LEVEL_SAMPLE_PRIORITY, difficultyLevels } from "./difficulty";
 import { getHanCharCount, isHanAnswer } from "./hanzi";
 import { randomGenerator } from "./random";
@@ -17,6 +19,12 @@ function fromMiddle<T>(list: readonly T[]): T[] {
 export const MAX_POSITION = 1_000_000_000_000;
 const pools = new Map<string, Uint32Array>();
 const orders = new Map<string, Uint32Array>();
+
+function matchesTopic(word: Catalog["words"][number], topic: string): boolean {
+  if (!topic) return true;
+  if (word.kind === "error-marking") return word.focus === topic;
+  return word.topics?.includes(topic) ?? word.topic === topic;
+}
 
 function remember(cache: Map<string, Uint32Array>, key: string, value: Uint32Array, cap: number) {
   cache.delete(key);
@@ -61,12 +69,19 @@ function matchingPool(
     if (kindOf(word) !== kind) return;
     // A word carries several usage domains; the legacy single `topic` is the fallback
     // for a deck compiled before the axis became multi-valued.
-    if (topic && !(word.topics?.includes(topic) ?? word.topic === topic)) return;
+    if (!matchesTopic(word, topic)) return;
     // A word with no CEFR level cannot belong to any band, so a filtered stream
     // excludes it while an unfiltered one still offers it.
     if (allowed && !(word.level && allowed.has(word.level))) return;
     matches.push(index);
   });
+  if (kind === "error-marking") {
+    const rank = (index: number) => {
+      const word = catalog.words[index];
+      return word?.kind === "error-marking" ? CEFR_LEVELS.indexOf(word.level) : -1;
+    };
+    matches.sort((a, b) => rank(a) - rank(b));
+  }
   return remember(pools, key, Uint32Array.from(matches), 64);
 }
 
@@ -112,7 +127,7 @@ function levelTally(catalog: Catalog, topic: string, kind: ContentKind) {
   const byLevel = new Map<VocabularyLevel, typeof catalog.words>();
   for (const word of catalog.words) {
     if (kindOf(word) !== kind) continue;
-    if (topic && !(word.topics?.includes(topic) ?? word.topic === topic)) continue;
+    if (!matchesTopic(word, topic)) continue;
     total += 1;
     if (!word.level) continue;
     counts[word.level] = (counts[word.level] ?? 0) + 1;
@@ -261,7 +276,9 @@ export function readCatalogPage(catalog: Catalog, input: FeedRequest): FeedPage 
   }`;
   const pick = (pool: Uint32Array, key: string, at: number) => ({
     cycle: Math.floor(at / pool.length),
-    word: catalog.words[pool[indexAt(pool.length, key, at)]],
+    word: catalog.words[
+      pool[kind === "error-marking" ? at % pool.length : indexAt(pool.length, key, at)]
+    ],
   });
   let matching: number;
   let slotAt: ((absolute: number) => { cycle: number; word: Catalog["words"][number] }) | null;
@@ -315,7 +332,10 @@ export function readCatalogPage(catalog: Catalog, input: FeedRequest): FeedPage 
     levelSamples: tally.samples,
     topicTotal: tally.total,
     name: catalog.name,
-    topics: catalog.topics,
-    levels: catalog.levels,
+    topics: kind === "error-marking" ? [...ERROR_FOCUSES] : catalog.topics,
+    levels:
+      kind === "error-marking"
+        ? CEFR_LEVELS.filter((item) => (tally.counts[item] ?? 0) > 0)
+        : catalog.levels,
   };
 }

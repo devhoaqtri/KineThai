@@ -365,6 +365,7 @@ export function VocabularyStage({
   /** The reader opened (true) or closed (false) the answer's grammar section by hand. */
   onGrammarHold?: (held: boolean) => void;
 }) {
+  const showAnswerPanel = !!stage.reveal && word.kind !== "error-marking";
   const details = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const meaningRef = useRef<HTMLParagraphElement>(null);
@@ -408,7 +409,7 @@ export function VocabularyStage({
   useLayoutEffect(() => {
     setPanelTop(null);
     setAnswerFit(null);
-    if (!stage.reveal || still) return;
+    if (!showAnswerPanel || still) return;
     const stageEl = stageRef.current;
     const card = stageEl?.closest<HTMLElement>(".vocab-card");
     const panel = panelRef.current;
@@ -566,7 +567,7 @@ export function VocabularyStage({
       observer.disconnect();
       position.disconnect();
     };
-  }, [stage.reveal, stage.id, word.id, playKey, still]);
+  }, [showAnswerPanel, stage.id, word.id, playKey, still]);
   // The share tab always sits in the panel's top-right corner. It used to move up there
   // only when the page's height had been shared out (answerFit), and sat in the bottom-
   // right corner otherwise, so the reader found it in one place on one word and the other
@@ -575,7 +576,7 @@ export function VocabularyStage({
   const shareFloat = useShareTopFloat({
     panel: panelRef,
     scroll: details,
-    enabled: !!stage.reveal && !still,
+    enabled: showAnswerPanel && !still,
   });
   const pageMotion: PageMotion = { direction, reveal: !!stage.reveal, axis: pageAxis };
   return (
@@ -620,7 +621,7 @@ export function VocabularyStage({
           <motion.div
             key={`${stage.id}-${playKey}`}
             className="vocab-stage-band"
-            data-reveal={stage.reveal ? "" : undefined}
+            data-reveal={showAnswerPanel ? "" : undefined}
             custom={pageMotion}
             variants={BAND_VARIANTS}
             initial="enter"
@@ -677,9 +678,8 @@ export function VocabularyStage({
                     // A clue sits a little above the middle of the feed's band, which carries
                     // chrome at its foot; a band with its own margins (clueInsets, the TikTok
                     // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
-                    y: stage.reveal ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
-                    loop:
-                      stage.reveal && !still && word.kind !== "error-marking" ? spec.loop : "none",
+                    y: showAnswerPanel ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
+                    loop: showAnswerPanel && !still ? spec.loop : "none",
                   }}
                   playKey={playKey}
                   playing={playing}
@@ -690,7 +690,7 @@ export function VocabularyStage({
                   // other rhythm arrives the way its reveal style says.
                   entranceSeed={word.id}
                   entrance={spec.entrance}
-                  fitAsUnit={!!stage.reveal && word.kind !== "error-marking"}
+                  fitAsUnit={showAnswerPanel}
                   dataEmphasis={stage.dataEmphasis}
                   boundPhrases={stage.boundPhrases}
                   secondaryEmphasis={stage.secondaryEmphasis}
@@ -698,11 +698,10 @@ export function VocabularyStage({
                   emphasisPool={emphasisPool}
                   accentColor={accentColor}
                   timeScale={timeScale}
-                  // The answer is one word fitted as a unit; only clue pages are broken
-                  // into lines.
-                  measuredLayout={stage.reveal ? undefined : textBudget}
+                  // A corrected sentence uses the full clue band and measured line breaks.
+                  measuredLayout={showAnswerPanel ? undefined : textBudget}
                   fitInsets={
-                    stage.reveal
+                    showAnswerPanel
                       ? answerFit?.word
                         ? { top: answerFit.word.top, bottom: answerFit.word.bottom }
                         : undefined
@@ -714,7 +713,7 @@ export function VocabularyStage({
           </motion.div>
         )}
       </AnimatePresence>
-      {stage.reveal && (
+      {showAnswerPanel && (
         <motion.div
           ref={panelRef}
           className="vocab-reveal-details"

@@ -20,6 +20,11 @@
   text-wrap: pretty;
 }
 
+.error-marking-sentence,
+.error-marking-correction {
+  line-height: 1.64;
+}
+
 .error-marking-word {
   display: inline-block;
   vertical-align: baseline;
@@ -30,6 +35,11 @@
   position: relative;
   display: inline-block;
   white-space: nowrap;
+}
+
+.error-marking-target {
+  /* Space the rows out without stretching the mark away from its own letters. */
+  line-height: 1.32;
 }
 
 .error-marking-target[data-insertion] {
@@ -54,7 +64,18 @@
 
 .error-marking-sentence:has([data-swap]),
 .error-marking-correction[data-swap] {
+  line-height: 1.88;
+}
+
+.error-marking-target[data-swap],
+.error-marking-swap {
   line-height: 1.64;
+}
+
+.error-marking-stroke[data-stroke="circle"] {
+  inset: -0.2em -0.17em auto;
+  width: calc(100% + 0.34em);
+  height: calc(100% + 0.38em);
 }
 
 .error-marking-stroke[data-stroke="swap"] {
@@ -144,7 +165,7 @@
   inset-inline-start: 0;
 }
 
-.error-marking-right[data-highlight],
+.error-marking-accent,
 .error-marking-term {
   color: var(--vocab-accent);
 }

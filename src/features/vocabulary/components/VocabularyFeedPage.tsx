@@ -50,6 +50,8 @@ import { DeckLocaleContext } from "../lib/deck-locale";
 import { loadDemoDeck } from "../lib/demo-deck";
 import { useServedWord } from "../hooks/useServedWord";
 import { Link } from "@tanstack/react-router";
+import type { FeedKind } from "../lib/content-types/kinds";
+import { errorFeedSearch, type ErrorFeedFilters } from "../lib/error-marking-feed";
 
 // The export studio and the recorder's scenes style themselves from this sheet. The recorder
 // drives this page too, so it loads here on the dev server; production builds never see it.
@@ -80,6 +82,9 @@ const ALL_FILTERS: VocabularyFilters = { topic: "", level: "", difficulty: DIFFI
 export function VocabularyFeedPage({
   locale,
   sharedCode,
+  initialKind,
+  errorFilters,
+  onErrorFilters,
 }: {
   locale?: TargetLocale;
   /**
@@ -87,7 +92,11 @@ export function VocabularyFeedPage({
    * other, and carries on with the reader's own stream after it.
    */
   sharedCode?: string;
+  initialKind?: FeedKind;
+  errorFilters?: ErrorFeedFilters;
+  onErrorFilters?: (value: ErrorFeedFilters) => void;
 }) {
+  const errorMarking = errorFilters !== undefined;
   // The shared word is fetched before the stream mounts, so it is the first word on
   // screen rather than one that slides in above a word already playing. A code the deck no
   // longer has (or a failed lookup) opens the feed as usual.
@@ -99,7 +108,17 @@ export function VocabularyFeedPage({
   const [sharedTaken, setSharedTaken] = useState(false);
   const takeShared = useCallback(() => setSharedTaken(true), []);
   const [seed, setSeed] = useState(newSeed);
-  const [filters, setFilters] = useState<VocabularyFilters>(ALL_FILTERS);
+  const [savedFilters, setFilters] = useState<VocabularyFilters>(() =>
+    initialKind ? { ...ALL_FILTERS, kind: initialKind } : ALL_FILTERS,
+  );
+  const filters: VocabularyFilters = errorFilters
+    ? {
+        ...savedFilters,
+        kind: "error-marking",
+        topic: errorFilters.focus ?? "",
+        level: errorFilters.level ?? "",
+      }
+    : savedFilters;
   const [presentation, setPresentation] = useState<Presentation>(() => ({
     theme: "mix",
     style: "mix",
@@ -132,7 +151,7 @@ export function VocabularyFeedPage({
   // the two where the finished demo word recedes under the picker building up over it
   // (lib/picker-entrance): both are mounted until the picker covers the screen.
   const [stage, setStage] = useState<"pending" | "demo" | "handover" | "onboarding" | "feed">(
-    "pending",
+    errorMarking ? "feed" : "pending",
   );
   // The demo's words are still on screen through the handover, and are still not the
   // reader's: nothing they do counts, and nothing they touch is stored.
@@ -156,6 +175,7 @@ export function VocabularyFeedPage({
   }, [packName]);
   const packNoticePresence = usePresence(packNotice, PACK_NOTICE_EXIT_MS);
   useEffect(() => {
+    if (errorMarking) return;
     const sync = () => {
       const pack = readCustomPack();
       setPackName(pack?.catalog.name ?? null);
@@ -182,8 +202,9 @@ export function VocabularyFeedPage({
     };
     window.addEventListener(CUSTOM_PACK_EVENT, sync);
     return () => window.removeEventListener(CUSTOM_PACK_EVENT, sync);
-  }, []);
+  }, [errorMarking]);
   useEffect(() => {
+    if (errorMarking) return;
     const pack = readCustomPack();
     if (pack) {
       setPackName(pack.catalog.name);
@@ -207,7 +228,7 @@ export function VocabularyFeedPage({
     }
     setFilters((current) => ({ ...current, difficulty: stored }));
     setStage("feed");
-  }, []);
+  }, [errorMarking]);
   // A difficulty chosen on another language's deck can name a track this deck has not
   // reached — the ids are shared, the ceilings are not — and would stream nothing. Once the
   // served page reports its levels, drop any such choice to "every level" so the feed is
@@ -216,7 +237,7 @@ export function VocabularyFeedPage({
   // metadata on every pack/deck transition, so the levels here always describe the source
   // the reader is on — never a stale page from the one they just left.
   useEffect(() => {
-    if (packName) return; // an imported pack plays every word; nothing to clamp
+    if (errorMarking || packName) return;
     if (inDemo) return; // the demo's level is not the reader's; never store it
     if (!metadata?.levels?.length) return;
     const safe = clampDifficultyToDeck(filters.difficulty, metadata.levels);
@@ -224,7 +245,7 @@ export function VocabularyFeedPage({
     writeDifficultyChoice(locale ?? "en", safe);
     setFilters((current) => ({ ...current, difficulty: safe }));
     setSeed(newSeed());
-  }, [metadata, packName, filters.difficulty, inDemo]);
+  }, [metadata, packName, filters.difficulty, inDemo, errorMarking]);
   const pickDifficulty = useCallback((difficulty: string) => {
     writeDifficultyChoice(locale ?? "en", difficulty);
     setFilters((current) => ({ ...current, difficulty }));
@@ -384,6 +405,14 @@ export function VocabularyFeedPage({
                   (value.kind ?? "word") === (filters.kind ?? "word")
                 )
                   return;
+                if (errorMarking) {
+                  setFilters({ ...ALL_FILTERS, difficulty: value.difficulty });
+                  onErrorFilters?.(
+                    errorFeedSearch.parse({ focus: value.topic, level: value.level }),
+                  );
+                  setSeed(newSeed());
+                  return;
+                }
                 // The level chosen here is the one the next visit opens on. Picked during the
                 // demo, it is also the reader's answer to the picker the demo leads to, so the
                 // feed carries straight on with it.
@@ -494,6 +523,12 @@ export function VocabularyFeedPage({
                 onMetadata={setMetadata}
                 onRestart={shuffle}
                 onClearFilters={() => {
+                  if (errorMarking) {
+                    setFilters(ALL_FILTERS);
+                    onErrorFilters?.({});
+                    setSeed(newSeed());
+                    return;
+                  }
                   if (!demo) writeDifficultyChoice(locale ?? "en", ALL_FILTERS.difficulty);
                   setFilters(ALL_FILTERS);
                 }}

@@ -25,12 +25,15 @@ export async function fetchVocabularyPage(input: {
   signal: AbortSignal;
 }): Promise<FeedPage> {
   // An imported pack plays entirely in the browser: no request, only its own words.
-  const local = readCustomPage({
-    seed: input.seed,
-    ...input.filters,
-    position: input.cursor.position,
-    limit: VOCAB_PAGE_LIMIT,
-  });
+  const local =
+    input.filters.kind === "error-marking"
+      ? null
+      : readCustomPage({
+          seed: input.seed,
+          ...input.filters,
+          position: input.cursor.position,
+          limit: VOCAB_PAGE_LIMIT,
+        });
   if (local) return local;
   const query = new URLSearchParams({
     seed: input.seed,
