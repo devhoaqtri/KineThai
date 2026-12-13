@@ -1,6 +1,7 @@
 import { TEACHER_CLUE_PHOTOS } from "./picture-clues";
 
-export const MAX_TEACHER_PAGES = 7;
+export const MIN_TEACHER_PAGES = 4;
+export const MAX_TEACHER_PAGES = 8;
 
 type Field = {
   label: string;
@@ -40,7 +41,7 @@ export const TEACHER_TEMPLATES = {
     second: { label: "Second expression", sample: "Lend a book", max: 50 },
     note: {
       label: "Short note",
-      sample: "You borrow from someone; you lend to someone.",
+      sample: "Borrow là mượn của ai, lend là cho ai mượn.",
       max: 116,
       lines: 2,
       optional: true,
@@ -53,7 +54,7 @@ export const TEACHER_TEMPLATES = {
     after: { label: "After the edit", sample: " the station early.", max: 45, optional: true },
     reason: {
       label: "Explanation",
-      sample: "Dùng “at” trước một địa_điểm cụ_thể như nhà_ga.",
+      sample: "Dùng at khi đến một nơi cụ_thể như nhà_ga.",
       max: 120,
       lines: 2,
     },
@@ -90,11 +91,11 @@ export const TEACHER_TEMPLATES = {
     before: { label: "Before the gap", sample: "It depends", max: 50, optional: true },
     answer: { label: "Missing text", sample: "on", max: 24 },
     after: { label: "After the gap", sample: "the weather.", max: 50, optional: true },
-    note: { label: "Short note", sample: "Learn “depend on” as a pair.", max: 96, optional: true },
+    note: { label: "Short note", sample: "Nhớ cả cụm depend on nhé.", max: 96, optional: true },
   }),
   spelling: template("Spelling Build", "Letters arrive one at a time", "rose-quartz", {
     word: { label: "Word", sample: "necessary", max: 24 },
-    note: { label: "Spelling note", sample: "One c, two s's.", max: 96, optional: true },
+    note: { label: "Spelling note", sample: "Nhớ 1 chữ c, 2 chữ s nhé.", max: 96, optional: true },
   }),
   listen: template("Listen and Reveal", "Hear a phrase before reading it", "slate-cyan", {
     text: {
@@ -124,7 +125,7 @@ export const TEACHER_TEMPLATES = {
     root: { label: "Base word", sample: "decide", max: 30 },
     forms: {
       label: "Related forms, one word | label per line",
-      sample: "decision | noun\ndecisive | adjective\nindecisive | adjective",
+      sample: "decision | danh_từ\ndecisive | tính_từ\nindecisive | tính_từ",
       max: 164,
       lines: 4,
     },
@@ -157,15 +158,34 @@ export type TeacherPageDraft = {
 
 export type TeacherLessonDraft = { title: string; pages: TeacherPageDraft[] };
 
-export function makeTeacherPage(id: string, template: TeacherTemplateId): TeacherPageDraft {
+/** Drafts can start with one scene. A lesson needs a complete playable sequence. */
+export function teacherLessonIssue(lesson: TeacherLessonDraft): string | null {
+  if (lesson.pages.length < MIN_TEACHER_PAGES || lesson.pages.length > MAX_TEACHER_PAGES) {
+    return `Use ${MIN_TEACHER_PAGES} to ${MAX_TEACHER_PAGES} scenes.`;
+  }
+  for (const [index, page] of lesson.pages.entries()) {
+    const issue = teacherPageIssue(page);
+    if (issue) return `Scene ${index + 1}: ${issue}`;
+  }
+  return null;
+}
+
+export function makeTeacherPage(
+  id: string,
+  template: TeacherTemplateId,
+  fields: Record<string, string> = {},
+): TeacherPageDraft {
   const definition = TEACHER_TEMPLATES[template];
   return {
     id,
     template,
     version: definition.version,
-    fields: Object.fromEntries(
-      Object.entries(definition.fields).map(([key, field]) => [key, field.sample]),
-    ),
+    fields: {
+      ...Object.fromEntries(
+        Object.entries(definition.fields).map(([key, field]) => [key, field.sample]),
+      ),
+      ...fields,
+    },
   };
 }
 

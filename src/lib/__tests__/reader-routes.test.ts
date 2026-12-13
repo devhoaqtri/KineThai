@@ -11,6 +11,8 @@ describe("isAllowedPage", () => {
       "/feed/saved",
       "/feed/library",
       "/feed/error-marking",
+      "/feed/beta",
+      "/teacher/nova-rae",
       "/w/QJR",
       "/privacy",
       "/terms",
@@ -62,7 +64,7 @@ describe("isAllowedPage", () => {
   });
 
   it("refuses anything else, including look-alike paths", () => {
-    for (const path of ["/feedx", "/feed/other", "/w", "/w/a/b", "/privacy/x", "/random"]) {
+    for (const path of ["/feedx", "/feed/other", "/feed/teacher-preview", "/teacher/someone", "/w", "/w/a/b", "/privacy/x", "/random"]) {
       expect(isAllowedPage(path), path).toBe(false);
     }
   });

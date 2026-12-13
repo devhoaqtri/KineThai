@@ -53,9 +53,11 @@ import { Route as CarouselCodeRouteImport } from './routes/carousel.$code'
 import { Route as ExportCodeRouteImport } from './routes/export.$code'
 import { Route as FeedIndexRouteImport } from './routes/feed/index'
 import { Route as FeedAboutRouteImport } from './routes/feed/about'
+import { Route as FeedBetaRouteImport } from './routes/feed/beta'
 import { Route as FeedErrorMarkingRouteImport } from './routes/feed/error-marking'
 import { Route as FeedLibraryRouteImport } from './routes/feed/library'
 import { Route as FeedSavedRouteImport } from './routes/feed/saved'
+import { Route as TeacherHandleRouteImport } from './routes/teacher/$handle'
 import { Route as WCodeRouteImport } from './routes/w.$code'
 import { Route as AuthenticatedPPostIdRouteImport } from './routes/_authenticated/p.$postId'
 import { Route as AuthenticatedUUsernameRouteImport } from './routes/_authenticated/u.$username'
@@ -292,6 +294,11 @@ const FeedAboutRoute = FeedAboutRouteImport.update({
   path: '/feed/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedBetaRoute = FeedBetaRouteImport.update({
+  id: '/feed/beta',
+  path: '/feed/beta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedErrorMarkingRoute = FeedErrorMarkingRouteImport.update({
   id: '/feed/error-marking',
   path: '/feed/error-marking',
@@ -305,6 +312,11 @@ const FeedLibraryRoute = FeedLibraryRouteImport.update({
 const FeedSavedRoute = FeedSavedRouteImport.update({
   id: '/feed/saved',
   path: '/feed/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeacherHandleRoute = TeacherHandleRouteImport.update({
+  id: '/teacher/$handle',
+  path: '/teacher/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WCodeRoute = WCodeRouteImport.update({
@@ -421,9 +433,11 @@ export interface FileRoutesByFullPath {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
   '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/feed/': typeof FeedIndexRoute
@@ -482,9 +496,11 @@ export interface FileRoutesByTo {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
   '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin': typeof AdminIndexRoute
   '/feed': typeof FeedIndexRoute
@@ -546,9 +562,11 @@ export interface FileRoutesById {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
   '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/feed/': typeof FeedIndexRoute
@@ -610,9 +628,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
     | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin/'
     | '/feed/'
@@ -671,9 +691,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
     | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin'
     | '/feed'
@@ -734,9 +756,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
     | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin/'
     | '/feed/'
@@ -776,9 +800,11 @@ export interface RootRouteChildren {
   CarouselCodeRoute: typeof CarouselCodeRoute
   ExportCodeRoute: typeof ExportCodeRoute
   FeedAboutRoute: typeof FeedAboutRoute
+  FeedBetaRoute: typeof FeedBetaRoute
   FeedErrorMarkingRoute: typeof FeedErrorMarkingRoute
   FeedLibraryRoute: typeof FeedLibraryRoute
   FeedSavedRoute: typeof FeedSavedRoute
+  TeacherHandleRoute: typeof TeacherHandleRoute
   WCodeRoute: typeof WCodeRoute
   FeedIndexRoute: typeof FeedIndexRoute
   ApiDevCarouselRoute: typeof ApiDevCarouselRoute
@@ -1104,6 +1130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed/beta': {
+      id: '/feed/beta'
+      path: '/feed/beta'
+      fullPath: '/feed/beta'
+      preLoaderRoute: typeof FeedBetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feed/error-marking': {
       id: '/feed/error-marking'
       path: '/feed/error-marking'
@@ -1123,6 +1156,13 @@ declare module '@tanstack/react-router' {
       path: '/feed/saved'
       fullPath: '/feed/saved'
       preLoaderRoute: typeof FeedSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teacher/$handle': {
+      id: '/teacher/$handle'
+      path: '/teacher/$handle'
+      fullPath: '/teacher/$handle'
+      preLoaderRoute: typeof TeacherHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/w/$code': {
@@ -1316,9 +1356,11 @@ const rootRouteChildren: RootRouteChildren = {
   CarouselCodeRoute: CarouselCodeRoute,
   ExportCodeRoute: ExportCodeRoute,
   FeedAboutRoute: FeedAboutRoute,
+  FeedBetaRoute: FeedBetaRoute,
   FeedErrorMarkingRoute: FeedErrorMarkingRoute,
   FeedLibraryRoute: FeedLibraryRoute,
   FeedSavedRoute: FeedSavedRoute,
+  TeacherHandleRoute: TeacherHandleRoute,
   WCodeRoute: WCodeRoute,
   FeedIndexRoute: FeedIndexRoute,
   ApiDevCarouselRoute: ApiDevCarouselRoute,

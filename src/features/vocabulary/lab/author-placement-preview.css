@@ -1,0 +1,156 @@
+.vocab-author-preview {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-inline-size: 100%;
+}
+
+.vocab-author-profile-link {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+}
+
+.vocab-author-profile-link:hover .vocab-author-preview-avatar {
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.vocab-author-lessons-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding: 0;
+  color: var(--chrome-ink);
+  background: transparent;
+  text-align: start;
+  text-shadow: var(--chrome-icon-shadow);
+}
+
+.vocabulary-shell .vocab-author-preview :is(a, button):focus-visible {
+  outline-width: 2px;
+  outline-offset: 1px;
+}
+
+@media (max-width: 430px) {
+  .vocab-toolbar-row:has(.vocab-author-preview) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .vocab-toolbar-left:has(.vocab-author-preview) {
+    justify-self: stretch;
+    margin-left: 0;
+  }
+
+  .vocab-toolbar-left .vocab-author-preview-caret {
+    display: none;
+  }
+}
+
+.vocab-author-preview-avatar {
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 0 0 1px currentColor;
+}
+
+.vocab-author-preview-avatar img {
+  object-fit: cover;
+}
+
+.vocab-author-preview-initials {
+  color: #fff;
+  background: #285b50;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.vocab-author-preview-copy {
+  display: grid;
+  line-height: 1.2;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.vocab-author-preview-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vocab-author-preview-org {
+  font-size: 11px;
+}
+
+.vocab-author-preview-caret {
+  flex: none;
+}
+
+.vocab-author-library {
+  display: flex;
+  flex-direction: column;
+  inline-size: min(352px, calc(100vw - 24px));
+  max-block-size: min(480px, var(--radix-popover-content-available-height));
+  overflow: hidden;
+  padding: 0;
+  border-radius: 8px;
+  font-family: Inter, sans-serif;
+}
+
+.vocab-author-library button {
+  cursor: pointer;
+}
+
+.vocab-author-library button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.vocab-author-library-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px 6px;
+  flex: none;
+}
+
+.vocab-author-library h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vocab-author-return {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-block-size: 36px;
+  padding-inline: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.vocab-author-return:hover {
+  color: var(--foreground);
+}
+
+.vocabulary-shell:has(.vocab-author-feed-card) {
+  --author-feed-head: max(72px, calc(env(safe-area-inset-top) + 64px));
+  --author-feed-foot: calc(var(--vocab-chrome-top) + 12px);
+}
+
+.vocab-author-feed-card > .teacher-scene-surface {
+  position: absolute;
+  inset: var(--author-feed-head) max(0px, calc((100% - 560px) / 2)) var(--author-feed-foot);
+  color: var(--vocab-ink);
+}
+
+.vocab-author-actions {
+  justify-content: center;
+}

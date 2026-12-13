@@ -206,14 +206,9 @@
    after) and is masked to fade out at BOTH edges, so it announces the track and clears
    without repeating. */
 .vocab-now-playing {
-  /* The song's name lives inside the transport group's own horizontal span. `left` and
-     `right` are insets from the toolbar's edges, so the box stretches between them; each
-     is the GREATER of the controls-±15% bound and a fixed clearance — off the difficulty
-     label (the measured `--vocab-tagline-right`, plus 14px) on the left, off the corner
-     gear on the right. On a wide screen the ±15% overhang wins and the label reads as a
-     caption centred under the controls; on a narrow screen the difficulty label closes in
-     first, so the box shortens rather than overlap it. Absolute so it adds no height to
-     the fixed toolbar; the scrim already covers this band. */
+  /* The song name spans the transport controls with a 15% overhang, clipped to clear
+     the measured title or author caption by 14px on the left and the gear on the right.
+     Absolute so a long caption shortens the ticker instead of widening the toolbar. */
   position: absolute;
   top: var(--vocab-tagline-mid, 49px);
   transform: translateY(-50%);
@@ -226,6 +221,7 @@
     calc(var(--vocab-corner, 44px) + 12px)
   );
   overflow: hidden;
+  pointer-events: none;
   text-align: center;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);

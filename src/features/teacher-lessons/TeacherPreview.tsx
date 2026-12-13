@@ -7,7 +7,13 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  type MotionValue,
+  type Transition,
+} from "framer-motion";
 import { ImageOff, Volume2 } from "lucide-react";
 import { DEFAULT_CANVAS, getPalette, type CanvasSpec, type Entrance } from "@/features/canvas";
 import { WordSequenceText } from "@/features/post-player/components/WordSequenceText";
@@ -36,6 +42,7 @@ import { TEACHER_CLUE_PHOTOS } from "./picture-clues";
 import { useTeacherVoice } from "./useTeacherVoice";
 
 const INSETS = { top: 45, bottom: 42 };
+const GAP_BEATS = { answer: 1.1, underline: 1.24, note: 1.54 };
 const GRAPHEMES =
   typeof Intl.Segmenter === "function"
     ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
@@ -103,8 +110,12 @@ export function teacherPageSeconds(page: TeacherPageDraft, reduced: boolean) {
     case "compare":
       return 4.2;
     case "clue":
-    case "gap":
       return 5;
+    case "gap": {
+      const note = page.fields.note?.trim();
+      const syllables = note ? note.split(/[\s_=]+/).length : 0;
+      return Math.max(3.4, GAP_BEATS.note + 0.7 + syllables * 0.16);
+    }
     case "spelling":
       return 2.8 + lettersOf(page.fields.word ?? "").length * 0.12;
     case "listen":
@@ -118,7 +129,7 @@ export function teacherPageSeconds(page: TeacherPageDraft, reduced: boolean) {
 
 type SceneMotion = { animated: boolean; reduced: boolean; pace: number };
 type StudyProps = SceneMotion & { page: TeacherPageDraft; playing: boolean; width: number };
-type TimedStudyProps = StudyProps & { onEnd: () => void };
+type TimedStudyProps = StudyProps & { onEnd: () => void; externalProgress?: MotionValue<number> };
 
 function useFitStudyCopy(
   safe: RefObject<HTMLDivElement | null>,
@@ -134,7 +145,7 @@ function useFitStudyCopy(
     const fit = () => {
       for (let size = Math.min(56, width * 0.15); size >= 10; size -= 1) {
         copy.style.fontSize = `${size}px`;
-        if (copy.scrollWidth <= copy.clientWidth && copy.offsetHeight <= band.clientHeight) break;
+        if (copy.scrollWidth <= band.clientWidth && copy.offsetHeight <= band.clientHeight) break;
       }
     };
     fit();
@@ -155,20 +166,59 @@ function Arrive({
   delay,
   children,
   className = "",
-}: SceneMotion & { delay: number; children: ReactNode; className?: string }) {
-  const controls = usePausableEntrance(
-    { opacity: 1, y: 0 },
-    { delay: delay * pace, duration: (reduced ? 0.2 : 0.32) * pace, ease: "easeOut" },
-    animated,
-  );
+  lang,
+  accent,
+}: SceneMotion & {
+  delay: number;
+  children: ReactNode;
+  className?: string;
+  lang?: string;
+  accent?: "answer" | "note";
+}) {
+  const initial = reduced
+    ? { opacity: 0 }
+    : accent === "answer"
+      ? { opacity: 0, y: 10, scale: 0.94 }
+      : { opacity: 0, y: accent === "note" ? 6 : 8 };
+  const target = reduced
+    ? { opacity: 1 }
+    : accent === "answer"
+      ? { opacity: 1, y: 0, scale: 1 }
+      : { opacity: 1, y: 0 };
+  const transition: Transition =
+    accent === "answer" && !reduced
+      ? { type: "spring", delay: delay * pace, duration: 0.3 * pace, bounce: 0.18 }
+      : {
+          delay: delay * pace,
+          duration: (reduced ? 0.16 : accent === "note" ? 0.21 : 0.32) * pace,
+          ease: accent ? [0.18, 0.8, 0.28, 1] : "easeOut",
+        };
+  const controls = usePausableEntrance(target, transition, animated);
   return (
     <motion.span
       className={className}
-      initial={animated ? { opacity: 0, y: reduced ? 0 : 8 } : false}
+      lang={lang}
+      initial={animated ? initial : false}
       animate={animated ? controls : undefined}
     >
       {children}
     </motion.span>
+  );
+}
+
+function GapUnderline({ animated, reduced, pace }: SceneMotion) {
+  const controls = usePausableEntrance(
+    reduced ? { opacity: 1 } : { scaleX: 1 },
+    { delay: GAP_BEATS.underline * pace, duration: 0.18 * pace, ease: "easeOut" },
+    animated,
+  );
+  return (
+    <motion.i
+      className="teacher-gap-underline"
+      aria-hidden="true"
+      initial={animated ? (reduced ? { opacity: 0 } : { scaleX: 0 }) : false}
+      animate={animated ? controls : undefined}
+    />
   );
 }
 
@@ -177,6 +227,8 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
   const type = useRef<HTMLDivElement>(null);
   const clock = useEntranceClock(!playing, page.id);
   const f = page.fields;
+  const [, gapPunctuation = "", gapSuffix = ""] =
+    (f.after ?? "").trim().match(/^([,.!?;:]*)(.*)$/s) ?? [];
   const motionProps = { animated, reduced, pace };
   useFitStudyCopy(safe, type, page, width);
   const line = (text: string | undefined) => encodeWordJoiners(text ?? "");
@@ -192,13 +244,19 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
               <div className="teacher-study-rule" />
               <Arrive
                 className="teacher-study-line teacher-study-accent"
-                delay={0.82}
+                delay={0.62}
                 {...motionProps}
               >
                 {line(f.second)}
               </Arrive>
               {f.note && (
-                <Arrive className="teacher-study-note" delay={1.45} {...motionProps}>
+                <Arrive
+                  className="teacher-study-note"
+                  lang="vi"
+                  accent="note"
+                  delay={1.1}
+                  {...motionProps}
+                >
                   {line(f.note)}
                 </Arrive>
               )}
@@ -212,6 +270,7 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
               <Arrive
                 className="teacher-study-line teacher-study-accent"
                 delay={2.1}
+                accent="answer"
                 {...motionProps}
               >
                 {line(f.answer)}
@@ -223,16 +282,30 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
               <div className="teacher-study-line">
                 {line(f.before)}
                 {f.before && " "}
-                <span className="teacher-gap-slot">
-                  <Arrive className="teacher-study-accent" delay={1.8} {...motionProps}>
-                    {line(f.answer)}
-                  </Arrive>
+                <span className="teacher-gap-tail">
+                  <span className="teacher-gap-slot">
+                    <Arrive
+                      className="teacher-study-accent"
+                      accent="answer"
+                      delay={GAP_BEATS.answer}
+                      {...motionProps}
+                    >
+                      {line(f.answer)}
+                    </Arrive>
+                    <GapUnderline {...motionProps} />
+                  </span>
+                  {gapPunctuation}
                 </span>
-                {f.after && " "}
-                {line(f.after)}
+                {gapSuffix && ` ${line(gapSuffix.trimStart())}`}
               </div>
               {f.note && (
-                <Arrive className="teacher-study-note" delay={2.45} {...motionProps}>
+                <Arrive
+                  className="teacher-study-note"
+                  lang="vi"
+                  accent="note"
+                  delay={GAP_BEATS.note}
+                  {...motionProps}
+                >
                   {line(f.note)}
                 </Arrive>
               )}
@@ -250,7 +323,9 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
               {f.note && (
                 <Arrive
                   className="teacher-study-note"
-                  delay={lettersOf(f.word ?? "").length * 0.12 + 0.3}
+                  lang="vi"
+                  accent="note"
+                  delay={lettersOf(f.word ?? "").length * 0.12 + 0.16}
                   {...motionProps}
                 >
                   {line(f.note)}
@@ -289,7 +364,16 @@ function StudyScene({ page, playing, width, animated, reduced, pace }: StudyProp
   );
 }
 
-function ListenScene({ page, playing, width, onEnd, animated, reduced, pace }: TimedStudyProps) {
+function ListenScene({
+  page,
+  playing,
+  width,
+  onEnd,
+  animated,
+  reduced,
+  pace,
+  externalProgress,
+}: TimedStudyProps) {
   const safe = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const { text = "", meaning = "", voice = "en-US" } = page.fields;
@@ -327,6 +411,7 @@ function ListenScene({ page, playing, width, onEnd, animated, reduced, pace }: T
           seconds={teacherPageSeconds(page, reduced) * pace}
           playing={playing}
           onEnd={onEnd}
+          externalProgress={externalProgress}
         />
       )}
     </EntranceClockContext.Provider>
@@ -353,7 +438,7 @@ function ListenTranscript({
         <span lang="en">{encodeWordJoiners(text)}</span>
       </Arrive>
       {meaning && (
-        <Arrive className="teacher-study-note" delay={0.72} {...motionProps}>
+        <Arrive className="teacher-study-note" accent="note" delay={0.54} {...motionProps}>
           <span lang="vi">{encodeWordJoiners(meaning)}</span>
         </Arrive>
       )}
@@ -361,7 +446,16 @@ function ListenTranscript({
   );
 }
 
-function PictureScene({ page, playing, width, onEnd, animated, reduced, pace }: TimedStudyProps) {
+function PictureScene({
+  page,
+  playing,
+  width,
+  onEnd,
+  animated,
+  reduced,
+  pace,
+  externalProgress,
+}: TimedStudyProps) {
   const safe = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const { photo, clue = "", answer = "" } = page.fields;
@@ -398,6 +492,7 @@ function PictureScene({ page, playing, width, onEnd, animated, reduced, pace }: 
             <Arrive
               className="teacher-study-line teacher-study-accent"
               delay={2.15}
+              accent="answer"
               {...{ animated, reduced, pace }}
             >
               {encodeWordJoiners(answer)}
@@ -410,6 +505,7 @@ function PictureScene({ page, playing, width, onEnd, animated, reduced, pace }: 
           seconds={teacherPageSeconds(page, reduced) * pace}
           playing={playing}
           onEnd={onEnd}
+          externalProgress={externalProgress}
         />
       )}
     </EntranceClockContext.Provider>
@@ -420,13 +516,16 @@ function PreviewProgress({
   seconds,
   playing,
   onEnd,
+  externalProgress,
 }: {
   seconds: number;
   playing: boolean;
   onEnd: () => void;
+  externalProgress?: MotionValue<number>;
 }) {
   const clock = useEntranceClock(!playing, "page");
-  const progress = useMotionValue(0);
+  const localProgress = useMotionValue(0);
+  const progress = externalProgress ?? localProgress;
   const fired = useRef(false);
   useAnimationFrame(() => {
     if (!playing || fired.current) return;
@@ -437,7 +536,7 @@ function PreviewProgress({
       onEnd();
     }
   });
-  return (
+  return externalProgress ? null : (
     <div className="teacher-canvas-progress" aria-hidden="true">
       <motion.span style={{ scaleX: progress }} />
     </div>
@@ -448,19 +547,26 @@ export function TeacherPreview({
   page,
   index,
   total,
+  label,
   playing,
   animated,
   reduced,
   pace,
   take,
   onEnd,
+  externalProgress,
+  surface = "preview",
 }: {
   page: TeacherPageDraft;
   index: number;
   total: number;
+  label?: string;
   playing: boolean;
   take: number;
   onEnd: () => void;
+  /** The feed can draw its own bar using the same clock that ends this scene. */
+  externalProgress?: MotionValue<number>;
+  surface?: "preview" | "feed";
 } & SceneMotion) {
   const frame = useRef<HTMLDivElement>(null);
   const [{ width, height }, setSize] = useState({ width: 320, height: 569 });
@@ -483,7 +589,7 @@ export function TeacherPreview({
     "--vocab-accent": palette?.accentA ?? "#ffdf75",
     "--vocab-accent-alt": palette?.accentB ?? "#91e4e0",
     "--vocab-button-ink": palette?.onAccent ?? "#171717",
-    background: palette?.background ?? "#102f38",
+    background: surface === "preview" ? (palette?.background ?? "#102f38") : undefined,
     fontFamily: `${palette?.font ?? "Inter"}, Inter, sans-serif`,
   } as CSSProperties;
   const spec: CanvasSpec = {
@@ -498,20 +604,23 @@ export function TeacherPreview({
     entrance: (f.entrance as Entrance | undefined) ?? "slide",
   };
   return (
-    <div className="teacher-canvas" ref={frame} style={style} data-teacher-template={page.template}>
+    <div
+      className={surface === "feed" ? "teacher-scene-surface" : "teacher-canvas"}
+      ref={frame}
+      style={style}
+      data-teacher-template={page.template}
+    >
       <div className="teacher-canvas-head">
-        <span>{template.label}</span>
-        <span>
-          {index + 1} / {total}
-        </span>
+        <span>{label ?? template.label}</span>
+        {!externalProgress && <span>{index + 1} / {total}</span>}
       </div>
       <div className="teacher-canvas-scene" key={`${page.id}:${take}`}>
         {issue ? (
           <p className="teacher-canvas-empty">{issue}</p>
         ) : page.template === "listen" ? (
-          <ListenScene {...{ page, playing, width, animated, reduced, pace, onEnd }} />
+          <ListenScene {...{ page, playing, width, animated, reduced, pace, onEnd, externalProgress }} />
         ) : page.template === "picture" ? (
-          <PictureScene {...{ page, playing, width, animated, reduced, pace, onEnd }} />
+          <PictureScene {...{ page, playing, width, animated, reduced, pace, onEnd, externalProgress }} />
         ) : page.template === "kinetic" ? (
           <WordSequenceText
             spec={spec}
@@ -531,6 +640,7 @@ export function TeacherPreview({
           <ErrorMarkingPage
             scene={correction(page)}
             spec={spec}
+            briskExplanation
             playing={playing}
             reducedMotion={reduced}
             still={!animated}
@@ -574,6 +684,7 @@ export function TeacherPreview({
             seconds={(issue ? 0.5 : teacherPageSeconds(page, reduced)) * pace}
             playing={playing}
             onEnd={onEnd}
+            externalProgress={externalProgress}
           />
         )}
       </div>

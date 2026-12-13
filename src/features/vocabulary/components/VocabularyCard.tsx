@@ -1,5 +1,6 @@
 /** One independent vocabulary learning card; clue navigation and heart/bookmark reactions stay on-device, and the reveal is followed by a spelling coda (letter-by-letter for Latin, stroke-by-stroke for Han, jamo assembling into blocks for Korean). Exports: VocabularyCard. Depends on: presets, playback, VocabularyStage, SpellingAnimation, HanziStrokeSpelling, HangulAssembly, reactions. */
 import { VIEW_ANSWER_MS } from "../lib/history";
+import { VocabularyProgress } from "./VocabularyProgress";
 import {
   lazy,
   Suspense,
@@ -1314,27 +1315,21 @@ export function VocabularyCard({
         </p>
       )}
       {!isSpelling && <p className="vocab-stage-label">{stage.label}</p>}
-      <div className="vocab-progress" aria-label={`Trang ${playback.page + 1} / ${pageCount}`}>
-        {pageKeys.map((key, index) => (
-          <span key={key} data-complete={index < playback.page}>
-            {index === playback.page && (
-              <i
-                // Keyed on the page and on each arming of its clock, and started at the
-                // clock's own offset (a negative delay), so a resume draws exactly the time
-                // left: the paused fill again, or an empty bar on the answer page, which
-                // starts over after a pause. `playing` alone used to be part of the key,
-                // refilling from empty on every pause; animation-play-state holds it still.
-                key={`${playKey}:${playback.progressRun}`}
-                style={{
-                  animationDuration: `${playback.duration}ms`,
-                  animationDelay: `-${playback.progressOffset}ms`,
-                  animationPlayState: playback.playing ? "running" : "paused",
-                }}
-              />
-            )}
-          </span>
-        ))}
-      </div>
+      <VocabularyProgress
+        pageKeys={pageKeys}
+        page={playback.page}
+        label={`Trang ${playback.page + 1} / ${pageCount}`}
+      >
+        <i
+          // Re-arm from the clock's offset; pausing alone holds the fill in place.
+          key={`${playKey}:${playback.progressRun}`}
+          style={{
+            animationDuration: `${playback.duration}ms`,
+            animationDelay: `-${playback.progressOffset}ms`,
+            animationPlayState: playback.playing ? "running" : "paused",
+          }}
+        />
+      </VocabularyProgress>
 
       {!exportLayout && report.mounted && (
         <WordReportPanel

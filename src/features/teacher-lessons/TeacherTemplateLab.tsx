@@ -30,6 +30,7 @@ import {
   makeTeacherPage,
   MAX_TEACHER_PAGES,
   parseTeacherDraft,
+  teacherLessonIssue,
   teacherPageIssue,
   TEACHER_TEMPLATE_IDS,
   TEACHER_TEMPLATES,
@@ -53,11 +54,22 @@ const icons = {
   picture: Image,
 };
 const starter = (): TeacherLessonDraft => ({
-  title: "Starter lesson",
+  title: "Make a decision",
   pages: [
-    makeTeacherPage("intro", "kinetic"),
+    makeTeacherPage("intro", "kinetic", {
+      text: "Two choices. Which one will you take?",
+      emphasis: "choices",
+    }),
+    makeTeacherPage("example", "compare", {
+      first: "Think it over.",
+      second: "Make a decision.",
+      note: "Cân_nhắc các phương_án, rồi chọn một nhé.",
+    }),
     makeTeacherPage("quiz", "spin"),
-    makeTeacherPage("answer", "translation"),
+    makeTeacherPage("answer", "translation", {
+      text: "We need to make a decision by Friday.",
+      translation: "Chúng_ta cần đưa ra quyết_định trước thứ Sáu.",
+    }),
   ],
 });
 
@@ -106,6 +118,7 @@ export function TeacherTemplateLab() {
   const page = lesson.pages[index]!;
   const definition = TEACHER_TEMPLATES[page.template];
   const issue = teacherPageIssue(page);
+  const lessonIssue = teacherLessonIssue(lesson);
   const atLimit = lesson.pages.length >= MAX_TEACHER_PAGES;
 
   const stop = () => {
@@ -248,6 +261,8 @@ export function TeacherTemplateLab() {
               type="button"
               className="teacher-command"
               onClick={() => start(true, lesson.pages[0]!.id)}
+              disabled={!!lessonIssue}
+              title={lessonIssue ?? "Play lesson"}
             >
               Play lesson
             </button>

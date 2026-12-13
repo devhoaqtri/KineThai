@@ -9,8 +9,9 @@ reactivate them.
 The lab has eleven starter types: Kinetic Text, Compare, Correction, Translation
 Flip, Slot Spin, Clue Reveal, Fill the Gap, Spelling Build, Listen and Reveal,
 Word Family, and Picture Clue. Each occupies one
-page. The same draft can mix up to seven pages, with single-page or full-lesson
-playback. Type and then play explicitly to see how the content reads and fits.
+scene. A complete lesson mixes four to eight scenes. Shorter drafts can still
+be saved and tested one scene at a time. Use full-lesson playback to check how
+the scenes read and fit in sequence.
 
 ## Template Contracts
 

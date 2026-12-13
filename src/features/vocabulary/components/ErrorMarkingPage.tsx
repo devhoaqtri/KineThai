@@ -33,16 +33,22 @@ function Arrive({
   animate,
   calm,
   scale,
+  brisk = false,
 }: {
   children: ReactNode;
   delay: number;
   animate: boolean;
   calm: boolean;
   scale: number;
+  brisk?: boolean;
 }) {
   const controls = usePausableEntrance(
     { opacity: 1, y: 0 },
-    { delay: delay * scale, duration: 0.26 * scale, ease: "easeOut" },
+    {
+      delay: delay * scale,
+      duration: (brisk ? 0.2 : 0.26) * scale,
+      ease: brisk ? [0.18, 0.8, 0.28, 1] : "easeOut",
+    },
     animate,
   );
   return (
@@ -507,6 +513,7 @@ export function ErrorMarkingPage({
   playKey,
   timeScale,
   insets,
+  briskExplanation,
 }: {
   scene: ErrorMarkingScene;
   spec: CanvasSpec;
@@ -516,6 +523,7 @@ export function ErrorMarkingPage({
   playKey: number;
   timeScale: number;
   insets: { top: number; bottom: number };
+  briskExplanation?: boolean;
 }) {
   const [animate] = useState(playing && !still);
   const clock = useEntranceClock(!playing, String(playKey));
@@ -626,7 +634,7 @@ export function ErrorMarkingPage({
             <>
               <CorrectionSentence scene={scene} {...arrive} />
               <p className="error-marking-reason" lang="vi">
-                <Arrive delay={EDIT_TIMING.reasonAt} {...arrive}>
+                <Arrive delay={EDIT_TIMING.reasonAt} brisk={briskExplanation} {...arrive}>
                   {explanationRuns(scene.edit.explanationVi).map(({ text, quoted }, index) =>
                     quoted ? (
                       <span key={index} className="error-marking-term">

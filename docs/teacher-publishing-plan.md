@@ -3,6 +3,12 @@
 **Status:** Design only. Target branch: `feature/collocation-pilot`. No migration
 or rollout is part of this plan.
 
+The sample reader preview is available at `/feed/beta` on an
+English-host build. It mixes the regular word stream with a finite set of
+shuffled mock lessons. Only mock teacher content ships with the preview;
+the regular feed, accounts and publishing are not changed. The preview and
+sample profile are not listed in the sitemap.
+
 ## Product Boundaries
 
 Teachers are approved contributors, not a separate sign-in system. A teacher
@@ -14,7 +20,7 @@ isolation with at least one non-English teacher.
 
 Readers can browse a teacher's published lessons, share an individual lesson,
 and discover lessons at random or within their chosen difficulty. A lesson has
-**one to seven playable pages**. Teachers choose predefined animation types and
+**four to eight playable scenes**. Teachers choose predefined animation types and
 edit the content fields for each page; they cannot supply animation code.
 
 ## What Stays In Place
@@ -47,8 +53,9 @@ edit the content fields for each page; they cannot supply animation code.
 For the page payload, use a bounded JSON array on the version. One lesson is
 edited, validated, and published as a document; the profile and feed don't
 query individual pages. Each page has a stable ID, a template ID and version,
-and typed content fields. The database checks the array shape and 1–7 length.
-The server checks each template payload and maximum size before publication.
+and typed content fields. The database checks the array shape and a maximum of
+eight scenes. Drafts may have fewer than four scenes; publishing checks the
+four-to-eight range, each template payload, and the maximum payload size.
 Reordering updates one draft, not a series of writes that could leave a
 half-saved lesson.
 

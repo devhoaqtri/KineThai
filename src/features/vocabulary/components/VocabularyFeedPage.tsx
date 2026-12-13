@@ -1,6 +1,7 @@
 /** Public vocabulary page orchestration. Exports: VocabularyFeedPage. Depends on: controls, stream, reduced-motion preference, font readiness, track rotation. */
 import { countsForLevelProgress } from "../lib/content-types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useStreak } from "../hooks/useStreak";
 import { useQuery } from "@tanstack/react-query";
@@ -26,7 +27,7 @@ import {
 import { usePresence } from "@/hooks/use-presence";
 import { getActiveVocabWording } from "@/features/admin/api/wording.functions";
 import { FeedControls } from "./FeedControls";
-import { VocabularyStream, type StreamDemo } from "./VocabularyStream";
+import { VocabularyStream, type StreamCompanion, type StreamDemo } from "./VocabularyStream";
 import { SavedDrawer } from "./SavedDrawer";
 import { StorageAccessDialog } from "./StorageAccessDialog";
 import { StreakCelebration } from "./StreakCelebration";
@@ -85,6 +86,10 @@ export function VocabularyFeedPage({
   initialKind,
   errorFilters,
   onErrorFilters,
+  authorPreview,
+  authorPreviewOpen,
+  companions,
+  renderAuthorFeed,
 }: {
   locale?: TargetLocale;
   /**
@@ -95,8 +100,21 @@ export function VocabularyFeedPage({
   initialKind?: FeedKind;
   errorFilters?: ErrorFeedFilters;
   onErrorFilters?: (value: ErrorFeedFilters) => void;
+  /** Author content is opt-in on experiment routes, never part of the default feed. */
+  authorPreview?: ReactNode;
+  authorPreviewOpen?: boolean;
+  companions?: readonly StreamCompanion[];
+  renderAuthorFeed?: (playback: {
+    autoplay: boolean;
+    suspended: boolean;
+    reducedMotion: boolean;
+    pace?: Presentation["pace"];
+  }) => ReactNode;
 }) {
   const errorMarking = errorFilters !== undefined;
+  const hasAuthorFeed = !!renderAuthorFeed;
+  const mixingAuthorFeed = companions !== undefined;
+  const [companionActive, setCompanionActive] = useState(false);
   // The shared word is fetched before the stream mounts, so it is the first word on
   // screen rather than one that slides in above a word already playing. A code the deck no
   // longer has (or a failed lookup) opens the feed as usual.
@@ -151,7 +169,7 @@ export function VocabularyFeedPage({
   // the two where the finished demo word recedes under the picker building up over it
   // (lib/picker-entrance): both are mounted until the picker covers the screen.
   const [stage, setStage] = useState<"pending" | "demo" | "handover" | "onboarding" | "feed">(
-    errorMarking ? "feed" : "pending",
+    errorMarking || mixingAuthorFeed ? "feed" : "pending",
   );
   // The demo's words are still on screen through the handover, and are still not the
   // reader's: nothing they do counts, and nothing they touch is stored.
@@ -213,6 +231,7 @@ export function VocabularyFeedPage({
     }
     const stored = readDifficultyChoice(locale ?? "en");
     if (stored === null) {
+      if (mixingAuthorFeed) return;
       if (readDemoSeen()) {
         setStage("onboarding");
         return;
@@ -228,7 +247,7 @@ export function VocabularyFeedPage({
     }
     setFilters((current) => ({ ...current, difficulty: stored }));
     setStage("feed");
-  }, [errorMarking]);
+  }, [errorMarking, mixingAuthorFeed]);
   // A difficulty chosen on another language's deck can name a track this deck has not
   // reached — the ids are shared, the ceilings are not — and would stream nothing. Once the
   // served page reports its levels, drop any such choice to "every level" so the feed is
@@ -257,8 +276,8 @@ export function VocabularyFeedPage({
   // where the stage is decided, which React's dev double-run would otherwise read back as
   // "already seen" and skip straight to the picker.
   useEffect(() => {
-    if (stage === "demo") writeDemoSeen();
-  }, [stage]);
+    if (stage === "demo" && !hasAuthorFeed) writeDemoSeen();
+  }, [stage, hasAuthorFeed]);
   // The first demo word to play to its end hands the reader to the level picker: not in
   // one cut, but through the handover, which keeps that word on screen under the picker
   // as it builds up.
@@ -370,14 +389,25 @@ export function VocabularyFeedPage({
   // Nothing is mounted while the stage is pending. The picker sits after the feed in the
   // same <main> in every stage, so the handover's switch from "handover" to "onboarding"
   // takes the feed off without remounting the picker mid-entrance.
-  const showFeed = stage === "demo" || stage === "handover" || stage === "feed";
-  const showPicker = stage === "handover" || stage === "onboarding";
+  const showFeed = hasAuthorFeed || stage === "demo" || stage === "handover" || stage === "feed";
+  const showPicker = !hasAuthorFeed && (stage === "handover" || stage === "onboarding");
+  const showAuthor = !mixingAuthorFeed || hasAuthorFeed || companionActive;
+  const suspended =
+    optionsOpen ||
+    savedOpen ||
+    !!authorPreviewOpen ||
+    !fontsReady ||
+    exportOpen ||
+    streak.celebrating !== null ||
+    wordCelebration !== null ||
+    daily.celebrating !== null ||
+    (!hasAuthorFeed && stage === "handover");
   return (
     <DeckLocaleContext.Provider value={locale ?? "en"}>
       <main
         className="vocabulary-shell"
         ref={shell}
-        data-handover={stage === "handover" ? "" : undefined}
+        data-handover={!hasAuthorFeed && stage === "handover" ? "" : undefined}
         style={
           {
             "--handover-chrome": `${HANDOVER_CHROME_MS}ms`,
@@ -388,6 +418,7 @@ export function VocabularyFeedPage({
         {showFeed && (
           <>
             <FeedControls
+              headerIdentity={showAuthor ? authorPreview ?? undefined : undefined}
               metadata={metadata}
               levelProgress={levelProgress.seen}
               filters={filters}
@@ -430,7 +461,7 @@ export function VocabularyFeedPage({
               history={viewHistory.history}
               historyStats={viewHistory.stats}
               onClearHistory={viewHistory.clear}
-              onExport={canExport ? openExport : undefined}
+              onExport={canExport && !renderAuthorFeed && !mixingAuthorFeed ? openExport : undefined}
             />
             {packName && packNoticePresence.mounted && (
               <div
@@ -493,23 +524,20 @@ export function VocabularyFeedPage({
                 />
               )
             )}
-            {!sharedPending && (
+            {renderAuthorFeed?.({
+              autoplay: presentation.autoplay,
+              pace: presentation.pace,
+              suspended,
+              reducedMotion,
+            })}
+            {!renderAuthorFeed && !sharedPending && (
               <VocabularyStream
                 key={`${packName ?? ""}:${seed}:${filters.topic}:${filters.level}:${filters.difficulty}:${filters.kind ?? "word"}`}
                 seed={seed}
                 filters={filters}
                 presentation={presentation}
                 reducedMotion={reducedMotion}
-                suspended={
-                  optionsOpen ||
-                  savedOpen ||
-                  !fontsReady ||
-                  exportOpen ||
-                  streak.celebrating !== null ||
-                  wordCelebration !== null ||
-                  daily.celebrating !== null ||
-                  stage === "handover"
-                }
+                suspended={suspended}
                 exportOpen={canExport && exportOpen}
                 onCloseExport={closeExport}
                 history={viewHistory.history}
@@ -537,6 +565,8 @@ export function VocabularyFeedPage({
                 demo={demo}
                 lead={sharedTaken ? undefined : (sharedWord ?? undefined)}
                 onLeadTaken={takeShared}
+                companions={companions}
+                onCompanionActive={mixingAuthorFeed ? setCompanionActive : undefined}
               />
             )}
           </>

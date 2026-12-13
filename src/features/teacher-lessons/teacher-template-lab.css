@@ -112,6 +112,7 @@
   position: absolute;
   inset: 45px 7% 42px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
 }
 .teacher-reel-stage {
@@ -119,6 +120,7 @@
 }
 .teacher-study-copy {
   width: 100%;
+  min-width: 0;
   text-align: center;
   line-height: 1.12;
   font-weight: 800;
@@ -150,11 +152,29 @@
   height: 1px;
   background: color-mix(in srgb, var(--vocab-ink) 40%, transparent);
 }
+.teacher-gap-tail,
 .teacher-gap-slot {
   display: inline-block;
-  min-width: 1.05em;
-  border-bottom: 2px solid var(--vocab-accent);
   white-space: nowrap;
+}
+
+.teacher-gap-slot {
+  position: relative;
+  min-width: 1.05em;
+  border-bottom: 2px solid color-mix(in srgb, var(--vocab-accent) 36%, transparent);
+}
+
+.teacher-gap-slot > .teacher-study-accent {
+  display: inline-block;
+  transform-origin: center 75%;
+}
+
+.teacher-gap-underline {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--vocab-accent);
+  transform-origin: left;
 }
 .teacher-spelling {
   white-space: nowrap;
@@ -220,6 +240,7 @@
 }
 .teacher-media-copy-band {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-width: 0;
   min-height: 0;

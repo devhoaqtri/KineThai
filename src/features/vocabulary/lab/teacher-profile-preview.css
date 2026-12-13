@@ -1,0 +1,226 @@
+.teacher-profile-preview {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) 0 max(32px, env(safe-area-inset-bottom));
+  color: #f1f3ed;
+  background: #161a19;
+  font-family: Inter, sans-serif;
+  --teacher-profile-line: #ffffff23;
+  --teacher-profile-mute: #b6c1b9;
+  --teacher-profile-accent: #a8dfb5;
+}
+
+.teacher-profile-inner {
+  width: min(100% - 40px, 620px);
+  margin-inline: auto;
+}
+
+.teacher-profile-nav {
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--teacher-profile-line);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.teacher-profile-nav a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.teacher-profile-nav small {
+  font-weight: 500;
+  color: var(--teacher-profile-mute);
+}
+
+.teacher-profile-identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding-block: 32px 28px;
+}
+
+.teacher-profile-avatar {
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--teacher-profile-line);
+}
+
+.teacher-profile-avatar img {
+  object-fit: cover;
+}
+
+.teacher-profile-initials {
+  background: #29483e;
+  color: var(--teacher-profile-accent);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.teacher-profile-preview h1,
+.teacher-profile-preview h2,
+.teacher-profile-preview h3 {
+  margin: 0;
+  font-weight: 680;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.teacher-profile-preview h1 {
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.teacher-profile-specialty {
+  margin: 0 0 3px;
+  font-size: 12px;
+  color: var(--teacher-profile-accent);
+}
+
+.teacher-profile-org {
+  margin: 4px 0 0;
+  color: var(--teacher-profile-mute);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.teacher-profile-preview section {
+  padding-block: 20px;
+  border-top: 1px solid var(--teacher-profile-line);
+}
+
+.teacher-profile-preview h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.teacher-profile-preview section p {
+  margin: 0;
+  color: var(--teacher-profile-mute);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.teacher-profile-preview .teacher-profile-location {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.teacher-profile-lessons {
+  --author-topic-line: var(--teacher-profile-line);
+  --author-topic-mute: var(--teacher-profile-mute);
+  --author-topic-accent: var(--teacher-profile-accent);
+  --author-topic-on-accent: #17231b;
+  --author-topic-surface: #ffffff0d;
+}
+
+.teacher-profile-lessons .vocab-author-filters {
+  padding-inline: 0;
+}
+
+.teacher-profile-lessons .vocab-author-filters button {
+  min-block-size: 40px;
+  cursor: pointer;
+}
+
+.teacher-profile-lessons .vocab-author-filters button:focus-visible {
+  outline: 2px solid var(--teacher-profile-accent);
+  outline-offset: -2px;
+}
+
+.teacher-profile-lessons .vocab-author-lesson-list {
+  padding-inline: 0;
+}
+
+.teacher-profile-lessons .vocab-author-lesson {
+  min-block-size: 54px;
+}
+
+.teacher-profile-lessons .vocab-author-lesson:hover:disabled {
+  background: transparent;
+}
+
+.teacher-profile-location svg,
+.teacher-profile-contact svg:first-child {
+  color: var(--teacher-profile-accent);
+}
+
+.teacher-profile-contact,
+.teacher-profile-achievements {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.teacher-profile-contact a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding-inline: 6px;
+  border-radius: 6px;
+}
+
+.teacher-profile-preview a:hover {
+  background: #ffffff0d;
+}
+
+.teacher-profile-preview a:focus-visible {
+  outline: 2px solid var(--teacher-profile-accent);
+  outline-offset: 2px;
+}
+
+.teacher-profile-contact a span {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+
+.teacher-profile-contact strong,
+.teacher-profile-achievements h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.teacher-profile-contact small,
+.teacher-profile-achievements time {
+  color: var(--teacher-profile-mute);
+  font-size: 12px;
+}
+
+.teacher-profile-contact li + li,
+.teacher-profile-achievements li + li {
+  border-top: 1px solid var(--teacher-profile-line);
+}
+
+.teacher-profile-achievements li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 9px;
+  padding-block: 11px;
+}
+
+.teacher-profile-achievements time {
+  color: var(--teacher-profile-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 360px) {
+  .teacher-profile-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .teacher-profile-preview h1 {
+    font-size: 28px;
+  }
+}

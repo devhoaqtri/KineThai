@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   makeTeacherPage,
   MAX_TEACHER_PAGES,
+  MIN_TEACHER_PAGES,
   parseTeacherDraft,
+  teacherLessonIssue,
   teacherPageIssue,
   TEACHER_TEMPLATE_IDS,
 } from "../templates";
@@ -18,11 +20,11 @@ describe("teacher template contracts", () => {
     }
   });
 
-  it("accepts one to seven pages, not duplicate IDs or unknown template versions", () => {
+  it("accepts drafts up to eight scenes, not duplicate IDs or unknown template versions", () => {
     const pages = Array.from({ length: MAX_TEACHER_PAGES }, (_, i) =>
       makeTeacherPage(String(i), "gap"),
     );
-    expect(parseTeacherDraft({ title: "", pages })?.pages).toHaveLength(7);
+    expect(parseTeacherDraft({ title: "", pages })?.pages).toHaveLength(8);
     expect(parseTeacherDraft({ title: "", pages: [] })).toBeNull();
     expect(
       parseTeacherDraft({ title: "", pages: [...pages, makeTeacherPage("8", "gap")] }),
@@ -30,6 +32,18 @@ describe("teacher template contracts", () => {
     expect(parseTeacherDraft({ title: "", pages: [pages[0], pages[0]] })).toBeNull();
     expect(parseTeacherDraft({ title: "", pages: [{ ...pages[0], version: 2 }] })).toBeNull();
     expect(parseTeacherDraft({ title: "", pages: [{ ...pages[0], template: "html" }] })).toBeNull();
+  });
+
+  it("requires four to eight valid scenes to play a full lesson", () => {
+    const pages = Array.from({ length: MAX_TEACHER_PAGES + 1 }, (_, i) =>
+      makeTeacherPage(String(i), "gap"),
+    );
+    const draft = { title: "A lesson", pages: pages.slice(0, MIN_TEACHER_PAGES - 1) };
+    expect(parseTeacherDraft(draft)).not.toBeNull();
+    expect(teacherLessonIssue(draft)).toBe("Use 4 to 8 scenes.");
+    expect(teacherLessonIssue({ ...draft, pages: pages.slice(0, MIN_TEACHER_PAGES) })).toBeNull();
+    expect(teacherLessonIssue({ ...draft, pages: pages.slice(0, MAX_TEACHER_PAGES) })).toBeNull();
+    expect(teacherLessonIssue({ ...draft, pages })).toBe("Use 4 to 8 scenes.");
   });
 
   it("allows an unfinished draft but refuses to play invalid template content", () => {

@@ -840,7 +840,7 @@ function DifficultyDropdown({
           {brand.lead}
           <span>{brand.accent}</span>
         </span>
-        <small>
+        <small data-vocab-toolbar-caption>
           {/* Single nowrap line, taken out of flow in CSS so it can read in full
               without pushing the gear or the centred controls. */}
           <span className="vocab-difficulty-current">
@@ -1127,6 +1127,7 @@ function DifficultyDropdown({
 
 /** Control word selection separately from appearance. @param props Settings and callbacks. @returns Public header and options panel. */
 export function FeedControls({
+  headerIdentity,
   metadata,
   levelProgress,
   filters,
@@ -1142,6 +1143,8 @@ export function FeedControls({
   onExport,
   locale,
 }: {
+  /** Replaces the title and its difficulty shortcut, for the local author preview. */
+  headerIdentity?: React.ReactNode;
   metadata?: FeedPage;
   /** Distinct words seen per level on this device, for the difficulty picker's bars. */
   levelProgress?: LevelProgress;
@@ -1170,6 +1173,7 @@ export function FeedControls({
   const panelRef = useRef<HTMLElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
   const toolbar = useRef<HTMLElement>(null);
+  const hasCustomIdentity = !!headerIdentity;
   // The Chinese host plays the traditional-instrument pool only; every other host
   // keeps the administered/default pool and can never reach the Chinese tracks.
   // The transport pause stops the audio stream too: pausing the words pauses the music.
@@ -1382,50 +1386,60 @@ export function FeedControls({
   // 34 and then 30 at narrower widths, and a hard-coded half would leave the
   // cut-out off the button on every small screen. Only the gear: the app pill
   // comes first in the DOM, so a selector that also matched it measured the pill.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const host = toolbar.current;
     if (!host) return;
     const corner = host.querySelector<HTMLElement>(".vocab-corner-button");
     const controls = host.querySelector<HTMLElement>(".vocab-player-controls");
-    const tagline = host.querySelector<HTMLElement>(".vocab-brand small");
+    const identity = host.querySelector<HTMLElement>(".vocab-toolbar-left");
     if (!corner) return;
+    let measuredCaption: HTMLElement | null = null;
     const sync = () => {
       const hostBox = host.getBoundingClientRect();
+      const controlsBox = controls?.getBoundingClientRect();
       host.style.setProperty("--vocab-corner", `${corner.offsetWidth}px`);
       // The now-playing ticker is sized and centred off the real transport group: its
       // width, so the label stays proportionate through every compaction tier, and its
       // two horizontal edges, so the label can be bound to the controls' own span rather
       // than to a share of the screen. Measured from the toolbar's left edge.
-      if (controls) {
-        const cBox = controls.getBoundingClientRect();
+      if (controls && controlsBox) {
         host.style.setProperty("--vocab-controls-w", `${controls.offsetWidth}px`);
-        host.style.setProperty("--vocab-controls-left", `${cBox.left - hostBox.left}px`);
-        host.style.setProperty("--vocab-controls-right", `${cBox.right - hostBox.left}px`);
+        host.style.setProperty("--vocab-controls-left", `${controlsBox.left - hostBox.left}px`);
+        host.style.setProperty("--vocab-controls-right", `${controlsBox.right - hostBox.left}px`);
       }
-      // And the difficulty sub-text's own box: its right edge (the trailing caret)
-      // becomes the crawl's left boundary, and its vertical centre lines the two up on
-      // the same row. Measured relative to the toolbar so the absolute ticker lands
-      // exactly on the tagline's line as the label grows/shrinks.
-      if (tagline) {
-        const tagBox = tagline.getBoundingClientRect();
-        host.style.setProperty("--vocab-tagline-right", `${tagBox.right - hostBox.left}px`);
-        host.style.setProperty(
-          "--vocab-tagline-mid",
-          `${(tagBox.top + tagBox.bottom) / 2 - hostBox.top}px`,
-        );
+      // Re-read the caption when the identity resizes: a preview can load after the header.
+      const caption = identity?.querySelector<HTMLElement>("[data-vocab-toolbar-caption]") ?? null;
+      if (caption !== measuredCaption) {
+        if (measuredCaption) observer.unobserve(measuredCaption);
+        if (caption) observer.observe(caption);
+        measuredCaption = caption;
       }
+      const label = caption ?? (hasCustomIdentity ? identity : null);
+      if (!label) {
+        host.style.removeProperty("--vocab-tagline-right");
+        host.style.removeProperty("--vocab-tagline-mid");
+        return;
+      }
+      const labelBox = label.getBoundingClientRect();
+      const labelMid = (labelBox.top + labelBox.bottom) / 2;
+      // The organization sits between the audio buttons' top and bottom. Keep the
+      // ticker under the buttons even when it can't share the caption's baseline.
+      const tickerMid =
+        hasCustomIdentity && controlsBox ? Math.max(labelMid, controlsBox.bottom + 12) : labelMid;
+      host.style.setProperty("--vocab-tagline-right", `${labelBox.right - hostBox.left}px`);
+      host.style.setProperty("--vocab-tagline-mid", `${tickerMid - hostBox.top}px`);
     };
-    sync();
     const observer = new ResizeObserver(sync);
+    sync();
     // The toolbar itself too: crossing a width tier (the super-narrow one docks the group
     // against the gear) moves the controls without resizing them, which left the ticker
     // bound to where they used to be.
     observer.observe(host);
     observer.observe(corner);
     if (controls) observer.observe(controls);
-    if (tagline) observer.observe(tagline);
+    if (identity) observer.observe(identity);
     return () => observer.disconnect();
-  }, []);
+  }, [hasCustomIdentity]);
 
   /** The stream is only really playing while autoplay is on AND motion is allowed. */
   const playing = presentation.autoplay && !reducedMotion;
@@ -1439,19 +1453,21 @@ export function FeedControls({
         {/* Then the title, which is the difficulty trigger. Settings holds the top-right
             corner — see the right column. */}
         <div className="vocab-toolbar-left">
-          <DifficultyDropdown
-            value={filters.difficulty}
-            onChange={(difficulty) =>
-              onFilters({ ...filters, difficulty, level: errorMarking ? "" : filters.level })
-            }
-            open={difficultyOpen}
-            onOpenChange={setDifficultyOpen}
-            levelCounts={metadata?.levelCounts}
-            catalogLevels={metadata?.levels}
-            total={metadata?.topicTotal}
-            locale={locale}
-            levelProgress={levelProgress}
-          />
+          {headerIdentity ?? (
+            <DifficultyDropdown
+              value={filters.difficulty}
+              onChange={(difficulty) =>
+                onFilters({ ...filters, difficulty, level: errorMarking ? "" : filters.level })
+              }
+              open={difficultyOpen}
+              onOpenChange={setDifficultyOpen}
+              levelCounts={metadata?.levelCounts}
+              catalogLevels={metadata?.levels}
+              total={metadata?.topicTotal}
+              locale={locale}
+              levelProgress={levelProgress}
+            />
+          )}
         </div>
         {/* Centre: the three transport controls as bare icons split by two hairlines,
             centred on the top edge. */}
