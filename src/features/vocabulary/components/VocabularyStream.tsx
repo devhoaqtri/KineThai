@@ -2,6 +2,7 @@
 import {
   Suspense,
   lazy,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -9,6 +10,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { useVocabularyFeed } from "../hooks/useVocabularyFeed";
 import { useVocabularyWindow } from "../hooks/useVocabularyWindow";
@@ -29,7 +31,7 @@ import { languageName, type TargetLocale } from "../lib/target-language";
 import { VocabularyCard } from "./VocabularyCard";
 import { DemoBadge } from "./DemoBadge";
 import { pickBadgeVariant } from "../lib/badge-variants";
-import { interleaveFeedCompanions } from "../lib/feed-companions";
+import { interleaveFeedCompanions, mixedFeedTitleMotion } from "../lib/feed-companions";
 
 // Local only: a production build has no export studio at all, and even in development it
 // loads on demand, for an admin who opens it. Optional-chained like ambient.ts so bare-Node
@@ -108,6 +110,7 @@ export function VocabularyStream({
   onLeadTaken,
   companions,
   onCompanionActive,
+  movingTitleRef,
 }: {
   seed: string;
   filters: VocabularyFilters;
@@ -151,6 +154,7 @@ export function VocabularyStream({
   /** Isolated preview cards. They use the same scroll window, but do not count as words. */
   companions?: readonly StreamCompanion[];
   onCompanionActive?: (active: boolean) => void;
+  movingTitleRef?: RefObject<HTMLDivElement | null>;
 }) {
   const query = useVocabularyFeed(seed, filters, demo?.deck);
   // Practice lessons can be repeated immediately, even if their pool is small.
@@ -322,6 +326,31 @@ export function VocabularyStream({
   useLayoutEffect(() => {
     onCompanionActive?.(isCompanionActive);
   }, [isCompanionActive, onCompanionActive]);
+  const syncTitle = useCallback(() => {
+    const title = movingTitleRef?.current;
+    const element = viewport.current;
+    if (!title || !element) return;
+    const offset = activeIndex * height - element.scrollTop;
+    const neighbor = rows[activeIndex + (offset < 0 ? 1 : -1)];
+    // The beta has two identities: the site itself and the preview teacher.
+    const sameIdentity = !neighbor || isCompanionActive === ("companion" in neighbor);
+    const { y, opacity } = mixedFeedTitleMotion(offset, reducedMotion || sameIdentity);
+    title.style.translate = y ? `0 ${y}px` : "";
+    title.style.opacity = y ? String(opacity) : "";
+    title.style.visibility = opacity === 0 ? "hidden" : "";
+    title.inert = y !== 0;
+  }, [movingTitleRef, viewport, activeIndex, height, rows, isCompanionActive, reducedMotion]);
+  useLayoutEffect(syncTitle, [syncTitle]);
+  useLayoutEffect(() => {
+    const title = movingTitleRef?.current;
+    return () => {
+      if (!title) return;
+      title.style.translate = "";
+      title.style.opacity = "";
+      title.style.visibility = "";
+      title.inert = false;
+    };
+  }, [movingTitleRef]);
   // The music counts a word that held the screen for a moment, read or not.
   const shown = useRef(new Set<string>());
   useEffect(() => {
@@ -463,7 +492,14 @@ export function VocabularyStream({
         aria-label={`Vốn từ tiếng ${deckLanguage} vô tận`}
         aria-busy={query.isFetching}
         tabIndex={0}
-        onScroll={onScroll}
+        onScroll={
+          movingTitleRef
+            ? () => {
+                onScroll();
+                syncTitle();
+              }
+            : onScroll
+        }
         onKeyDown={onKeyDown}
         onTouchStart={(e) => {
           const t = e.touches[0];

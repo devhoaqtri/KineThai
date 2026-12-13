@@ -115,6 +115,7 @@ export function VocabularyFeedPage({
   const hasAuthorFeed = !!renderAuthorFeed;
   const mixingAuthorFeed = companions !== undefined;
   const [companionActive, setCompanionActive] = useState(false);
+  const mixedTitle = useRef<HTMLDivElement>(null);
   // The shared word is fetched before the stream mounts, so it is the first word on
   // screen rather than one that slides in above a word already playing. A code the deck no
   // longer has (or a failed lookup) opens the feed as usual.
@@ -419,6 +420,7 @@ export function VocabularyFeedPage({
           <>
             <FeedControls
               headerIdentity={showAuthor ? authorPreview ?? undefined : undefined}
+              movingTitleRef={mixingAuthorFeed && !hasAuthorFeed ? mixedTitle : undefined}
               metadata={metadata}
               levelProgress={levelProgress.seen}
               filters={filters}
@@ -567,6 +569,7 @@ export function VocabularyFeedPage({
                 onLeadTaken={takeShared}
                 companions={companions}
                 onCompanionActive={mixingAuthorFeed ? setCompanionActive : undefined}
+                movingTitleRef={mixingAuthorFeed ? mixedTitle : undefined}
               />
             )}
           </>

@@ -36,11 +36,17 @@
   outline-offset: 1px;
 }
 
+.vocab-toolbar-row[data-moving-title] {
+  grid-template-columns: minmax(0, min(32%, 190px)) minmax(0, 1fr) auto;
+  min-block-size: 44px;
+}
+
 @media (max-width: 430px) {
-  .vocab-toolbar-row:has(.vocab-author-preview) {
+  .vocab-toolbar-row:is([data-moving-title], :has(.vocab-author-preview)) {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
 
+  .vocab-toolbar-row[data-moving-title] .vocab-toolbar-left,
   .vocab-toolbar-left:has(.vocab-author-preview) {
     justify-self: stretch;
     margin-left: 0;

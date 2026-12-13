@@ -25,3 +25,15 @@ export function interleaveFeedCompanions<
     ];
   });
 }
+
+const TITLE_TRAVEL_PX = 48;
+
+/** Follow the card's real offset at an identity boundary, not a second transition clock. */
+export function mixedFeedTitleMotion(
+  offset: number,
+  sameIdentity: boolean,
+): { y: number; opacity: number } {
+  if (sameIdentity || Math.abs(offset) < 1) return { y: 0, opacity: 1 };
+  const y = Math.max(-TITLE_TRAVEL_PX, Math.min(TITLE_TRAVEL_PX, offset));
+  return { y, opacity: 1 - Math.abs(y) / TITLE_TRAVEL_PX };
+}

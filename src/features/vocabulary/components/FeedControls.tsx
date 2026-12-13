@@ -1128,6 +1128,7 @@ function DifficultyDropdown({
 /** Control word selection separately from appearance. @param props Settings and callbacks. @returns Public header and options panel. */
 export function FeedControls({
   headerIdentity,
+  movingTitleRef,
   metadata,
   levelProgress,
   filters,
@@ -1145,6 +1146,7 @@ export function FeedControls({
 }: {
   /** Replaces the title and its difficulty shortcut, for the local author preview. */
   headerIdentity?: React.ReactNode;
+  movingTitleRef?: RefObject<HTMLDivElement | null>;
   metadata?: FeedPage;
   /** Distinct words seen per level on this device, for the difficulty picker's bars. */
   levelProgress?: LevelProgress;
@@ -1421,7 +1423,9 @@ export function FeedControls({
         return;
       }
       const labelBox = label.getBoundingClientRect();
-      const labelMid = (labelBox.top + labelBox.bottom) / 2;
+      // The ticker belongs to the fixed audio controls, not the travelling title.
+      const titleY = Number.parseFloat(identity?.style.translate.split(" ")[1] ?? "") || 0;
+      const labelMid = (labelBox.top + labelBox.bottom) / 2 - titleY;
       // The organization sits between the audio buttons' top and bottom. Keep the
       // ticker under the buttons even when it can't share the caption's baseline.
       const tickerMid =
@@ -1445,14 +1449,14 @@ export function FeedControls({
   const playing = presentation.autoplay && !reducedMotion;
   return (
     <header className="vocab-toolbar" ref={toolbar}>
-      <div className="vocab-toolbar-row">
+      <div className="vocab-toolbar-row" data-moving-title={movingTitleRef ? "" : undefined}>
         {/* Far left: the app family, while ECOSYSTEM_MENU_AVAILABLE lets it show. */}
         {ECOSYSTEM_MENU_AVAILABLE && (
           <EcosystemMenu open={ecoOpen} onOpenChange={toggleEco} reducedMotion={reducedMotion} />
         )}
         {/* Then the title, which is the difficulty trigger. Settings holds the top-right
             corner — see the right column. */}
-        <div className="vocab-toolbar-left">
+        <div className="vocab-toolbar-left" ref={movingTitleRef}>
           {headerIdentity ?? (
             <DifficultyDropdown
               value={filters.difficulty}
