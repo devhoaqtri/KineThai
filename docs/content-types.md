@@ -68,7 +68,9 @@ CEFR level progress, which measures vocabulary (`countsForLevelProgress`).
 5. A page that is not text: add a `render` id to `LearningStage`, a lazy component in
    `VocabularyStage`, and a duration in `stageDurationMs`. The component follows the motion
    rules below.
-6. Its decks are ordinary packs (`npm run vocab:import -- <batch> --pack en-<kind>`).
+6. Its decks are ordinary packs (`npm run vocab:import -- <batch> --pack en-<kind>`), with its
+   own check script and generation handoff.
+7. A tab in /content-lab: a mock deck of about 20 cards in `lab/lab-decks.ts`.
 
 `content-types.test.ts` fails until the registry and the renderers agree.
 
@@ -82,7 +84,7 @@ CEFR level progress, which measures vocabulary (`countsForLevelProgress`).
 - A page never moves the card on: no `onAnimationComplete`, no callback. Its time is
   `stageDurationMs` × the reader's pace; only that clock or a reader's tap advances it.
 
-## Looking at a kind: /content-lab
+## Looking and tuning: /content-lab
 
 Under `npm run dev`, /content-lab plays a kind's mock cards (`src/features/vocabulary/lab`,
 20 phrasal and 20 collocation cards, one mock deck per kind in `lab-decks.ts`) in the reader's own card,

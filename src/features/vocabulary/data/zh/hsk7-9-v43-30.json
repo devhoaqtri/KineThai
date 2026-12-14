@@ -1,0 +1,2454 @@
+{
+  "revision": "cd6968f48ce8069722cae0c2",
+  "name": "HSK7",
+  "count": 72,
+  "topics": [
+    "character",
+    "communication",
+    "daily",
+    "emotion",
+    "food",
+    "money",
+    "nature",
+    "perception",
+    "society",
+    "study",
+    "technology",
+    "thinking",
+    "time",
+    "travel",
+    "work"
+  ],
+  "levels": [
+    "HSK7"
+  ],
+  "words": [
+    {
+      "id": "yueli-6f187b",
+      "word": "阅历",
+      "meaningVi": "vốn_sống",
+      "defVi": "/Trải_nghiệm/ tích_lũy sau nhiều năm sống và làm_việc.",
+      "leadVi": "Ông từng làm nhiều nghề nên có lắm /chuyện_xưa/.",
+      "anticipateVi": "Ai có /kinh_nghiệm/ sống phong_phú?",
+      "pos": "noun",
+      "ipa": "yuèlì",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "她虽_然年_轻，但_____很丰_富。",
+          "vi": "Cô=ấy tuy trẻ nhưng có vốn_sống phong_phú."
+        }
+      ],
+      "chars": 2,
+      "initial": "阅",
+      "grammar": {
+        "hanViet": "duyệt lịch",
+        "collocations": [
+          {
+            "text": "阅历丰富",
+            "vi": "vốn sống phong phú"
+          }
+        ],
+        "tipVi": "阅历 nói trải nghiệm sống tích lũy qua nhiều năm; 经验 cũng dùng cho kinh nghiệm làm việc cụ thể."
+      },
+      "shareCode": "522"
+    },
+    {
+      "id": "yue-er-82a1b6",
+      "word": "悦耳",
+      "meaningVi": "êm_tai",
+      "defVi": "Âm_thanh nghe /dễ_chịu/, nhẹ và làm người ta thích.",
+      "leadVi": "Tiếng đàn /trong_trẻo/, nghe mãi vẫn không thấy chán.",
+      "anticipateVi": "Tiếng đàn có /du_dương/ không?",
+      "pos": "adj",
+      "ipa": "yuè'ěr",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这段音_乐十_分_____。",
+          "vi": "Đoạn nhạc này rất êm_tai."
+        }
+      ],
+      "chars": 2,
+      "initial": "悦",
+      "grammar": {
+        "hanViet": "duyệt nhĩ",
+        "collocations": [
+          {
+            "text": "悦耳的声音",
+            "vi": "âm thanh êm tai"
+          }
+        ],
+        "tipVi": "Cả 2 đều tả âm thanh dễ nghe. 悦耳 trang trọng hơn; 好听 phổ biến trong lời nói."
+      },
+      "shareCode": "F8P"
+    },
+    {
+      "id": "yuefa-5e6949",
+      "word": "越发",
+      "meaningVi": "càng=lúc=càng",
+      "defVi": "Mức_độ /tăng_thêm/ rõ_rệt so với lúc trước đó.",
+      "leadVi": "Về cuối ngày, ngoài sân càng lúc càng /lạnh_giá/.",
+      "anticipateVi": "Càng tối có thêm /rét_buốt/ không?",
+      "pos": "adv",
+      "ipa": "yuèfā",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "天渐_渐暗了，风也_____大了。",
+          "vi": "Trời tối dần, gió cũng càng lúc càng mạnh."
+        }
+      ],
+      "chars": 2,
+      "initial": "越",
+      "grammar": {
+        "hanViet": "việt phát",
+        "collocations": [
+          {
+            "text": "越发明显",
+            "vi": "càng lúc càng rõ"
+          }
+        ]
+      },
+      "shareCode": "7N1"
+    },
+    {
+      "id": "yunshi-63f5a4",
+      "word": "陨石",
+      "meaningVi": "thiên_thạch",
+      "defVi": "Mảnh đá rơi từ /vũ_trụ/ và tới được mặt đất.",
+      "leadVi": "Qua khỏi /khí_quyển/, mảnh đá rơi xuống đất.",
+      "anticipateVi": "Mảnh đá này từ /không_gian/ à?",
+      "pos": "noun",
+      "ipa": "yǔnshí",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "博_物_馆展_出了一块_____。",
+          "vi": "Bảo_tàng trưng_bày 1 mảnh thiên_thạch."
+        }
+      ],
+      "chars": 2,
+      "initial": "陨",
+      "grammar": {
+        "counter": "块 kuài",
+        "hanViet": "vẫn thạch",
+        "collocations": [
+          {
+            "text": "一块陨石",
+            "vi": "1 mảnh thiên thạch"
+          }
+        ]
+      },
+      "shareCode": "W96"
+    },
+    {
+      "id": "yunhe-43bba8",
+      "word": "运河",
+      "meaningVi": "kênh_đào",
+      "defVi": "Đường nước do người /đào_đắp/ để nối sông hay hồ.",
+      "leadVi": "Thuyền đi theo /đường_thủy/ nhân_tạo sang sông bên kia.",
+      "anticipateVi": "Thuyền qua /kênh_rạch/ nào vậy?",
+      "pos": "noun",
+      "ipa": "yùnhé",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "船沿着_____向前开。",
+          "vi": "Thuyền đi dọc kênh_đào về phía trước."
+        }
+      ],
+      "chars": 2,
+      "initial": "运",
+      "grammar": {
+        "counter": "条 tiáo",
+        "hanViet": "vận hà",
+        "collocations": [
+          {
+            "text": "沿着运河",
+            "vi": "dọc theo kênh đào"
+          }
+        ]
+      },
+      "shareCode": "BW9"
+    },
+    {
+      "id": "yunwei-d93fcc",
+      "word": "韵味",
+      "meaningVi": "dư_vị",
+      "defVi": "Nét hay /tinh_tế/ còn đọng khi xem, nghe hoặc đọc.",
+      "leadVi": "Giai_điệu nhẹ mà để lại /ấn_tượng/ rất lâu.",
+      "anticipateVi": "Bài nhạc có /phong_vị/ gì riêng?",
+      "pos": "noun",
+      "ipa": "yùnwèi",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这首诗很有_____。",
+          "vi": "Bài thơ này có nhiều dư_vị."
+        }
+      ],
+      "chars": 2,
+      "initial": "韵",
+      "grammar": {
+        "hanViet": "vận vị",
+        "collocations": [
+          {
+            "text": "独特的韵味",
+            "vi": "dư vị độc đáo"
+          }
+        ]
+      },
+      "shareCode": "CTC"
+    },
+    {
+      "id": "yuncang-97ddeb",
+      "word": "蕴藏",
+      "meaningVi": "chứa=bên=trong",
+      "defVi": "Có thứ đáng_kể /ẩn_kín/ bên trong, chưa lộ hết.",
+      "leadVi": "Dãy núi này có /khoáng_sản/ nằm sâu ở dưới đất.",
+      "anticipateVi": "Trong đá còn /tài_nguyên/ gì?",
+      "pos": "verb",
+      "ipa": "yùncáng",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这片山_区_____着丰_富的资_源。",
+          "vi": "Bên trong vùng núi này có tài_nguyên phong_phú."
+        }
+      ],
+      "chars": 2,
+      "initial": "蕴",
+      "grammar": {
+        "hanViet": "uẩn tàng",
+        "collocations": [
+          {
+            "text": "蕴藏资源",
+            "vi": "chứa tài nguyên bên trong"
+          }
+        ],
+        "tipVi": "蕴藏 thường nói vật hoặc khả năng nằm ẩn bên trong; 蕴涵 nhấn ý nghĩa được chứa đựng."
+      },
+      "shareCode": "KM6"
+    },
+    {
+      "id": "yunhan-4267eb",
+      "word": "蕴涵",
+      "meaningVi": "hàm_chứa",
+      "defVi": "Mang /ý_nghĩa/ kín đáo trong lời nói hay hình_ảnh.",
+      "leadVi": "Hình vẽ đơn_giản mà gửi_gắm /thông_điệp/ sâu_xa.",
+      "anticipateVi": "Bức tranh có /hàm_ý/ gì nhỉ?",
+      "pos": "verb",
+      "ipa": "yùnhán",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这幅画_____着深_刻的意_义。",
+          "vi": "Bức tranh này hàm_chứa ý_nghĩa sâu_sắc."
+        }
+      ],
+      "chars": 2,
+      "initial": "蕴",
+      "grammar": {
+        "hanViet": "uẩn hàm",
+        "collocations": [
+          {
+            "text": "蕴涵意义",
+            "vi": "hàm chứa ý nghĩa"
+          }
+        ],
+        "tipVi": "蕴涵 thường nói nội dung hoặc ý nghĩa hàm ẩn; 蕴藏 thường nói tài nguyên hoặc khả năng ẩn bên trong."
+      },
+      "shareCode": "JA3"
+    },
+    {
+      "id": "zaji-42ba07",
+      "word": "杂技",
+      "meaningVi": "xiếc",
+      "defVi": "Môn biểu_diễn cần /thăng_bằng/ và động_tác khéo_léo.",
+      "leadVi": "Nhóm biểu_diễn /tung_hứng/ rất khéo với nhiều chiếc vòng.",
+      "anticipateVi": "Tiết_mục nào có /nhào_lộn/?",
+      "pos": "noun",
+      "ipa": "zájì",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "孩_子们很喜_欢看_____表_演。",
+          "vi": "Các em rất thích xem biểu_diễn xiếc."
+        }
+      ],
+      "chars": 2,
+      "initial": "杂",
+      "grammar": {
+        "hanViet": "tạp kỹ",
+        "collocations": [
+          {
+            "text": "杂技表演",
+            "vi": "buổi biểu diễn xiếc"
+          }
+        ]
+      },
+      "shareCode": "4KJ"
+    },
+    {
+      "id": "zajiao-5eff77",
+      "word": "杂交",
+      "meaningVi": "lai_giống",
+      "defVi": "Lai 2 giống để đời sau có /đặc_điểm/ mới.",
+      "leadVi": "Họ đang /lai_tạo/ từ 2 giống lúa khác nhau.",
+      "anticipateVi": "Họ đang /chọn_giống/ lúa nào?",
+      "pos": "verb",
+      "ipa": "zájiāo",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这两种水_稻可_以_____。",
+          "vi": "2 giống lúa này có_thể lai_giống với nhau."
+        }
+      ],
+      "chars": 2,
+      "initial": "杂",
+      "grammar": {
+        "hanViet": "tạp giao",
+        "collocations": [
+          {
+            "text": "水稻杂交",
+            "vi": "lai giống lúa"
+          }
+        ]
+      },
+      "shareCode": "ZFP"
+    },
+    {
+      "id": "zaluan-wuzhang-1aabe3",
+      "word": "杂乱无章",
+      "meaningVi": "rối_tung",
+      "defVi": "Nhiều thứ lẫn_lộn, không theo /trật_tự/ hay khuôn khổ.",
+      "leadVi": "Bút_thước /vương_vãi/ khắp bàn, tìm cái nào cũng khó.",
+      "anticipateVi": "Đồ_đạc có /lộn_xộn/ quá không?",
+      "pos": "phrase",
+      "ipa": "záluàn-wúzhāng",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "桌_子上的文_件_____，得整_理整_理。",
+          "vi": "Giấy_tờ trên bàn rối_tung, phải sắp_xếp lại một chút."
+        }
+      ],
+      "chars": 4,
+      "initial": "杂",
+      "grammar": {
+        "hanViet": "tạp loạn vô chương",
+        "collocations": [
+          {
+            "text": "杂乱无章的摆放",
+            "vi": "cách bày lộn xộn"
+          }
+        ]
+      },
+      "shareCode": "3DC"
+    },
+    {
+      "id": "zaipei-a7502a",
+      "word": "栽培",
+      "meaningVi": "trồng=và=chăm",
+      "defVi": "Gieo hoặc trồng rồi /chăm_sóc/ cho cây lớn khỏe đều.",
+      "leadVi": "Nhà vườn /vun_xới/ đất và tưới nước cho cây giống.",
+      "anticipateVi": "Họ /trồng_trọt/ bằng cách nào?",
+      "pos": "verb",
+      "ipa": "zāipéi",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "她在阳_台上_____了一_些花。",
+          "vi": "Cô=ấy trồng và chăm mấy cây hoa trên ban_công."
+        }
+      ],
+      "chars": 2,
+      "initial": "栽",
+      "grammar": {
+        "hanViet": "tài bồi",
+        "collocations": [
+          {
+            "text": "栽培花卉",
+            "vi": "trồng và chăm hoa"
+          }
+        ]
+      },
+      "shareCode": "Y6R"
+    },
+    {
+      "id": "zaizhi-b62818",
+      "word": "在职",
+      "meaningVi": "đang=đi_làm",
+      "defVi": "Hiện vẫn có /công_việc/ hay giữ một vị_trí.",
+      "leadVi": "Lớp tối dành cho /nhân_viên/ ban ngày còn đi_làm.",
+      "anticipateVi": "Ai đang /đi_làm/ ban ngày?",
+      "pos": "adj",
+      "ipa": "zàizhí",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这门课适_合_____人_员。",
+          "vi": "Khóa này hợp với những người đang đi_làm."
+        }
+      ],
+      "chars": 2,
+      "initial": "在",
+      "grammar": {
+        "hanViet": "tại chức",
+        "collocations": [
+          {
+            "text": "在职人员",
+            "vi": "người đang đi làm"
+          }
+        ]
+      },
+      "shareCode": "F7S"
+    },
+    {
+      "id": "zaiti-1d7cb3",
+      "word": "载体",
+      "meaningVi": "vật=mang",
+      "defVi": "Vật chứa hoặc chuyển_tải /thông_tin/ hay nội_dung khác.",
+      "leadVi": "Đĩa lưu /dữ_liệu/ để chuyển đi và đọc lại sau.",
+      "anticipateVi": "Ta dùng /phương_tiện/ gì để lưu?",
+      "pos": "noun",
+      "ipa": "zàitǐ",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "纸是记_录信_息的一种_____。",
+          "vi": "Giấy là 1 vật mang thông_tin để ghi_chép."
+        }
+      ],
+      "chars": 2,
+      "initial": "载",
+      "grammar": {
+        "counter": "种 zhǒng",
+        "hanViet": "tải thể",
+        "collocations": [
+          {
+            "text": "信息载体",
+            "vi": "vật mang thông tin"
+          }
+        ]
+      },
+      "shareCode": "Q17"
+    },
+    {
+      "id": "zan-879f90",
+      "word": "暂",
+      "meaningVi": "tạm=thời",
+      "defVi": "Chỉ trong lúc này, /chưa/ chắc giữ nguyên về sau.",
+      "leadVi": "Cuộc họp /lùi_lại/ đến khi có đủ người tham_gia.",
+      "anticipateVi": "Việc ấy /hoãn_lại/ bao lâu?",
+      "pos": "adv",
+      "ipa": "zàn",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这件事_____不讨_论。",
+          "vi": "Chuyện này tạm_thời không bàn tới."
+        }
+      ],
+      "chars": 1,
+      "initial": "暂",
+      "grammar": {
+        "hanViet": "tạm",
+        "collocations": [
+          {
+            "text": "暂不讨论",
+            "vi": "tạm thời không bàn"
+          }
+        ]
+      },
+      "shareCode": "RDT"
+    },
+    {
+      "id": "zanbujuekou-d4b29a",
+      "word": "赞不绝口",
+      "meaningVi": "khen=không=ngớt",
+      "defVi": "Khen nhiều /liên_tiếp/, nói mãi vẫn không thôi khen.",
+      "leadVi": "Ăn xong khách nhắc mãi /hương_vị/ ngon của món ấy.",
+      "anticipateVi": "Khách có /tấm_tắc/ mãi không?",
+      "pos": "phrase",
+      "ipa": "zànbùjuékǒu",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "客_人对这道菜_____。",
+          "vi": "Khách khen không ngớt món này."
+        }
+      ],
+      "chars": 4,
+      "initial": "赞",
+      "grammar": {
+        "hanViet": "tán bất tuyệt khẩu",
+        "collocations": [
+          {
+            "text": "对作品赞不绝口",
+            "vi": "khen tác phẩm không ngớt"
+          }
+        ],
+        "tipVi": "赞不绝口 nhấn lời khen nối nhau; 赞叹不已 nhấn sự thán phục không dứt."
+      },
+      "shareCode": "625"
+    },
+    {
+      "id": "zantan-6f26db",
+      "word": "赞叹",
+      "meaningVi": "trầm_trồ",
+      "defVi": "Khen vì quá /thán_phục/ và thấy điều gì tuyệt_vời.",
+      "leadVi": "Thấy bức tranh, mọi người không khỏi /kinh_ngạc/ vì đẹp.",
+      "anticipateVi": "Mọi người /thán_thưởng/ điều gì?",
+      "pos": "verb",
+      "ipa": "zàntàn",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "大_家都_____这幅画的色_彩。",
+          "vi": "Mọi người đều trầm_trồ trước màu_sắc của bức tranh."
+        }
+      ],
+      "chars": 2,
+      "initial": "赞",
+      "grammar": {
+        "hanViet": "tán thán",
+        "collocations": [
+          {
+            "text": "让人赞叹",
+            "vi": "khiến người ta trầm trồ"
+          }
+        ]
+      },
+      "shareCode": "NAC"
+    },
+    {
+      "id": "zantan-buyi-313764",
+      "word": "赞叹不已",
+      "meaningVi": "trầm_trồ=không=ngớt",
+      "defVi": "Liên_tục tỏ /thán_phục/, hay đến mức khen mãi.",
+      "leadVi": "Tiết_mục khó khiến khán_giả /trầm_trồ/ suốt buổi diễn.",
+      "anticipateVi": "Màn diễn khiến ai /thán_thưởng/ mãi?",
+      "pos": "phrase",
+      "ipa": "zàntàn-bùyǐ",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "精_彩的表_演让观_众_____。",
+          "vi": "Màn biểu_diễn đặc_sắc khiến khán_giả trầm_trồ không ngớt."
+        }
+      ],
+      "chars": 4,
+      "initial": "赞",
+      "grammar": {
+        "hanViet": "tán thán bất dĩ",
+        "collocations": [
+          {
+            "text": "让人赞叹不已",
+            "vi": "khiến người ta trầm trồ không ngớt"
+          }
+        ],
+        "tipVi": "赞叹不已 nhấn không ngớt thán phục; 赞不绝口 nhấn cứ khen thành lời."
+      },
+      "shareCode": "EGZ"
+    },
+    {
+      "id": "zanxu-307ea0",
+      "word": "赞许",
+      "meaningVi": "tán_thưởng",
+      "defVi": "Khen và /đồng_tình/ với việc ai đó làm được.",
+      "leadVi": "Thấy trò biết giúp bạn, cô /gật_đầu/ tỏ ý khen.",
+      "anticipateVi": "Cô có /khen_ngợi/ việc đó chứ?",
+      "pos": "verb",
+      "ipa": "zànxǔ",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "老_师_____地点了点头。",
+          "vi": "Cô gật_đầu tỏ ý tán_thưởng."
+        }
+      ],
+      "chars": 2,
+      "initial": "赞",
+      "grammar": {
+        "hanViet": "tán hứa",
+        "collocations": [
+          {
+            "text": "赞许的目光",
+            "vi": "ánh mắt tán thưởng"
+          }
+        ],
+        "tipVi": "赞许 khen và tỏ ý tán thành; 赞叹 thường xuất phát từ ngạc nhiên hoặc thán phục."
+      },
+      "shareCode": "VWR"
+    },
+    {
+      "id": "zao-7a557f",
+      "word": "凿",
+      "meaningVi": "đục",
+      "defVi": "Dùng đồ cứng để /khoét_lỗ/ hoặc tạo rãnh trên vật.",
+      "leadVi": "Thợ /chạm_khắc/ gỗ để tạo chỗ ghép mộng.",
+      "anticipateVi": "Thợ tạo /lỗ_mộng/ trên gỗ à?",
+      "pos": "verb",
+      "ipa": "záo",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "他在木_板上_____了一个洞。",
+          "vi": "Anh=ấy đục 1 lỗ trên tấm ván."
+        }
+      ],
+      "chars": 1,
+      "initial": "凿",
+      "grammar": {
+        "hanViet": "tạc",
+        "collocations": [
+          {
+            "text": "凿洞",
+            "vi": "đục lỗ"
+          }
+        ]
+      },
+      "shareCode": "61E"
+    },
+    {
+      "id": "zaonian-27ecd4",
+      "word": "早年",
+      "meaningVi": "thời=còn=trẻ",
+      "defVi": "Giai_đoạn /ban_đầu/ trong đời, thường khi còn trẻ.",
+      "leadVi": "Trước khi mở tiệm, ông học nghề /thợ_mộc/ từ trẻ.",
+      "anticipateVi": "Ông học nghề từ /thuở_nhỏ/ à?",
+      "pos": "noun",
+      "ipa": "zǎonián",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "他_____在工_厂学技_术。",
+          "vi": "Thời còn trẻ, ông học kỹ_thuật trong nhà_máy."
+        }
+      ],
+      "chars": 2,
+      "initial": "早",
+      "grammar": {
+        "hanViet": "tảo niên",
+        "collocations": [
+          {
+            "text": "早年的经历",
+            "vi": "trải nghiệm thời còn trẻ"
+          }
+        ]
+      },
+      "shareCode": "99R"
+    },
+    {
+      "id": "zao-a69e2e",
+      "word": "枣",
+      "meaningVi": "quả=táo_đỏ",
+      "defVi": "Quả nhỏ, thường /đỏ_sẫm/ khi chín, ăn tươi hay sấy.",
+      "leadVi": "Bà cho mấy quả /sấy_khô/ ngọt vào nồi cháo nóng.",
+      "anticipateVi": "Cháo nấu với /quả_khô/ gì?",
+      "pos": "noun",
+      "ipa": "zǎo",
+      "topic": "food",
+      "topics": [
+        "food"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "奶_奶煮粥时放了几颗_____。",
+          "vi": "Khi nấu cháo, bà cho mấy quả táo_đỏ vào."
+        }
+      ],
+      "chars": 1,
+      "initial": "枣",
+      "grammar": {
+        "counter": "颗 kē",
+        "hanViet": "tảo",
+        "collocations": [
+          {
+            "text": "红枣",
+            "vi": "táo đỏ"
+          }
+        ]
+      },
+      "shareCode": "DF1"
+    },
+    {
+      "id": "zaofu-dd91cb",
+      "word": "造福",
+      "meaningVi": "mang=lại=lợi_ích",
+      "defVi": "Làm điều có_ích giúp /đời_sống/ người_khác tốt hơn.",
+      "leadVi": "Thư_viện mới cho /cộng_đồng/ chỗ đọc và học chung.",
+      "anticipateVi": "Công_trình này /có_ích/ cho ai?",
+      "pos": "verb",
+      "ipa": "zàofú",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这项发_明能_____很多人。",
+          "vi": "Phát_minh này có_thể mang lại lợi_ích cho nhiều người."
+        }
+      ],
+      "chars": 2,
+      "initial": "造",
+      "grammar": {
+        "hanViet": "tạo phúc",
+        "collocations": [
+          {
+            "text": "造福大家",
+            "vi": "mang lợi ích đến mọi người"
+          }
+        ]
+      },
+      "shareCode": "MTF"
+    },
+    {
+      "id": "zaojia-757019",
+      "word": "造价",
+      "meaningVi": "chi_phí=xây_dựng",
+      "defVi": "Tổng /chi_phí/ để xây hay chế_tạo một sản_phẩm.",
+      "leadVi": "Họ tính /kinh_phí/ nhân_công và vật_tư trước.",
+      "anticipateVi": "Chi_phí xây có /tốn_kém/ không?",
+      "pos": "noun",
+      "ipa": "zàojià",
+      "topic": "money",
+      "topics": [
+        "money"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这座桥的_____比预_计的低。",
+          "vi": "Chi_phí xây_dựng cây_cầu này thấp hơn dự_tính."
+        }
+      ],
+      "chars": 2,
+      "initial": "造",
+      "grammar": {
+        "hanViet": "tạo giá",
+        "collocations": [
+          {
+            "text": "工程造价",
+            "vi": "chi phí xây dựng công trình"
+          }
+        ]
+      },
+      "shareCode": "Y2B"
+    },
+    {
+      "id": "zaozhishu-9eeb37",
+      "word": "造纸术",
+      "meaningVi": "kỹ_thuật=làm=giấy",
+      "defVi": "/Phương_pháp/ biến xơ thực_vật thành giấy để sử_dụng.",
+      "leadVi": "Các em xem /bột_giấy/ được ép rồi phơi khô.",
+      "anticipateVi": "Giấy được làm bằng /quy_trình/ nào?",
+      "pos": "noun",
+      "ipa": "zàozhǐshù",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "展_览介_绍了_____的发_展。",
+          "vi": "Triển_lãm giới_thiệu sự phát_triển của kỹ_thuật làm giấy."
+        }
+      ],
+      "chars": 3,
+      "initial": "造",
+      "grammar": {
+        "hanViet": "tạo chỉ thuật",
+        "collocations": [
+          {
+            "text": "造纸术的发展",
+            "vi": "sự phát triển của kỹ thuật làm giấy"
+          }
+        ]
+      },
+      "shareCode": "ZN1"
+    },
+    {
+      "id": "zaosheng-4fc991",
+      "word": "噪声",
+      "meaningVi": "tiếng_ồn",
+      "defVi": "Âm_thanh nghe /khó_chịu/ hoặc gây mất tập_trung.",
+      "leadVi": "Máy kêu quá lớn, mình không /tập_trung/ đọc được sách.",
+      "anticipateVi": "Làm sao để /giảm_ồn/ trong phòng?",
+      "pos": "noun",
+      "ipa": "zàoshēng",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "把门关上，可_以减_少外_面的_____。",
+          "vi": "Đóng cửa lại có_thể giảm tiếng_ồn bên ngoài."
+        }
+      ],
+      "chars": 2,
+      "initial": "噪",
+      "grammar": {
+        "hanViet": "táo thanh",
+        "collocations": [
+          {
+            "text": "减少噪声",
+            "vi": "giảm tiếng ồn"
+          }
+        ],
+        "tipVi": "Cả 2 chỉ tiếng ồn. 噪声 thường gặp trong mô tả kỹ thuật; 噪音 phổ biến trong cách nói hằng ngày."
+      },
+      "shareCode": "9CG"
+    },
+    {
+      "id": "zengshou-edbe4c",
+      "word": "增收",
+      "meaningVi": "tăng_thu_nhập",
+      "defVi": "Làm cho số tiền /kiếm_được/ cao hơn so với trước.",
+      "leadVi": "Thêm mặt_hàng mới, tiệm có thêm /doanh_thu/ mỗi tháng.",
+      "anticipateVi": "Cửa_hàng muốn /tăng_thu/ bằng cách nào?",
+      "pos": "verb",
+      "ipa": "zēngshōu",
+      "topic": "money",
+      "topics": [
+        "money"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "卖手_工作_品能帮他_们_____。",
+          "vi": "Bán đồ thủ_công có_thể giúp họ tăng_thu_nhập."
+        }
+      ],
+      "chars": 2,
+      "initial": "增",
+      "grammar": {
+        "hanViet": "tăng thu",
+        "collocations": [
+          {
+            "text": "帮助增收",
+            "vi": "giúp tăng thu nhập"
+          }
+        ]
+      },
+      "shareCode": "FDY"
+    },
+    {
+      "id": "zhagen-7e9d6a",
+      "word": "扎根",
+      "meaningVi": "bén_rễ",
+      "defVi": "Rễ /bám_chặt/ vào đất giúp cây đứng_vững và lớn.",
+      "leadVi": "Cây non /sinh_trưởng/ tốt sau khi bám được đất.",
+      "anticipateVi": "Cây đã /ăn_sâu/ xuống đất chưa?",
+      "pos": "verb",
+      "ipa": "zhāgēn",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这棵树已_经在土里_____了。",
+          "vi": "Cây non này đã bén_rễ trong đất."
+        }
+      ],
+      "chars": 2,
+      "initial": "扎",
+      "grammar": {
+        "hanViet": "trát căn",
+        "verbInfo": {
+          "离合词": "扎…根 : 扎下了根"
+        },
+        "collocations": [
+          {
+            "text": "慢慢扎根",
+            "vi": "từ từ bén rễ"
+          }
+        ]
+      },
+      "shareCode": "VZJ"
+    },
+    {
+      "id": "zhazi-fc71df",
+      "word": "渣子",
+      "meaningVi": "bã",
+      "defVi": "Phần /cặn_bã/ còn lại sau khi lấy nước_ép.",
+      "leadVi": "Ép quả xong, phần /xơ_quả/ vẫn sót trong máy.",
+      "anticipateVi": "Có cần bỏ /phần_xơ/ này không?",
+      "pos": "noun",
+      "ipa": "zhāzi",
+      "topic": "food",
+      "topics": [
+        "food"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "用过_滤的方_法去_掉果_汁里的_____。",
+          "vi": "Lọc nước_ép để bỏ phần bã."
+        }
+      ],
+      "chars": 2,
+      "initial": "渣",
+      "grammar": {
+        "hanViet": "tra tử",
+        "collocations": [
+          {
+            "text": "过滤渣子",
+            "vi": "lọc bã"
+          }
+        ]
+      },
+      "shareCode": "Q28"
+    },
+    {
+      "id": "zha-7c20f8",
+      "word": "闸",
+      "meaningVi": "cửa_cống",
+      "defVi": "Tấm /cửa_chắn/ nâng lên hạ xuống để điều_tiết nước.",
+      "leadVi": "Khi cửa mở, /dòng_chảy/ từ kênh đi ra cánh_đồng.",
+      "anticipateVi": "Họ mở /cửa_nước/ ở đâu?",
+      "pos": "noun",
+      "ipa": "zhá",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这道_____打_开后，水就流进了田里。",
+          "vi": "Cửa_cống này mở, nước liền chảy vào ruộng."
+        }
+      ],
+      "chars": 1,
+      "initial": "闸",
+      "grammar": {
+        "counter": "道 dào",
+        "hanViet": "sạp",
+        "collocations": [
+          {
+            "text": "开闸",
+            "vi": "mở cửa cống"
+          }
+        ]
+      },
+      "shareCode": "5QZ"
+    },
+    {
+      "id": "zhanguang-2c699c",
+      "word": "沾光",
+      "meaningVi": "được=hưởng=lây",
+      "defVi": "Được /hưởng_lợi/ nhờ người_khác chứ không do mình làm.",
+      "leadVi": "Bạn có vé mời nên mình được /đi_kèm/ luôn.",
+      "anticipateVi": "Mình được /hưởng_ké/ nhờ ai vậy?",
+      "pos": "verb",
+      "ipa": "zhānguāng",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "多_亏你，我也_____了。",
+          "vi": "Nhờ bạn mà mình cũng được hưởng lây."
+        }
+      ],
+      "chars": 2,
+      "initial": "沾",
+      "grammar": {
+        "hanViet": "triêm quang",
+        "verbInfo": {
+          "离合词": "沾…光 : 沾了光"
+        },
+        "collocations": [
+          {
+            "text": "跟着沾光",
+            "vi": "được hưởng lây nhờ đi cùng"
+          }
+        ]
+      },
+      "shareCode": "R3B"
+    },
+    {
+      "id": "zhanlanhui-443a69",
+      "word": "展览会",
+      "meaningVi": "buổi=triển_lãm",
+      "defVi": "Buổi /trưng_bày/ tác_phẩm để khách đến xem trực_tiếp.",
+      "leadVi": "Nhóm đem /sản_phẩm/ mới đến gian hàng giới_thiệu.",
+      "anticipateVi": "Khách /tham_quan/ gian nào?",
+      "pos": "noun",
+      "ipa": "zhǎnlǎnhuì",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_们周_末去参_观_____。",
+          "vi": "Cuối_tuần chúng_mình đi tham_quan buổi triển_lãm."
+        }
+      ],
+      "chars": 3,
+      "initial": "展",
+      "grammar": {
+        "counter": "场 chǎng",
+        "hanViet": "triển lãm hội",
+        "collocations": [
+          {
+            "text": "参观展览会",
+            "vi": "tham quan triển lãm"
+          }
+        ],
+        "tipVi": "zhánlǎnhuì - 展 đổi sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "ZNR"
+    },
+    {
+      "id": "zhan-3c400f",
+      "word": "蘸",
+      "meaningVi": "chấm",
+      "defVi": "Nhúng nhẹ vật vào /chất_lỏng/ để dính một ít lên.",
+      "leadVi": "Em đưa đầu /bút_lông/ vào mực để viết nét đầu.",
+      "anticipateVi": "Bút chấm vào /lọ_mực/ nào?",
+      "pos": "verb",
+      "ipa": "zhàn",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "他用毛_笔_____了一_点_儿墨_水。",
+          "vi": "Anh=ấy dùng bút_lông chấm chút mực."
+        }
+      ],
+      "chars": 1,
+      "initial": "蘸",
+      "grammar": {
+        "hanViet": "trám",
+        "collocations": [
+          {
+            "text": "蘸墨水",
+            "vi": "chấm mực"
+          }
+        ]
+      },
+      "shareCode": "9GZ"
+    },
+    {
+      "id": "zhangdeng-jiecai-b06644",
+      "word": "张灯结彩",
+      "meaningVi": "treo=đèn=kết=dải",
+      "defVi": "Trang_trí bằng đèn, /dải_màu/ để khung_cảnh thêm vui.",
+      "leadVi": "Sân trường /rực_rỡ/ với đèn và dải vải đầy màu.",
+      "anticipateVi": "Họ dùng /đèn_màu/ để trang_trí à?",
+      "pos": "phrase",
+      "ipa": "zhāngdēng-jiécǎi",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "开_幕前，会_场已_经_____。",
+          "vi": "Trước khai_mạc, hội_trường đã treo đèn kết dải_màu."
+        }
+      ],
+      "chars": 4,
+      "initial": "张",
+      "grammar": {
+        "hanViet": "trương đăng kết thái",
+        "collocations": [
+          {
+            "text": "张灯结彩的会场",
+            "vi": "hội trường treo đèn kết dải màu"
+          }
+        ]
+      },
+      "shareCode": "69R"
+    },
+    {
+      "id": "zhangtie-f89bef",
+      "word": "张贴",
+      "meaningVi": "dán=lên",
+      "defVi": "Dán giấy ở chỗ /dễ_thấy/ cho nhiều người đọc.",
+      "leadVi": "Lớp đưa /thông_báo/ lên bảng để mọi người nhìn thấy.",
+      "anticipateVi": "Họ dán lên /bảng_tin/ à?",
+      "pos": "verb",
+      "ipa": "zhāngtiē",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "学_校在门_口_____了通_知。",
+          "vi": "Trường dán thông_báo ở cửa ra vào."
+        }
+      ],
+      "chars": 2,
+      "initial": "张",
+      "grammar": {
+        "hanViet": "trương thiếp",
+        "collocations": [
+          {
+            "text": "张贴通知",
+            "vi": "dán thông báo"
+          }
+        ]
+      },
+      "shareCode": "TD1"
+    },
+    {
+      "id": "zhangbei-7543b7",
+      "word": "长辈",
+      "meaningVi": "bậc=bề_trên",
+      "defVi": "Người ở /vai_vế/ trên trong nhà, như bác, cô, chú.",
+      "leadVi": "Cuối_tuần cả nhà đến /thăm_hỏi/ các bậc lớn tuổi.",
+      "anticipateVi": "Em đã /chào_hỏi/ bậc trên chưa?",
+      "pos": "noun",
+      "ipa": "zhǎngbèi",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "过_年时，我_们一_起去看_望_____。",
+          "vi": "Dịp năm mới, chúng_mình cùng thăm các bậc bề_trên."
+        }
+      ],
+      "chars": 2,
+      "initial": "长",
+      "grammar": {
+        "counter": "位 wèi",
+        "hanViet": "trưởng bối",
+        "collocations": [
+          {
+            "text": "尊重长辈",
+            "vi": "tôn trọng bậc bề trên"
+          }
+        ]
+      },
+      "shareCode": "2W9"
+    },
+    {
+      "id": "zhangguan-f78309",
+      "word": "掌管",
+      "meaningVi": "trông_coi",
+      "defVi": "Đảm_nhiệm /quản_lý/ một việc hoặc một nơi cụ_thể.",
+      "leadVi": "Chị giữ chìa_khóa và /điều_hành/ cả phòng đọc.",
+      "anticipateVi": "Ai /phụ_trách/ phòng đọc?",
+      "pos": "verb",
+      "ipa": "zhǎngguǎn",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "她_____学_校的图_书_馆。",
+          "vi": "Cô=ấy trông_coi thư_viện của trường."
+        }
+      ],
+      "chars": 2,
+      "initial": "掌",
+      "grammar": {
+        "hanViet": "chưởng quản",
+        "collocations": [
+          {
+            "text": "掌管图书馆",
+            "vi": "trông coi thư viện"
+          }
+        ],
+        "tipVi": "zhángguǎn - 掌 đổi sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "D8Q"
+    },
+    {
+      "id": "zhangzi-9f7619",
+      "word": "帐子",
+      "meaningVi": "màn=giường",
+      "defVi": "Tấm màn /buông_xuống/ quanh giường, thường để ngăn muỗi vào.",
+      "leadVi": "Đến tối, bé /mắc_màn/ để muỗi khỏi bay vào giường.",
+      "anticipateVi": "Bé ngủ trong /màn_chụp/ nào?",
+      "pos": "noun",
+      "ipa": "zhàngzi",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "睡_觉前，请把_____放下_来。",
+          "vi": "Trước khi ngủ, hãy buông màn giường xuống."
+        }
+      ],
+      "chars": 2,
+      "initial": "帐",
+      "grammar": {
+        "counter": "顶 dǐng",
+        "hanViet": "trướng tử",
+        "collocations": [
+          {
+            "text": "放下帐子",
+            "vi": "buông màn xuống"
+          }
+        ]
+      },
+      "shareCode": "3YT"
+    },
+    {
+      "id": "zhaodaihui-bd30fe",
+      "word": "招待会",
+      "meaningVi": "buổi=tiếp_khách",
+      "defVi": "Buổi /đón_tiếp/ nhiều khách mời vào một dịp nhất_định.",
+      "leadVi": "Dịp mở cửa, họ mời khách /gặp_mặt/ tại sảnh.",
+      "anticipateVi": "Buổi /chào_đón/ khách ở đâu?",
+      "pos": "noun",
+      "ipa": "zhāodàihuì",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "展_览开_幕后，主_人举_行了_____。",
+          "vi": "Sau khai_mạc triển_lãm, chủ nhà tổ_chức buổi tiếp_khách."
+        }
+      ],
+      "chars": 3,
+      "initial": "招",
+      "grammar": {
+        "counter": "场 chǎng",
+        "hanViet": "chiêu đãi hội",
+        "collocations": [
+          {
+            "text": "举行招待会",
+            "vi": "tổ chức buổi tiếp khách"
+          }
+        ]
+      },
+      "shareCode": "JJS"
+    },
+    {
+      "id": "zhaolan-c651a6",
+      "word": "招揽",
+      "meaningVi": "thu_hút=khách",
+      "defVi": "/Mời_chào/ để khách đến mua hàng hoặc dùng dịch_vụ.",
+      "leadVi": "Tiệm bày hàng ở lối_đi để /lôi_cuốn/ khách.",
+      "anticipateVi": "Quầy đang /chào_mời/ khách à?",
+      "pos": "verb",
+      "ipa": "zhāolǎn",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "商_店用新的陈_列方_式_____顾_客。",
+          "vi": "Cửa_hàng dùng cách bày hàng mới để thu_hút khách."
+        }
+      ],
+      "chars": 2,
+      "initial": "招",
+      "grammar": {
+        "hanViet": "chiêu lãm",
+        "collocations": [
+          {
+            "text": "招揽顾客",
+            "vi": "thu hút khách"
+          }
+        ],
+        "tipVi": "招揽 thường kéo khách hoặc việc làm về; 招收 thường nhận học viên, nhân viên qua tuyển chọn."
+      },
+      "shareCode": "EAX"
+    },
+    {
+      "id": "zhaoshou-0b470d",
+      "word": "招收",
+      "meaningVi": "tuyển_nhận",
+      "defVi": "Mở đợt /tiếp_nhận/ người mới vào học hay làm.",
+      "leadVi": "Trường mở lớp và /ghi_danh/ học_viên mới dịp hè.",
+      "anticipateVi": "Trường đang /tuyển_sinh/ lớp nào?",
+      "pos": "verb",
+      "ipa": "zhāoshōu",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这所学_校开_始_____新学_生。",
+          "vi": "Trường này bắt_đầu tuyển_nhận học_sinh mới."
+        }
+      ],
+      "chars": 2,
+      "initial": "招",
+      "grammar": {
+        "hanViet": "chiêu thu",
+        "collocations": [
+          {
+            "text": "招收学生",
+            "vi": "tuyển nhận học sinh"
+          }
+        ]
+      },
+      "shareCode": "FP8"
+    },
+    {
+      "id": "zhaoshu-49476f",
+      "word": "招数",
+      "meaningVi": "chiêu_thức",
+      "defVi": "/Cách_thức/ cụ_thể dùng để đạt điều mình muốn làm.",
+      "leadVi": "Đổi /mẹo_nhỏ/ mà cửa_hàng có thêm nhiều khách.",
+      "anticipateVi": "Họ có /mẹo_mới/ gì vậy?",
+      "pos": "noun",
+      "ipa": "zhāoshù",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这个_____还挺管_用。",
+          "vi": "Chiêu_thức này khá hữu_hiệu."
+        }
+      ],
+      "chars": 2,
+      "initial": "招",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "chiêu số",
+        "collocations": [
+          {
+            "text": "想出招数",
+            "vi": "nghĩ ra chiêu thức"
+          }
+        ]
+      },
+      "shareCode": "DD0"
+    },
+    {
+      "id": "zhaoqi-pengbo-5f5f37",
+      "word": "朝气蓬勃",
+      "meaningVi": "đầy=sức_sống",
+      "defVi": "Đầy /năng_lượng/, vẻ hăng_hái hiện rõ trên nét mặt.",
+      "leadVi": "Các em vào lớp /tươi_tắn/ và sôi_nổi khác hẳn.",
+      "anticipateVi": "Nhóm trẻ có /sinh_khí/ không?",
+      "pos": "phrase",
+      "ipa": "zhāoqì-péngbó",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这群学_生看_起_来_____。",
+          "vi": "Nhóm học_sinh này trông đầy sức_sống."
+        }
+      ],
+      "chars": 4,
+      "initial": "朝",
+      "grammar": {
+        "hanViet": "triêu khí bồng bột",
+        "collocations": [
+          {
+            "text": "朝气蓬勃的学生",
+            "vi": "học sinh đầy sức sống"
+          }
+        ]
+      },
+      "shareCode": "KW6"
+    },
+    {
+      "id": "zhaoxi-xiangchu-a6d503",
+      "word": "朝夕相处",
+      "meaningVi": "sớm_tối=có=nhau",
+      "defVi": "Ở gần và /gặp_gỡ/ nhau từ sáng tới tối.",
+      "leadVi": "Ở cùng lớp, các em /tiếp_xúc/ với nhau mỗi ngày.",
+      "anticipateVi": "Mọi người /sát_cánh/ mỗi ngày à?",
+      "pos": "phrase",
+      "ipa": "zhāoxī-xiāngchǔ",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "同_事们_____，渐_渐熟_悉了。",
+          "vi": "Các đồng_nghiệp sớm tối có nhau, dần quen_thuộc hơn."
+        }
+      ],
+      "chars": 4,
+      "initial": "朝",
+      "grammar": {
+        "hanViet": "triêu tịch tương xử",
+        "collocations": [
+          {
+            "text": "与同事朝夕相处",
+            "vi": "sớm tối ở cùng đồng nghiệp"
+          }
+        ]
+      },
+      "shareCode": "H7C"
+    },
+    {
+      "id": "zhaoze-a42a09",
+      "word": "沼泽",
+      "meaningVi": "đầm_lầy",
+      "defVi": "Vùng đất /ngập_nước/ lâu ngày, thường bùn mềm và ẩm.",
+      "leadVi": "Nước nông phủ lên /bùn_lầy/, bên trên mọc nhiều cỏ.",
+      "anticipateVi": "Cò đậu ở /đất_ẩm/ nào?",
+      "pos": "noun",
+      "ipa": "zhǎozé",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "几只鸟飞过这片_____。",
+          "vi": "Mấy con chim bay qua vùng đầm_lầy này."
+        }
+      ],
+      "chars": 2,
+      "initial": "沼",
+      "grammar": {
+        "counter": "片 piàn",
+        "hanViet": "chiểu trạch",
+        "collocations": [
+          {
+            "text": "一片沼泽",
+            "vi": "1 vùng đầm lầy"
+          }
+        ]
+      },
+      "shareCode": "8VZ"
+    },
+    {
+      "id": "zhaotou-8cdc45",
+      "word": "兆头",
+      "meaningVi": "dấu_hiệu=báo=trước",
+      "defVi": "/Tín_hiệu/ sớm cho thấy chuyện gì có_thể xảy_ra.",
+      "leadVi": "Mây đen /kéo_đến/, có vẻ trời sắp đổ mưa to.",
+      "anticipateVi": "Có /dấu_hiệu/ báo mưa không?",
+      "pos": "noun",
+      "ipa": "zhàotou",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "远_处的乌_云是下_雨的_____。",
+          "vi": "Mây đen đằng xa là dấu_hiệu báo trước trời mưa."
+        }
+      ],
+      "chars": 2,
+      "initial": "兆",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "triệu đầu",
+        "collocations": [
+          {
+            "text": "下雨的兆头",
+            "vi": "dấu hiệu báo mưa"
+          }
+        ],
+        "tipVi": "Cả 2 chỉ dấu hiệu báo trước. 兆头 thường dùng khi nói; 预兆 trung tính hơn về văn phong."
+      },
+      "shareCode": "Q2M"
+    },
+    {
+      "id": "zhaoban-3561f2",
+      "word": "照办",
+      "meaningVi": "làm=theo",
+      "defVi": "Làm đúng theo /hướng_dẫn/ hay yêu_cầu đã được giao.",
+      "leadVi": "Cô dặn làm theo /trình_tự/, em không bỏ bước.",
+      "anticipateVi": "Bạn có /tuân_theo/ lời dặn chứ?",
+      "pos": "verb",
+      "ipa": "zhàobàn",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "老_师说要先编_号，我就_____了。",
+          "vi": "Cô bảo phải đánh_số trước, mình làm theo luôn."
+        }
+      ],
+      "chars": 2,
+      "initial": "照",
+      "grammar": {
+        "hanViet": "chiếu biện",
+        "verbInfo": {
+          "离合词": "照…办 : 照着办"
+        },
+        "collocations": [
+          {
+            "text": "按要求照办",
+            "vi": "làm đúng theo yêu cầu"
+          }
+        ]
+      },
+      "shareCode": "WP8"
+    },
+    {
+      "id": "zhaochang-db7448",
+      "word": "照常",
+      "meaningVi": "như=bình_thường",
+      "defVi": "Vẫn diễn ra /bình_thường/ dù tình_hình có đổi khác.",
+      "leadVi": "Trời mưa nhưng lớp /vẫn/ bắt_đầu đúng giờ đã hẹn.",
+      "anticipateVi": "Lịch học có /thay_đổi/ gì không?",
+      "pos": "adv",
+      "ipa": "zhàocháng",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "虽_然下_雨，比_赛还_是_____进_行。",
+          "vi": "Tuy trời mưa, cuộc thi vẫn diễn ra như bình_thường."
+        }
+      ],
+      "chars": 2,
+      "initial": "照",
+      "grammar": {
+        "hanViet": "chiếu thường",
+        "collocations": [
+          {
+            "text": "照常进行",
+            "vi": "tiến hành như bình thường"
+          }
+        ],
+        "tipVi": "照常 là vẫn như thường dù tình hình đổi; 照例 làm theo nếp đã quen."
+      },
+      "shareCode": "WKK"
+    },
+    {
+      "id": "zhaoli-2a5a01",
+      "word": "照例",
+      "meaningVi": "theo=lệ=thường",
+      "defVi": "Làm theo /lệ_cũ/ như mọi lần, vì đã thành nếp.",
+      "leadVi": "Chiều thứ 6, anh /đều_đặn/ ghé thư_viện đọc sách.",
+      "anticipateVi": "Hôm nay vẫn làm theo /thông_lệ/ à?",
+      "pos": "adv",
+      "ipa": "zhàolì",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "星_期五下_午，他_____去图_书_馆。",
+          "vi": "Vào chiều thứ 6, anh=ấy đến thư_viện theo lệ thường."
+        }
+      ],
+      "chars": 2,
+      "initial": "照",
+      "grammar": {
+        "hanViet": "chiếu lệ",
+        "collocations": [
+          {
+            "text": "照例开会",
+            "vi": "họp theo lệ thường"
+          }
+        ],
+        "tipVi": "照例 nhấn nếp đã quen; 照常 nhấn việc vẫn diễn ra như bình thường."
+      },
+      "shareCode": "WN3"
+    },
+    {
+      "id": "zhegai-870961",
+      "word": "遮盖",
+      "meaningVi": "che_phủ",
+      "defVi": "Đặt vật lên trên để /che_kín/ cái ở bên dưới.",
+      "leadVi": "Trời sắp mưa, em /đậy_lại/ khay giấy ngoài hiên đi.",
+      "anticipateVi": "Dùng gì để /che_chắn/ khay giấy?",
+      "pos": "verb",
+      "ipa": "zhēgài",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "她用布_____住了桌_子。",
+          "vi": "Cô=ấy lấy vải che_phủ cái bàn."
+        }
+      ],
+      "chars": 2,
+      "initial": "遮",
+      "grammar": {
+        "hanViet": "già cái",
+        "collocations": [
+          {
+            "text": "遮盖桌子",
+            "vi": "che phủ bàn"
+          }
+        ],
+        "tipVi": "遮盖 nhấn che khỏi tầm nhìn; 覆盖 còn nói việc phủ kín một bề mặt."
+      },
+      "shareCode": "KB2"
+    },
+    {
+      "id": "zhedie-b2ce98",
+      "word": "折叠",
+      "meaningVi": "gập=lại",
+      "defVi": "Gập theo nếp để vật /gọn_gàng/ và chiếm ít chỗ.",
+      "leadVi": "Xong buổi, nhóm /xếp_gọn/ từng chiếc ghế mang đi cất.",
+      "anticipateVi": "Ghế có_thể /gấp_gọn/ không?",
+      "pos": "verb",
+      "ipa": "zhédié",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这张桌_子可_以_____起_来。",
+          "vi": "Cái bàn này có_thể gập lại được."
+        }
+      ],
+      "chars": 2,
+      "initial": "折",
+      "grammar": {
+        "hanViet": "chiết điệp",
+        "collocations": [
+          {
+            "text": "折叠家具",
+            "vi": "đồ nội thất gập được"
+          }
+        ]
+      },
+      "shareCode": "R2R"
+    },
+    {
+      "id": "zhehe-9accdf",
+      "word": "折合",
+      "meaningVi": "quy_đổi",
+      "defVi": "Đổi lượng nào đó sang /đơn_vị/ khác tương_đương.",
+      "leadVi": "Cô tính đổi /độ_dài/ sang mét trước khi cộng.",
+      "anticipateVi": "Đơn_vị /tương_đương/ với bao nhiêu?",
+      "pos": "verb",
+      "ipa": "zhéhé",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "两公_里_____两千米。",
+          "vi": "2 kilômét quy_đổi thành 2.000 mét."
+        }
+      ],
+      "chars": 2,
+      "initial": "折",
+      "grammar": {
+        "hanViet": "chiết hợp",
+        "collocations": [
+          {
+            "text": "折合成米",
+            "vi": "quy đổi sang mét"
+          }
+        ]
+      },
+      "shareCode": "W54"
+    },
+    {
+      "id": "zheshe-8ec034",
+      "word": "折射",
+      "meaningVi": "khúc_xạ",
+      "defVi": "Đổi /phương_hướng/ khi ánh_sáng sang một môi_trường khác.",
+      "leadVi": "Ống hút trông gãy khúc vì /tia_sáng/ qua nước.",
+      "anticipateVi": "Nước làm ánh_sáng /lệch_hướng/ à?",
+      "pos": "verb",
+      "ipa": "zhéshè",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "光从空_气进_入水中会_____。",
+          "vi": "Ánh_sáng đi từ không_khí vào nước sẽ khúc_xạ."
+        }
+      ],
+      "chars": 2,
+      "initial": "折",
+      "grammar": {
+        "hanViet": "chiết xạ",
+        "collocations": [
+          {
+            "text": "光线折射",
+            "vi": "ánh sáng khúc xạ"
+          }
+        ]
+      },
+      "shareCode": "FBT"
+    },
+    {
+      "id": "zhehuir-818be7",
+      "word": "这会儿",
+      "meaningVi": "lúc=này",
+      "defVi": "Chỉ /thời_điểm/ ngay lúc đang nói, không phải sau.",
+      "leadVi": "Bên ngoài đang /mưa_rào/ nên mình chưa đi.",
+      "anticipateVi": "Ngay /bây_giờ/ bạn rảnh không?",
+      "pos": "noun",
+      "ipa": "zhèhuìr",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_____没空，等一下再聊。",
+          "vi": "Lúc này mình không rảnh, lát nữa nói tiếp nhé."
+        }
+      ],
+      "chars": 3,
+      "initial": "这",
+      "grammar": {
+        "hanViet": "giá hội nhi",
+        "collocations": [
+          {
+            "text": "这会儿没空",
+            "vi": "lúc này không rảnh"
+          }
+        ]
+      },
+      "shareCode": "8GN"
+    },
+    {
+      "id": "zheyang-yilai-50697e",
+      "word": "这样一来",
+      "meaningVi": "như=vậy=thì",
+      "defVi": "Dẫn vào /hệ_quả/ từ việc hay cách vừa nêu trước.",
+      "leadVi": "Đổi sang làm chung, nhóm /tiết_kiệm/ được thời_gian.",
+      "anticipateVi": "Làm vậy có /thuận_tiện/ hơn không?",
+      "pos": "phrase",
+      "ipa": "zhèyàng-yīlái",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_们一_起做，_____就能早点完_成。",
+          "vi": "Chúng_mình cùng làm, như vậy thì có_thể xong sớm hơn."
+        }
+      ],
+      "chars": 4,
+      "initial": "这",
+      "grammar": {
+        "hanViet": "giá dạng nhất lai",
+        "collocations": [
+          {
+            "text": "这样一来就好了",
+            "vi": "như vậy thì ổn rồi"
+          }
+        ],
+        "tipVi": "zhèyàng-yìlái - 一 đổi sang thanh 4 trước thanh 2."
+      },
+      "shareCode": "RHT"
+    },
+    {
+      "id": "zhenshi-8fa1c0",
+      "word": "珍视",
+      "meaningVi": "trân_trọng",
+      "defVi": "Xem là /quý_giá/ và muốn giữ lại lâu dài.",
+      "leadVi": "Bạn giữ đồ thủ_công vì gắn với /kỷ_niệm/ đẹp.",
+      "anticipateVi": "Bạn có /coi_trọng/ tình_bạn này không?",
+      "pos": "verb",
+      "ipa": "zhēnshì",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_们都_____这段友_谊。",
+          "vi": "Chúng_mình đều trân_trọng tình_bạn này."
+        }
+      ],
+      "chars": 2,
+      "initial": "珍",
+      "grammar": {
+        "hanViet": "trân thị",
+        "collocations": [
+          {
+            "text": "珍视友谊",
+            "vi": "trân trọng tình bạn"
+          }
+        ],
+        "tipVi": "珍视 coi điều gì là quý; 珍惜 thường nhấn gìn giữ, không để mất hoặc bỏ phí."
+      },
+      "shareCode": "ADH"
+    },
+    {
+      "id": "zhenzhong-867bea",
+      "word": "珍重",
+      "meaningVi": "giữ_gìn=sức_khỏe",
+      "defVi": "Lời chúc lúc /từ_biệt/, mong người kia chăm mình tốt.",
+      "leadVi": "Lúc chia tay, bạn /dặn_dò/ nhớ ăn ngủ cho đều.",
+      "anticipateVi": "Bạn dặn người /đi_xa/ giữ sức chứ?",
+      "pos": "verb",
+      "ipa": "zhēnzhòng",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "告_别时，她请朋_友多_____。",
+          "vi": "Trước khi đi, cô=ấy dặn bạn nhớ giữ_gìn sức_khỏe."
+        }
+      ],
+      "chars": 2,
+      "initial": "珍",
+      "grammar": {
+        "hanViet": "trân trọng",
+        "collocations": [
+          {
+            "text": "多多珍重",
+            "vi": "hãy giữ gìn sức khỏe"
+          }
+        ]
+      },
+      "shareCode": "BTF"
+    },
+    {
+      "id": "zhenjia-29c824",
+      "word": "真假",
+      "meaningVi": "thật_giả",
+      "defVi": "Sự phân_biệt đồ thật và đồ làm /bắt_chước/ nó.",
+      "leadVi": "Nhìn 2 bức tranh, em khó /phân_biệt/ bản gốc.",
+      "anticipateVi": "Có cách nào /nhận_ra/ bản thật?",
+      "pos": "noun",
+      "ipa": "zhēnjiǎ",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "只看照_片，很难分_辨_____。",
+          "vi": "Chỉ nhìn ảnh thì khó phân_biệt thật_giả."
+        }
+      ],
+      "chars": 2,
+      "initial": "真",
+      "grammar": {
+        "hanViet": "chân giả",
+        "collocations": [
+          {
+            "text": "分辨真假",
+            "vi": "phân biệt thật giả"
+          }
+        ]
+      },
+      "shareCode": "NK5"
+    },
+    {
+      "id": "zhenzhi-f4b033",
+      "word": "真挚",
+      "meaningVi": "chân_thành",
+      "defVi": "/Thật_lòng/ và sâu_sắc, không phải làm ra vẻ.",
+      "leadVi": "Lời bạn viết làm mình /cảm_động/ vì rất thật.",
+      "anticipateVi": "Tình_cảm ấy có /sâu_đậm/ không?",
+      "pos": "adj",
+      "ipa": "zhēnzhì",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这封信表_达了_____的感_情。",
+          "vi": "Lá thư này bày_tỏ tình_cảm chân_thành."
+        }
+      ],
+      "chars": 2,
+      "initial": "真",
+      "grammar": {
+        "hanViet": "chân chí",
+        "collocations": [
+          {
+            "text": "真挚的感情",
+            "vi": "tình cảm chân thành"
+          }
+        ],
+        "tipVi": "真挚 thường nói tình cảm chân thành và sâu; 真诚 cũng tả thái độ thành thật."
+      },
+      "shareCode": "VVB"
+    },
+    {
+      "id": "zhenrong-a2b6e8",
+      "word": "阵容",
+      "meaningVi": "đội_hình",
+      "defVi": "Các /thành_viên/ được bố_trí cho đội hoặc chương_trình.",
+      "leadVi": "Đội công_bố /danh_sách/ người sẽ vào sân hôm nay.",
+      "anticipateVi": "Đội /ra_sân/ với những ai?",
+      "pos": "noun",
+      "ipa": "zhènróng",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这支球_队公_布了新_____。",
+          "vi": "Đội bóng này đã công_bố đội_hình mới."
+        }
+      ],
+      "chars": 2,
+      "initial": "阵",
+      "grammar": {
+        "counter": "套 tào",
+        "hanViet": "trận dung",
+        "collocations": [
+          {
+            "text": "比赛阵容",
+            "vi": "đội hình thi đấu"
+          }
+        ]
+      },
+      "shareCode": "SRN"
+    },
+    {
+      "id": "zhenxing-4be9c3",
+      "word": "振兴",
+      "meaningVi": "chấn_hưng",
+      "defVi": "Làm một ngành phát_triển trở lại sau lúc /sa_sút/.",
+      "leadVi": "Lớp nghề mới giúp /khôi_phục/ nghề dệt đang yếu.",
+      "anticipateVi": "Họ muốn /phục_hồi/ nghề cũ à?",
+      "pos": "verb",
+      "ipa": "zhènxīng",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "他_们想_____当_地的传_统手_艺。",
+          "vi": "Họ muốn chấn_hưng nghề thủ_công truyền_thống ở địa_phương."
+        }
+      ],
+      "chars": 2,
+      "initial": "振",
+      "grammar": {
+        "hanViet": "chấn hưng",
+        "collocations": [
+          {
+            "text": "振兴传统手艺",
+            "vi": "chấn hưng nghề thủ công truyền thống"
+          }
+        ]
+      },
+      "shareCode": "RCE"
+    },
+    {
+      "id": "zhengfen-duomiao-a59246",
+      "word": "争分夺秒",
+      "meaningVi": "tranh_thủ=từng=giây",
+      "defVi": "/Tranh_thủ/ đến từng giây để làm xong khi rất gấp.",
+      "leadVi": "Sắp hết giờ, nhóm /gấp_rút/ thử lần cuối cho kịp.",
+      "anticipateVi": "Họ có /chạy_đua/ với đồng hồ không?",
+      "pos": "phrase",
+      "ipa": "zhēngfēn-duómiǎo",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "大_家_____地完_成最_后的准_备。",
+          "vi": "Cả nhóm tranh_thủ từng giây để làm xong phần chuẩn_bị cuối."
+        }
+      ],
+      "chars": 4,
+      "initial": "争",
+      "grammar": {
+        "hanViet": "tranh phân đoạt miểu",
+        "collocations": [
+          {
+            "text": "争分夺秒地工作",
+            "vi": "tranh thủ từng giây làm việc"
+          }
+        ]
+      },
+      "shareCode": "8N1"
+    },
+    {
+      "id": "zhengguang-e99cd8",
+      "word": "争光",
+      "meaningVi": "mang=về=vinh_dự",
+      "defVi": "Làm được việc tốt khiến cả nhóm cảm_thấy /tự_hào/.",
+      "leadVi": "Cô tập_luyện để mang /vinh_dự/ về cho đội mình.",
+      "anticipateVi": "Ai đem /niềm_vui/ về cho đội?",
+      "pos": "verb",
+      "ipa": "zhēngguāng",
+      "topic": "character",
+      "topics": [
+        "character"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "她想在比_赛中为学_校_____。",
+          "vi": "Cô=ấy muốn đem vinh_dự về cho trường trong cuộc thi."
+        }
+      ],
+      "chars": 2,
+      "initial": "争",
+      "grammar": {
+        "hanViet": "tranh quang",
+        "verbInfo": {
+          "离合词": "争…光 : 争了光"
+        },
+        "collocations": [
+          {
+            "text": "为学校争光",
+            "vi": "đem vinh dự về cho trường"
+          }
+        ],
+        "tipVi": "争光 nhấn đem vinh dự cho cả nhóm; 争气 nhấn cố làm nên để không phụ kỳ vọng."
+      },
+      "shareCode": "QPX"
+    },
+    {
+      "id": "zhengqi-ac6239",
+      "word": "争气",
+      "meaningVi": "nỗ_lực=cho=nên",
+      "defVi": "Cố /tiến_bộ/ để không phụ_lòng người đặt niềm_tin.",
+      "leadVi": "Cô chăm_học để /đáp_lại/ niềm_tin của mọi người.",
+      "anticipateVi": "Bạn không muốn /phụ_lòng/ ai?",
+      "pos": "verb",
+      "ipa": "zhēngqì",
+      "topic": "character",
+      "topics": [
+        "character"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这孩_子很_____，学_习一_直很努_力。",
+          "vi": "Em này rất biết cố_gắng, lúc nào cũng học chăm."
+        }
+      ],
+      "chars": 2,
+      "initial": "争",
+      "grammar": {
+        "hanViet": "tranh khí",
+        "verbInfo": {
+          "离合词": "争…气 : 争了口气"
+        },
+        "collocations": [
+          {
+            "text": "孩子争气",
+            "vi": "con cái biết cố gắng"
+          }
+        ],
+        "tipVi": "争气 nhấn cố làm nên cho xứng đáng; 争光 nhấn mang vinh dự về cho ai đó."
+      },
+      "shareCode": "V5B"
+    },
+    {
+      "id": "zhengxian-konghou-f2be19",
+      "word": "争先恐后",
+      "meaningVi": "tranh_nhau=lên=trước",
+      "defVi": "Ai cũng muốn /lên_trước/, sợ người khác giành lượt mất.",
+      "leadVi": "Cô vừa hỏi, các em /giơ_tay/ không ai chịu đợi.",
+      "anticipateVi": "Các em /nhao_nhao/ xin trả lời à?",
+      "pos": "phrase",
+      "ipa": "zhēngxiān-kǒnghòu",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "孩_子们_____地举_手回_答问_题。",
+          "vi": "Các em tranh nhau giơ_tay trả lời câu_hỏi."
+        }
+      ],
+      "chars": 4,
+      "initial": "争",
+      "grammar": {
+        "hanViet": "tranh tiên khủng hậu",
+        "collocations": [
+          {
+            "text": "争先恐后地报名",
+            "vi": "tranh nhau đăng ký trước"
+          }
+        ]
+      },
+      "shareCode": "SAK"
+    },
+    {
+      "id": "zhengji-031002",
+      "word": "征集",
+      "meaningVi": "kêu_gọi=gửi",
+      "defVi": "Mời nhiều người /gửi_bài/ rồi gom lại để xem xét.",
+      "leadVi": "Trường /thu_thập/ tranh từ các lớp để làm triển_lãm.",
+      "anticipateVi": "Trường đang /thu_nhận/ bài nào?",
+      "pos": "verb",
+      "ipa": "zhēngjí",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "学_校正_在_____学_生的作_品。",
+          "vi": "Trường đang kêu_gọi học_sinh gửi tác_phẩm."
+        }
+      ],
+      "chars": 2,
+      "initial": "征",
+      "grammar": {
+        "hanViet": "trưng tập",
+        "collocations": [
+          {
+            "text": "征集作品",
+            "vi": "kêu gọi gửi tác phẩm"
+          }
+        ]
+      },
+      "shareCode": "TPT"
+    },
+    {
+      "id": "zhengjie-a68120",
+      "word": "症结",
+      "meaningVi": "mấu_chốt",
+      "defVi": "Điểm /vướng_mắc/ khiến vấn_đề mãi chưa giải được.",
+      "leadVi": "Không phải thiếu người, mà khâu /kỹ_thuật/ gặp trục_trặc.",
+      "anticipateVi": "/Nguyên_nhân/ chính ở khâu nào?",
+      "pos": "noun",
+      "ipa": "zhēngjié",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_们终_于找_到了问_题的_____。",
+          "vi": "Cuối_cùng chúng_tôi tìm được mấu_chốt của vấn_đề."
+        }
+      ],
+      "chars": 2,
+      "initial": "症",
+      "grammar": {
+        "hanViet": "chứng kết",
+        "collocations": [
+          {
+            "text": "问题的症结",
+            "vi": "mấu chốt của vấn đề"
+          }
+        ],
+        "tipVi": "症结 là nút thắt giữ cho vấn đề chưa được giải; 关键 là điểm quyết định nói chung."
+      },
+      "shareCode": "SDG"
+    },
+    {
+      "id": "zhengshu-2a2ccd",
+      "word": "整数",
+      "meaningVi": "số_nguyên",
+      "defVi": "Số không có /phần_lẻ/, gồm số âm, dương và 0.",
+      "leadVi": "Viết 5,0 nhưng sau /dấu_phẩy/ chỉ có 0.",
+      "anticipateVi": "Kết_quả có /số_lẻ/ sau dấu không?",
+      "pos": "noun",
+      "ipa": "zhěngshù",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这几个数都是_____。",
+          "vi": "Mấy số này đều là số_nguyên."
+        }
+      ],
+      "chars": 2,
+      "initial": "整",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "chỉnh số",
+        "collocations": [
+          {
+            "text": "正整数",
+            "vi": "số nguyên dương"
+          }
+        ]
+      },
+      "shareCode": "2YF"
+    },
+    {
+      "id": "zhengnengliang-22e383",
+      "word": "正能量",
+      "meaningVi": "năng_lượng=tích_cực",
+      "defVi": "Sự /lạc_quan/ truyền sang người_khác và tạo động_lực.",
+      "leadVi": "Lời /động_viên/ của bạn khiến cả nhóm vui hơn hẳn.",
+      "anticipateVi": "Bạn truyền /cảm_hứng/ cho ai vậy?",
+      "pos": "noun",
+      "ipa": "zhèngnéngliàng",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这个故_事传_递了_____。",
+          "vi": "Câu_chuyện này lan_tỏa năng_lượng tích_cực."
+        }
+      ],
+      "chars": 3,
+      "initial": "正",
+      "grammar": {
+        "hanViet": "chính năng lượng",
+        "collocations": [
+          {
+            "text": "传递正能量",
+            "vi": "lan tỏa năng lượng tích cực"
+          }
+        ]
+      },
+      "shareCode": "Z18"
+    },
+    {
+      "id": "zhengshi-968d32",
+      "word": "正视",
+      "meaningVi": "nhìn_nhận=thẳng",
+      "defVi": "/Thừa_nhận/ vấn_đề và xem xét thẳng, không né tránh.",
+      "leadVi": "Nhóm biết /đối_diện/ nhược_điểm để tìm cách sửa chữa.",
+      "anticipateVi": "Có nên /nhìn_thẳng/ vào vấn_đề?",
+      "pos": "verb",
+      "ipa": "zhèngshì",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "我_们应_该_____自_己的不_足。",
+          "vi": "Chúng_ta nên nhìn_nhận thẳng những thiếu_sót của mình."
+        }
+      ],
+      "chars": 2,
+      "initial": "正",
+      "grammar": {
+        "hanViet": "chính thị",
+        "collocations": [
+          {
+            "text": "正视问题",
+            "vi": "nhìn nhận thẳng vấn đề"
+          }
+        ]
+      },
+      "shareCode": "SMF"
+    },
+    {
+      "id": "zhishi-fenzi-ee442b",
+      "word": "知识分子",
+      "meaningVi": "người=trí_thức",
+      "defVi": "Người có /học_vấn/, làm_việc chủ_yếu bằng tri_thức.",
+      "leadVi": "Có nhiều người làm /nghiên_cứu/ và giảng_dạy trong nhóm.",
+      "anticipateVi": "Họ làm_việc bằng /tri_thức/ à?",
+      "pos": "noun",
+      "ipa": "zhīshi fènzǐ",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "这些_____常到学_校办讲_座。",
+          "vi": "Những trí_thức này thường đến trường tổ_chức buổi nói_chuyện."
+        }
+      ],
+      "chars": 4,
+      "initial": "知",
+      "grammar": {
+        "counter": "位 wèi",
+        "hanViet": "tri thức phân tử",
+        "collocations": [
+          {
+            "text": "一位知识分子",
+            "vi": "1 người trí thức"
+          }
+        ]
+      },
+      "shareCode": "GE2"
+    },
+    {
+      "id": "zhizu-c2faf3",
+      "word": "知足",
+      "meaningVi": "biết=đủ",
+      "defVi": "Thấy /hài_lòng/ với những gì đã có, không đòi thêm.",
+      "leadVi": "Phòng nhỏ nhưng có đủ /sách_vở/ nên bạn vui.",
+      "anticipateVi": "Có vậy đã /mãn_nguyện/ chưa?",
+      "pos": "verb",
+      "ipa": "zhīzú",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK7",
+      "usage": [
+        {
+          "en": "有书看，他就很_____了。",
+          "vi": "Có sách để đọc, anh=ấy đã thấy đủ rồi."
+        }
+      ],
+      "chars": 2,
+      "initial": "知",
+      "grammar": {
+        "hanViet": "tri túc",
+        "collocations": [
+          {
+            "text": "感到知足",
+            "vi": "cảm thấy đủ"
+          }
+        ]
+      },
+      "shareCode": "0M6"
+    }
+  ]
+}

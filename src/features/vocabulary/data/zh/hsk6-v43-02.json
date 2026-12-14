@@ -1,0 +1,422 @@
+{
+  "revision": "49f37196a9501c59f8900374",
+  "name": "HSK6",
+  "count": 12,
+  "topics": [
+    "attention",
+    "character",
+    "communication",
+    "daily",
+    "general",
+    "nature",
+    "perception",
+    "study"
+  ],
+  "levels": [
+    "HSK6"
+  ],
+  "words": [
+    {
+      "id": "qiadang-6bf89b",
+      "word": "恰当",
+      "meaningVi": "thích_hợp",
+      "defVi": "Cách làm này /phù_hợp/ với hoàn_cảnh đang diễn ra.",
+      "leadVi": "Cô chọn ví_dụ /tương_ứng/ với bài cả lớp học.",
+      "anticipateVi": "Dùng từ nào /chuẩn_xác/ hơn?",
+      "pos": "adj",
+      "ipa": "qiàdàng",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "他用的词很_____。",
+          "vi": "Từ anh ấy dùng rất thích_hợp."
+        }
+      ],
+      "chars": 2,
+      "initial": "恰",
+      "grammar": {
+        "hanViet": "kháp đáng",
+        "collocations": [
+          {
+            "text": "恰当的词",
+            "vi": "từ thích hợp"
+          }
+        ],
+        "tipVi": "恰当 thường đánh giá lời nói hoặc cách xử lý có đúng mực; 合适 nhấn mạnh hợp với nhu cầu hoặc hoàn cảnh."
+      },
+      "shareCode": "S7S"
+    },
+    {
+      "id": "riyu-9f89a0",
+      "word": "日语",
+      "meaningVi": "tiếng=Nhật",
+      "defVi": "Đây là /ngoại_ngữ/ em thường học vào mỗi sáng.",
+      "leadVi": "Em tập /phát_âm/ tiếng=Nhật cùng cô giáo trong lớp.",
+      "anticipateVi": "Em đang học /ngôn_ngữ/ nào?",
+      "pos": "noun",
+      "ipa": "Rìyǔ",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她想学_____。",
+          "vi": "Cô ấy muốn học tiếng=Nhật."
+        }
+      ],
+      "chars": 2,
+      "initial": "日",
+      "grammar": {
+        "hanViet": "nhật ngữ",
+        "collocations": [
+          {
+            "text": "学日语",
+            "vi": "học tiếng Nhật"
+          }
+        ]
+      },
+      "shareCode": "TAA"
+    },
+    {
+      "id": "shoucang-839d47",
+      "word": "收藏",
+      "meaningVi": "sưu_tầm",
+      "defVi": "Mình /sưu_tầm/ những món mình thích rồi giữ lâu dài.",
+      "leadVi": "Cô ấy /gìn_giữ/ từng tấm bưu_thiếp từ chuyến đi.",
+      "anticipateVi": "Bạn /cất_giữ/ được món gì?",
+      "pos": "verb",
+      "ipa": "shōucáng",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "我喜_欢_____旧书。",
+          "vi": "Tôi thích sưu_tầm sách cũ."
+        }
+      ],
+      "chars": 2,
+      "initial": "收",
+      "grammar": {
+        "hanViet": "thu tàng",
+        "collocations": [
+          {
+            "text": "收藏旧书",
+            "vi": "sưu tầm sách cũ"
+          }
+        ]
+      },
+      "shareCode": "KGK"
+    },
+    {
+      "id": "ta-d14b03",
+      "word": "塔",
+      "meaningVi": "tháp",
+      "defVi": "Đó là /công_trình/ vươn cao hơn mái nhà quanh.",
+      "leadVi": "Từ xa, em thấy ngọn tháp /cao_vút/ trên sườn núi.",
+      "anticipateVi": "Công_trình nào /nổi_bật/ từ xa?",
+      "pos": "noun",
+      "ipa": "tǎ",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "远_处有一座_____。",
+          "vi": "Đằng xa có 1 ngọn tháp."
+        }
+      ],
+      "chars": 1,
+      "initial": "塔",
+      "grammar": {
+        "counter": "座 zuò",
+        "hanViet": "tháp",
+        "collocations": [
+          {
+            "text": "一座高塔",
+            "vi": "một ngọn tháp cao"
+          }
+        ]
+      },
+      "shareCode": "R4N"
+    },
+    {
+      "id": "tianxia-470284",
+      "word": "天下",
+      "meaningVi": "thiên_hạ",
+      "defVi": "Đây là cách nói /thế_giới/ rộng lớn quanh chúng ta.",
+      "leadVi": "Đọc sách, em biết nhiều điều /lạ_lùng/ khắp thế_giới.",
+      "anticipateVi": "Có bao nhiêu điều /kỳ_thú/?",
+      "pos": "noun",
+      "ipa": "tiānxià",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "_____没_有完_全相_同的两片叶_子。",
+          "vi": "Trong thiên_hạ không có 2 chiếc lá giống_hệt nhau."
+        }
+      ],
+      "chars": 2,
+      "initial": "天",
+      "grammar": {
+        "hanViet": "thiên hạ",
+        "collocations": [
+          {
+            "text": "天下的事",
+            "vi": "chuyện trong thiên hạ"
+          }
+        ]
+      },
+      "shareCode": "JXE"
+    },
+    {
+      "id": "xibanyayu-92c969",
+      "word": "西班牙语",
+      "meaningVi": "tiếng=Tây_Ban_Nha",
+      "defVi": "Đây là /ngoại_ngữ/ em học thêm trong khóa buổi tối.",
+      "leadVi": "Em nghe /bản_thu/ tiếng=Tây_Ban_Nha rồi nói theo.",
+      "anticipateVi": "Em tập /phát_âm/ tiếng gì?",
+      "pos": "noun",
+      "ipa": "Xībānyáyǔ",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "我的朋_友在学_____。",
+          "vi": "Bạn tôi đang học tiếng=Tây_Ban_Nha."
+        }
+      ],
+      "chars": 4,
+      "initial": "西",
+      "grammar": {
+        "hanViet": "tây ban nha ngữ",
+        "collocations": [
+          {
+            "text": "学西班牙语",
+            "vi": "học tiếng Tây Ban Nha"
+          }
+        ]
+      },
+      "shareCode": "V3V"
+    },
+    {
+      "id": "xiong-735574",
+      "word": "凶",
+      "meaningVi": "dữ",
+      "defVi": "Con vật trông /hung_dữ/ nên em ngại đến gần.",
+      "leadVi": "Chó sủa to ở cổng, em /rụt_rè/ đứng bên ngoài.",
+      "anticipateVi": "Con chó thật /dữ_dằn/ à?",
+      "pos": "adj",
+      "ipa": "xiōng",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这只狗看着很_____，其_实很温_和。",
+          "vi": "Con chó này trông dữ, thật ra rất hiền."
+        }
+      ],
+      "chars": 1,
+      "initial": "凶",
+      "grammar": {
+        "hanViet": "hung",
+        "collocations": [
+          {
+            "text": "看起来很凶",
+            "vi": "trông rất dữ"
+          }
+        ]
+      },
+      "shareCode": "BR0"
+    },
+    {
+      "id": "yanhua-e5d51c",
+      "word": "烟花",
+      "meaningVi": "pháo_hoa",
+      "defVi": "Những chùm sáng /rực_rỡ/ bừng lên giữa trời đêm.",
+      "leadVi": "Cả nhà đứng bên sông ngắm những chùm sáng /lấp_lánh/.",
+      "anticipateVi": "Chùm sáng nào /lung_linh/ thế?",
+      "pos": "noun",
+      "ipa": "yānhuā",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "我_们今_天晚_上在河边看_____。",
+          "vi": "Tối nay chúng tôi xem pháo_hoa bên bờ sông."
+        }
+      ],
+      "chars": 2,
+      "initial": "烟",
+      "grammar": {
+        "counter": "束 shù",
+        "hanViet": "yên hoa",
+        "collocations": [
+          {
+            "text": "看烟花",
+            "vi": "xem pháo hoa"
+          }
+        ]
+      },
+      "shareCode": "GCN"
+    },
+    {
+      "id": "yimu-yiyang-d4a618",
+      "word": "一模一样",
+      "meaningVi": "giống_hệt",
+      "defVi": "2 món /giống_hệt/ nhau đến mức khó tìm điểm khác.",
+      "leadVi": "2 cái=cốc /đồng_nhất/ về màu_sắc và kiểu_dáng.",
+      "anticipateVi": "Mình /phân_biệt/ chúng thế nào?",
+      "pos": "phrase",
+      "ipa": "yīmú-yīyàng",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "这两个杯_子_____。",
+          "vi": "2 cái=cốc này giống_hệt nhau."
+        }
+      ],
+      "chars": 4,
+      "initial": "一",
+      "grammar": {
+        "hanViet": "nhất mô nhất dạng",
+        "collocations": [
+          {
+            "text": "做得一模一样",
+            "vi": "làm giống hệt nhau"
+          }
+        ],
+        "tipVi": "yìmú-yíyàng - 一 đổi sang thanh 4 trước thanh 2, thanh 2 trước thanh 4."
+      },
+      "shareCode": "JFB"
+    },
+    {
+      "id": "yingxiong-8e753d",
+      "word": "英雄",
+      "meaningVi": "anh_hùng",
+      "defVi": "Người làm việc tốt /phi_thường/ được nhiều người khâm_phục.",
+      "leadVi": "Em /ngưỡng_mộ/ người mang sách tới cho trẻ_em.",
+      "anticipateVi": "Em /khâm_phục/ người nào?",
+      "pos": "noun",
+      "ipa": "yīngxióng",
+      "topic": "character",
+      "topics": [
+        "character"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她是孩_子心_中的_____。",
+          "vi": "Cô ấy là anh_hùng trong lòng các em nhỏ."
+        }
+      ],
+      "chars": 2,
+      "initial": "英",
+      "grammar": {
+        "counter": "位 wèi",
+        "hanViet": "anh hùng",
+        "collocations": [
+          {
+            "text": "心中的英雄",
+            "vi": "anh hùng trong lòng"
+          }
+        ]
+      },
+      "shareCode": "FM8"
+    },
+    {
+      "id": "yongxin-792443",
+      "word": "用心",
+      "meaningVi": "chăm_chút",
+      "defVi": "Mình làm /tỉ_mỉ/ và bỏ nhiều công_sức vào đó.",
+      "leadVi": "Em /cẩn_thận/ chỉnh từng chi_tiết trên tấm thiệp nhỏ.",
+      "anticipateVi": "Ai làm mà /chăm_chút/ thế?",
+      "pos": "adv",
+      "ipa": "yòngxīn",
+      "topic": "attention",
+      "topics": [
+        "attention"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "她_____做了一张贺_卡。",
+          "vi": "Cô ấy chăm_chút làm 1 tấm thiệp chúc_mừng."
+        }
+      ],
+      "chars": 2,
+      "initial": "用",
+      "grammar": {
+        "hanViet": "dụng tâm",
+        "collocations": [
+          {
+            "text": "用心做事",
+            "vi": "chăm chút khi làm việc"
+          }
+        ],
+        "tipVi": "用心 nói đến sự kỹ lưỡng và công sức bỏ vào; 专心 nhấn vào không để mình bị phân tâm."
+      },
+      "shareCode": "RQ3"
+    },
+    {
+      "id": "zhengduo-9aa8f3",
+      "word": "争夺",
+      "meaningVi": "tranh=giành",
+      "defVi": "2 nhóm /cạnh_tranh/ để cùng nhắm một phần thưởng.",
+      "leadVi": "2 đội /quyết_tâm/ chơi hết sức để đứng đầu.",
+      "anticipateVi": "Đội nào /chiến_thắng/ nhỉ?",
+      "pos": "verb",
+      "ipa": "zhēngduó",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "HSK6",
+      "usage": [
+        {
+          "en": "两支队_伍_____第一名。",
+          "vi": "2 đội tranh=giành hạng nhất."
+        }
+      ],
+      "chars": 2,
+      "initial": "争",
+      "grammar": {
+        "hanViet": "tranh đoạt",
+        "collocations": [
+          {
+            "text": "争夺第一名",
+            "vi": "tranh hạng nhất"
+          }
+        ]
+      },
+      "shareCode": "EJZ"
+    }
+  ]
+}

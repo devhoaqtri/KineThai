@@ -41,6 +41,7 @@ import { getWideRevealY, isShortViewport } from "../lib/landscape-geometry";
 import { buildCardStages, cardCoda, stageDurationMs } from "../lib/content-types";
 import { cardEmphasisColor, cardEmphasisPool } from "../lib/card-emphasis";
 import { DeckLocaleContext } from "../lib/deck-locale";
+import { filterShortClueStages } from "../lib/short-clues";
 import { relaxBelowFor } from "../lib/line-relax";
 import { grammarRows } from "../lib/grammar";
 import { requestDurableStorage } from "../lib/durable-storage";
@@ -311,7 +312,10 @@ export function VocabularyCard({
   const errorMarking = entry.word.kind === "error-marking";
   const verticalPages = errorMarking && !streamGestures;
   // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
-  const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
+  const stages = useMemo(() => {
+    const all = buildCardStages(entry.word, style.id);
+    return shortClues ? filterShortClueStages(all) : all;
+  }, [entry.word, style.id, shortClues]);
   const hasSpin = stages.some((item) => item.render === "slot-spin");
   // The spin page is a lazy chunk (VocabularyStage); a card that will show one warms it while
   // its first clues play, so the page never waits on an import.

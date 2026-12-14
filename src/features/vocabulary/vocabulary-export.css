@@ -2158,7 +2158,18 @@ body:has(.vocab-intro) .vocab-resume {
    114px in the lab's 432×768. Its first values; the lab is where they get tuned. */
 .vocab-showcase-stage[data-frame="4x5"] {
   --showcase-band: max(0px, calc((100dvh - 125vw) / 2));
-  --vocab-chrome-side: 16px;
+  /* What a taller phone crops off each side. TikTok on an iPhone 12 (9:19.5) fills the
+     video area above its tab bar by zooming the 9:16 clip, cutting about 48px of the
+     1080px frame (19px here, at 2.5×) from each side; at 16px the docked question and the
+     progress bar touched the screen's edges (2026-12-02). Everything at the frame's sides
+     is placed past this one number. */
+  --vocab-crop-side: 20px;
+  /* Chrome (question, title, progress) keeps its old 16px margin past the crop. */
+  --vocab-chrome-side: calc(var(--vocab-crop-side) + 16px);
+  /* The text band only 8px past it: its lines already stop short of the band's edge, and a
+     band no narrower than this keeps the text at its size (the admin's choice over shrinking
+     the whole card), costing 6% of the band's width. */
+  --vocab-text-side: calc(var(--vocab-crop-side) + 8px);
   /* Shifted upwards from the 4:5 canvas centre: top chrome sits 40px higher (into the
      fading upper band where TikTok has less UI) and the bottom progress sits 10px higher
      (above TikTok's taller caption/audio overlay). The text band derives from both, so
@@ -2197,6 +2208,8 @@ body:has(.vocab-intro) .vocab-resume {
 .vocab-recording .vocab-showcase-stage[data-frame="4x5"] .vocab-card .vocab-stage-band,
 .vocab-recording .vocab-showcase-stage[data-frame="4x5"] .vocab-card .vocab-stage-band[data-reveal] {
   bottom: calc(var(--vocab-chrome-top) + var(--vocab-rec-top-gap));
+  left: var(--vocab-text-side);
+  right: var(--vocab-text-side);
 }
 /* Only the page progress, the app's title and the difficulty line under it stay: no
    transport icons, gear, page label or action row. The top-left corner belongs to the docked question. Prefixed

@@ -33,6 +33,40 @@ const SAMPLE_PACKS = [
   { file: "cong-so-nhieu-cap.json", label: "Công sở · A1–C1" },
 ] as const;
 
+/**
+ * Extra packs shipped in public/extra-packs: generator batches (WordCrawler, card prompt
+ * v4.x) of words the main deck lacks, kept OUT of the main deck until they have been tried.
+ * A tap imports one into the reader's own packs, like any upload; the deck is untouched.
+ */
+const EXTRA_PACKS = [
+  { file: "tu-moi-a1.json", label: "Từ mới · A1", words: 108 },
+  { file: "tu-moi-a2.json", label: "Từ mới · A2", words: 125 },
+  // B1 in parts of about 120, so one pack is a session's worth rather than 361 words.
+  { file: "tu-moi-b1-1.json", label: "Từ mới · B1 (1)", words: 121 },
+  { file: "tu-moi-b1-2.json", label: "Từ mới · B1 (2)", words: 121 },
+  { file: "tu-moi-b1-3.json", label: "Từ mới · B1 (3)", words: 119 },
+  { file: "tu-moi-b1-4.json", label: "Từ mới · B1 (4)", words: 127 },
+  { file: "tu-moi-b1-5.json", label: "Từ mới · B1 (5)", words: 127 },
+  { file: "tu-moi-b2-1.json", label: "Từ mới · B2 (1)", words: 106 },
+  { file: "tu-moi-b2-2.json", label: "Từ mới · B2 (2)", words: 106 },
+  { file: "tu-moi-b2-3.json", label: "Từ mới · B2 (3)", words: 106 },
+  { file: "tu-moi-b2-4.json", label: "Từ mới · B2 (4)", words: 106 },
+  { file: "tu-moi-b2-5.json", label: "Từ mới · B2 (5)", words: 107 },
+  { file: "tu-moi-b2-6.json", label: "Từ mới · B2 (6)", words: 107 },
+  { file: "tu-moi-b2-7.json", label: "Từ mới · B2 (7)", words: 107 },
+  { file: "tu-moi-b2-8.json", label: "Từ mới · B2 (8)", words: 107 },
+  { file: "tu-moi-b2-9.json", label: "Từ mới · B2 (9)", words: 107 },
+  { file: "tu-moi-b2-10.json", label: "Từ mới · B2 (10)", words: 107 },
+  { file: "tu-moi-c1-1.json", label: "Từ mới · C1 (1)", words: 94 },
+  { file: "tu-moi-c1-2.json", label: "Từ mới · C1 (2)", words: 94 },
+  { file: "tu-moi-c1-3.json", label: "Từ mới · C1 (3)", words: 93 },
+  { file: "tu-moi-c2-1.json", label: "Từ mới · C2 (1)", words: 81 },
+  { file: "tu-moi-c2-2.json", label: "Từ mới · C2 (2)", words: 81 },
+] as const;
+
+// Keep the shipped packs and their validation intact while the catalog is under review.
+const SHOW_EXTRA_PACKS = false;
+
 const looksLikeUrl = (text: string) => /^https?:\/\/\S+$/i.test(text.trim());
 
 export function ImportPackPanel() {
@@ -184,6 +218,29 @@ export function ImportPackPanel() {
               </button>
             ))}
           </div>
+          {SHOW_EXTRA_PACKS ? (
+            <div className="vocab-import-samples">
+              <span>
+                <Sparkles size={13} aria-hidden="true" /> Gói bổ sung:
+              </span>
+              {EXTRA_PACKS.map((pack) => (
+                <button
+                  key={pack.file}
+                  type="button"
+                  className="vocab-import-sample"
+                  disabled={busy}
+                  data-storage-off={importOff || undefined}
+                  aria-disabled={importOff || undefined}
+                  aria-label={`${pack.label}, ${pack.words} từ`}
+                  onClick={() =>
+                    fromUrl(new URL(`/extra-packs/${pack.file}`, window.location.origin).href)
+                  }
+                >
+                  {pack.label} · {pack.words}
+                </button>
+              ))}
+            </div>
+          ) : null}
         </>
       ) : (
         <div className="vocab-import-generate">

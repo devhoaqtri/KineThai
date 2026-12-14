@@ -209,7 +209,12 @@ export async function loadCustomPackFromUrl(url: string): Promise<CustomPack> {
   if (!/^https?:$/.test(parsed.protocol)) throw new Error("Chỉ hỗ trợ liên kết http/https.");
   let response: Response;
   try {
-    response = await fetch(parsed.toString(), { credentials: "omit" });
+    // A pack the site ships (sample and extra packs) is fetched like the page itself, with its
+    // cookies: on a host behind a sign-in (Lovable's preview), a request without them was sent
+    // to the sign-in page on another domain, which the browser reports as a cross-origin block,
+    // so every shipped pack failed there. Another site's link still sends nothing of ours.
+    const sameSite = typeof window !== "undefined" && parsed.origin === window.location.origin;
+    response = await fetch(parsed.toString(), { credentials: sameSite ? "same-origin" : "omit" });
   } catch {
     throw new Error("Không tải được liên kết (máy chủ có thể chặn truy cập chéo).");
   }

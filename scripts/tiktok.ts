@@ -1,4 +1,7 @@
 /**
+ * Operating this? docs/posting-runbook.md has the daily check, every known failure with its fix,
+ * and the dated chores. Add any new failure you fix there.
+ *
  * Run the TikTok calendar: a word a post, a post a day for a year, optionally opening with a
  * burst of several a day (scripts/data/tiktok-calendar.json). A "day" number below is a
  * post's number; its date and time come from the schedule (lib/tiktok-calendar slotOfPost).

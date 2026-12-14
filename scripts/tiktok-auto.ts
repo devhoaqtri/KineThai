@@ -330,6 +330,22 @@ function loadCalendar(): Calendar {
 
 async function renderJob() {
   const days = flag("days") ?? "6";
+  // `--code 7XE --name gourmet` renders any deck word as an export clip, for a post made by
+  // hand (exports/tiktok/<code>-<name>.mp4, which `tiktok.ts exported` then records), from
+  // the render tree like the calendar's clips.
+  const exportCode = flag("code");
+  if (exportCode) {
+    const out = join(ROOT, "exports", "tiktok", `${exportCode}-${flag("name") ?? "word"}.mp4`);
+    await withDevServer(async () => {
+      const code = await run("npx", [
+        "tsx", join(ROOT, "scripts/render-export-clip.ts"), exportCode,
+        "--mode", "showcase", "--frame", "4x5", "--base", BASE, "--out", out, "--require-finish",
+      ]);
+      if (code !== 0) throw new Error(`rendering ${exportCode} failed; see the log`);
+    });
+    notify("Clip rendered", `${exportCode} is in exports/tiktok.`);
+    return;
+  }
   // `--day 50,51` renders those posts again, from the render tree like any other clip.
   const chosen = flag("day");
   await withDevServer(async () => {

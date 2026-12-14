@@ -230,11 +230,11 @@ it becomes noisy, freeze the table into a file.
 
 ## 7. Questions for the user
 
-1. May a clue contain the Vietnamese meaning, and may its `/…/` mark sit on that word? The
-   write-up implies yes to the first. The second makes the glow a giveaway.
-2. Should natural object ellipsis (`bạn lật mãi chưa chốt món`) be accepted or rewritten?
-3. Is `usage.vi` in scope? `remember`'s usage line (`Mình vẫn ghi lòng sinh_nhật bạn.`) looks
-   like the same defect.
+1. **Decided (yes):** A clue may contain the Vietnamese meaning, and its `/…/` highlight mark
+   should sit on that specific word (still using `/`).
+2. Should natural object ellipsis (`bạn lật mãi chưa chốt món`) be accepted or rewritten? *(open)*
+3. **Decided (out of scope):** `usage.vi` is kept in the data, not shown on screen, so
+   `check:clue-whole` stays scoped to `defVi`, `leadVi`, and `anticipateVi`.
 
 ## Seen in passing, out of scope
 
