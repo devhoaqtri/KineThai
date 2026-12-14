@@ -311,6 +311,7 @@ export function VocabularyCard({
   const still = exportLayout?.still;
   const errorMarking = entry.word.kind === "error-marking";
   const verticalPages = errorMarking && !streamGestures;
+  const shortClues = !exportLayout && !!presentation.shortClues;
   // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
   const stages = useMemo(() => {
     const all = buildCardStages(entry.word, style.id);
