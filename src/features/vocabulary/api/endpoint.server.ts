@@ -1,4 +1,5 @@
 /** Public vocabulary HTTP boundary. Exports: vocabularyResponse. Depends on: zod, server catalog, difficulty bands, stream tokens, rate limiter. */
+import { FEED_KINDS } from "../lib/content-types/kinds";
 import { z } from "zod";
 import { LEVELS } from "../lib/schema";
 import { DIFFICULTY_IDS } from "../lib/difficulty";
@@ -51,6 +52,8 @@ const requestSchema = z
       .regex(/^[a-z0-9-]*$/)
       .default(""),
     level: z.union([z.enum(LEVELS), z.literal("")]).default(""),
+    // The kind of card the stream plays (lib/content-types/kinds); absent is words.
+    kind: z.enum(FEED_KINDS).default("word"),
     // Difficulty is multi-select: a comma-joined list of track ids, or "" for all.
     // Every segment is validated against the declared list, so an unknown id is a 400
     // rather than a silently empty stream.
@@ -108,6 +111,11 @@ export async function vocabularyResponse(request: Request): Promise<Response> {
       { status: 400, headers },
     );
   const locale = resolveTarget(request.headers.get("host") ?? url.host);
+  if (parsed.data.kind === "error-marking" && locale !== "en")
+    return Response.json(
+      { code: "NOT_FOUND", error: "This deck is not available here." },
+      { status: 404, headers },
+    );
   // Before the revision is compared or a page is cut: both have to be taken against the
   // same pool, and the pool is whatever is not currently blocked.
   await refreshBlockedWordIds();
@@ -124,9 +132,17 @@ export async function vocabularyResponse(request: Request): Promise<Response> {
     topic: page.topic,
     level: page.level,
     difficulty: page.difficulty,
+    kind: page.kind,
     revision,
   };
-  const stream = [page.seed, page.topic, page.level, page.difficulty].join("|");
+  // A word stream keeps the key it always had; another kind is a stream of its own.
+  const stream = [
+    page.seed,
+    page.topic,
+    page.level,
+    page.difficulty,
+    ...(page.kind === "word" ? [] : [page.kind]),
+  ].join("|");
   if (page.position === 0) {
     // Charged per distinct stream: asking for the same first page again is free. Local
     // hosts are exempt, as they are from the path budgets (see start.ts).

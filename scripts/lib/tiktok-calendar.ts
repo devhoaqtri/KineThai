@@ -27,6 +27,7 @@
  *   PUBLISH_PLATFORMS, PublishPlatform, MUSIC_PLATFORMS, MusicPlatform, youtubeTitle,
  *   PlatformPost, postsToPublish, captionForPlatform, postNumberIn, bareCaption, postIsDay, CAPTION_HOOK
  */
+import { platformTags, withTagLine } from "./hashtag-experiment";
 
 /** How many hashtags TikTok keeps in a caption; it silently drops the rest. */
 export const MAX_HASHTAGS = 5;
@@ -139,6 +140,12 @@ export type CalendarDay = {
   draftedAt?: string | null;
   /** The hashtags its TikTok draft carried, for the hashtag experiment (hashtag-experiment.ts). */
   tiktokTags?: string[] | null;
+  /**
+   * When a direct TikTok post of it ended unsettled: Post may have been tapped but the run
+   * died or could not see the video. Only then does the next try read the whole profile
+   * first; a settled try (posted, or failed before the tap) clears it.
+   */
+  tiktokTry?: string | null;
   /**
    * The retag test on an already-posted video (tiktok.ts retag): when its hashtag line was
    * edited, which arm ("retag": new rotation tags; "control": its own tags reordered, so
@@ -650,6 +657,50 @@ export function publishTimes(calendar: Pick<Calendar, "days" | "postTime">, toda
   return [...times].sort();
 }
 
+/** The least time between two TikTok posts: a backlog never goes up in a burst. */
+export const TIKTOK_SPACING_MS = 2 * 3_600_000;
+
+/** post-to-tiktok.ts --publish exits with this when it failed after tapping Post. */
+export const TIKTOK_UNSETTLED_EXIT = 4;
+
+/**
+ * The posts TikTok should have by now and does not: rendered, or drafted (a draft lives on
+ * the device, not the account), at or past their time, at or above MIN_POST_LEVEL, oldest
+ * first. The publish job posts the first of them; the rest wait their turn.
+ * @pure true
+ */
+export function postsDueOnTikTok(calendar: Calendar, nowMs: number): CalendarDay[] {
+  return calendar.days
+    .filter((d) => isPostLevel(d.level) && !!d.clip && (d.status === "rendered" || d.status === "drafted"))
+    .filter((d) => postTimeMs(d, calendar.postTime) <= nowMs)
+    .sort((a, b) => a.day - b.day);
+}
+
+/**
+ * When TikTok last got a post, from the calendar's postedAt (for a post found by the views
+ * reader, when it was found: later than the truth, so spacing errs long), or null.
+ * @pure true
+ */
+export function lastTikTokPostMs(calendar: Calendar): number | null {
+  const times = calendar.days
+    .filter((d) => d.status === "posted" && d.postedAt)
+    .map((d) => Date.parse(d.postedAt!))
+    .filter((t) => Number.isFinite(t));
+  return times.length ? Math.max(...times) : null;
+}
+
+/**
+ * The post the publish job should put on TikTok now, or null: the oldest due one, once
+ * TIKTOK_SPACING_MS has passed since the last TikTok post.
+ * @pure true
+ */
+export function nextTikTokPost(calendar: Calendar, nowMs: number): CalendarDay | null {
+  const due = postsDueOnTikTok(calendar, nowMs);
+  if (!due.length) return null;
+  const last = lastTikTokPostMs(calendar);
+  return last !== null && nowMs - last < TIKTOK_SPACING_MS ? null : due[0]!;
+}
+
 /**
  * The posts an unattended run should save as drafts now: every one dated today (Vietnam)
  * or later that goes out within `hours`. A post whose time has already passed today is
@@ -803,6 +854,13 @@ export type PlatformPost = {
    * the post until accepted. Absent, the clip goes out as rendered, silent.
    */
   music?: PostMusic | null;
+  /**
+   * YouTube only: the frame its Shorts feed shows (tiktok.ts youtube-frames). YouTube picks it
+   * itself and the uploaded thumbnail does not change it; post 27's showed the answer.
+   */
+  feedFrame?: { sec: number; shows: "clue" | "answer"; at: string } | null;
+  /** Threads only: the topic it was posted under (THREADS_TOPICS). */
+  topic?: string | null;
 };
 
 /**
@@ -953,11 +1011,64 @@ export function uploadClaimedElsewhere(
 
 /** The caption a platform posts: its own when set, else the calendar's (cut down by bareCaption). @pure true */
 export function captionForPlatform(day: CalendarDay, platform: PublishPlatform): string {
-  const caption = day.platforms?.[platform]?.caption?.trim() || bareCaption(day.caption);
+  const written = day.platforms?.[platform]?.caption?.trim();
+  const own = written || bareCaption(day.caption);
+  // Threads keeps one topic per post (THREADS_TOPICS, sent as topic_tag) and shows any other
+  // hashtag as plain text, so its caption goes without the hashtag line. Facebook, Instagram
+  // and YouTube take the post's rotated set (hashtag-experiment platformTags) unless the
+  // admin wrote this platform's caption; Instagram keeps 5 tags, the others add the level.
+  const rotated = platform !== "threads" && !written ? platformTags(platform, day.day) : null;
+  const caption =
+    platform === "threads"
+      ? withoutHashtagLines(own)
+      : rotated
+        ? withTagLine(own, platform === "instagram" ? rotated : [...rotated, `#${day.level.toLowerCase()}`])
+        : own;
   const music = day.platforms?.[platform]?.music;
   // A CC BY song's licence asks for its credit wherever the video goes.
   const credit = music?.song && music.credit ? music.credit.trim() : "";
   return credit ? `${caption}\n\n${credit}` : caption;
+}
+
+/**
+ * A caption without its lines of nothing but hashtags.
+ * @pure true
+ */
+export function withoutHashtagLines(caption: string): string {
+  return caption
+    .split("\n")
+    .filter((line) => !/^\s*#\S+(\s+#\S+)*\s*$/u.test(line))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * The Threads topics a post goes under, by level, one per post (Threads allows one; before
+ * 2026-11-30 every post fell under the first hashtag, "hoctienganh", and 34 posts drew a
+ * median of 3 views). Picked from topics Vietnamese learners were using that week, by
+ * reading Threads' topic search: "Tiếng Anh" and "Sinh Viên" carry posts with thousands of
+ * likes, "IELTS" and "TOEIC" fit the exam levels, "Tiếng Anh Giao Tiếp" and "Tiếng Anh Mất
+ * Gốc" the beginners a B1 word still suits, "Study Threads" is bilingual, and "Đố Vui"
+ * (riddles), which every "Từ gì mà ..." post is, and "Kiến Thức" (general knowledge, posts
+ * with 15K likes) reach people not studying English at all.
+ * `npm run tiktok -- threads-topics` compares their views once each has had a few posts.
+ */
+export const THREADS_TOPICS: Readonly<Record<string, readonly string[]>> = {
+  B1: ["Tiếng Anh Giao Tiếp", "Đố Vui", "Tiếng Anh Mất Gốc", "Kiến Thức", "Tiếng Anh"],
+  B2: ["Tiếng Anh", "Đố Vui", "TOEIC", "Kiến Thức", "Sinh Viên"],
+  C1: ["IELTS", "Sinh Viên", "Kiến Thức", "Study Threads", "Tiếng Anh"],
+};
+
+/**
+ * A post's Threads topic: its level's list, stepped once per earlier post of that level, so
+ * each topic gets the level's posts in turn.
+ * @pure true
+ */
+export function threadsTopicFor(calendar: Calendar, day: CalendarDay): string {
+  const topics = THREADS_TOPICS[day.level] ?? THREADS_TOPICS.B2!;
+  const before = calendar.days.filter((d) => d.level === day.level && d.day < day.day).length;
+  return topics[before % topics.length]!;
 }
 
 /**

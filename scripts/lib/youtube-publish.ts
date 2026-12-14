@@ -442,3 +442,25 @@ export async function youtubeSetup(
     throw new Error("that Google account has no YouTube channel: create one, then run setup again");
   return { channel: item.snippet.title, channelId: item.id };
 }
+
+/**
+ * Views and likes of Shorts, by id, up to 50 a call (videos.list statistics; the stored
+ * refresh token carries youtube.readonly). Ids YouTube does not return are left out.
+ */
+export async function shortStatistics(config: YouTubeConfig, ids: string[]): Promise<Map<string, { views: number; likes: number }>> {
+  const out = new Map<string, { views: number; likes: number }>();
+  if (!ids.length) return out;
+  const token = await accessToken(config);
+  for (let i = 0; i < ids.length; i += 50) {
+    const url = new URL("https://www.googleapis.com/youtube/v3/videos");
+    url.searchParams.set("part", "statistics");
+    url.searchParams.set("id", ids.slice(i, i + 50).join(","));
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30_000) });
+    if (!response.ok) throw await googleError(response, "videos.list statistics");
+    const body = (await response.json()) as { items?: { id: string; statistics?: { viewCount?: string; likeCount?: string } }[] };
+    for (const item of body.items ?? []) {
+      out.set(item.id, { views: Number(item.statistics?.viewCount ?? 0), likes: Number(item.statistics?.likeCount ?? 0) });
+    }
+  }
+  return out;
+}

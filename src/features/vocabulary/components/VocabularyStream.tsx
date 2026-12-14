@@ -1,5 +1,17 @@
 /** Bounded, full-screen vocabulary stream and network states. Exports: VocabularyStream, StreamDemo. Depends on: feed/window hooks, backfill bounds, VocabularyCard. */
-import { Suspense, lazy, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { useVocabularyFeed } from "../hooks/useVocabularyFeed";
 import { useVocabularyWindow } from "../hooks/useVocabularyWindow";
 import { useFeedPagination } from "../hooks/useFeedPagination";
@@ -19,6 +31,7 @@ import { languageName, type TargetLocale } from "../lib/target-language";
 import { VocabularyCard } from "./VocabularyCard";
 import { DemoBadge } from "./DemoBadge";
 import { pickBadgeVariant } from "../lib/badge-variants";
+import { interleaveFeedCompanions, mixedFeedTitleMotion } from "../lib/feed-companions";
 
 // Local only: a production build has no export studio at all, and even in development it
 // loads on demand, for an admin who opens it. Optional-chained like ambient.ts so bare-Node
@@ -61,6 +74,17 @@ const FEED_END_ID = "feed-end";
 /** Occurrence id prefix of a shared word leading the stream; no server id starts so. */
 const SHARED_OCCURRENCE = "shared:";
 
+export type StreamCompanion = {
+  id: string;
+  render: (playback: {
+    current: boolean;
+    autoplay: boolean;
+    suspended: boolean;
+    reduced: boolean;
+    pace: Presentation["pace"];
+  }) => ReactNode;
+};
+
 export function VocabularyStream({
   seed,
   filters,
@@ -84,6 +108,9 @@ export function VocabularyStream({
   demo,
   lead,
   onLeadTaken,
+  companions,
+  onCompanionActive,
+  movingTitleRef,
 }: {
   seed: string;
   filters: VocabularyFilters;
@@ -124,8 +151,14 @@ export function VocabularyStream({
   lead?: VocabularyWord;
   /** The stream has put the shared word first; the page passes it to no later stream. */
   onLeadTaken?: () => void;
+  /** Isolated preview cards. They use the same scroll window, but do not count as words. */
+  companions?: readonly StreamCompanion[];
+  onCompanionActive?: (active: boolean) => void;
+  movingTitleRef?: RefObject<HTMLDivElement | null>;
 }) {
   const query = useVocabularyFeed(seed, filters, demo?.deck);
+  // Practice lessons can be repeated immediately, even if their pool is small.
+  const repeatLessons = filters.kind === "error-marking";
   // The shared word leads, as one extra occurrence outside every server page, and the
   // stream's own copy of it (if it has one) is dropped so it never plays twice.
   const [leadWord] = useState(lead);
@@ -182,13 +215,15 @@ export function VocabularyStream({
   const loadStalled = query.entries.length > 0 && (query.isError || query.isPaused);
   const visibleEntries = useMemo(
     () =>
-      selectVisibleEntries(
-        entries,
-        admitted.current,
-        (id) => isWordAllowed(history, id, now),
-        loadStalled,
-      ),
-    [entries, history, now, loadStalled],
+      repeatLessons
+        ? entries
+        : selectVisibleEntries(
+            entries,
+            admitted.current,
+            (id) => isWordAllowed(history, id, now),
+            loadStalled,
+          ),
+    [entries, history, now, loadStalled, repeatLessons],
   );
   const visibleIds = useMemo(
     () => new Set(visibleEntries.map((entry) => entry.occurrenceId)),
@@ -214,14 +249,23 @@ export function VocabularyStream({
     visibleEntries.length > 0 &&
     (!query.hasNextPage || !canFetchMorePositions);
   const rows = useMemo(
-    () => (poolDone ? [...visibleEntries, { occurrenceId: FEED_END_ID }] : visibleEntries),
-    [poolDone, visibleEntries],
+    () => {
+      const content = companions ? interleaveFeedCompanions(visibleEntries, companions) : visibleEntries;
+      return poolDone ? [...content, { occurrenceId: FEED_END_ID }] : content;
+    },
+    [poolDone, visibleEntries, companions],
   );
 
   // Neighbours stay mounted (and paused) while an overlay covers the feed. Unmounting
   // them and remounting the lot on close made every neighbour re-run its entrance and
   // re-measure at once, which flashed through several scenes before settling.
   const windowState = useVocabularyWindow(rows, 2);
+  const activeRow = rows[windowState.activeIndex];
+  const activeInsert = activeRow && "companion" in activeRow ? activeRow : undefined;
+  const activeWordIndex = !companions
+    ? windowState.activeIndex
+    : activeInsert?.wordIndex ??
+      (activeRow && "word" in activeRow ? visibleEntries.indexOf(activeRow) : visibleEntries.length);
   const feedForPaging = useMemo(
     () => ({ ...query, entries: visibleEntries }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -241,7 +285,7 @@ export function VocabularyStream({
   const bufferFull = (query.data?.pages.length ?? 0) >= VOCAB_MAX_PAGES;
   const retry = useFeedPagination(
     feedForPaging as unknown as ReturnType<typeof useVocabularyFeed>,
-    windowState,
+    { ...windowState, activeIndex: activeWordIndex },
     canFetchMorePositions,
     bufferFull,
   );
@@ -267,17 +311,53 @@ export function VocabularyStream({
   // read, each then blocked for a day. Recorded once per occurrence.
   const recorded = useRef(new Set<string>());
   const recordViewed = (entry: FeedEntry) => {
-    if (recorded.current.has(entry.occurrenceId)) return;
-    recorded.current.add(entry.occurrenceId);
+    const key = repeatLessons ? entry.word.id : entry.occurrenceId;
+    if (recorded.current.has(key)) return;
+    recorded.current.add(key);
     onRecordView(entry.word);
   };
-  const activeEntry = visibleEntries[activeIndex];
+  const activeEntry = activeRow && "word" in activeRow ? activeRow : undefined;
   const activeOccurrenceId = activeEntry?.occurrenceId;
+  const anchorOccurrenceId = activeInsert?.after.occurrenceId ?? activeOccurrenceId;
   useEffect(() => {
-    if (activeOccurrenceId) anchorId.current = activeOccurrenceId;
-  }, [activeOccurrenceId]);
+    if (anchorOccurrenceId) anchorId.current = anchorOccurrenceId;
+  }, [anchorOccurrenceId]);
+  const isCompanionActive = !!activeInsert;
+  useLayoutEffect(() => {
+    onCompanionActive?.(isCompanionActive);
+  }, [isCompanionActive, onCompanionActive]);
+  const syncTitle = useCallback(() => {
+    const title = movingTitleRef?.current;
+    const element = viewport.current;
+    if (!title || !element) return;
+    const offset = activeIndex * height - element.scrollTop;
+    const neighbor = rows[activeIndex + (offset < 0 ? 1 : -1)];
+    // The beta has two identities: the site itself and the preview teacher.
+    const sameIdentity = !neighbor || isCompanionActive === ("companion" in neighbor);
+    const { y, opacity } = mixedFeedTitleMotion(offset, reducedMotion || sameIdentity);
+    title.style.translate = y ? `0 ${y}px` : "";
+    title.style.opacity = y ? String(opacity) : "";
+    title.style.visibility = opacity === 0 ? "hidden" : "";
+    title.inert = y !== 0;
+  }, [movingTitleRef, viewport, activeIndex, height, rows, isCompanionActive, reducedMotion]);
+  useLayoutEffect(syncTitle, [syncTitle]);
+  useLayoutEffect(() => {
+    const title = movingTitleRef?.current;
+    return () => {
+      if (!title) return;
+      title.style.translate = "";
+      title.style.opacity = "";
+      title.style.visibility = "";
+      title.inert = false;
+    };
+  }, [movingTitleRef]);
   // The music counts a word that held the screen for a moment, read or not.
   const shown = useRef(new Set<string>());
+  useEffect(() => {
+    if (!repeatLessons) return;
+    const buffered = new Set(entries.map((entry) => entry.occurrenceId));
+    for (const id of shown.current) if (!buffered.has(id)) shown.current.delete(id);
+  }, [entries, repeatLessons]);
   useEffect(() => {
     if (!activeOccurrenceId || suspended || !onWordShown) return;
     if (shown.current.has(activeOccurrenceId)) return;
@@ -342,7 +422,7 @@ export function VocabularyStream({
     if (
       query.entries.length > 0 &&
       visibleEntries.length < 6 &&
-      (!bufferFull || wantsWordsAhead(visibleEntries.length - 1 - activeIndex, true)) &&
+      (!bufferFull || wantsWordsAhead(visibleEntries.length - 1 - activeWordIndex, true)) &&
       canFetchMorePositions &&
       query.hasNextPage &&
       !query.isFetching &&
@@ -355,7 +435,7 @@ export function VocabularyStream({
     query.entries.length,
     visibleEntries.length,
     bufferFull,
-    activeIndex,
+    activeWordIndex,
     canFetchMorePositions,
     query.hasNextPage,
     query.isFetching,
@@ -412,7 +492,14 @@ export function VocabularyStream({
         aria-label={`Vốn từ tiếng ${deckLanguage} vô tận`}
         aria-busy={query.isFetching}
         tabIndex={0}
-        onScroll={onScroll}
+        onScroll={
+          movingTitleRef
+            ? () => {
+                onScroll();
+                syncTitle();
+              }
+            : onScroll
+        }
         onKeyDown={onKeyDown}
         onTouchStart={(e) => {
           const t = e.touches[0];
@@ -508,8 +595,31 @@ export function VocabularyStream({
                 </div>
               );
             }
-            const entry = visibleEntries[item.index];
-            if (!entry) return null;
+            const row = rows[item.index];
+            if (!row) return null;
+            const current = item.index === activeIndex;
+            if ("companion" in row) {
+              return (
+                <div
+                  key={item.key}
+                  className="vocab-slot"
+                  data-current={current || undefined}
+                  data-teacher-companion
+                  aria-hidden={!current}
+                  style={{ height, transform: `translateY(${item.start}px)` }}
+                >
+                  {row.companion.render({
+                    current,
+                    autoplay: presentation.autoplay,
+                    suspended,
+                    reduced: reducedMotion,
+                    pace: presentation.pace,
+                  })}
+                </div>
+              );
+            }
+            if (!("word" in row)) return null;
+            const entry = row;
             return (
               <div
                 key={item.key}
@@ -539,6 +649,7 @@ export function VocabularyStream({
                   onWordFinished={onWordFinished}
                   onViewed={() => recordViewed(entry)}
                   revealButtonLabel={revealButtonLabel}
+                  streamGestures
                   onToggleAutoplay={onToggleAutoplay}
                 />
               </div>
@@ -565,7 +676,7 @@ export function VocabularyStream({
         <>
           {/* A failed page is retried in the background while the reader still has words
               ahead; the error is only worth showing once they have reached the last one. */}
-          {(query.isPaused || (query.error && activeIndex >= visibleEntries.length - 1)) && (
+          {(query.isPaused || (query.error && activeWordIndex >= visibleEntries.length - 1)) && (
             <div className="vocab-stream-status" role="status">
               <span>
                 {query.catalogChanged

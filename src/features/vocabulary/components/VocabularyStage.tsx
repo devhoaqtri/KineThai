@@ -1,5 +1,13 @@
-/** Readable clue text and reveal detail, reusing existing kinetic primitives. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens. */
-import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+/** Readable clue text and reveal detail, reusing existing kinetic primitives; a quiz kind's slot spin is drawn by its own component. Exports: VocabularyStage. Depends on: canvas, kinetic-text, stages, motion tokens, SlotSpinPage (lazy). */
+import {
+  Suspense,
+  lazy,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import { AnimatePresence, motion, type MotionValue, type Variants } from "framer-motion";
 import type { CanvasSpec } from "@/features/canvas";
 import { WordSequenceText } from "@/features/post-player";
@@ -15,6 +23,16 @@ import { FilledUsage, MarkedText } from "./MarkedText";
 import { RevealBurst } from "./RevealBurst";
 import { ShareChallengeButton } from "./ShareChallengeButton";
 import { WordGrammar } from "./WordGrammar";
+import { ErrorMarkingPage } from "./ErrorMarkingPage";
+
+/**
+ * A quiz card's slot spin (phrasal verb, collocation), a page of its own kind
+ * (lib/content-types). Lazy, so the word feed's chunk carries none of it; a card that will
+ * show one warms the chunk.
+ */
+const SlotSpinPage = lazy(() =>
+  import("./SlotSpinPage").then((module) => ({ default: module.SlotSpinPage })),
+);
 
 /** Horizontal travel of a clue page as it arrives and leaves, in px. */
 const PAGE_ENTER_OFFSET = 34;
@@ -142,7 +160,7 @@ function tabAlignedPanelTop(panel: HTMLElement): number | null {
   return tabMid - offset;
 }
 
-type PageMotion = { direction: number; reveal: boolean };
+type PageMotion = { direction: number; reveal: boolean; axis: "x" | "y" };
 
 /**
  * A clue page slides in from the side the reader is heading towards and leaves
@@ -154,22 +172,27 @@ type PageMotion = { direction: number; reveal: boolean };
  * an overshooting spring.
  */
 const PAGE_VARIANTS: Variants = {
-  enter: ({ direction, reveal }: PageMotion) =>
-    reveal ? { opacity: 0, scale: 0.72 } : { opacity: 0, x: direction * PAGE_ENTER_OFFSET },
+  enter: ({ direction, reveal, axis }: PageMotion) =>
+    reveal
+      ? { opacity: 0, scale: 0.72 }
+      : axis === "y"
+        ? { opacity: 0, y: direction * PAGE_ENTER_OFFSET }
+        : { opacity: 0, x: direction * PAGE_ENTER_OFFSET },
   center: ({ reveal }: PageMotion) => ({
     opacity: 1,
     x: 0,
+    y: 0,
     scale: 1,
     transition: reveal
       ? {
           scale: { ...SPRING.bouncy, delay: REVEAL_HOLD_SECONDS },
           opacity: { duration: 0.16, delay: REVEAL_HOLD_SECONDS },
         }
-      : { x: SPRING.gentle, opacity: { duration: 0.22, ease: EASE.out } },
+      : { x: SPRING.gentle, y: SPRING.gentle, opacity: { duration: 0.22, ease: EASE.out } },
   }),
-  exit: ({ direction }: PageMotion) => ({
+  exit: ({ direction, axis }: PageMotion) => ({
     opacity: 0,
-    x: direction * -PAGE_EXIT_OFFSET,
+    ...(axis === "y" ? { y: direction * -PAGE_EXIT_OFFSET } : { x: direction * -PAGE_EXIT_OFFSET }),
     transition: { duration: 0.18, ease: EASE.in },
   }),
 };
@@ -283,7 +306,8 @@ export function VocabularyStage({
   still = false,
   playKey,
   direction,
-  dragX,
+  pageDrag,
+  pageAxis,
   allowFrameEmphasis,
   emphasisPool,
   accentColor,
@@ -312,8 +336,9 @@ export function VocabularyStage({
   playKey: number;
   /** 1 when the reader moved forward to this page, -1 when they stepped back. */
   direction: number;
-  /** Live horizontal offset while a finger is dragging the page. */
-  dragX: MotionValue<number>;
+  /** Live offset while a finger is dragging along the card's paging axis. */
+  pageDrag: MotionValue<number>;
+  pageAxis: PageMotion["axis"];
   /** False on a landscape card, where the boxed highlight is drawn as an underline. */
   allowFrameEmphasis: boolean;
   /** The highlight effects the reveal style authored for itself. */
@@ -340,6 +365,7 @@ export function VocabularyStage({
   /** The reader opened (true) or closed (false) the answer's grammar section by hand. */
   onGrammarHold?: (held: boolean) => void;
 }) {
+  const showAnswerPanel = !!stage.reveal && word.kind !== "error-marking";
   const details = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const meaningRef = useRef<HTMLParagraphElement>(null);
@@ -383,7 +409,7 @@ export function VocabularyStage({
   useLayoutEffect(() => {
     setPanelTop(null);
     setAnswerFit(null);
-    if (!stage.reveal || still) return;
+    if (!showAnswerPanel || still) return;
     const stageEl = stageRef.current;
     const card = stageEl?.closest<HTMLElement>(".vocab-card");
     const panel = panelRef.current;
@@ -541,7 +567,7 @@ export function VocabularyStage({
       observer.disconnect();
       position.disconnect();
     };
-  }, [stage.reveal, stage.id, word.id, playKey, still]);
+  }, [showAnswerPanel, stage.id, word.id, playKey, still]);
   // The share tab always sits in the panel's top-right corner. It used to move up there
   // only when the page's height had been shared out (answerFit), and sat in the bottom-
   // right corner otherwise, so the reader found it in one place on one word and the other
@@ -550,14 +576,14 @@ export function VocabularyStage({
   const shareFloat = useShareTopFloat({
     panel: panelRef,
     scroll: details,
-    enabled: !!stage.reveal && !still,
+    enabled: showAnswerPanel && !still,
   });
-  const pageMotion: PageMotion = { direction, reveal: !!stage.reveal };
+  const pageMotion: PageMotion = { direction, reveal: !!stage.reveal, axis: pageAxis };
   return (
     <motion.div
       ref={stageRef}
       className="vocab-stage"
-      style={{ x: dragX }}
+      style={pageAxis === "y" ? { y: pageDrag } : { x: pageDrag }}
       aria-live={active ? "polite" : "off"}
       aria-atomic="true"
     >
@@ -595,7 +621,7 @@ export function VocabularyStage({
           <motion.div
             key={`${stage.id}-${playKey}`}
             className="vocab-stage-band"
-            data-reveal={stage.reveal ? "" : undefined}
+            data-reveal={showAnswerPanel ? "" : undefined}
             custom={pageMotion}
             variants={BAND_VARIANTS}
             initial="enter"
@@ -617,48 +643,77 @@ export function VocabularyStage({
                   text that bobs forever is harder to read; the life is in the backdrop
                   and in the emphasised word. The answer is one word and nothing is left
                   to read off it, so there the reveal style's own loop plays. */}
-              <StageText
-                spec={{
-                  ...spec,
-                  // A clue sits a little above the middle of the feed's band, which carries
-                  // chrome at its foot; a band with its own margins (clueInsets, the TikTok
-                  // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
-                  y: stage.reveal ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
-                  loop: stage.reveal && !still ? spec.loop : "none",
-                }}
-                playKey={playKey}
-                playing={playing}
-                reducedMotion={reducedMotion}
-                canvasWidth={canvasWidth}
-                background={background}
-                // The seed still varies the two poetic reveals from word to word; every
-                // other rhythm arrives the way its reveal style says.
-                entranceSeed={word.id}
-                entrance={spec.entrance}
-                fitAsUnit={!!stage.reveal}
-                dataEmphasis={stage.dataEmphasis}
-                boundPhrases={stage.boundPhrases}
-                secondaryEmphasis={stage.secondaryEmphasis}
-                allowFrameEmphasis={allowFrameEmphasis}
-                emphasisPool={emphasisPool}
-                accentColor={accentColor}
-                timeScale={timeScale}
-                // The answer is one word fitted as a unit; only clue pages are broken
-                // into lines.
-                measuredLayout={stage.reveal ? undefined : textBudget}
-                fitInsets={
-                  stage.reveal
-                    ? answerFit?.word
-                      ? { top: answerFit.word.top, bottom: answerFit.word.bottom }
-                      : undefined
-                    : clueInsets
-                }
-              />
+              {stage.render === "slot-spin" && stage.spin ? (
+                <Suspense fallback={null}>
+                  <SlotSpinPage
+                    kind={stage.spin.kind}
+                    before={stage.spin.before}
+                    after={stage.spin.after}
+                    options={stage.spin.options}
+                    spec={spec}
+                    canvasWidth={canvasWidth}
+                    budgetHeight={textBudget?.budgetHeight}
+                    playing={playing}
+                    reducedMotion={reducedMotion}
+                    still={still}
+                    playKey={playKey}
+                    timeScale={timeScale}
+                  />
+                </Suspense>
+              ) : stage.render === "error-marking" && stage.errorScene ? (
+                <ErrorMarkingPage
+                  scene={stage.errorScene}
+                  spec={spec}
+                  playing={playing}
+                  reducedMotion={reducedMotion}
+                  still={still}
+                  playKey={playKey}
+                  timeScale={timeScale}
+                  insets={clueInsets ?? { top: 72, bottom: 132 }}
+                />
+              ) : (
+                <StageText
+                  spec={{
+                    ...spec,
+                    // A clue sits a little above the middle of the feed's band, which carries
+                    // chrome at its foot; a band with its own margins (clueInsets, the TikTok
+                    // lab's 4:5 frame) clears every piece of chrome, so its clue is centred.
+                    y: showAnswerPanel ? (answerFit?.word?.y ?? revealY) : clueInsets ? 50 : 46,
+                    loop: showAnswerPanel && !still ? spec.loop : "none",
+                  }}
+                  playKey={playKey}
+                  playing={playing}
+                  reducedMotion={reducedMotion}
+                  canvasWidth={canvasWidth}
+                  background={background}
+                  // The seed still varies the two poetic reveals from word to word; every
+                  // other rhythm arrives the way its reveal style says.
+                  entranceSeed={word.id}
+                  entrance={spec.entrance}
+                  fitAsUnit={showAnswerPanel}
+                  dataEmphasis={stage.dataEmphasis}
+                  boundPhrases={stage.boundPhrases}
+                  secondaryEmphasis={stage.secondaryEmphasis}
+                  allowFrameEmphasis={allowFrameEmphasis}
+                  emphasisPool={emphasisPool}
+                  accentColor={accentColor}
+                  timeScale={timeScale}
+                  // A corrected sentence uses the full clue band and measured line breaks.
+                  measuredLayout={showAnswerPanel ? undefined : textBudget}
+                  fitInsets={
+                    showAnswerPanel
+                      ? answerFit?.word
+                        ? { top: answerFit.word.top, bottom: answerFit.word.bottom }
+                        : undefined
+                      : clueInsets
+                  }
+                />
+              )}
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-      {stage.reveal && (
+      {showAnswerPanel && (
         <motion.div
           ref={panelRef}
           className="vocab-reveal-details"

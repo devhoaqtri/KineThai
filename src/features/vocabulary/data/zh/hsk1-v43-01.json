@@ -1,0 +1,520 @@
+{
+  "revision": "230adf59ce43de393e47b800",
+  "name": "HSK1",
+  "count": 14,
+  "topics": [
+    "communication",
+    "daily",
+    "emotion",
+    "food",
+    "general",
+    "study",
+    "thinking",
+    "time"
+  ],
+  "levels": [
+    "HSK1"
+  ],
+  "words": [
+    {
+      "id": "aihao-1c5e84",
+      "word": "爱好",
+      "meaningVi": "sở_thích",
+      "defVi": "Đó là /hoạt_động/ mình thích làm lúc rảnh.",
+      "leadVi": "Có người thích /sưu_tầm/ tem, có người thích vẽ.",
+      "anticipateVi": "Bạn dành /thời_gian/ cho gì?",
+      "pos": "noun",
+      "ipa": "àihào",
+      "topic": "daily",
+      "topics": [
+        "daily",
+        "general"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "看书是我的_____。",
+          "vi": "Đọc=sách là sở_thích của tôi."
+        }
+      ],
+      "chars": 2,
+      "initial": "爱",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "ái hiếu",
+        "collocations": [
+          {
+            "text": "我的爱好",
+            "vi": "sở thích của tôi"
+          }
+        ],
+        "tipVi": "爱好 ở đây là việc yêu thích; 喜欢 diễn tả cảm giác thích."
+      },
+      "shareCode": "QYV"
+    },
+    {
+      "id": "bangmang-4aabad",
+      "word": "帮忙",
+      "meaningVi": "giúp_đỡ",
+      "defVi": "Ta /giúp_đỡ/ ai đó khi họ cần mình.",
+      "leadVi": "Bạn cầm hộ mình /hành_lý/ này được không?",
+      "anticipateVi": "Bạn /đỡ_đần/ mình nhé?",
+      "pos": "verb",
+      "ipa": "bāngmáng",
+      "topic": "daily",
+      "topics": [
+        "daily",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "请你来_____。",
+          "vi": "Mời=bạn đến giúp."
+        }
+      ],
+      "chars": 2,
+      "initial": "帮",
+      "grammar": {
+        "hanViet": "bang mang",
+        "verbInfo": {
+          "离合词": "帮…忙 : 帮了个忙"
+        },
+        "collocations": [
+          {
+            "text": "请帮忙",
+            "vi": "xin giúp một tay"
+          }
+        ]
+      },
+      "shareCode": "0FA"
+    },
+    {
+      "id": "beizi-25ecaa",
+      "word": "杯子",
+      "meaningVi": "cái=cốc",
+      "defVi": "Đó là /đồ_dùng/ để đựng nước khi uống.",
+      "leadVi": "Tôi rót nước vào cái=cốc /trong_suốt/ này.",
+      "anticipateVi": "Mình lấy /cốc_chén/ ở đâu?",
+      "pos": "noun",
+      "ipa": "bēizi",
+      "topic": "daily",
+      "topics": [
+        "daily",
+        "food"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我用这个_____喝水。",
+          "vi": "Tôi dùng cái=cốc này để uống=nước."
+        }
+      ],
+      "chars": 2,
+      "initial": "杯",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "bôi tử",
+        "collocations": [
+          {
+            "text": "大杯子",
+            "vi": "cốc lớn"
+          }
+        ]
+      },
+      "shareCode": "967"
+    },
+    {
+      "id": "hanyu-90cc33",
+      "word": "汉语",
+      "meaningVi": "tiếng=Hán",
+      "defVi": "Đây là /ngôn_ngữ/ có các thanh khác nhau.",
+      "leadVi": "Tôi đang /luyện_tập/ phát_âm để nói rõ.",
+      "anticipateVi": "Bạn nhận_ra /thanh_điệu/ chưa?",
+      "pos": "noun",
+      "ipa": "Hànyǔ",
+      "topic": "study",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我和同_学说_____。",
+          "vi": "Tôi nói tiếng=Hán với bạn=cùng=lớp."
+        }
+      ],
+      "chars": 2,
+      "initial": "汉",
+      "grammar": {
+        "hanViet": "hán ngữ",
+        "collocations": [
+          {
+            "text": "说汉语",
+            "vi": "nói tiếng Hán"
+          }
+        ],
+        "tipVi": "Hai từ thường đều chỉ tiếng Hán; 中文 còn có thể chỉ nội dung viết bằng tiếng ấy."
+      },
+      "shareCode": "9WA"
+    },
+    {
+      "id": "hanzi-3a4dbc",
+      "word": "汉字",
+      "meaningVi": "chữ=Hán",
+      "defVi": "Đây là /chữ_viết/ ghép từ các nét bút.",
+      "leadVi": "Tôi nhìn mẫu rồi viết từng /bộ_phận/ cho đúng.",
+      "anticipateVi": "Bạn nhận_ra /nét_chữ/ này không?",
+      "pos": "noun",
+      "ipa": "Hànzì",
+      "topic": "study",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "这个_____怎_么写？",
+          "vi": "Chữ=Hán này viết thế_nào?"
+        }
+      ],
+      "chars": 2,
+      "initial": "汉",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "hán tự",
+        "collocations": [
+          {
+            "text": "写汉字",
+            "vi": "viết chữ Hán"
+          }
+        ],
+        "tipVi": "汉字 là từng chữ; 中文 có thể nói về cả ngôn ngữ hoặc nội dung."
+      },
+      "shareCode": "HP5"
+    },
+    {
+      "id": "jianmian-f76a57",
+      "word": "见面",
+      "meaningVi": "gặp_mặt",
+      "defVi": "Đó là gặp nhau /trực_tiếp/ ở cùng chỗ.",
+      "leadVi": "Nhắn=tin mãi, giờ mới có /cơ_hội/ gặp nhau.",
+      "anticipateVi": "Đến /điểm_hẹn/ chưa bạn?",
+      "pos": "verb",
+      "ipa": "jiànmiàn",
+      "topic": "communication",
+      "topics": [
+        "communication",
+        "daily"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我_们明_天_____吧。",
+          "vi": "Mai chúng=ta gặp_mặt nhé."
+        }
+      ],
+      "chars": 2,
+      "initial": "见",
+      "grammar": {
+        "hanViet": "kiến diện",
+        "verbInfo": {
+          "离合词": "见…面 : 见过一次面"
+        },
+        "collocations": [
+          {
+            "text": "明天见面",
+            "vi": "mai gặp mặt"
+          }
+        ],
+        "tipVi": "见面 là gặp nhau; 看见 là nhìn thấy ai hoặc vật gì."
+      },
+      "shareCode": "1GT"
+    },
+    {
+      "id": "laoshi-a5b82e",
+      "word": "老师",
+      "meaningVi": "giáo_viên",
+      "defVi": "Người /giảng_dạy/ và giúp học_sinh hiểu bài là ai?",
+      "leadVi": "Hôm nay, ai đứng trên bục /hướng_dẫn/ cả=lớp?",
+      "anticipateVi": "Ai /giải_thích/ bài này nhỉ?",
+      "pos": "noun",
+      "ipa": "lǎoshī",
+      "topic": "study",
+      "topics": [
+        "study",
+        "daily"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我问了_____。",
+          "vi": "Tôi đã=hỏi giáo_viên rồi."
+        }
+      ],
+      "chars": 2,
+      "initial": "老",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "lão sư",
+        "collocations": [
+          {
+            "text": "好老师",
+            "vi": "giáo viên giỏi"
+          }
+        ]
+      },
+      "shareCode": "B01"
+    },
+    {
+      "id": "nanpengyou-8bf0c8",
+      "word": "男朋友",
+      "meaningVi": "bạn=trai",
+      "defVi": "Đó là người con trai mình đang /yêu_mến/.",
+      "leadVi": "Cô=ấy hay /trò_chuyện/ với anh=ấy cuối=tuần.",
+      "anticipateVi": "Cô=ấy đang /hẹn_hò/ với=ai?",
+      "pos": "noun",
+      "ipa": "nánpéngyou",
+      "topic": "emotion",
+      "topics": [
+        "emotion",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "她和_____一_起去。",
+          "vi": "Cô=ấy đi cùng bạn=trai."
+        }
+      ],
+      "chars": 3,
+      "initial": "男",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "nam bằng hữu",
+        "collocations": [
+          {
+            "text": "有男朋友",
+            "vi": "có bạn trai"
+          }
+        ],
+        "tipVi": "男朋友 là bạn trai trong tình yêu; 朋友 chỉ bạn nói chung."
+      },
+      "shareCode": "R98"
+    },
+    {
+      "id": "nupengyou-d6c67e",
+      "word": "女朋友",
+      "meaningVi": "bạn=gái",
+      "defVi": "Đó là người con gái trong /mối_tình/ ấy.",
+      "leadVi": "Anh=ấy với cô=ấy ngày càng /thân_thiết/.",
+      "anticipateVi": "Ai cùng anh=ấy /hẹn_hò/?",
+      "pos": "noun",
+      "ipa": "nǚpéngyou",
+      "topic": "emotion",
+      "topics": [
+        "emotion",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "他和_____一_起回_家。",
+          "vi": "Anh=ấy cùng bạn=gái về=nhà."
+        }
+      ],
+      "chars": 3,
+      "initial": "女",
+      "grammar": {
+        "counter": "个 gè",
+        "hanViet": "nữ bằng hữu",
+        "collocations": [
+          {
+            "text": "有女朋友",
+            "vi": "có bạn gái"
+          }
+        ],
+        "tipVi": "女朋友 là bạn gái trong tình yêu; 朋友 chỉ bạn nói chung."
+      },
+      "shareCode": "2EG"
+    },
+    {
+      "id": "shuiguo-05d4cc",
+      "word": "水果",
+      "meaningVi": "trái_cây",
+      "defVi": "Đó là quả ăn được, thường dùng /tráng_miệng/.",
+      "leadVi": "Bạn thích quả nào có vị /chua_ngọt/?",
+      "anticipateVi": "Thử miếng /ngọt_lịm/ này nhé?",
+      "pos": "noun",
+      "ipa": "shuǐguǒ",
+      "topic": "food",
+      "topics": [
+        "food",
+        "daily"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我想买一_些_____。",
+          "vi": "Tôi muốn mua ít=trái_cây."
+        }
+      ],
+      "chars": 2,
+      "initial": "水",
+      "grammar": {
+        "counter": "点 diǎn",
+        "hanViet": "thủy quả",
+        "collocations": [
+          {
+            "text": "吃水果",
+            "vi": "ăn trái cây"
+          }
+        ],
+        "tipVi": "shuíguǒ - thanh 3 đầu chuyển sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "N9Y"
+    },
+    {
+      "id": "yiqi-e0fe39",
+      "word": "一起",
+      "meaningVi": "cùng=nhau",
+      "defVi": "Ta /đồng_hành/ hoặc cùng làm một việc.",
+      "leadVi": "Bạn đi với mình cho /vui_vẻ/ hơn nhé.",
+      "anticipateVi": "Mình /hợp_tác/ nhé bạn?",
+      "pos": "adv",
+      "ipa": "yīqǐ",
+      "topic": "daily",
+      "topics": [
+        "daily",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我_们_____去学_校吧。",
+          "vi": "Chúng=ta cùng=nhau đến trường nhé."
+        }
+      ],
+      "chars": 2,
+      "initial": "一",
+      "grammar": {
+        "hanViet": "nhất khởi",
+        "collocations": [
+          {
+            "text": "一起去",
+            "vi": "đi cùng nhau"
+          }
+        ],
+        "tipVi": "yìqǐ - 一 đổi sang thanh 4 trước thanh 3."
+      },
+      "shareCode": "1GP"
+    },
+    {
+      "id": "zaoshang-45d3d3",
+      "word": "早上",
+      "meaningVi": "buổi=sáng",
+      "defVi": "Đây là lúc /thức_dậy/ khi ngày vừa bắt_đầu.",
+      "leadVi": "Tôi mở=cửa đón /ánh_nắng/ đầu=ngày mới.",
+      "anticipateVi": "Mấy=giờ mình ăn /điểm_tâm/ nhỉ?",
+      "pos": "noun",
+      "ipa": "zǎoshang",
+      "topic": "time",
+      "topics": [
+        "time",
+        "daily"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我_____七点起_床。",
+          "vi": "Tôi thức_dậy lúc 7 giờ sáng."
+        }
+      ],
+      "chars": 2,
+      "initial": "早",
+      "grammar": {
+        "hanViet": "tảo thượng",
+        "collocations": [
+          {
+            "text": "早上起床",
+            "vi": "thức dậy vào buổi sáng"
+          }
+        ],
+        "tipVi": "早上 thiên về lúc đầu ngày; 上午 bao gồm thời gian trước trưa."
+      },
+      "shareCode": "FYY"
+    },
+    {
+      "id": "zhidao-22cc50",
+      "word": "知道",
+      "meaningVi": "biết",
+      "defVi": "Ai hiểu /thông_tin/ ấy sẽ trả_lời được ngay.",
+      "leadVi": "Bạn đã nghe /tin_tức/ này từ hôm=qua.",
+      "anticipateVi": "Bạn /vẫn/ nhớ chứ?",
+      "pos": "verb",
+      "ipa": "zhīdào",
+      "topic": "thinking",
+      "topics": [
+        "thinking",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我_____他在学_校。",
+          "vi": "Tôi biết anh=ấy đang ở trường."
+        }
+      ],
+      "chars": 2,
+      "initial": "知",
+      "grammar": {
+        "hanViet": "tri đạo",
+        "collocations": [
+          {
+            "text": "不知道",
+            "vi": "không biết"
+          }
+        ],
+        "tipVi": "知道 là biết thông tin; 认识 là quen người hoặc nhận ra chữ."
+      },
+      "shareCode": "FWV"
+    },
+    {
+      "id": "zhongwen-5132b5",
+      "word": "中文",
+      "meaningVi": "tiếng=Hoa",
+      "defVi": "Đó là /ngôn_ngữ/ ta đang tập đọc viết.",
+      "leadVi": "Bạn đọc vài dòng /văn_bản/ rồi kể lại.",
+      "anticipateVi": "Bạn tập /đọc_hiểu/ chưa?",
+      "pos": "noun",
+      "ipa": "Zhōngwén",
+      "topic": "study",
+      "topics": [
+        "study",
+        "communication"
+      ],
+      "level": "HSK1",
+      "usage": [
+        {
+          "en": "我会读_____。",
+          "vi": "Tôi biết đọc tiếng=Hoa."
+        }
+      ],
+      "chars": 2,
+      "initial": "中",
+      "grammar": {
+        "hanViet": "trung văn",
+        "collocations": [
+          {
+            "text": "读中文",
+            "vi": "đọc tiếng Hoa"
+          }
+        ],
+        "tipVi": "中文 có thể chỉ tiếng nói hoặc nội dung viết; 汉语 gọi tên ngôn ngữ."
+      },
+      "shareCode": "79C"
+    }
+  ]
+}

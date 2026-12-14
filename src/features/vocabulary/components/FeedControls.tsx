@@ -1,5 +1,8 @@
 /** Public navigation and stream/presentation controls. Exports: FeedControls. Depends on: router, presets, difficulty tracks, transport types. */
-import { Link } from "@tanstack/react-router";
+import { CONTENT_KINDS, CONTENT_TYPES, DEFAULT_FEED_KIND, isFeedKind } from "../lib/content-types";
+import { ERROR_FOCUSES, ERROR_FOCUS_LABELS } from "../lib/content-types/error-marking-schema";
+import { CEFR_LEVELS } from "../lib/schema";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   useCallback,
   useEffect,
@@ -206,6 +209,12 @@ function useContainedPicker(
  * @param options Rows to choose from, in display order
  * @param onChange Called with the chosen id
  */
+/** The "Loại thẻ" choices: each content kind by its registry label, then the mix. */
+const FEED_KIND_OPTIONS = [
+  ...CONTENT_KINDS.map((kind) => ({ id: kind, label: CONTENT_TYPES[kind].label })),
+  { id: "mix", label: "Trộn tất cả" },
+];
+
 function OptionPicker({
   label,
   value,
@@ -831,7 +840,7 @@ function DifficultyDropdown({
           {brand.lead}
           <span>{brand.accent}</span>
         </span>
-        <small>
+        <small data-vocab-toolbar-caption>
           {/* Single nowrap line, taken out of flow in CSS so it can read in full
               without pushing the gear or the centred controls. */}
           <span className="vocab-difficulty-current">
@@ -1118,6 +1127,8 @@ function DifficultyDropdown({
 
 /** Control word selection separately from appearance. @param props Settings and callbacks. @returns Public header and options panel. */
 export function FeedControls({
+  headerIdentity,
+  movingTitleRef,
   metadata,
   levelProgress,
   filters,
@@ -1133,6 +1144,9 @@ export function FeedControls({
   onExport,
   locale,
 }: {
+  /** Replaces the title and its difficulty shortcut, for the local author preview. */
+  headerIdentity?: React.ReactNode;
+  movingTitleRef?: RefObject<HTMLDivElement | null>;
   metadata?: FeedPage;
   /** Distinct words seen per level on this device, for the difficulty picker's bars. */
   levelProgress?: LevelProgress;
@@ -1153,10 +1167,15 @@ export function FeedControls({
   locale?: TargetLocale;
 }) {
   const panelId = useId();
+  const navigate = useNavigate();
+  // An imported pack plays only its own words, so the card-type choice is hidden under it.
+  const errorMarking = filters.kind === "error-marking";
+  const packPlaying = !!useCustomPacks().active && !errorMarking;
   const toggleButton = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
   const toolbar = useRef<HTMLElement>(null);
+  const hasCustomIdentity = !!headerIdentity;
   // The Chinese host plays the traditional-instrument pool only; every other host
   // keeps the administered/default pool and can never reach the Chinese tracks.
   // The transport pause stops the audio stream too: pausing the words pauses the music.
@@ -1369,74 +1388,90 @@ export function FeedControls({
   // 34 and then 30 at narrower widths, and a hard-coded half would leave the
   // cut-out off the button on every small screen. Only the gear: the app pill
   // comes first in the DOM, so a selector that also matched it measured the pill.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const host = toolbar.current;
     if (!host) return;
     const corner = host.querySelector<HTMLElement>(".vocab-corner-button");
     const controls = host.querySelector<HTMLElement>(".vocab-player-controls");
-    const tagline = host.querySelector<HTMLElement>(".vocab-brand small");
+    const identity = host.querySelector<HTMLElement>(".vocab-toolbar-left");
     if (!corner) return;
+    let measuredCaption: HTMLElement | null = null;
     const sync = () => {
       const hostBox = host.getBoundingClientRect();
+      const controlsBox = controls?.getBoundingClientRect();
       host.style.setProperty("--vocab-corner", `${corner.offsetWidth}px`);
       // The now-playing ticker is sized and centred off the real transport group: its
       // width, so the label stays proportionate through every compaction tier, and its
       // two horizontal edges, so the label can be bound to the controls' own span rather
       // than to a share of the screen. Measured from the toolbar's left edge.
-      if (controls) {
-        const cBox = controls.getBoundingClientRect();
+      if (controls && controlsBox) {
         host.style.setProperty("--vocab-controls-w", `${controls.offsetWidth}px`);
-        host.style.setProperty("--vocab-controls-left", `${cBox.left - hostBox.left}px`);
-        host.style.setProperty("--vocab-controls-right", `${cBox.right - hostBox.left}px`);
+        host.style.setProperty("--vocab-controls-left", `${controlsBox.left - hostBox.left}px`);
+        host.style.setProperty("--vocab-controls-right", `${controlsBox.right - hostBox.left}px`);
       }
-      // And the difficulty sub-text's own box: its right edge (the trailing caret)
-      // becomes the crawl's left boundary, and its vertical centre lines the two up on
-      // the same row. Measured relative to the toolbar so the absolute ticker lands
-      // exactly on the tagline's line as the label grows/shrinks.
-      if (tagline) {
-        const tagBox = tagline.getBoundingClientRect();
-        host.style.setProperty("--vocab-tagline-right", `${tagBox.right - hostBox.left}px`);
-        host.style.setProperty(
-          "--vocab-tagline-mid",
-          `${(tagBox.top + tagBox.bottom) / 2 - hostBox.top}px`,
-        );
+      // Re-read the caption when the identity resizes: a preview can load after the header.
+      const caption = identity?.querySelector<HTMLElement>("[data-vocab-toolbar-caption]") ?? null;
+      if (caption !== measuredCaption) {
+        if (measuredCaption) observer.unobserve(measuredCaption);
+        if (caption) observer.observe(caption);
+        measuredCaption = caption;
       }
+      const label = caption ?? (hasCustomIdentity ? identity : null);
+      if (!label) {
+        host.style.removeProperty("--vocab-tagline-right");
+        host.style.removeProperty("--vocab-tagline-mid");
+        return;
+      }
+      const labelBox = label.getBoundingClientRect();
+      // The ticker belongs to the fixed audio controls, not the travelling title.
+      const titleY = Number.parseFloat(identity?.style.translate.split(" ")[1] ?? "") || 0;
+      const labelMid = (labelBox.top + labelBox.bottom) / 2 - titleY;
+      // The organization sits between the audio buttons' top and bottom. Keep the
+      // ticker under the buttons even when it can't share the caption's baseline.
+      const tickerMid =
+        hasCustomIdentity && controlsBox ? Math.max(labelMid, controlsBox.bottom + 12) : labelMid;
+      host.style.setProperty("--vocab-tagline-right", `${labelBox.right - hostBox.left}px`);
+      host.style.setProperty("--vocab-tagline-mid", `${tickerMid - hostBox.top}px`);
     };
-    sync();
     const observer = new ResizeObserver(sync);
+    sync();
     // The toolbar itself too: crossing a width tier (the super-narrow one docks the group
     // against the gear) moves the controls without resizing them, which left the ticker
     // bound to where they used to be.
     observer.observe(host);
     observer.observe(corner);
     if (controls) observer.observe(controls);
-    if (tagline) observer.observe(tagline);
+    if (identity) observer.observe(identity);
     return () => observer.disconnect();
-  }, []);
+  }, [hasCustomIdentity]);
 
   /** The stream is only really playing while autoplay is on AND motion is allowed. */
   const playing = presentation.autoplay && !reducedMotion;
   return (
     <header className="vocab-toolbar" ref={toolbar}>
-      <div className="vocab-toolbar-row">
+      <div className="vocab-toolbar-row" data-moving-title={movingTitleRef ? "" : undefined}>
         {/* Far left: the app family, while ECOSYSTEM_MENU_AVAILABLE lets it show. */}
         {ECOSYSTEM_MENU_AVAILABLE && (
           <EcosystemMenu open={ecoOpen} onOpenChange={toggleEco} reducedMotion={reducedMotion} />
         )}
         {/* Then the title, which is the difficulty trigger. Settings holds the top-right
             corner — see the right column. */}
-        <div className="vocab-toolbar-left">
-          <DifficultyDropdown
-            value={filters.difficulty}
-            onChange={(difficulty) => onFilters({ ...filters, difficulty })}
-            open={difficultyOpen}
-            onOpenChange={setDifficultyOpen}
-            levelCounts={metadata?.levelCounts}
-            catalogLevels={metadata?.levels}
-            total={metadata?.topicTotal}
-            locale={locale}
-            levelProgress={levelProgress}
-          />
+        <div className="vocab-toolbar-left" ref={movingTitleRef}>
+          {headerIdentity ?? (
+            <DifficultyDropdown
+              value={filters.difficulty}
+              onChange={(difficulty) =>
+                onFilters({ ...filters, difficulty, level: errorMarking ? "" : filters.level })
+              }
+              open={difficultyOpen}
+              onOpenChange={setDifficultyOpen}
+              levelCounts={metadata?.levelCounts}
+              catalogLevels={metadata?.levels}
+              total={metadata?.topicTotal}
+              locale={locale}
+              levelProgress={levelProgress}
+            />
+          )}
         </div>
         {/* Centre: the three transport controls as bare icons split by two hairlines,
             centred on the top edge. */}
@@ -1587,7 +1622,58 @@ export function FeedControls({
                 <span className="vocab-group-label">Chủ đề, giao diện và cách hiện đáp án</span>
               )}
               <div className="vocab-select-grid">
-                {SHOW_TOPIC_AND_STYLE_PICKERS && (
+                {/* Which kind of card plays (lib/content-types). Only the English deck has
+                    more than one kind; an imported pack is always words. */}
+                {(locale ?? "en") === "en" && !packPlaying && (
+                  <OptionPicker
+                    label="Loại thẻ"
+                    value={filters.kind ?? DEFAULT_FEED_KIND}
+                    options={FEED_KIND_OPTIONS}
+                    onChange={(kind) => {
+                      const next = isFeedKind(kind) ? kind : DEFAULT_FEED_KIND;
+                      if (next === filters.kind) return;
+                      if (next === "error-marking") void navigate({ to: "/feed/error-marking" });
+                      else if (errorMarking)
+                        void navigate({
+                          to: "/feed",
+                          search: next === "word" ? {} : { kind: next },
+                        });
+                      else onFilters({ ...filters, kind: next });
+                    }}
+                  />
+                )}
+                {errorMarking && (
+                  <>
+                    <OptionPicker
+                      label="Nhóm kỹ năng"
+                      value={filters.topic}
+                      options={[
+                        { id: "", label: "Mọi nhóm kỹ năng" },
+                        ...ERROR_FOCUSES.map((focus) => ({
+                          id: focus,
+                          label: ERROR_FOCUS_LABELS[focus],
+                        })),
+                      ]}
+                      onChange={(topic) => onFilters({ ...filters, topic })}
+                    />
+                    <OptionPicker
+                      label="Trình độ CEFR"
+                      value={filters.level}
+                      options={[
+                        { id: "", label: "Mọi trình độ" },
+                        ...CEFR_LEVELS.map((level) => ({ id: level, label: level })),
+                      ]}
+                      onChange={(level) =>
+                        onFilters({
+                          ...filters,
+                          level: CEFR_LEVELS.find((value) => value === level) ?? "",
+                          difficulty: "",
+                        })
+                      }
+                    />
+                  </>
+                )}
+                {SHOW_TOPIC_AND_STYLE_PICKERS && !errorMarking && (
                   <OptionPicker
                     label="Chủ đề"
                     value={filters.topic}

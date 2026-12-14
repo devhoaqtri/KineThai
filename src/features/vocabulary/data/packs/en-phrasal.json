@@ -1,0 +1,1573 @@
+{
+  "revision": "be31c6788e2cfbfee9901c41",
+  "name": "Phrasal verbs pilot (B1–B2)",
+  "count": 40,
+  "topics": [
+    "character",
+    "communication",
+    "daily",
+    "emotion",
+    "general",
+    "health",
+    "money",
+    "society",
+    "study",
+    "technology",
+    "thinking",
+    "time",
+    "travel",
+    "work"
+  ],
+  "levels": [
+    "B1",
+    "B2"
+  ],
+  "words": [
+    {
+      "id": "pv-pass-out",
+      "word": "pass out",
+      "meaningVi": "ngất_xỉu",
+      "defVi": "Bất_tỉnh | trong chốc_lát | vì mệt, nóng hay /sợ_hãi/.",
+      "leadVi": "Cụm nào đi với pass | mang nghĩa /ngất_xỉu/?",
+      "anticipateVi": "Đứng giữa trưa | nắng 38 độ | mà /mặt_mày/ tái_mét?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌpɑːs ˈaʊt/",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "He _____ in the heat.",
+          "vi": "Anh ấy ngất_xỉu vì nóng.",
+          "fill": "passed out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "pass",
+      "particle": "out",
+      "distractors": [
+        "on",
+        "by",
+        "over",
+        "away",
+        "up"
+      ],
+      "chars": 7,
+      "initial": "P",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "0NX"
+    },
+    {
+      "id": "pv-pass-away",
+      "word": "pass away",
+      "meaningVi": "qua_đời",
+      "defVi": "Cách nói /nhẹ_nhàng/ | rằng một người | đã mất.",
+      "leadVi": "Ghép pass với từ nào | để có nghĩa /qua_đời/?",
+      "anticipateVi": "Cả nhà | mặc áo trắng, | đứng quanh /bàn_thờ/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌpɑːs əˈweɪ/",
+      "topic": "general",
+      "topics": [
+        "general"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Her grandfather _____ last year.",
+          "vi": "Ông của cô ấy qua_đời năm ngoái.",
+          "fill": "passed away"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "pass",
+      "particle": "away",
+      "distractors": [
+        "out",
+        "on",
+        "by",
+        "over",
+        "up"
+      ],
+      "chars": 8,
+      "initial": "P",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "HGB"
+    },
+    {
+      "id": "pv-give-up",
+      "word": "give up",
+      "meaningVi": "từ_bỏ",
+      "defVi": "Thôi không cố nữa | vì thấy việc đó | quá /khó_khăn/.",
+      "leadVi": "Cụm nào đi với give | mang nghĩa /từ_bỏ/?",
+      "anticipateVi": "Chạy đến km 30, | chân đã /chuột_rút/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡɪv ˈʌp/",
+      "topic": "character",
+      "topics": [
+        "character"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Don't _____ now, you're almost there!",
+          "vi": "Đừng bỏ_cuộc lúc này, sắp tới rồi!",
+          "fill": "give up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "give",
+      "particle": "up",
+      "distractors": [
+        "in",
+        "back",
+        "away",
+        "out",
+        "on"
+      ],
+      "chars": 6,
+      "initial": "G",
+      "grammar": {
+        "separable": "có: give it up",
+        "transitive": "cả hai: give up / give up sugar"
+      },
+      "shareCode": "NAX"
+    },
+    {
+      "id": "pv-give-back",
+      "word": "give back",
+      "meaningVi": "hoàn_trả",
+      "defVi": "Đưa lại | cho người chủ | thứ mình đã /vay_mượn/.",
+      "leadVi": "Thêm gì sau give | để nói /hoàn_trả/?",
+      "anticipateVi": "Cuốn sách | đã nằm trên kệ | suốt 2 /học_kỳ/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡɪv ˈbæk/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I'll _____ the book on Monday.",
+          "vi": "Mình sẽ trả lại cuốn sách vào thứ hai.",
+          "fill": "give back"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "give",
+      "particle": "back",
+      "distractors": [
+        "up",
+        "away",
+        "in",
+        "out",
+        "off"
+      ],
+      "chars": 8,
+      "initial": "G",
+      "grammar": {
+        "separable": "có: give it back",
+        "transitive": "có: give sth back"
+      },
+      "shareCode": "WF7"
+    },
+    {
+      "id": "pv-give-away",
+      "word": "give away",
+      "meaningVi": "cho không",
+      "defVi": "Cho người khác | đồ của mình | mà không lấy /tiền_bạc/.",
+      "leadVi": "Cụm nào đi với give | nghĩa là tặng /miễn_phí/?",
+      "anticipateVi": "Dọn nhà xong, | còn 3 thùng /quần_áo/ cũ?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡɪv əˈweɪ/",
+      "topic": "money",
+      "topics": [
+        "money"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "She _____ all her old toys.",
+          "vi": "Cô ấy đem cho hết đồ_chơi cũ.",
+          "fill": "gave away"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "give",
+      "particle": "away",
+      "distractors": [
+        "up",
+        "back",
+        "in",
+        "out",
+        "off"
+      ],
+      "chars": 8,
+      "initial": "G",
+      "grammar": {
+        "separable": "có: give it away",
+        "transitive": "có: give sth away"
+      },
+      "shareCode": "CWT"
+    },
+    {
+      "id": "pv-take-off",
+      "word": "take off",
+      "meaningVi": "cất_cánh",
+      "defVi": "Lúc máy_bay | rời /đường_băng/ | để bay lên trời.",
+      "leadVi": "Ghép take với từ nào | để có nghĩa /cất_cánh/?",
+      "anticipateVi": "Tiếp_viên | nhắc mọi người | tắt /điện_thoại/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌteɪk ˈɒf/",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "The plane _____ at 6 a.m.",
+          "vi": "Máy_bay cất_cánh lúc 6 giờ sáng.",
+          "fill": "took off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "take",
+      "particle": "off",
+      "distractors": [
+        "on",
+        "up",
+        "over",
+        "after",
+        "in"
+      ],
+      "chars": 7,
+      "initial": "T",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "ND2"
+    },
+    {
+      "id": "pv-take-after",
+      "word": "take after",
+      "meaningVi": "giống (bố mẹ)",
+      "defVi": "Mang nét mặt | hay tính_nết | /thừa_hưởng/ từ cha_mẹ.",
+      "leadVi": "Cụm nào đi với take | nghĩa là /giống_hệt/ bố hay mẹ?",
+      "anticipateVi": "Nhìn ảnh cũ, | ai cũng tưởng | đó là /ông_nội/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌteɪk ˈɑːftə/",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "Lan _____ her mother.",
+          "vi": "Lan giống mẹ.",
+          "fill": "takes after"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "take",
+      "particle": "after",
+      "distractors": [
+        "off",
+        "up",
+        "over",
+        "in",
+        "on"
+      ],
+      "chars": 9,
+      "initial": "T",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: take after sb"
+      },
+      "shareCode": "95E"
+    },
+    {
+      "id": "pv-take-up",
+      "word": "take up",
+      "meaningVi": "bắt_đầu (thú vui)",
+      "defVi": "Tập một môn mới | để /giải_trí/ | hay rèn_luyện.",
+      "leadVi": "Thêm gì sau take | để nói /bắt_đầu/ một thú_vui?",
+      "anticipateVi": "Mới mua | đàn ghi_ta | và đăng_ký /lớp_học/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌteɪk ˈʌp/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "He _____ yoga last month.",
+          "vi": "Anh ấy bắt_đầu tập yoga từ tháng trước.",
+          "fill": "took up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "take",
+      "particle": "up",
+      "distractors": [
+        "off",
+        "after",
+        "over",
+        "in",
+        "on"
+      ],
+      "chars": 6,
+      "initial": "T",
+      "grammar": {
+        "separable": "có: take it up",
+        "transitive": "có: take up sth"
+      },
+      "shareCode": "9K3"
+    },
+    {
+      "id": "pv-get-over",
+      "word": "get over",
+      "meaningVi": "vượt_qua",
+      "defVi": "Dần /hồi_phục/ | sau một cơn ốm | hay một nỗi buồn.",
+      "leadVi": "Cụm nào đi với get | mang nghĩa /vượt_qua/?",
+      "anticipateVi": "Chia_tay 3 tháng | mà vẫn /nhớ_nhung/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡet ˈəʊvə/",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "It took her weeks to _____ the flu.",
+          "vi": "Cô ấy mất mấy tuần mới khỏi cúm.",
+          "fill": "get over"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "get",
+      "particle": "over",
+      "distractors": [
+        "up",
+        "on",
+        "off",
+        "in",
+        "along"
+      ],
+      "chars": 7,
+      "initial": "G",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: get over sth"
+      },
+      "shareCode": "YBC"
+    },
+    {
+      "id": "pv-get-along",
+      "word": "get along",
+      "meaningVi": "hòa_hợp",
+      "defVi": "Sống hay làm_việc | cùng nhau | mà không /cãi_vã/.",
+      "leadVi": "Ghép get với từ nào | để có nghĩa /hòa_hợp/?",
+      "anticipateVi": "Hai bạn | cùng phòng | chia nhau /việc_nhà/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡet əˈlɒŋ/",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I _____ well with my roommate.",
+          "vi": "Mình rất hợp với bạn cùng phòng.",
+          "fill": "get along"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "get",
+      "particle": "along",
+      "distractors": [
+        "up",
+        "over",
+        "off",
+        "in",
+        "on"
+      ],
+      "chars": 8,
+      "initial": "G",
+      "grammar": {
+        "transitive": "không (with sb)"
+      },
+      "shareCode": "0GH"
+    },
+    {
+      "id": "pv-put-off",
+      "word": "put off",
+      "meaningVi": "trì_hoãn",
+      "defVi": "Dời một việc | sang lúc khác | dù đã /lên_lịch/.",
+      "leadVi": "Cụm nào đi với put | mang nghĩa /trì_hoãn/?",
+      "anticipateVi": "Mai thi rồi | mà tối nay | vẫn mở /phim_bộ/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌpʊt ˈɒf/",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Stop _____ your homework!",
+          "vi": "Đừng trì_hoãn bài_tập nữa!",
+          "fill": "putting off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "put",
+      "particle": "off",
+      "distractors": [
+        "on",
+        "up",
+        "away",
+        "out",
+        "down"
+      ],
+      "chars": 6,
+      "initial": "P",
+      "grammar": {
+        "separable": "có: put it off",
+        "transitive": "có: put off sth"
+      },
+      "shareCode": "24W"
+    },
+    {
+      "id": "pv-put-on",
+      "word": "put on",
+      "meaningVi": "mặc vào",
+      "defVi": "Khoác đồ, | đội mũ | hay đeo /kính_râm/ lên người.",
+      "leadVi": "Thêm gì sau put | để nói mặc /quần_áo/ vào?",
+      "anticipateVi": "Ra cửa | lúc trời /se_lạnh/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌpʊt ˈɒn/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "_____ your coat, it's cold.",
+          "vi": "Mặc áo_khoác vào, trời lạnh đấy.",
+          "fill": "put on"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "put",
+      "particle": "on",
+      "distractors": [
+        "off",
+        "up",
+        "away",
+        "out",
+        "down"
+      ],
+      "chars": 5,
+      "initial": "P",
+      "grammar": {
+        "separable": "có: put it on",
+        "transitive": "có: put on sth"
+      },
+      "shareCode": "JCS"
+    },
+    {
+      "id": "pv-put-up-with",
+      "word": "put up with",
+      "meaningVi": "chịu_đựng",
+      "defVi": "Nhẫn_nhịn | một điều /khó_chịu/ | mà không phàn_nàn.",
+      "leadVi": "Cụm nào đi với put | mang nghĩa /chịu_đựng/?",
+      "anticipateVi": "Hàng_xóm | hát karaoke | đến 2 giờ /nửa_đêm/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌpʊt ˈʌp wɪð/",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "I can't _____ this noise anymore.",
+          "vi": "Mình không chịu nổi tiếng ồn này nữa.",
+          "fill": "put up with"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "put",
+      "particle": "up with",
+      "distractors": [
+        "off",
+        "on",
+        "away with",
+        "down on",
+        "up to"
+      ],
+      "chars": 9,
+      "initial": "P",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: put up with sth"
+      },
+      "shareCode": "MQ4"
+    },
+    {
+      "id": "pv-turn-down",
+      "word": "turn down",
+      "meaningVi": "từ_chối",
+      "defVi": "Nói không | với một lời mời | hay một /đề_nghị/.",
+      "leadVi": "Ghép turn với từ nào | để có nghĩa /từ_chối/?",
+      "anticipateVi": "Công_ty lớn | gửi thư mời, | lương lại /hậu_hĩnh/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌtɜːn ˈdaʊn/",
+      "topic": "communication",
+      "topics": [
+        "communication"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "She _____ the job offer.",
+          "vi": "Cô ấy từ_chối lời mời làm_việc.",
+          "fill": "turned down"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "turn",
+      "particle": "down",
+      "distractors": [
+        "up",
+        "off",
+        "on",
+        "over",
+        "around"
+      ],
+      "chars": 8,
+      "initial": "T",
+      "grammar": {
+        "separable": "có: turn it down",
+        "transitive": "có: turn down sth"
+      },
+      "shareCode": "RS6"
+    },
+    {
+      "id": "pv-turn-up",
+      "word": "turn up",
+      "meaningVi": "xuất_hiện",
+      "defVi": "Đến nơi, | thường là /bất_ngờ/ | hay muộn hơn dự_kiến.",
+      "leadVi": "Cụm nào đi với turn | mang nghĩa /xuất_hiện/?",
+      "anticipateVi": "Tiệc gần tàn | thì có người /gõ_cửa/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌtɜːn ˈʌp/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He _____ an hour late.",
+          "vi": "Anh ấy đến muộn 1 tiếng.",
+          "fill": "turned up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "turn",
+      "particle": "up",
+      "distractors": [
+        "down",
+        "off",
+        "on",
+        "over",
+        "into"
+      ],
+      "chars": 6,
+      "initial": "T",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "2M6"
+    },
+    {
+      "id": "pv-turn-out",
+      "word": "turn out",
+      "meaningVi": "hóa_ra",
+      "defVi": "Kết_quả cuối_cùng | khác với điều | mình /tưởng_tượng/.",
+      "leadVi": "Thêm gì sau turn | để nói một kết_cục /bất_ngờ/?",
+      "anticipateVi": "Người lạ | trên xe_buýt | lại là /đồng_nghiệp/ mới?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌtɜːn ˈaʊt/",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "The test _____ to be easy.",
+          "vi": "Bài kiểm_tra hóa_ra lại dễ.",
+          "fill": "turned out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "turn",
+      "particle": "out",
+      "distractors": [
+        "up",
+        "down",
+        "off",
+        "on",
+        "into"
+      ],
+      "chars": 7,
+      "initial": "T",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "6E0"
+    },
+    {
+      "id": "pv-look-after",
+      "word": "look after",
+      "meaningVi": "chăm_sóc",
+      "defVi": "Trông nom | để người, vật | luôn được /an_toàn/.",
+      "leadVi": "Cụm nào đi với look | mang nghĩa /chăm_sóc/?",
+      "anticipateVi": "Bố_mẹ đi /công_tác/, | ở nhà | còn đứa em 5 tuổi?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌlʊk ˈɑːftə/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Who will _____ the dog?",
+          "vi": "Ai sẽ trông con chó?",
+          "fill": "look after"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "look",
+      "particle": "after",
+      "distractors": [
+        "up",
+        "into",
+        "for",
+        "out",
+        "forward to"
+      ],
+      "chars": 9,
+      "initial": "L",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: look after sb"
+      },
+      "shareCode": "C0J"
+    },
+    {
+      "id": "pv-look-forward-to",
+      "word": "look forward to",
+      "meaningVi": "mong_chờ",
+      "defVi": "Háo_hức | đợi một điều /vui_vẻ/ | sắp xảy_ra.",
+      "leadVi": "Ghép look với từ nào | để có nghĩa /mong_chờ/?",
+      "anticipateVi": "Đếm từng ngày | đến /kỳ_nghỉ/ hè?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌlʊk ˈfɔːwəd tə/",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I'm _____ the trip.",
+          "vi": "Mình rất mong chuyến đi.",
+          "fill": "looking forward to"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "look",
+      "particle": "forward to",
+      "distractors": [
+        "up",
+        "after",
+        "into",
+        "out for",
+        "up to"
+      ],
+      "chars": 13,
+      "initial": "L",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: look forward to sth"
+      },
+      "shareCode": "09J"
+    },
+    {
+      "id": "pv-look-up",
+      "word": "look up",
+      "meaningVi": "tra_cứu",
+      "defVi": "Tìm một từ | hay thông_tin | trong /từ_điển/ hoặc trên mạng.",
+      "leadVi": "Cụm nào đi với look | mang nghĩa /tra_cứu/?",
+      "anticipateVi": "Gặp từ lạ, | liền mở /ứng_dụng/ ra?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌlʊk ˈʌp/",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I _____ the word online.",
+          "vi": "Mình tra từ đó trên mạng.",
+          "fill": "looked up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "look",
+      "particle": "up",
+      "distractors": [
+        "after",
+        "into",
+        "for",
+        "out",
+        "over"
+      ],
+      "chars": 6,
+      "initial": "L",
+      "grammar": {
+        "separable": "có: look it up",
+        "transitive": "có: look up sth"
+      },
+      "shareCode": "VFH"
+    },
+    {
+      "id": "pv-look-into",
+      "word": "look into",
+      "meaningVi": "điều_tra",
+      "defVi": "Xem_xét kỹ | một vấn_đề | để tìm ra /nguyên_nhân/.",
+      "leadVi": "Thêm gì sau look | để nói /điều_tra/?",
+      "anticipateVi": "Khách phàn_nàn | hàng giao /thất_lạc/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌlʊk ˈɪntuː/",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "The police are _____ the case.",
+          "vi": "Cảnh_sát đang điều_tra vụ_việc.",
+          "fill": "looking into"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "look",
+      "particle": "into",
+      "distractors": [
+        "after",
+        "up",
+        "for",
+        "out",
+        "over"
+      ],
+      "chars": 8,
+      "initial": "L",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: look into sth"
+      },
+      "shareCode": "5R2"
+    },
+    {
+      "id": "pv-come-across",
+      "word": "come across",
+      "meaningVi": "tình_cờ gặp",
+      "defVi": "Gặp hay thấy | một thứ | mà không hề /tìm_kiếm/.",
+      "leadVi": "Cụm nào đi với come | nghĩa là /tình_cờ/ gặp?",
+      "anticipateVi": "Dọn tủ, | thấy lá thư | từ 10 năm /trước_đây/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌkʌm əˈkrɒs/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "I _____ an old photo.",
+          "vi": "Mình tình_cờ thấy một tấm ảnh cũ.",
+          "fill": "came across"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "come",
+      "particle": "across",
+      "distractors": [
+        "up",
+        "over",
+        "along",
+        "into",
+        "out"
+      ],
+      "chars": 10,
+      "initial": "C",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: come across sth"
+      },
+      "shareCode": "Y8Z"
+    },
+    {
+      "id": "pv-come-up-with",
+      "word": "come up with",
+      "meaningVi": "nghĩ ra",
+      "defVi": "Nghĩ ra | một kế_hoạch | hay một /giải_pháp/ mới.",
+      "leadVi": "Ghép come với từ nào | để nói nảy ra /ý_tưởng/?",
+      "anticipateVi": "Cả nhóm | bí bài thuyết_trình | đến /nửa_đêm/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌkʌm ˈʌp wɪð/",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "She _____ a great plan.",
+          "vi": "Cô ấy nghĩ ra một kế_hoạch hay.",
+          "fill": "came up with"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "come",
+      "particle": "up with",
+      "distractors": [
+        "across",
+        "over",
+        "along",
+        "out of",
+        "up to"
+      ],
+      "chars": 10,
+      "initial": "C",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: come up with sth"
+      },
+      "shareCode": "S7D"
+    },
+    {
+      "id": "pv-go-on",
+      "word": "go on",
+      "meaningVi": "tiếp_tục",
+      "defVi": "Không dừng lại | mà cứ làm | việc đang /dang_dở/.",
+      "leadVi": "Cụm nào đi với go | mang nghĩa /tiếp_tục/?",
+      "anticipateVi": "Cô giáo | gật đầu, | bảo em /cứ_việc/ nói?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡəʊ ˈɒn/",
+      "topic": "time",
+      "topics": [
+        "time"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Please _____, I'm listening.",
+          "vi": "Cứ nói tiếp đi, mình đang nghe.",
+          "fill": "go on"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "go",
+      "particle": "on",
+      "distractors": [
+        "off",
+        "out",
+        "over",
+        "up",
+        "away"
+      ],
+      "chars": 4,
+      "initial": "G",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "SBK"
+    },
+    {
+      "id": "pv-go-off",
+      "word": "go off",
+      "meaningVi": "reo, nổ",
+      "defVi": "Bỗng kêu to, | như chuông reo | hay pháo /phát_nổ/.",
+      "leadVi": "Thêm gì sau go | để nói chuông /báo_thức/ reo?",
+      "anticipateVi": "Đúng 6 giờ sáng, | cả phòng | bị /đánh_thức/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌɡəʊ ˈɒf/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "My alarm _____ at 6.",
+          "vi": "Chuông báo_thức của mình reo lúc 6 giờ.",
+          "fill": "went off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "go",
+      "particle": "off",
+      "distractors": [
+        "on",
+        "out",
+        "over",
+        "up",
+        "away"
+      ],
+      "chars": 5,
+      "initial": "G",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "WGB"
+    },
+    {
+      "id": "pv-break-down",
+      "word": "break down",
+      "meaningVi": "hỏng, chết máy",
+      "defVi": "Xe hay máy | bỗng /chết_máy/ | và không chạy nữa.",
+      "leadVi": "Cụm nào đi với break | nói về máy_móc /hỏng_hóc/?",
+      "anticipateVi": "Xe đứng im | giữa /cao_tốc/, | khói bốc nghi_ngút?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌbreɪk ˈdaʊn/",
+      "topic": "technology",
+      "topics": [
+        "technology"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Our car _____ on the highway.",
+          "vi": "Xe bọn mình bị hỏng trên cao_tốc.",
+          "fill": "broke down"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "break",
+      "particle": "down",
+      "distractors": [
+        "up",
+        "out",
+        "in",
+        "into",
+        "off"
+      ],
+      "chars": 9,
+      "initial": "B",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "DDR"
+    },
+    {
+      "id": "pv-break-up",
+      "word": "break up",
+      "meaningVi": "chia_tay",
+      "defVi": "Kết_thúc | một mối /tình_cảm/ | hay một nhóm.",
+      "leadVi": "Ghép break với từ nào | để có nghĩa /chia_tay/?",
+      "anticipateVi": "Xóa hết ảnh đôi | rồi ngồi /khóc_thầm/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌbreɪk ˈʌp/",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "They _____ after two years.",
+          "vi": "Họ chia_tay sau 2 năm.",
+          "fill": "broke up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "break",
+      "particle": "up",
+      "distractors": [
+        "down",
+        "out",
+        "in",
+        "into",
+        "off"
+      ],
+      "chars": 7,
+      "initial": "B",
+      "grammar": {
+        "transitive": "không (with sb)"
+      },
+      "shareCode": "H6B"
+    },
+    {
+      "id": "pv-run-out-of",
+      "word": "run out of",
+      "meaningVi": "hết sạch",
+      "defVi": "Dùng hết sạch | một thứ | như tiền, sữa hay /thời_gian/.",
+      "leadVi": "Cụm nào đi với run | mang nghĩa /cạn_kiệt/?",
+      "anticipateVi": "Đang nấu dở | thì bếp gas | /tắt_ngấm/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌrʌn ˈaʊt əv/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "We've _____ milk.",
+          "vi": "Nhà mình hết sữa rồi.",
+          "fill": "run out of"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "run",
+      "particle": "out of",
+      "distractors": [
+        "into",
+        "away",
+        "over",
+        "up",
+        "out"
+      ],
+      "chars": 8,
+      "initial": "R",
+      "grammar": {
+        "separable": "không",
+        "transitive": "có: run out of sth"
+      },
+      "shareCode": "VVQ"
+    },
+    {
+      "id": "pv-run-away",
+      "word": "run away",
+      "meaningVi": "bỏ_trốn",
+      "defVi": "Chạy đi | để thoát khỏi | một nơi hay mối /nguy_hiểm/.",
+      "leadVi": "Thêm gì sau run | để nói /bỏ_trốn/?",
+      "anticipateVi": "Cánh cổng mở toang, | con chó | đã /biến_mất/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌrʌn əˈweɪ/",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "The cat _____ from home.",
+          "vi": "Con mèo bỏ nhà đi.",
+          "fill": "ran away"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "run",
+      "particle": "away",
+      "distractors": [
+        "out",
+        "into",
+        "over",
+        "up",
+        "off"
+      ],
+      "chars": 7,
+      "initial": "R",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "M1S"
+    },
+    {
+      "id": "pv-set-up",
+      "word": "set up",
+      "meaningVi": "thành_lập",
+      "defVi": "Lập ra | một công_ty, | nhóm hay /tổ_chức/ mới.",
+      "leadVi": "Cụm nào đi với set | mang nghĩa /thành_lập/?",
+      "anticipateVi": "Thuê văn_phòng, | in danh_thiếp | và tuyển /nhân_viên/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌset ˈʌp/",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "They _____ a small cafe.",
+          "vi": "Họ mở một quán cà_phê nhỏ.",
+          "fill": "set up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "set",
+      "particle": "up",
+      "distractors": [
+        "off",
+        "out",
+        "back",
+        "in",
+        "down"
+      ],
+      "chars": 5,
+      "initial": "S",
+      "grammar": {
+        "separable": "có: set it up",
+        "transitive": "có: set up sth"
+      },
+      "shareCode": "5GZ"
+    },
+    {
+      "id": "pv-set-off",
+      "word": "set off",
+      "meaningVi": "khởi_hành",
+      "defVi": "Bắt_đầu | một chuyến đi, | thường từ /sáng_sớm/.",
+      "leadVi": "Ghép set với từ nào | để có nghĩa /khởi_hành/?",
+      "anticipateVi": "Ba_lô đã xếp, | cả nhóm | đứng chờ ở /bến_xe/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌset ˈɒf/",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "We _____ at dawn.",
+          "vi": "Bọn mình lên_đường lúc rạng_sáng.",
+          "fill": "set off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "set",
+      "particle": "off",
+      "distractors": [
+        "up",
+        "out",
+        "back",
+        "in",
+        "down"
+      ],
+      "chars": 6,
+      "initial": "S",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "G1B"
+    },
+    {
+      "id": "pv-find-out",
+      "word": "find out",
+      "meaningVi": "phát_hiện",
+      "defVi": "Biết được | một sự_thật | trước giờ bị /che_giấu/.",
+      "leadVi": "Cụm nào đi với find | mang nghĩa /phát_hiện/?",
+      "anticipateVi": "Mở điện_thoại | của bạn | và thấy /tin_nhắn/ lạ?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌfaɪnd ˈaʊt/",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "I _____ the truth yesterday.",
+          "vi": "Hôm_qua mình mới biết sự_thật.",
+          "fill": "found out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "find",
+      "particle": "out",
+      "distractors": [
+        "up",
+        "in",
+        "over",
+        "off",
+        "about"
+      ],
+      "chars": 7,
+      "initial": "F",
+      "grammar": {
+        "separable": "có: find it out",
+        "transitive": "có: find out sth"
+      },
+      "shareCode": "GAX"
+    },
+    {
+      "id": "pv-carry-out",
+      "word": "carry out",
+      "meaningVi": "thực_hiện",
+      "defVi": "Làm đúng | một kế_hoạch, | nhiệm_vụ hay /thí_nghiệm/.",
+      "leadVi": "Thêm gì sau carry | để nói /thực_hiện/?",
+      "anticipateVi": "Đội kỹ_sư | đã đội mũ, | cầm /bản_vẽ/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌkæri ˈaʊt/",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "The team _____ the survey.",
+          "vi": "Nhóm đã thực_hiện cuộc khảo_sát.",
+          "fill": "carried out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "carry",
+      "particle": "out",
+      "distractors": [
+        "on",
+        "off",
+        "over",
+        "away",
+        "through"
+      ],
+      "chars": 8,
+      "initial": "C",
+      "grammar": {
+        "separable": "có: carry it out",
+        "transitive": "có: carry out sth"
+      },
+      "shareCode": "18D"
+    },
+    {
+      "id": "pv-bring-up",
+      "word": "bring up",
+      "meaningVi": "nuôi_dạy",
+      "defVi": "Chăm và dạy | một đứa trẻ | cho đến lúc /trưởng_thành/.",
+      "leadVi": "Cụm nào đi với bring | mang nghĩa /nuôi_dạy/?",
+      "anticipateVi": "Bà một mình | lo cho cháu | từ thuở /lọt_lòng/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌbrɪŋ ˈʌp/",
+      "topic": "society",
+      "topics": [
+        "society"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "She was _____ by her grandmother.",
+          "vi": "Cô ấy được bà nuôi_dạy.",
+          "fill": "brought up"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "bring",
+      "particle": "up",
+      "distractors": [
+        "in",
+        "back",
+        "out",
+        "down",
+        "about"
+      ],
+      "chars": 7,
+      "initial": "B",
+      "grammar": {
+        "separable": "có: bring sb up",
+        "transitive": "có: bring up sb"
+      },
+      "shareCode": "DEJ"
+    },
+    {
+      "id": "pv-call-off",
+      "word": "call off",
+      "meaningVi": "hủy_bỏ",
+      "defVi": "Dừng hẳn | một sự_kiện | đã được /sắp_xếp/.",
+      "leadVi": "Ghép call với từ nào | để có nghĩa /hủy_bỏ/?",
+      "anticipateVi": "Bão sắp vào, | sân bóng | đã /ngập_nước/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌkɔːl ˈɒf/",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "They _____ the match because of rain.",
+          "vi": "Họ hủy trận đấu vì mưa.",
+          "fill": "called off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "call",
+      "particle": "off",
+      "distractors": [
+        "on",
+        "up",
+        "back",
+        "out",
+        "in"
+      ],
+      "chars": 7,
+      "initial": "C",
+      "grammar": {
+        "separable": "có: call it off",
+        "transitive": "có: call off sth"
+      },
+      "shareCode": "2DY"
+    },
+    {
+      "id": "pv-check-in",
+      "word": "check in",
+      "meaningVi": "làm thủ_tục",
+      "defVi": "Báo tên ở quầy | khi đến /khách_sạn/ | hay sân_bay.",
+      "leadVi": "Cụm nào đi với check | nghĩa là làm /thủ_tục/ nhận phòng?",
+      "anticipateVi": "Kéo vali | đến quầy, | đưa /hộ_chiếu/ ra?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌtʃek ˈɪn/",
+      "topic": "travel",
+      "topics": [
+        "travel"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "We _____ at the hotel at noon.",
+          "vi": "Bọn mình nhận phòng lúc trưa.",
+          "fill": "checked in"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "check",
+      "particle": "in",
+      "distractors": [
+        "out",
+        "up",
+        "on",
+        "into",
+        "off"
+      ],
+      "chars": 7,
+      "initial": "C",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "3RS"
+    },
+    {
+      "id": "pv-fill-in",
+      "word": "fill in",
+      "meaningVi": "điền vào",
+      "defVi": "Viết thông_tin | còn thiếu | vào những /ô_trống/.",
+      "leadVi": "Thêm gì sau fill | để nói điền vào /biểu_mẫu/?",
+      "anticipateVi": "Cầm bút, | ghi họ tên, | ngày sinh và /địa_chỉ/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌfɪl ˈɪn/",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "Please _____ this form.",
+          "vi": "Vui_lòng điền vào mẫu này.",
+          "fill": "fill in"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "fill",
+      "particle": "in",
+      "distractors": [
+        "out",
+        "up",
+        "on",
+        "over",
+        "back"
+      ],
+      "chars": 6,
+      "initial": "F",
+      "grammar": {
+        "separable": "có: fill it in",
+        "transitive": "có: fill in sth"
+      },
+      "shareCode": "C2N"
+    },
+    {
+      "id": "pv-figure-out",
+      "word": "figure out",
+      "meaningVi": "tìm ra, hiểu ra",
+      "defVi": "Suy_nghĩ | cho đến khi | /thấu_hiểu/ một điều khó.",
+      "leadVi": "Cụm nào đi với figure | nghĩa là tìm ra /lời_giải/?",
+      "anticipateVi": "Xoay khối rubik | mãi, | mắt /chăm_chú/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌfɪɡə ˈaʊt/",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "I can't _____ this puzzle.",
+          "vi": "Mình không giải nổi câu đố này.",
+          "fill": "figure out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "figure",
+      "particle": "out",
+      "distractors": [
+        "up",
+        "in",
+        "on",
+        "over",
+        "into"
+      ],
+      "chars": 9,
+      "initial": "F",
+      "grammar": {
+        "separable": "có: figure it out",
+        "transitive": "có: figure out sth"
+      },
+      "shareCode": "8WE"
+    },
+    {
+      "id": "pv-show-off",
+      "word": "show off",
+      "meaningVi": "khoe_khoang",
+      "defVi": "Cố_tình | cho người khác thấy | mình giỏi hay /giàu_có/.",
+      "leadVi": "Ghép show với từ nào | để có nghĩa /khoe_khoang/?",
+      "anticipateVi": "Mua đồng_hồ đắt | là giơ tay | cho cả lớp /ngắm_nghía/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌʃəʊ ˈɒf/",
+      "topic": "character",
+      "topics": [
+        "character"
+      ],
+      "level": "B2",
+      "usage": [
+        {
+          "en": "He likes to _____ his new car.",
+          "vi": "Anh ấy thích khoe chiếc xe mới.",
+          "fill": "show off"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "show",
+      "particle": "off",
+      "distractors": [
+        "up",
+        "around",
+        "out",
+        "in",
+        "through"
+      ],
+      "chars": 7,
+      "initial": "S",
+      "grammar": {
+        "separable": "có: show it off",
+        "transitive": "cả hai: show off / show off sth"
+      },
+      "shareCode": "B1K"
+    },
+    {
+      "id": "pv-calm-down",
+      "word": "calm down",
+      "meaningVi": "bình_tĩnh lại",
+      "defVi": "Bớt giận | hay bớt lo, | để lòng /nhẹ_nhõm/ hơn.",
+      "leadVi": "Cụm nào đi với calm | mang nghĩa /bình_tĩnh/ lại?",
+      "anticipateVi": "Hít thở sâu, | đếm chậm | và /thả_lỏng/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌkɑːm ˈdaʊn/",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "_____, everything will be fine.",
+          "vi": "Bình_tĩnh nào, mọi chuyện sẽ ổn thôi.",
+          "fill": "calm down"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "calm",
+      "particle": "down",
+      "distractors": [
+        "up",
+        "off",
+        "out",
+        "over",
+        "back"
+      ],
+      "chars": 8,
+      "initial": "C",
+      "grammar": {
+        "separable": "có: calm sb down",
+        "transitive": "cả hai: calm down / calm sb down"
+      },
+      "shareCode": "PBC"
+    },
+    {
+      "id": "pv-hang-out",
+      "word": "hang out",
+      "meaningVi": "đi chơi, tụ_tập",
+      "defVi": "Dành thời_gian | vui_chơi | cùng /bạn_bè/, không cần lý_do.",
+      "leadVi": "Thêm gì sau hang | để nói đi chơi, /tụ_tập/?",
+      "anticipateVi": "Cuối tuần, | cả nhóm | rủ nhau đi /trà_sữa/?",
+      "pos": "phrasal verb",
+      "ipa": "/ˌhæŋ ˈaʊt/",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "B1",
+      "usage": [
+        {
+          "en": "We often _____ at the mall.",
+          "vi": "Bọn mình hay đi chơi ở trung_tâm thương_mại.",
+          "fill": "hang out"
+        }
+      ],
+      "kind": "phrasal",
+      "base": "hang",
+      "particle": "out",
+      "distractors": [
+        "up",
+        "on",
+        "over",
+        "back",
+        "off"
+      ],
+      "chars": 7,
+      "initial": "H",
+      "grammar": {
+        "transitive": "không"
+      },
+      "shareCode": "GS3"
+    }
+  ]
+}

@@ -28,6 +28,8 @@ export type StreamIdentity = {
   topic: string;
   level: string;
   difficulty: string;
+  /** The stream's content kind; "word" (or absent) signs exactly as before kinds existed. */
+  kind?: string;
   revision: string;
 };
 
@@ -69,6 +71,9 @@ async function signature(identity: StreamIdentity, reach: number, expires: numbe
     identity.level,
     identity.difficulty,
     identity.revision,
+    // Appended only for another kind, so every word stream's token stays valid across the
+    // deploy. The revision before it is hex, so the two shapes can never collide.
+    ...(identity.kind && identity.kind !== "word" ? [identity.kind] : []),
   ].join("|");
   const mac = await crypto.subtle.sign("HMAC", await signingKey(), encoder.encode(message));
   // 128 bits is plenty for a token that expires within hours.

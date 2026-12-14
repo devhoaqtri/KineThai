@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isUnfitSound,
   isUsedSound,
+  leastRecentlyUsed,
   MAX_PICKS,
   ROWS_PER_QUERY,
   type SoundUse,
@@ -74,5 +75,41 @@ describe("isUnfitSound", () => {
     expect(isUnfitSound("âm thanh gốc - ai đó", "ai đó")).toBe(true);
     expect(isUnfitSound("Energetic Sport Rock", "PocketBeats")).toBe(false);
     expect(isUnfitSound("Bring More Food", "AlexGuz")).toBe(false);
+  });
+});
+
+describe("leastRecentlyUsed", () => {
+  const at = (u: SoundUse, iso: string): SoundUse => ({ ...u, at: iso });
+  it("repeats the track heard longest ago, never the latest one", () => {
+    const ledger = {
+      used: [
+        at(use("Old", "a", "upbeat"), "2026-11-01T00:00:00.000Z"),
+        at(use("Latest", "a", "upbeat"), "2026-11-28T00:00:00.000Z"),
+        at(use("Middle", "a", "upbeat"), "2026-11-10T00:00:00.000Z"),
+        at(use("Old", "a", "upbeat"), "2026-11-05T00:00:00.000Z"),
+      ],
+    };
+    const tried = [
+      { title: "Latest", artist: "a" },
+      { title: "Old", artist: "a" },
+      { title: "Middle", artist: "a" },
+    ];
+    expect(leastRecentlyUsed(ledger, tried)?.title).toBe("Old");
+    expect(leastRecentlyUsed(ledger, [])).toBeNull();
+  });
+
+  it("counts a song that went on a live post (drafted true), not a --no-draft run", () => {
+    const ledger = { used: [at(use("Live", "a", "upbeat"), "2026-11-28T00:00:00.000Z")] };
+    expect(isUsedSound(ledger, "Live", "a")).toBe(true);
+    expect(isUsedSound({ used: [use("Live", "a", "upbeat", false)] }, "Live", "a")).toBe(false);
+  });
+});
+
+describe("soundCandidates order", () => {
+  it("tries the searches with the fewest kept songs first", () => {
+    const worn = UPBEAT_QUERIES.slice(0, 3).flatMap((q) => [use(`a-${q}`, "x", q), use(`b-${q}`, "x", q)]);
+    const first = soundCandidates({ used: worn })[0]!;
+    expect(UPBEAT_QUERIES.slice(0, 3)).not.toContain(first.query);
+    expect(first.row).toBe(0);
   });
 });

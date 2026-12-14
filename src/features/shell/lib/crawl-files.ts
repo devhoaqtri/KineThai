@@ -22,6 +22,7 @@ export const CRAWL_DISALLOW: readonly string[] = [
   "/auth",
   "/feed/saved",
   "/feed/library",
+  "/feed/beta",
   "/posting",
   "/export/",
   "/carousel/",
@@ -29,6 +30,8 @@ export const CRAWL_DISALLOW: readonly string[] = [
   "/badge-lab",
   "/burst-lab",
   "/tiktok-lab",
+  "/teacher-template-lab",
+  "/teacher/",
 ];
 
 /** The site's own origin, always https: that is the only scheme it serves (lib/https). */

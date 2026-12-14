@@ -85,6 +85,9 @@ export function classifyFeedFailure(error: unknown, position: number): FeedFailu
  * @pure true
  */
 export function widenFilters(filters: VocabularyFilters): VocabularyFilters[] {
+  // The dedicated practice filters are exact: an empty selection is preferable
+  // to teaching a different skill or level than the reader requested.
+  if (filters.kind === "error-marking") return [];
   const steps: VocabularyFilters[] = [];
   let current = filters;
   const push = (next: VocabularyFilters) => {

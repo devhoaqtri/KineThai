@@ -611,17 +611,22 @@ async function main() {
   const deadline = Date.now() + pageMs(maxSeconds * 1000);
   let hintFirstAtMs: number | null = null;
   let hintLastAtMs: number | null = null;
+  // When the answer first shows (the card's stage turns "reveal"), so a platform that picks
+  // its own cover frame can be checked against it: YouTube's Shorts feed showed post 27's
+  // answer, “brick”, from a frame it chose itself (2026-11-30).
+  let revealFirstAtMs: number | null = null;
   for (;;) {
     if (await isFinished()) break;
     if (mode === "showcase") {
-      const onHint = await cdp.evaluate<boolean>(
-        `!!document.querySelector('.vocab-card')?.textContent?.toLowerCase().includes('bắt đầu bằng')`,
+      const card = await cdp.evaluate<{ hint: boolean; stage: string | null }>(
+        `(() => { const c = document.querySelector('.vocab-card'); return { hint: !!c?.textContent?.toLowerCase().includes('bắt đầu bằng'), stage: c?.getAttribute('data-stage') ?? null }; })()`,
       );
-      if (onHint) {
-        const now = Date.now() - startedAt;
+      const now = Date.now() - startedAt;
+      if (card.hint) {
         if (hintFirstAtMs === null) hintFirstAtMs = now;
         hintLastAtMs = now;
       }
+      if (revealFirstAtMs === null && (card.stage === "reveal" || card.stage === "spelling")) revealFirstAtMs = now;
     }
     if (Date.now() > deadline) {
       if (requireFinish) {
@@ -815,10 +820,13 @@ async function main() {
     hintFirstAtMs !== null && hintLastAtMs !== null
       ? Math.min(0.85, Math.max(0.15, ((hintFirstAtMs + hintLastAtMs) / 2 - firstMs) / totalMs))
       : undefined;
+  // Polled every 250 ms of page time, so this may be up to that late; checks allow for it.
+  const revealFraction =
+    revealFirstAtMs !== null ? Math.min(1, Math.max(0, (revealFirstAtMs - firstMs) / totalMs)) : null;
   if (code || hintFraction !== undefined) {
     writeFileSync(
       `${out}.meta.json`,
-      JSON.stringify({ shareCode: code ?? null, hintFraction: hintFraction ?? null }, null, 2),
+      JSON.stringify({ shareCode: code ?? null, hintFraction: hintFraction ?? null, revealFraction }, null, 2),
     );
   }
   console.log(`✓ ${subject} → ${out}`);

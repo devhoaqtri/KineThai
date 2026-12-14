@@ -1,0 +1,540 @@
+{
+  "revision": "67912475e461cb598c1cb71e",
+  "name": "HSK4",
+  "count": 15,
+  "topics": [
+    "daily",
+    "emotion",
+    "health",
+    "money",
+    "nature",
+    "perception",
+    "study",
+    "thinking",
+    "work"
+  ],
+  "levels": [
+    "HSK4"
+  ],
+  "words": [
+    {
+      "id": "biye-07d651",
+      "word": "毕业",
+      "meaningVi": "tốt_nghiệp",
+      "defVi": "Em /hoàn_thành/ chương_trình và rời trường sau khóa học.",
+      "leadVi": "Cả lớp /chụp_ảnh/ chung sau buổi cuối ở trường.",
+      "anticipateVi": "Khi nào lớp mình /tốt_nghiệp/?",
+      "pos": "verb",
+      "ipa": "bìyè",
+      "topic": "study",
+      "topics": [
+        "study"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "她明_年从大_学_____。",
+          "vi": "Năm_sau cô ấy tốt_nghiệp đại_học."
+        }
+      ],
+      "chars": 2,
+      "initial": "毕",
+      "grammar": {
+        "hanViet": "tất nghiệp",
+        "verbInfo": {
+          "离合词": "毕…业 : 毕了业"
+        },
+        "collocations": [
+          {
+            "text": "大学毕业",
+            "vi": "tốt nghiệp đại học"
+          }
+        ]
+      },
+      "shareCode": "EXX"
+    },
+    {
+      "id": "choujiang-6c037b",
+      "word": "抽奖",
+      "meaningVi": "bốc_thăm",
+      "defVi": "Em /bốc_thăm/ để xem có nhận được quà không.",
+      "leadVi": "Ở trường, cả lớp được /tham_gia/ rút thăm miễn_phí.",
+      "anticipateVi": "Ai /may_mắn/ rút được quà?",
+      "pos": "verb",
+      "ipa": "chōujiǎng",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "学_校的活_动可_以免_费_____。",
+          "vi": "Hoạt_động ở trường có bốc_thăm miễn_phí."
+        }
+      ],
+      "chars": 2,
+      "initial": "抽",
+      "grammar": {
+        "hanViet": "trừu tưởng",
+        "verbInfo": {
+          "离合词": "抽…奖 : 抽了一次奖"
+        },
+        "collocations": [
+          {
+            "text": "免费抽奖",
+            "vi": "bốc thăm miễn phí"
+          }
+        ]
+      },
+      "shareCode": "FMN"
+    },
+    {
+      "id": "dazhe-a1b005",
+      "word": "打折",
+      "meaningVi": "giảm_giá",
+      "defVi": "Cửa_hàng /giảm_giá/ để khách trả ít hơn lúc đầu.",
+      "leadVi": "Cửa_hàng /khuyến_mãi/ áo lạnh khi mùa đông sắp hết.",
+      "anticipateVi": "Đợt này có /ưu_đãi/ gì?",
+      "pos": "verb",
+      "ipa": "dǎzhé",
+      "topic": "money",
+      "topics": [
+        "money"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "这家商_店的衣_服正_在_____。",
+          "vi": "Quần_áo ở cửa_hàng này đang giảm_giá."
+        }
+      ],
+      "chars": 2,
+      "initial": "打",
+      "grammar": {
+        "hanViet": "đả chiết",
+        "verbInfo": {
+          "离合词": "打…折 : 打了八折"
+        },
+        "collocations": [
+          {
+            "text": "打折商品",
+            "vi": "hàng giảm giá"
+          }
+        ]
+      },
+      "shareCode": "YZA"
+    },
+    {
+      "id": "fei-9f423e",
+      "word": "肥",
+      "meaningVi": "màu_mỡ",
+      "defVi": "Đất giàu /dinh_dưỡng/ giúp cây lớn nhanh và khỏe.",
+      "leadVi": "Rau mọc /xanh_tốt/ khi được trồng trên đất ấy.",
+      "anticipateVi": "Đất ở đây có /màu_mỡ/ không?",
+      "pos": "adj",
+      "ipa": "féi",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "这_里的土很_____。",
+          "vi": "Đất ở đây rất màu_mỡ."
+        }
+      ],
+      "chars": 1,
+      "initial": "肥",
+      "grammar": {
+        "hanViet": "phì",
+        "collocations": [
+          {
+            "text": "肥土",
+            "vi": "đất màu mỡ"
+          }
+        ]
+      },
+      "shareCode": "B1R"
+    },
+    {
+      "id": "fenshou-faedaf",
+      "word": "分手",
+      "meaningVi": "chia_tay",
+      "defVi": "Hai người /kết_thúc/ tình_yêu sau nhiều năm bên nhau.",
+      "leadVi": "Cả 2 /bình_tĩnh/ nói lời chia_tay với nhau.",
+      "anticipateVi": "Họ có còn /gắn_bó/ nữa không?",
+      "pos": "verb",
+      "ipa": "fēnshǒu",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "他_们已_经_____了。",
+          "vi": "Họ đã chia_tay rồi."
+        }
+      ],
+      "chars": 2,
+      "initial": "分",
+      "grammar": {
+        "hanViet": "phân thủ",
+        "verbInfo": {
+          "离合词": "分…手 : 分了手"
+        },
+        "collocations": [
+          {
+            "text": "和平分手",
+            "vi": "chia tay êm đẹp"
+          }
+        ]
+      },
+      "shareCode": "FSS"
+    },
+    {
+      "id": "fengjing-e76d83",
+      "word": "风景",
+      "meaningVi": "phong_cảnh",
+      "defVi": "Đó là /cảnh_sắc/ ta nhìn thấy ở một nơi.",
+      "leadVi": "Em ngắm /đồi_núi/ qua cửa_sổ tàu suốt buổi sáng.",
+      "anticipateVi": "Ta dừng ngắm /cảnh_vật/ nhé?",
+      "pos": "noun",
+      "ipa": "fēngjǐng",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "这里的_____很美。",
+          "vi": "Phong_cảnh ở đây rất đẹp."
+        }
+      ],
+      "chars": 2,
+      "initial": "风",
+      "grammar": {
+        "counter": "处 chù",
+        "hanViet": "phong cảnh",
+        "collocations": [
+          {
+            "text": "美丽的风景",
+            "vi": "phong cảnh đẹp"
+          }
+        ],
+        "tipVi": "风景 nhấn mạnh cảnh ở một nơi; 景色 cũng nói vẻ cảnh vật ở một thời điểm."
+      },
+      "shareCode": "1WZ"
+    },
+    {
+      "id": "liaojie-6a4b73",
+      "word": "了解",
+      "meaningVi": "tìm_hiểu",
+      "defVi": "Mình xem kỹ để /thấu_hiểu/ sự_việc từ đầu.",
+      "leadVi": "Trước khi mua, em đọc /thông_tin/ về chiếc máy.",
+      "anticipateVi": "Bạn đã /tìm_hiểu/ cách dùng chưa?",
+      "pos": "verb",
+      "ipa": "liǎojiě",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "我想多_____这台电_脑。",
+          "vi": "Tôi muốn tìm_hiểu thêm về chiếc máy_tính này."
+        }
+      ],
+      "chars": 2,
+      "initial": "了",
+      "grammar": {
+        "hanViet": "liễu giải",
+        "collocations": [
+          {
+            "text": "了解情况",
+            "vi": "tìm hiểu tình hình"
+          }
+        ],
+        "tipVi": "liáojiě - Thanh 3 đầu đổi sang thanh 2 trước thanh 3."
+      },
+      "shareCode": "7SR"
+    },
+    {
+      "id": "senlin-8279ca",
+      "word": "森林",
+      "meaningVi": "rừng",
+      "defVi": "Đó là vùng /cây_cối/ mọc dày trên đất rộng.",
+      "leadVi": "Ánh_nắng xuyên qua /tán_cây/ cao che phủ lối đi.",
+      "anticipateVi": "Ở đâu cây mọc /rậm_rạp/?",
+      "pos": "noun",
+      "ipa": "sēnlín",
+      "topic": "nature",
+      "topics": [
+        "nature"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "山上有一片_____。",
+          "vi": "Trên núi có 1 cánh rừng."
+        }
+      ],
+      "chars": 2,
+      "initial": "森",
+      "grammar": {
+        "counter": "片 piàn",
+        "hanViet": "sâm lâm",
+        "collocations": [
+          {
+            "text": "森林公园",
+            "vi": "công viên rừng"
+          }
+        ]
+      },
+      "shareCode": "PZW"
+    },
+    {
+      "id": "weixiao-ffeac6",
+      "word": "微笑",
+      "meaningVi": "mỉm_cười",
+      "defVi": "Môi cong nhẹ, mình /mỉm_cười/ khi thấy bạn đến.",
+      "leadVi": "Thấy mẹ vẫy tay, bé /rạng_rỡ/ mà không nói.",
+      "anticipateVi": "Ai vừa /tươi_cười/ với em?",
+      "pos": "verb",
+      "ipa": "wēixiào",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "她向我_____。",
+          "vi": "Cô ấy mỉm_cười với tôi."
+        }
+      ],
+      "chars": 2,
+      "initial": "微",
+      "grammar": {
+        "hanViet": "vi tiếu",
+        "collocations": [
+          {
+            "text": "微笑着说",
+            "vi": "mỉm cười nói"
+          }
+        ]
+      },
+      "shareCode": "NH1"
+    },
+    {
+      "id": "wuyan-liuse-268ad9",
+      "word": "五颜六色",
+      "meaningVi": "đủ=màu_sắc",
+      "defVi": "Nhiều /màu_sắc/ khác nhau hiện lên ở cùng chỗ.",
+      "leadVi": "Gian hàng có bóng bay /rực_rỡ/ khắp mọi góc.",
+      "anticipateVi": "Sao hoa nhiều /sắc_màu/ thế?",
+      "pos": "phrase",
+      "ipa": "wǔyán-liùsè",
+      "topic": "perception",
+      "topics": [
+        "perception"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "花_园里有_____的花。",
+          "vi": "Trong vườn có hoa đủ=màu_sắc."
+        }
+      ],
+      "chars": 4,
+      "initial": "五",
+      "grammar": {
+        "hanViet": "ngũ nhan lục sắc",
+        "collocations": [
+          {
+            "text": "五颜六色的花",
+            "vi": "hoa đủ màu sắc"
+          }
+        ]
+      },
+      "shareCode": "8AT"
+    },
+    {
+      "id": "xiaolu-1b56b2",
+      "word": "效率",
+      "meaningVi": "hiệu_suất",
+      "defVi": "Tốn ít công hơn mà việc vẫn /hoàn_thành/ tốt.",
+      "leadVi": "Đổi cách làm, cả nhóm đạt /kết_quả/ sớm hơn.",
+      "anticipateVi": "Cách nào giúp tăng /năng_suất/?",
+      "pos": "noun",
+      "ipa": "xiàolǜ",
+      "topic": "work",
+      "topics": [
+        "work"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "这_样做能提_高_____。",
+          "vi": "Làm vậy có_thể tăng hiệu_suất."
+        }
+      ],
+      "chars": 2,
+      "initial": "效",
+      "grammar": {
+        "hanViet": "hiệu suất",
+        "collocations": [
+          {
+            "text": "提高效率",
+            "vi": "nâng hiệu suất"
+          }
+        ],
+        "tipVi": "效率 xét kết quả so với thời gian hoặc công sức; 速度 chỉ mức nhanh chậm."
+      },
+      "shareCode": "TAS"
+    },
+    {
+      "id": "xinli-12ca37",
+      "word": "心理",
+      "meaningVi": "tâm_lý",
+      "defVi": "Đó là /cảm_nhận/ và suy_nghĩ diễn ra trong lòng.",
+      "leadVi": "Cô đọc sách để hiểu /tâm_lý/ của trẻ nhỏ.",
+      "anticipateVi": "Bé có /cảm_xúc/ gì nhỉ?",
+      "pos": "noun",
+      "ipa": "xīnlǐ",
+      "topic": "thinking",
+      "topics": [
+        "thinking"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "她想了_解儿_童的_____。",
+          "vi": "Cô ấy muốn hiểu tâm_lý của trẻ nhỏ."
+        }
+      ],
+      "chars": 2,
+      "initial": "心",
+      "grammar": {
+        "hanViet": "tâm lý",
+        "collocations": [
+          {
+            "text": "儿童心理",
+            "vi": "tâm lý trẻ em"
+          }
+        ]
+      },
+      "shareCode": "PQ8"
+    },
+    {
+      "id": "zhaoji-6adc1d",
+      "word": "着急",
+      "meaningVi": "sốt_ruột",
+      "defVi": "Em /sốt_ruột/ vì sắp muộn mà xe chưa tới.",
+      "leadVi": "Sắp đến giờ, em /bồn_chồn/ ngó ra đường mãi.",
+      "anticipateVi": "Bạn /nôn_nóng/ vì đợi lâu à?",
+      "pos": "verb",
+      "ipa": "zháojí",
+      "topic": "emotion",
+      "topics": [
+        "emotion"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "你别_____，车快来了。",
+          "vi": "Bạn đừng sốt_ruột, xe sắp tới rồi."
+        }
+      ],
+      "chars": 2,
+      "initial": "着",
+      "grammar": {
+        "hanViet": "trước cấp",
+        "verbInfo": {
+          "离合词": "着…急 : 着什么急"
+        },
+        "collocations": [
+          {
+            "text": "有点儿着急",
+            "vi": "hơi sốt ruột"
+          }
+        ],
+        "tipVi": "着急 nhấn vào sự sốt ruột; 担心 nhấn vào nỗi lo điều gì có thể xảy ra."
+      },
+      "shareCode": "HQ7"
+    },
+    {
+      "id": "zhi-be9029",
+      "word": "治",
+      "meaningVi": "chữa",
+      "defVi": "Bác_sĩ /chữa_trị/ để người bệnh khỏe lại sớm hơn.",
+      "leadVi": "Em bị cảm nhẹ và được /chăm_sóc/ tại nhà.",
+      "anticipateVi": "Ai giúp em mau /khỏe_mạnh/?",
+      "pos": "verb",
+      "ipa": "zhì",
+      "topic": "health",
+      "topics": [
+        "health"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "这种药能_____感_冒吗？",
+          "vi": "Loại thuốc này có_thể chữa cảm không?"
+        }
+      ],
+      "chars": 1,
+      "initial": "治",
+      "grammar": {
+        "hanViet": "trị",
+        "collocations": [
+          {
+            "text": "治感冒",
+            "vi": "chữa cảm"
+          }
+        ]
+      },
+      "shareCode": "8WD"
+    },
+    {
+      "id": "zhongjiang-fff98a",
+      "word": "中奖",
+      "meaningVi": "trúng_thưởng",
+      "defVi": "Bạn /trúng_thưởng/ khi rút đúng lá thăm có quà.",
+      "leadVi": "Ở trường, em nhận quà sau lượt rút thăm /miễn_phí/.",
+      "anticipateVi": "Ai vừa /bất_ngờ/ nhận quà?",
+      "pos": "verb",
+      "ipa": "zhòngjiǎng",
+      "topic": "daily",
+      "topics": [
+        "daily"
+      ],
+      "level": "HSK4",
+      "usage": [
+        {
+          "en": "她在学_校的免_费活_动上_____了。",
+          "vi": "Cô ấy trúng_thưởng tại buổi hoạt_động miễn_phí ở trường."
+        }
+      ],
+      "chars": 2,
+      "initial": "中",
+      "grammar": {
+        "hanViet": "trúng tưởng",
+        "verbInfo": {
+          "离合词": "中…奖 : 中了奖"
+        },
+        "collocations": [
+          {
+            "text": "第一次中奖",
+            "vi": "lần đầu trúng thưởng"
+          }
+        ]
+      },
+      "shareCode": "EF2"
+    }
+  ]
+}

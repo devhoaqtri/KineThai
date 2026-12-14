@@ -8,8 +8,11 @@
  * the deck itself never reaches the browser. The toolbar badge count stays in
  * ./useSavedCount, which touches nothing but the reaction leaf.
  *
+ * Removing or restoring a word here also reaches the global totals: the engagement sync
+ * (../lib/engagement-client) is started here too and reports the change.
+ *
  * Exports: useSavedWords
- * Depends on: React, ../lib/reactions, ../lib/saved-words
+ * Depends on: React, ../lib/reactions, ../lib/saved-words, ../lib/engagement-client
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -20,6 +23,7 @@ import {
   hasReaction,
   type ReactionKind,
 } from "../lib/reactions";
+import { startEngagementSync } from "../lib/engagement-client";
 import { getFavoriteWords, getSavedWords, type SavedWord } from "../lib/saved-words";
 
 type SavedLists = { saved: SavedWord[]; favorites: SavedWord[] };
@@ -52,6 +56,7 @@ export function useSavedWords() {
       if (event.key === REACTIONS_KEY) stable.current();
     };
     const reRead = () => stable.current();
+    startEngagementSync();
     window.addEventListener("storage", onStorage);
     window.addEventListener(REACTIONS_EVENT, reRead);
     return () => {

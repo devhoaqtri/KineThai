@@ -1,5 +1,6 @@
 /** One independent vocabulary learning card; clue navigation and heart/bookmark reactions stay on-device, and the reveal is followed by a spelling coda (letter-by-letter for Latin, stroke-by-stroke for Han, jamo assembling into blocks for Korean). Exports: VocabularyCard. Depends on: presets, playback, VocabularyStage, SpellingAnimation, HanziStrokeSpelling, HangulAssembly, reactions. */
 import { VIEW_ANSWER_MS } from "../lib/history";
+import { VocabularyProgress } from "./VocabularyProgress";
 import {
   lazy,
   Suspense,
@@ -37,7 +38,7 @@ import {
   getVocabularyTextHeightBudget,
 } from "../lib/presets";
 import { getWideRevealY, isShortViewport } from "../lib/landscape-geometry";
-import { buildStages } from "../lib/stages";
+import { buildCardStages, cardCoda, stageDurationMs } from "../lib/content-types";
 import { cardEmphasisColor, cardEmphasisPool } from "../lib/card-emphasis";
 import { DeckLocaleContext } from "../lib/deck-locale";
 import { relaxBelowFor } from "../lib/line-relax";
@@ -70,6 +71,7 @@ import {
 } from "../lib/reactions";
 import { rememberWord } from "../lib/saved-word-cache";
 import { EMOJI_PALETTE, formatEmojiTotal, mockEmojiTotals, withLocalEmojis } from "../lib/emoji";
+import { useEngagementCounts } from "../hooks/useEngagementCounts";
 import { useLearningPlayback } from "../hooks/useLearningPlayback";
 import { usePageAttention } from "../hooks/usePageAttention";
 import { pageAttention } from "../lib/page-attention";
@@ -83,6 +85,7 @@ import { HangulAssembly } from "./HangulAssembly";
 import { SpellingAnimation } from "./SpellingAnimation";
 import { VocabularyStage } from "./VocabularyStage";
 import { WordReportButton, WordReportPanel } from "./WordReportControl";
+import { ShareChallengeButton } from "./ShareChallengeButton";
 import { feedLog } from "../lib/feed-log";
 
 /** Development builds only; Vite replaces this at build time. */
@@ -221,6 +224,7 @@ const WIDE_PANEL_COLUMN = 0.35;
 const DRAG_SLOP_PX = 10;
 /** Share of the finger's travel the page follows — under 1 so it feels held, not loose. */
 const DRAG_FOLLOW = 0.42;
+const CORRECTION_EMPHASIS = ["color"] as const;
 
 /** Play a single occurrence, keeping answer content hidden until reveal. @param props Entry/display settings. @returns Full-height card. */
 export function VocabularyCard({
@@ -239,6 +243,7 @@ export function VocabularyCard({
   exportLayout,
   revealButtonLabel,
   onToggleAutoplay,
+  streamGestures = false,
   clueInsets,
 }: {
   entry: FeedEntry;
@@ -289,6 +294,8 @@ export function VocabularyCard({
   revealButtonLabel?: string;
   /** Toggle autoplay from the center tap zone; threads up to the page-level presentation state. */
   onToggleAutoplay?: () => void;
+  /** The scrollable reader, rather than the card, handles vertical flicks. */
+  streamGestures?: boolean;
   /**
    * The clue band's own margins, replacing the fit solver's 72px / 132px, which leave room
    * for the feed's chrome inside the band. Only a surface whose band already stops short of
@@ -301,7 +308,16 @@ export function VocabularyCard({
   const locale = useContext(DeckLocaleContext);
   const brand = siteBrand(locale);
   const still = exportLayout?.still;
-  const stages = useMemo(() => buildStages(entry.word, style.id), [entry.word, style.id]);
+  const errorMarking = entry.word.kind === "error-marking";
+  const verticalPages = errorMarking && !streamGestures;
+  // The card's kind builds its pages (lib/content-types); a word builds them as it always has.
+  const stages = useMemo(() => buildCardStages(entry.word, style.id), [entry.word, style.id]);
+  const hasSpin = stages.some((item) => item.render === "slot-spin");
+  // The spin page is a lazy chunk (VocabularyStage); a card that will show one warms it while
+  // its first clues play, so the page never waits on an import.
+  useEffect(() => {
+    if (hasSpin) void import("./SlotSpinPage");
+  }, [hasSpin]);
   const fallbackFont = still?.fallbackFont;
   const canvas = useMemo(() => {
     const spec = buildVocabularyCanvas(theme, style);
@@ -338,9 +354,16 @@ export function VocabularyCard({
     prefetchHanziStrokes(entry.word.word);
   }, [isHan, entry.word.word]);
   const revealPage = stages.length - 1;
-  const pageCount = stages.length + 1;
-  /** Progress-bar keys: one per clue stage plus the trailing spelling coda. */
-  const pageKeys = useMemo(() => [...stages.map((item) => item.id), "spelling"], [stages]);
+  // A quiz kind may end on its answer, with no spelling page after it (its tuning's `coda`).
+  // Then the answer is the last page: its own clock ends the word, and a forward tap there
+  // ends it the way a tap on the coda does.
+  const hasCoda = cardCoda(entry.word) === "spelling";
+  const pageCount = stages.length + (hasCoda ? 1 : 0);
+  /** Progress-bar keys: one per clue stage plus the trailing spelling coda, when there is one. */
+  const pageKeys = useMemo(
+    () => [...stages.map((item) => item.id), ...(hasCoda ? ["spelling"] : [])],
+    [stages, hasCoda],
+  );
   const cardRef = useRef<HTMLElement>(null);
   const actionBarRef = useRef<HTMLDivElement>(null);
   const emojiStripRef = useRef<HTMLDivElement>(null);
@@ -385,25 +408,32 @@ export function VocabularyCard({
     () => [
       ...stages.map((stage) =>
         Math.round(
-          getPageDuration(
-            [stage.text, stage.reveal ? entry.word.defVi : ""].filter(Boolean).join(" "),
-            style.tempo,
-            style.rhythm,
-          ) *
+          // A page that is not text (the slot spin) is timed by its own animation's length.
+          (stageDurationMs(stage, reducedMotion) ??
+            getPageDuration(
+              [stage.text, stage.reveal && !errorMarking ? entry.word.defVi : ""]
+                .filter(Boolean)
+                .join(" "),
+              style.tempo,
+              style.rhythm,
+            )) *
             paceFactor *
             (stage.reveal ? answerFactor : 1),
         ),
       ),
-      spellingDuration,
+      ...(hasCoda ? [spellingDuration] : []),
     ],
     [
       stages,
+      hasCoda,
       entry.word.defVi,
+      errorMarking,
       style.tempo,
       style.rhythm,
       spellingDuration,
       paceFactor,
       answerFactor,
+      reducedMotion,
     ],
   );
   const looping = presentation.advance === false && !exportLayout;
@@ -518,7 +548,11 @@ export function VocabularyCard({
   if (nav.page !== playback.page) {
     setNav({ page: playback.page, direction: playback.page > nav.page ? 1 : -1 });
   }
-  const isSpelling = playback.page > revealPage;
+  const isSpelling = hasCoda && playback.page > revealPage;
+  // The page whose taps end the word: the coda, or the answer when there is none.
+  const onLastPage = hasCoda ? isSpelling : playback.page >= revealPage;
+  // How long the last page runs, for the music's bow.
+  const lastPageMs = hasCoda ? spellingDuration : (pageDurations[revealPage] ?? 0);
   // A rewind (tap or swipe back) while the strip is leaving takes the word back: the page
   // change drops the exit, so the stream does not move on underneath the page the reader
   // went back to. That page plays out on its own clock (lib/word-exit).
@@ -533,10 +567,10 @@ export function VocabularyCard({
       endingAnnounced.current = false;
       return;
     }
-    if (isSpelling) {
+    if (onLastPage) {
       if (!active) return;
       endingAnnounced.current = true;
-      onWordEnding?.(autoAdvancing ? spellingDuration : 0);
+      onWordEnding?.(autoAdvancing ? lastPageMs : 0);
       return;
     }
     // The coda was left with the word still on screen: the reader stepped back, or a
@@ -544,15 +578,7 @@ export function VocabularyCard({
     if (!endingAnnounced.current) return;
     endingAnnounced.current = false;
     onWordEndingCancelled?.();
-  }, [
-    current,
-    active,
-    isSpelling,
-    autoAdvancing,
-    spellingDuration,
-    onWordEnding,
-    onWordEndingCancelled,
-  ]);
+  }, [current, active, onLastPage, autoAdvancing, lastPageMs, onWordEnding, onWordEndingCancelled]);
   // The reveal page and the spelling coda both belong to the answer, so the emoji
   // burst stays mounted across the flip instead of remounting and restarting.
   const isRevealed = playback.page >= revealPage;
@@ -572,7 +598,8 @@ export function VocabularyCard({
     return () => window.clearTimeout(timer);
   }, [active, isRevealed, exportLayout, attended]);
   // The burst fills both pages and fades out as the spelled word leaves.
-  const burstSpanSeconds = ((pageDurations[revealPage] ?? 0) + spellingDuration) / 1000;
+  const burstSpanSeconds =
+    ((pageDurations[revealPage] ?? 0) + (hasCoda ? spellingDuration : 0)) / 1000;
   // During the coda there is no matching stage; the answer stage stays mounted
   // underneath so its reveal details and unlocked reactions persist.
   const stage = stages[Math.min(playback.page, revealPage)]!;
@@ -715,13 +742,15 @@ export function VocabularyCard({
   // Only a SHORT landscape card goes two-column: a landscape desktop window is tall
   // enough that the stacked proportional split still reads well, and splitting it
   // would leave both columns half empty.
-  const twoColumn = wideCard && isShortViewport(height) && width >= TWO_COLUMN_MIN_WIDTH;
+  const twoColumn =
+    !errorMarking && wideCard && isShortViewport(height) && width >= TWO_COLUMN_MIN_WIDTH;
   // A wide card's answer band is stretched by the fit solver's uneven margins (72px
   // above, 132px below), so the middle of the room the word is given is NOT the middle
   // of the band; it is derived from the same geometry the stylesheet lays out, which is
   // also where the celebration burst is aimed.
   const revealY =
-    still?.revealY ?? (wideCard ? getWideRevealY(height, twoColumn) : PORTRAIT_REVEAL_Y);
+    still?.revealY ??
+    (errorMarking ? 46 : wideCard ? getWideRevealY(height, twoColumn) : PORTRAIT_REVEAL_Y);
   // The export frame carries its own safe box; everywhere else the text lives inside the
   // band, so the side inset comes off both edges before anything is fitted to it.
   const textWidth = exportBox?.textWidth ?? Math.max(1, width - 2 * chromeSide);
@@ -750,16 +779,21 @@ export function VocabularyCard({
   // solved together inside these limits: never larger than the card's uniform size, never
   // taller than the room the estimate was budgeting for.
   const textBudgetHeight = getVocabularyTextHeightBudget(textWidth, textHeight, textReserve);
+  const sentenceAnswer = errorMarking && stage.reveal;
+  // Size a corrected sentence independently of the longer explanation pages.
+  const maxMeasuredTextSize = sentenceAnswer
+    ? Math.min(96, textWidth * 0.17, still?.maxTextSize ?? Infinity)
+    : uniformTextSize;
   const textBudget = useMemo(
     () => ({
-      maxSize: uniformTextSize,
+      maxSize: maxMeasuredTextSize,
       budgetHeight: textBudgetHeight,
       budgetLineEm: VOCAB_TEXT_BUDGET_LINE_EM,
       // Each site keeps its own threshold for loosening a cramped page (lib/line-relax).
       relaxBelow: relaxBelowFor(locale),
       safeInsets: clueInsets,
     }),
-    [uniformTextSize, textBudgetHeight, locale, clueInsets],
+    [maxMeasuredTextSize, textBudgetHeight, locale, clueInsets],
   );
   // Every role comes from one validated palette. `--vocab-button-ink` is the
   // palette's on-accent color, which the audit already proved clears 4.5:1 against
@@ -792,35 +826,36 @@ export function VocabularyCard({
       : {}),
   } as CSSProperties;
 
-  // Gesture handling: tap left/right + horizontal swipe for clue navigation.
+  // Tap left/right or swipe on this card kind's paging axis.
   // One tap is one gesture, whichever events the browser reports it with (lib/tap-gesture):
   // a touch's compatibility mouse events are not a second tap.
   const [gesture] = useState(createTapGesture);
-  // The page follows the finger while it is dragged sideways and springs back on
+  // The page follows the finger along its paging axis and springs back on
   // release, so a swipe is felt before it commits rather than jumping at a threshold.
-  const dragX = useMotionValue(0);
+  const pageDrag = useMotionValue(0);
   const handlePointerMove = useCallback(
     (clientX: number, clientY: number) => {
       const start = gesture.current();
       if (!start || reducedMotion) return;
       const dx = clientX - start.x;
       const dy = clientY - start.y;
-      // Only a clearly horizontal drag moves the page; vertical travel belongs to the
-      // stream's own scroll and must not wobble the text.
-      if (Math.abs(dx) > DRAG_SLOP_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        dragX.set(dx * DRAG_FOLLOW);
+      const along = verticalPages ? dy : dx;
+      const across = verticalPages ? dx : dy;
+      if (Math.abs(along) > DRAG_SLOP_PX && Math.abs(along) > Math.abs(across) * 1.2) {
+        pageDrag.set(along * DRAG_FOLLOW);
       }
     },
-    [dragX, reducedMotion, gesture],
+    [pageDrag, reducedMotion, gesture, verticalPages],
   );
   const releaseDrag = useCallback(() => {
-    if (dragX.get() !== 0) animate(dragX, 0, SPRING.snappy);
-  }, [dragX]);
+    if (pageDrag.get() !== 0) animate(pageDrag, 0, SPRING.snappy);
+  }, [pageDrag]);
   const handlePointerStart = useCallback(
     (clientX: number, clientY: number, target: EventTarget | null, source: TapSource) => {
       if (
         target instanceof Element &&
-        target.closest("button, a, input, select, textarea, [data-no-gesture]")
+        (target.closest("button, a, input, select, textarea, [data-no-gesture]") ||
+          (verticalPages && target.closest(".vocab-reveal-scroll")))
       ) {
         // Element (not HTMLElement): taps land on SVG icons inside buttons, and
         // SVGElement must be excluded or reaction taps would also flip pages.
@@ -829,7 +864,7 @@ export function VocabularyCard({
       }
       gesture.begin(source, clientX, clientY, Date.now());
     },
-    [gesture],
+    [gesture, verticalPages],
   );
   const handlePointerEnd = useCallback(
     (clientX: number, clientY: number, source: TapSource) => {
@@ -843,17 +878,17 @@ export function VocabularyCard({
       const dt = ended.t - start.t;
       const ax = Math.abs(dx);
       const ay = Math.abs(dy);
-      // Forward skips share one limiter; once it trips, the gesture is swallowed silently.
       const canSkip = () => sceneSkipLimiter.tryConsume();
       // Rewinding or skipping is a request to watch, so it ends a pause: the page must
       // never move on while the resting play button still says the stream is stopped.
       const resume = () => {
         if (!presentation.autoplay && !reducedMotion) onToggleAutoplay?.();
       };
-      // Horizontal swipe
-      if ((ax > 44 || ay > 44) && ax > ay) {
-        if (dx < -44) {
-          if (isSpelling) {
+      const along = verticalPages ? dy : dx;
+      const across = verticalPages ? dx : dy;
+      if (Math.abs(along) > 44 && Math.abs(along) > Math.abs(across)) {
+        if (along < 0) {
+          if (onLastPage) {
             if (canSkip()) {
               resume();
               markWordFinished(false);
@@ -863,19 +898,20 @@ export function VocabularyCard({
             resume();
             playback.next();
           }
-        } else if (dx > 44) {
+        } else {
           resume();
           playback.previous();
         }
         return;
       }
-      // Vertical swipe is handled by VocabularyStream for word navigation; ignore here.
-      if (ay > 44 && ay > ax) return;
       // Tap
       if (dt < 600 && ax < 16 && ay < 16) {
         const rect = cardRef.current?.getBoundingClientRect();
         if (!rect) return;
-        const action = cardTapAction(tapZoneAt(clientX - rect.left, rect.width), isSpelling);
+        const zoneAction = cardTapAction(tapZoneAt(clientX - rect.left, rect.width), isSpelling);
+        // With no coda the answer is the last page: its forward zone ends the word, while
+        // its centre still pauses (the meaning panel is read there).
+        const action = zoneAction === "next" && onLastPage ? "end-word" : zoneAction;
         // During the spelling coda a tap means "I have it" — skip to the next word — except in
         // the rewind zone, which steps back to the answer as it does on every page.
         if (action === "end-word") {
@@ -904,6 +940,7 @@ export function VocabularyCard({
     [
       playback,
       isSpelling,
+      onLastPage,
       advanceWithExit,
       releaseDrag,
       gesture,
@@ -912,14 +949,17 @@ export function VocabularyCard({
       presentation.autoplay,
       reducedMotion,
       stage.reveal,
+      verticalPages,
     ],
   );
 
   void matching;
 
-  // Heart / bookmark: everything stays on-device. Both the toggle flag and the
-  // cumulative tap counter live in localStorage, so no request is made and no
-  // account exists — the numbers shown are this reader's own.
+  // Heart / bookmark: the toggle flags live on this device (localStorage), and
+  // lib/engagement-client reports them so the numbers shown are every reader's
+  // totals. Until the totals arrive (or with the server unreachable) the number is
+  // this device's own count. An export slide never fetches, so nothing lands on it
+  // after it has settled.
   const wordId = entry.word.id;
   const [reactions, setReactions] = useState(() => ({
     heart: hasReaction(wordId, "heart"),
@@ -967,7 +1007,7 @@ export function VocabularyCard({
   // strip each render their own heart/bookmark, and the strip mounting at the reveal
   // must not replay a pop that was earned on the other row.
   const [pops, setPops] = useState({ heart: 0, bookmark: 0, onStrip: false });
-  // Heart and bookmark only ever write on this device. With the browser refusing that,
+  // Heart and bookmark keep their state on this device. With the browser refusing that,
   // they stay in place greyed out, and a tap explains why (StorageAccessDialog).
   const saveOff = isStorageFeatureOff("save", useStorageAccess().state);
   const toggleReaction = useCallback(
@@ -992,8 +1032,9 @@ export function VocabularyCard({
     },
     [wordId, entry.word, readLocalReactions, showEmojiStrip],
   );
-  const heartsLabel = formatReactionCount(taps.heart);
-  const bookmarksLabel = formatReactionCount(taps.bookmark);
+  const globalCounts = useEngagementCounts(wordId, !exportLayout, active);
+  const heartsLabel = formatReactionCount(globalCounts?.hearts ?? taps.heart);
+  const bookmarksLabel = formatReactionCount(globalCounts?.bookmarks ?? taps.bookmark);
 
   // The reveal page billows the word's mocked emoji aggregate out of the reaction
   // button. The aggregate is deterministic per word id, so a replay looks the
@@ -1064,6 +1105,7 @@ export function VocabularyCard({
       data-export-progress={exportLayout?.showProgress || undefined}
       data-still={still ? "" : undefined}
       data-stage={isSpelling ? "spelling" : stage.id}
+      data-page-axis={verticalPages ? "vertical" : undefined}
       // Development only: names the word for the feed log's page-font records. A production
       // card must not carry its answer in the DOM while the clue pages are up.
       data-word={DEV_BUILD ? entry.word.word : undefined}
@@ -1177,7 +1219,11 @@ export function VocabularyCard({
         <VocabularyStage
           stage={stage}
           word={entry.word}
-          spec={{ ...canvas, text: stage.text, size: stage.reveal ? 128 : textSize }}
+          spec={{
+            ...canvas,
+            text: stage.text,
+            size: sentenceAnswer ? maxMeasuredTextSize : stage.reveal ? 128 : textSize,
+          }}
           background={theme.background}
           canvasWidth={stage.reveal ? revealCanvasWidth : textWidth}
           active={active}
@@ -1187,14 +1233,17 @@ export function VocabularyCard({
           still={!!still}
           playKey={playKey}
           direction={nav.direction}
-          dragX={dragX}
+          pageDrag={pageDrag}
+          pageAxis={verticalPages ? "y" : "x"}
           allowFrameEmphasis={!landscape}
           // The highlight comes from the reveal style's own short pool, so the effect is a
           // property of the style and not of whichever word happened to land there. A pale
           // card trades the pool's light effects for an accent underline or box, and colours
           // the word in its own accent (lib/card-emphasis).
-          emphasisPool={cardEmphasisPool(style.emphasis, theme.tone)}
-          accentColor={cardEmphasisColor(theme)}
+          emphasisPool={
+            sentenceAnswer ? CORRECTION_EMPHASIS : cardEmphasisPool(style.emphasis, theme.tone)
+          }
+          accentColor={sentenceAnswer ? theme.accent : cardEmphasisColor(theme)}
           textBudget={textBudget}
           clueInsets={clueInsets}
           revealY={revealY}
@@ -1266,27 +1315,21 @@ export function VocabularyCard({
         </p>
       )}
       {!isSpelling && <p className="vocab-stage-label">{stage.label}</p>}
-      <div className="vocab-progress" aria-label={`Trang ${playback.page + 1} / ${pageCount}`}>
-        {pageKeys.map((key, index) => (
-          <span key={key} data-complete={index < playback.page}>
-            {index === playback.page && (
-              <i
-                // Keyed on the page and on each arming of its clock, and started at the
-                // clock's own offset (a negative delay), so a resume draws exactly the time
-                // left: the paused fill again, or an empty bar on the answer page, which
-                // starts over after a pause. `playing` alone used to be part of the key,
-                // refilling from empty on every pause; animation-play-state holds it still.
-                key={`${playKey}:${playback.progressRun}`}
-                style={{
-                  animationDuration: `${playback.duration}ms`,
-                  animationDelay: `-${playback.progressOffset}ms`,
-                  animationPlayState: playback.playing ? "running" : "paused",
-                }}
-              />
-            )}
-          </span>
-        ))}
-      </div>
+      <VocabularyProgress
+        pageKeys={pageKeys}
+        page={playback.page}
+        label={`Trang ${playback.page + 1} / ${pageCount}`}
+      >
+        <i
+          // Re-arm from the clock's offset; pausing alone holds the fill in place.
+          key={`${playKey}:${playback.progressRun}`}
+          style={{
+            animationDuration: `${playback.duration}ms`,
+            animationDelay: `-${playback.progressOffset}ms`,
+            animationPlayState: playback.playing ? "running" : "paused",
+          }}
+        />
+      </VocabularyProgress>
 
       {!exportLayout && report.mounted && (
         <WordReportPanel
@@ -1305,6 +1348,9 @@ export function VocabularyCard({
           className="vocab-action-bar"
           ref={actionBarRef}
           data-anticipation={showEmojiStrip || undefined}
+          data-share-action={
+            (sentenceAnswer && !!entry.word.shareCode && !exportLayout) || undefined
+          }
           data-no-gesture
         >
           {/* The report button keeps the left end of the row to itself and stays put
@@ -1438,6 +1484,15 @@ export function VocabularyCard({
                         </span>
                       </button>
                     </motion.span>
+                    {sentenceAnswer && entry.word.shareCode && !exportLayout && (
+                      <motion.span
+                        className="vocab-motion-item"
+                        variants={stripItemVariants}
+                        custom={EMOJI_PALETTE.length + 3}
+                      >
+                        <ShareChallengeButton code={entry.word.shareCode} inActionStrip />
+                      </motion.span>
+                    )}
                   </motion.div>
                 ) : (
                   <motion.div
@@ -1448,7 +1503,7 @@ export function VocabularyCard({
                     animate={entered || exportLayout ? "shown" : "hidden"}
                     exit="hidden"
                   >
-                    {!stage.reveal && (
+                    {!stage.reveal && !errorMarking && (
                       <motion.span className="vocab-motion-item" variants={rowItemVariants}>
                         <button
                           type="button"
@@ -1521,7 +1576,7 @@ export function VocabularyCard({
   );
 }
 
-/** Compact local tap-count label shown under a reaction button. */
+/** Compact count label shown under a reaction button. */
 function formatReactionCount(value: number): string {
   if (!value) return "";
   if (value >= 1000) {

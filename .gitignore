@@ -23,8 +23,10 @@ dist-ssr
 .tanstack/**
 # Incomplete atomic vocabulary imports
 src/features/vocabulary/data/catalog.json.*.tmp
-# Runtime-written feed reaction totals (created on first tap)
+# Runtime-written feed reaction totals in local development (deployed builds use
+# Supabase Storage); engagement.json is the retired single-file store
 src/features/vocabulary/data/engagement.json
+src/features/vocabulary/data/engagement/
 # Anonymous word reports filed in local development (deployed builds use Supabase)
 src/features/vocabulary/data/word-reports.json
 src/features/vocabulary/data/word-reports.json.*.tmp

@@ -1,0 +1,672 @@
+{
+  "meta": { "name": "Sửa lỗi tiếng Anh 01" },
+  "words": [
+    {
+      "kind": "error-marking", "id": "error-library-opens", "focus": "basic-grammar", "level": "A1", "pattern": "G01",
+      "word": "The library opens at eight.", "defVi": "Thư_viện mở cửa lúc 8 giờ.", "meaningVi": "giờ mở cửa thư_viện",
+      "segments": [
+        { "text": "The library " },
+        { "wrong": "open", "right": "opens", "stroke": "double", "explanationVi": "“The library” là chủ_ngữ số ít, nên ở hiện tại đơn ta dùng “opens”.", "exampleEn": "The shop closes at six." },
+        { "text": " " },
+        { "wrong": "on", "right": "at", "stroke": "circle", "explanationVi": "Dùng “at” trước giờ trên đồng_hồ.", "exampleEn": "The bus leaves at seven." },
+        { "text": " eight." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-pay-by-card", "focus": "basic-grammar", "level": "A2", "pattern": "G02",
+      "word": "Does your aunt pay by card?", "defVi": "Dì bạn có trả bằng thẻ không?", "meaningVi": "trả tiền bằng thẻ",
+      "segments": [
+        { "wrong": "Do", "right": "Does", "stroke": "double", "explanationVi": "Trong câu hỏi hiện tại đơn, “your aunt” là số ít nên đi với “does”.", "exampleEn": "Does your brother drive?" },
+        { "text": " your aunt " },
+        { "wrong": "pays", "right": "pay", "stroke": "wave", "explanationVi": "Sau trợ_động_từ “does”, dùng “pay”, không thêm “s”.", "exampleEn": "Does Maya work here?" },
+        { "text": " " },
+        { "wrong": "in", "right": "by", "stroke": "circle", "explanationVi": "Nói “by card” khi muốn nêu cách trả tiền.", "exampleEn": "We paid by card." },
+        { "text": " card?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-shelf-yesterday", "focus": "basic-grammar", "level": "A2", "pattern": "G03",
+      "word": "Yesterday I fixed a shelf in the hall.", "defVi": "Hôm_qua tôi sửa một cái kệ ngoài hành_lang.", "meaningVi": "sửa kệ ngoài hành_lang",
+      "segments": [
+        { "text": "Yesterday I " },
+        { "wrong": "fix", "right": "fixed", "stroke": "double", "explanationVi": "Việc sửa kệ đã xong hôm_qua, nên “fix” chuyển sang quá_khứ đơn.", "exampleEn": "Yesterday I fixed my bike." },
+        { "text": " " },
+        { "wrong": "", "right": "a ", "stroke": "caret", "explanationVi": "Dùng “a” trước “shelf” khi chưa nói đến chiếc kệ nào cụ_thể.", "exampleEn": "I put up a shelf." },
+        { "text": "shelf in the hall." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-market-peaches", "focus": "basic-grammar", "level": "A2", "pattern": "G04",
+      "word": "We went to the market and bought three peaches.", "defVi": "Chúng_tôi đi chợ và mua 3 quả đào.", "meaningVi": "đi chợ mua đào",
+      "segments": [
+        { "text": "We " },
+        { "wrong": "goed", "right": "went", "stroke": "double", "explanationVi": "“Go” có dạng quá_khứ bất_quy_tắc là “went”, không phải “goed”.", "exampleEn": "I went home early." },
+        { "text": " to the market and " },
+        { "wrong": "buyed", "right": "bought", "stroke": "wave", "explanationVi": "Dạng quá_khứ của “buy” là “bought”.", "exampleEn": "She bought a loaf of bread." },
+        { "text": " three " },
+        { "wrong": "peach", "right": "peaches", "stroke": "circle", "explanationVi": "Đếm 3 quả thì cần số nhiều. “Peach” kết_thúc bằng “ch” nên thêm “es”.", "exampleEn": "I sliced two peaches." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-didnt-ticket", "focus": "basic-grammar", "level": "A2", "pattern": "G05",
+      "word": "I didn't bring a ticket, so I waited outside.", "defVi": "Tôi không mang vé nên đợi bên_ngoài.", "meaningVi": "đợi ngoài vì không mang vé",
+      "segments": [
+        { "text": "I didn't " },
+        { "wrong": "brought", "right": "bring", "stroke": "double", "explanationVi": "“Didn't” đã mang dấu quá_khứ, nên động_từ theo sau giữ dạng “bring”.", "exampleEn": "I didn't bring my phone." },
+        { "text": " " },
+        { "wrong": "", "right": "a ", "stroke": "caret", "explanationVi": "“Ticket” là danh_từ đếm được số ít; ở đây cần “a”.", "exampleEn": "I need a ticket." },
+        { "text": "ticket, so I " },
+        { "wrong": "wait", "right": "waited", "stroke": "wave", "explanationVi": "Vế sau kể việc đã xảy ra và không có “did” đi kèm, nên dùng “waited”.", "exampleEn": "I waited by the gate." },
+        { "text": " outside." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-mixing-paint", "focus": "basic-grammar", "level": "A1", "pattern": "G06",
+      "word": "They are mixing paint in the yard.", "defVi": "Họ đang pha sơn ngoài sân.", "meaningVi": "pha sơn ngoài sân",
+      "segments": [
+        { "text": "They " },
+        { "wrong": "", "right": "are ", "stroke": "caret", "explanationVi": "Để nói việc đang diễn_ra, đặt “are” sau “they” rồi dùng dạng “mixing”.", "exampleEn": "They are packing boxes." },
+        { "text": "mixing paint " },
+        { "wrong": "to", "right": "in", "stroke": "circle", "explanationVi": "“In the yard” nói việc diễn_ra trong sân. “To” chỉ hướng đi.", "exampleEn": "The dog is in the yard." },
+        { "text": " the yard." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-know-key", "focus": "basic-grammar", "level": "B1", "pattern": "G07",
+      "word": "I know where the new key is.", "defVi": "Tôi biết chìa_khóa mới ở đâu.", "meaningVi": "biết chỗ cất chìa_khóa",
+      "segments": [
+        { "text": "I " },
+        { "wrong": "am knowing", "right": "know", "stroke": "double", "explanationVi": "Khi nói mình biết một việc, thường dùng hiện tại đơn “know”.", "exampleEn": "I know the answer." },
+        { "text": " where the " },
+        { "wrong": "key new", "right": "new key", "stroke": "swap", "explanationVi": "Tính_từ “new” đứng trước danh_từ “key” trong cụm này.", "exampleEn": "I lost my new key." },
+        { "text": " is." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-worked-since-june", "focus": "basic-grammar", "level": "B1", "pattern": "G08",
+      "word": "We have worked here since June.", "defVi": "Chúng_tôi làm ở đây từ tháng 6 đến giờ.", "meaningVi": "làm việc từ tháng 6",
+      "segments": [
+        { "text": "We " },
+        { "wrong": "work", "right": "have worked", "stroke": "double", "explanationVi": "Việc bắt đầu vào tháng 6 và còn tiếp_diễn, nên dùng hiện tại hoàn_thành.", "exampleEn": "I have lived here since 2020." },
+        { "text": " here " },
+        { "wrong": "for", "right": "since", "stroke": "circle", "explanationVi": "“June” là mốc bắt đầu nên dùng “since”; “for” đi với khoảng thời_gian.", "exampleEn": "They have worked here since March." },
+        { "text": " June." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-if-it-rains", "focus": "basic-grammar", "level": "B1", "pattern": "G30",
+      "word": "If it rains, we'll move the tables indoors.", "defVi": "Nếu trời mưa, chúng_tôi sẽ chuyển bàn vào trong nhà.", "meaningVi": "chuyển bàn vào nếu mưa",
+      "segments": [
+        { "text": "If it " },
+        { "wrong": "will rain", "right": "rains", "stroke": "double", "explanationVi": "Với điều_kiện có_thể xảy ra, vế “if” ở đây dùng hiện tại đơn; vế kết_quả dùng “will”.", "exampleEn": "If it rains, we'll stay home." },
+        { "text": ", we'll " },
+        { "wrong": "moving", "right": "move", "stroke": "wave", "explanationVi": "“We'll” là “we will”. Sau “will”, dùng động_từ nguyên dạng.", "exampleEn": "We'll move the chairs first." },
+        { "text": " the tables indoors." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-lights-went-out", "focus": "basic-grammar", "level": "B1", "pattern": "G10",
+      "word": "I was reading when the lights suddenly went out.", "defVi": "Tôi đang đọc thì đèn bỗng tắt.", "meaningVi": "mất điện lúc đang đọc",
+      "segments": [
+        { "text": "I " },
+        { "wrong": "am reading", "right": "was reading", "stroke": "double", "explanationVi": "Việc đọc đang diễn_ra vào lúc đó trong quá_khứ, nên dùng “was reading”.", "exampleEn": "I was cooking when you called." },
+        { "text": " when the lights suddenly " },
+        { "wrong": "go", "right": "went", "stroke": "wave", "explanationVi": "Đèn tắt là sự_việc chen vào lúc đó, nên dùng quá_khứ đơn “went out”.", "exampleEn": "The alarm suddenly went off." },
+        { "text": " out." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-umbrella-front-door", "focus": "basic-grammar", "level": "A1", "pattern": "G11",
+      "word": "There's an umbrella by the front door.", "defVi": "Có một chiếc ô cạnh cửa trước.", "meaningVi": "ô cạnh cửa trước",
+      "segments": [
+        { "text": "There's " },
+        { "wrong": "a", "right": "an", "stroke": "circle", "explanationVi": "“Umbrella” bắt đầu bằng âm nguyên_âm, nên chọn “an”.", "exampleEn": "I brought an umbrella." },
+        { "text": " umbrella by the " },
+        { "wrong": "door front", "right": "front door", "stroke": "swap", "explanationVi": "Trong cụm “front door”, “front” đứng trước “door”.", "exampleEn": "Please use the front door." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-blue-path-shorter", "focus": "basic-grammar", "level": "A2", "pattern": "G24",
+      "word": "The blue path is shorter than the red one.", "defVi": "Lối đi màu xanh ngắn hơn lối màu đỏ.", "meaningVi": "lối màu xanh ngắn hơn",
+      "segments": [
+        { "text": "The blue path is " },
+        { "wrong": "more ", "right": "", "stroke": "strike", "explanationVi": "“Shorter” đã là dạng so_sánh hơn của “short”, nên không thêm “more”.", "exampleEn": "This road is shorter." },
+        { "text": "shorter " },
+        { "wrong": "as", "right": "than", "stroke": "circle", "explanationVi": "Sau dạng so_sánh hơn “shorter”, dùng “than” để đưa ra đối_tượng còn lại.", "exampleEn": "This road is shorter than that one." },
+        { "text": " the red one." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-bees-plants", "focus": "basic-grammar", "level": "A2", "pattern": "G13",
+      "word": "In spring, bees help many plants grow.", "defVi": "Mùa xuân, ong giúp nhiều loài cây sinh_trưởng.", "meaningVi": "ong giúp cây lớn",
+      "segments": [
+        { "text": "In spring, " },
+        { "wrong": "the ", "right": "", "stroke": "strike", "explanationVi": "Đang nói về loài ong nói chung, không chỉ một đàn ong cụ_thể, nên bỏ “the”.", "exampleEn": "In spring, bees visit flowers." },
+        { "text": "bees help many " },
+        { "wrong": "plant", "right": "plants", "stroke": "double", "explanationVi": "Sau “many”, dùng danh_từ đếm được ở số nhiều.", "exampleEn": "Many plants need direct sunlight." },
+        { "text": " grow." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-two-lockers", "focus": "basic-grammar", "level": "A1", "pattern": "G14",
+      "word": "We need two lockers for these bags.", "defVi": "Chúng_tôi cần 2 ngăn tủ để cất mấy chiếc túi này.", "meaningVi": "cần ngăn tủ để túi",
+      "segments": [
+        { "text": "We need two " },
+        { "wrong": "locker", "right": "lockers", "stroke": "double", "explanationVi": "Sau “two”, danh_từ đếm được “locker” chuyển sang số nhiều.", "exampleEn": "We booked two rooms." },
+        { "text": " for " },
+        { "wrong": "this", "right": "these", "stroke": "circle", "explanationVi": "“Bags” là số nhiều, nên dùng “these” để chỉ những chiếc túi này.", "exampleEn": "These bags are heavy." },
+        { "text": " bags." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-childrens-boots", "focus": "basic-grammar", "level": "A1", "pattern": "G15",
+      "word": "The children took their boots off.", "defVi": "Bọn trẻ cởi ủng ra.", "meaningVi": "bọn trẻ cởi ủng",
+      "segments": [
+        { "text": "The " },
+        { "wrong": "childs", "right": "children", "stroke": "double", "explanationVi": "Dạng số nhiều của “child” là “children”, không phải “childs”.", "exampleEn": "The children are outside." },
+        { "text": " took " },
+        { "wrong": "them", "right": "their", "stroke": "circle", "explanationVi": "Đứng trước “boots” để chỉ ủng của bọn trẻ, dùng “their”.", "exampleEn": "They put on their coats." },
+        { "text": " boots off." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-those-trains", "focus": "basic-grammar", "level": "A1", "pattern": "G16",
+      "word": "Those trains all stop here.", "defVi": "Những chuyến tàu kia đều dừng ở đây.", "meaningVi": "tàu kia đều dừng ở đây",
+      "segments": [
+        { "wrong": "That", "right": "Those", "stroke": "circle", "explanationVi": "Chỉ nhiều chuyến tàu ở phía xa thì dùng “those”, không dùng “that”.", "exampleEn": "Those trains are full." },
+        { "text": " trains all " },
+        { "wrong": "stops", "right": "stop", "stroke": "double", "explanationVi": "Chủ_ngữ “trains” là số nhiều, nên dùng “stop” không có “s”.", "exampleEn": "The buses stop here." },
+        { "text": " here." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-chairs-upstairs", "focus": "basic-grammar", "level": "A2", "pattern": "G17",
+      "word": "There are two chairs upstairs.", "defVi": "Trên lầu có 2 cái ghế.", "meaningVi": "ghế đặt trên lầu",
+      "segments": [
+        { "text": "There " },
+        { "wrong": "is", "right": "are", "stroke": "double", "explanationVi": "Trong câu viết chuẩn, “there are” đi với “two chairs”, một cụm số nhiều.", "exampleEn": "There are two cups on the table." },
+        { "text": " two " },
+        { "wrong": "chair", "right": "chairs", "stroke": "wave", "explanationVi": "Đếm 2 cái ghế thì dùng dạng số nhiều “chairs”.", "exampleEn": "We moved two chairs." },
+        { "text": " upstairs." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-can-carry-box", "focus": "basic-grammar", "level": "A2", "pattern": "G18",
+      "word": "My cousin can carry the heavy box.", "defVi": "Anh họ tôi có_thể khiêng cái hộp nặng.", "meaningVi": "khiêng được hộp nặng",
+      "segments": [
+        { "text": "My cousin can " },
+        { "wrong": "to ", "right": "", "stroke": "strike", "explanationVi": "Sau “can”, động_từ “carry” không đi với “to”.", "exampleEn": "My cousin can lift it." },
+        { "text": "carry the " },
+        { "wrong": "box heavy", "right": "heavy box", "stroke": "swap", "explanationVi": "Khi bổ_nghĩa cho “box” trong cụm này, “heavy” đứng trước danh_từ.", "exampleEn": "We moved a heavy table." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-discuss-delivery", "focus": "common-misconception", "level": "B1", "pattern": "M01",
+      "word": "Yesterday we discussed the delivery after lunch.", "defVi": "Hôm_qua, sau bữa trưa, chúng_tôi bàn về việc giao hàng.", "meaningVi": "bàn về việc giao hàng",
+      "segments": [
+        { "text": "Yesterday we " },
+        { "wrong": "discuss", "right": "discussed", "stroke": "double", "explanationVi": "Ở đây đang kể lại một cuộc bàn_bạc đã xong, nên dùng “discussed”.", "exampleEn": "We discussed it yesterday." },
+        { "text": " " },
+        { "wrong": "about ", "right": "", "stroke": "strike", "explanationVi": "Sau “discuss”, nêu ngay chủ_đề; không cần “about”.", "exampleEn": "Let's discuss the price." },
+        { "text": "the delivery after lunch." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-explain-steps", "focus": "common-misconception", "level": "A2", "pattern": "M02",
+      "word": "Please explain the first two steps to me.", "defVi": "Giải_thích giúp tôi 2 bước đầu nhé.", "meaningVi": "giải_thích 2 bước đầu",
+      "segments": [
+        { "text": "Please explain the first two " },
+        { "wrong": "step", "right": "steps", "stroke": "double", "explanationVi": "Có 2 bước nên “step” ở số nhiều: “steps”.", "exampleEn": "Read the first two steps." },
+        { "text": " " },
+        { "wrong": "", "right": "to ", "stroke": "caret", "explanationVi": "Với “explain”, nêu điều cần giải_thích rồi dùng “to” trước người nghe.", "exampleEn": "Explain the rule to me." },
+        { "text": "me." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-suggest-earlier-train", "focus": "common-misconception", "level": "B1", "pattern": "M03",
+      "word": "Mai suggested taking an earlier train on Friday.", "defVi": "Mai đề_nghị đi chuyến tàu sớm hơn vào thứ Sáu.", "meaningVi": "đề_nghị đi tàu sớm hơn",
+      "segments": [
+        { "text": "Mai suggested " },
+        { "wrong": "to take", "right": "taking", "stroke": "wave", "explanationVi": "Khi nêu hành_động ngay sau “suggested”, dùng “taking” thay cho “to take”.", "exampleEn": "He suggested leaving early." },
+        { "text": " " },
+        { "wrong": "a", "right": "an", "stroke": "double", "explanationVi": "“Earlier” bắt đầu bằng âm nguyên_âm, nên dùng “an”.", "exampleEn": "We caught an earlier flight." },
+        { "text": " earlier train " },
+        { "wrong": "in", "right": "on", "stroke": "circle", "explanationVi": "Dùng “on” trước tên một ngày trong tuần.", "exampleEn": "I'm free on Friday." },
+        { "text": " Friday." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-enjoy-sketching", "focus": "common-misconception", "level": "A2", "pattern": "M04",
+      "word": "My sister enjoys sketching birds in the park.", "defVi": "Chị tôi thích vẽ phác_họa chim trong công_viên.", "meaningVi": "thích vẽ chim",
+      "segments": [
+        { "text": "My sister " },
+        { "wrong": "enjoy", "right": "enjoys", "stroke": "double", "explanationVi": "Chủ_ngữ “my sister” là số ít, nên dùng “enjoys” ở hiện tại đơn.", "exampleEn": "My sister enjoys music." },
+        { "text": " " },
+        { "wrong": "to sketch", "right": "sketching", "stroke": "wave", "explanationVi": "Động_từ đứng ngay sau “enjoy” dùng dạng “-ing”.", "exampleEn": "I enjoy sketching flowers." },
+        { "text": " birds in the park." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-decided-rent-kayak", "focus": "common-misconception", "level": "A2", "pattern": "M05",
+      "word": "We decided to rent a kayak for two hours.", "defVi": "Chúng_tôi quyết_định thuê một chiếc thuyền kayak trong 2 giờ.", "meaningVi": "quyết_định thuê thuyền kayak",
+      "segments": [
+        { "text": "We decided " },
+        { "wrong": "renting", "right": "to rent", "stroke": "wave", "explanationVi": "Sau “decided”, dùng “to” rồi đến động_từ nguyên dạng để nêu quyết_định.", "exampleEn": "We decided to stay." },
+        { "text": " a kayak " },
+        { "wrong": "since", "right": "for", "stroke": "circle", "explanationVi": "Dùng “for” với khoảng thời_gian thuê, không dùng “since”.", "exampleEn": "We rented a bike for two hours." },
+        { "text": " two hours." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-buy-stamps", "focus": "common-misconception", "level": "A2", "pattern": "M06",
+      "word": "I went to the post office to buy some stamps.", "defVi": "Tôi đến bưu_điện để mua vài con tem.", "meaningVi": "đến bưu_điện mua tem",
+      "segments": [
+        { "text": "I went " },
+        { "wrong": "at", "right": "to", "stroke": "circle", "explanationVi": "Dùng “go to” để nói mình đi đến một địa_điểm.", "exampleEn": "I went to the bank." },
+        { "text": " the post office " },
+        { "wrong": "for buying", "right": "to buy", "stroke": "wave", "explanationVi": "Dùng “to buy” để nêu vì sao tôi đến bưu_điện.", "exampleEn": "I left early to buy milk." },
+        { "text": " some stamps." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-where-platform-is", "focus": "common-misconception", "level": "B1", "pattern": "M07",
+      "word": "Could you tell me where the next platform is?", "defVi": "Bạn chỉ giúp tôi sân_ga tiếp_theo ở đâu được không?", "meaningVi": "hỏi vị_trí sân_ga",
+      "segments": [
+        { "text": "Could you " },
+        { "wrong": "say", "right": "tell", "stroke": "circle", "explanationVi": "Với “me” là người nghe đứng ngay sau động_từ, dùng “tell me”.", "exampleEn": "Could you tell me the time?" },
+        { "text": " me where the next " },
+        { "wrong": "is platform", "right": "platform is", "stroke": "swap", "explanationVi": "Trong câu hỏi gián_tiếp, cụm chủ_ngữ “the next platform” đứng trước “is”.", "exampleEn": "Do you know where the library is?" },
+        { "text": "?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-advice-apply-job", "focus": "common-misconception", "level": "B1", "pattern": "M08",
+      "word": "She gave me some advice before I applied for the job.", "defVi": "Cô ấy cho tôi vài lời khuyên trước khi tôi nộp_đơn xin việc.", "meaningVi": "lời khuyên trước khi xin việc",
+      "segments": [
+        { "text": "She gave me " },
+        { "wrong": "an", "right": "some", "stroke": "circle", "explanationVi": "“Advice” không đếm trực_tiếp được. Ở đây dùng “some advice”, không dùng “an advice”.", "exampleEn": "Can you give me some advice?" },
+        { "text": " advice before I applied " },
+        { "wrong": "", "right": "for ", "stroke": "caret", "explanationVi": "Dùng “apply for” trước công_việc hoặc vị_trí mình muốn ứng_tuyển.", "exampleEn": "He applied for the role." },
+        { "text": "the job." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-equipment-ready", "focus": "common-misconception", "level": "B1", "pattern": "M09",
+      "word": "All the equipment is ready for the workshop.", "defVi": "Mọi thiết_bị cho buổi thực_hành đều đã sẵn_sàng.", "meaningVi": "thiết_bị đã sẵn_sàng",
+      "segments": [
+        { "text": "All the " },
+        { "wrong": "equipments", "right": "equipment", "stroke": "wave", "explanationVi": "“Equipment” là danh_từ không đếm được, nên không thêm “s”.", "exampleEn": "We bought some equipment." },
+        { "text": " " },
+        { "wrong": "are", "right": "is", "stroke": "double", "explanationVi": "“Equipment” vẫn đi với động_từ số ít dù chỉ nhiều thiết_bị.", "exampleEn": "The equipment is new." },
+        { "text": " ready for the workshop." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-fewer-bottles", "focus": "common-misconception", "level": "B1", "pattern": "M10",
+      "word": "We used fewer bottles and less water this time.", "defVi": "Lần này chúng_tôi dùng ít chai hơn và ít nước hơn.", "meaningVi": "dùng ít chai và nước hơn",
+      "segments": [
+        { "text": "We used " },
+        { "wrong": "less", "right": "fewer", "stroke": "circle", "explanationVi": "Trong văn viết chuẩn, dùng “fewer” với thứ có_thể đếm, như chai.", "exampleEn": "We packed fewer boxes." },
+        { "text": " bottles and " },
+        { "wrong": "fewer", "right": "less", "stroke": "wave", "explanationVi": "Nước ở đây được tính theo lượng, không theo số món, nên dùng “less”.", "exampleEn": "The recipe needs less oil." },
+        { "text": " water this time." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-many-olives", "focus": "common-misconception", "level": "A2", "pattern": "M11",
+      "word": "How many olives and how much oil do we need?", "defVi": "Chúng_ta cần bao_nhiêu quả ô_liu và bao_nhiêu dầu?", "meaningVi": "hỏi số ô_liu và lượng dầu",
+      "segments": [
+        { "text": "How " },
+        { "wrong": "much", "right": "many", "stroke": "circle", "explanationVi": "Hỏi số quả ô_liu bằng “how many” vì đếm được từng quả.", "exampleEn": "How many tomatoes do we need?" },
+        { "text": " olives and how " },
+        { "wrong": "many", "right": "much", "stroke": "wave", "explanationVi": "Hỏi lượng dầu bằng “how much” vì “oil” ở đây không đếm từng đơn_vị.", "exampleEn": "How much oil is left?" },
+        { "text": " oil do we need?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-every-cabin", "focus": "common-misconception", "level": "A2", "pattern": "M12",
+      "word": "Every cabin has a small balcony.", "defVi": "Căn nhà gỗ nào cũng có một ban_công nhỏ.", "meaningVi": "mỗi căn có một ban_công",
+      "segments": [
+        { "text": "Every " },
+        { "wrong": "cabins", "right": "cabin", "stroke": "circle", "explanationVi": "“Every” xét từng căn một nên đi với danh_từ số ít “cabin”.", "exampleEn": "Every room has a window." },
+        { "text": " " },
+        { "wrong": "have", "right": "has", "stroke": "double", "explanationVi": "Cụm “every cabin” là chủ_ngữ số ít, vì_thế dùng “has”.", "exampleEn": "Every cabin has a key." },
+        { "text": " a small balcony." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-borrow-tape-measure", "focus": "look-alike", "level": "A2", "pattern": "L01",
+      "word": "Can I borrow your tape measure for an hour?", "defVi": "Tôi mượn thước_dây của bạn trong 1 giờ được không?", "meaningVi": "xin mượn thước_dây",
+      "segments": [
+        { "text": "Can I " },
+        { "wrong": "lend", "right": "borrow", "stroke": "circle", "explanationVi": "Người nhận đồ dùng tạm nói “borrow”; người đưa đồ cho mượn nói “lend”.", "exampleEn": "Can I borrow a pen?" },
+        { "text": " your tape measure for " },
+        { "wrong": "a", "right": "an", "stroke": "double", "explanationVi": "“Hour” có chữ “h” câm. Âm đầu là nguyên_âm, nên dùng “an”.", "exampleEn": "It took an hour." },
+        { "text": " hour?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-bring-charger-here", "focus": "look-alike", "level": "A2", "pattern": "L02",
+      "word": "Please bring the charger here before you leave.", "defVi": "Vui_lòng mang bộ sạc đến đây trước khi bạn đi.", "meaningVi": "mang bộ sạc đến đây",
+      "segments": [
+        { "text": "Please " },
+        { "wrong": "take", "right": "bring", "stroke": "circle", "explanationVi": "“Here” là chỗ người nói muốn đồ được mang đến. Dùng “bring” cho hướng đó.", "exampleEn": "Bring your bag here." },
+        { "text": " the charger here before you " },
+        { "wrong": "will leave", "right": "leave", "stroke": "wave", "explanationVi": "Sau “before” để chỉ việc sắp xảy ra, dùng hiện tại đơn “leave” trong câu này.", "exampleEn": "Call me before you go." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-told-us-address", "focus": "look-alike", "level": "A2", "pattern": "L03",
+      "word": "He told us his new address on Tuesday.", "defVi": "Anh ấy cho chúng_tôi biết địa_chỉ mới vào thứ Ba.", "meaningVi": "báo địa_chỉ mới",
+      "segments": [
+        { "text": "He " },
+        { "wrong": "said", "right": "told", "stroke": "circle", "explanationVi": "Để nêu người nghe ngay sau động_từ, dùng “told us”.", "exampleEn": "She told me her name." },
+        { "text": " us his new address " },
+        { "wrong": "at", "right": "on", "stroke": "wave", "explanationVi": "Trước tên ngày trong tuần dùng “on”.", "exampleEn": "We met on Tuesday." },
+        { "text": " Tuesday." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-speaks-french-fluently", "focus": "look-alike", "level": "B1", "pattern": "L04",
+      "word": "Lan speaks French fluently and talks to visitors every morning.", "defVi": "Lan nói tiếng Pháp trôi_chảy và trò_chuyện với khách mỗi sáng.", "meaningVi": "nói tiếng Pháp trôi_chảy",
+      "segments": [
+        { "text": "Lan " },
+        { "wrong": "says", "right": "speaks", "stroke": "circle", "explanationVi": "Dùng “speak French” để nói ai đó biết và sử_dụng tiếng Pháp.", "exampleEn": "He speaks Korean fluently." },
+        { "text": " French fluently and " },
+        { "wrong": "tells", "right": "talks", "stroke": "wave", "explanationVi": "Dùng “talks to visitors” để nói Lan trò_chuyện với khách.", "exampleEn": "She talks to visitors daily." },
+        { "text": " to visitors every morning." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-schedule-affects-mood", "focus": "look-alike", "level": "B2", "pattern": "L05",
+      "word": "The new schedule affects sleep and has a noticeable effect on mood.", "defVi": "Lịch mới ảnh_hưởng đến giấc_ngủ và tác_động rõ đến tâm_trạng.", "meaningVi": "ảnh_hưởng giấc_ngủ và tâm_trạng",
+      "segments": [
+        { "text": "The new schedule " },
+        { "wrong": "effects", "right": "affects", "stroke": "circle", "explanationVi": "Ở đây cần động_từ nghĩa là gây ảnh_hưởng, tức “affects”.", "exampleEn": "Noise affects sleep." },
+        { "text": " sleep and has a noticeable " },
+        { "wrong": "affect", "right": "effect", "stroke": "wave", "explanationVi": "Sau “a noticeable”, cần danh_từ. “Effect” ở đây nghĩa là tác_động.", "exampleEn": "Music has an effect on mood." },
+        { "text": " on mood." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-accept-coins", "focus": "look-alike", "level": "B1", "pattern": "L06",
+      "word": "The machine accepts all coins except one-cent coins.", "defVi": "Máy nhận mọi loại tiền_xu trừ xu 1 cent.", "meaningVi": "máy nhận tiền_xu",
+      "segments": [
+        { "text": "The machine " },
+        { "wrong": "excepts", "right": "accepts", "stroke": "circle", "explanationVi": "“Accepts” ở đây nghĩa là máy nhận những đồng_xu đó.", "exampleEn": "This machine accepts cash." },
+        { "text": " all coins " },
+        { "wrong": "accept", "right": "except", "stroke": "wave", "explanationVi": "Dùng “except” để nêu trường_hợp bị loại_trừ.", "exampleEn": "We take all cards except that one." },
+        { "text": " one-cent coins." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-loose-screw", "focus": "look-alike", "level": "B1", "pattern": "L07",
+      "word": "Don't lose the screw just because it feels loose.", "defVi": "Đừng để mất con vít chỉ vì nó có vẻ lỏng.", "meaningVi": "đừng làm mất vít",
+      "segments": [
+        { "text": "Don't " },
+        { "wrong": "loose", "right": "lose", "stroke": "circle", "explanationVi": "Khi nói làm mất một vật gì, dùng động_từ “lose”.", "exampleEn": "Be careful not to lose the lid." },
+        { "text": " the screw just because it feels " },
+        { "wrong": "lose", "right": "loose", "stroke": "wave", "explanationVi": "Sau “feels”, dùng tính_từ “loose” để tả con vít bị lỏng.", "exampleEn": "The handle feels loose." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-advice-tenants", "focus": "look-alike", "level": "B1", "pattern": "L08",
+      "word": "We advise tenants to read the guide; it contains useful advice.", "defVi": "Chúng_tôi khuyên người thuê đọc hướng_dẫn vì có lời khuyên hữu_ích.", "meaningVi": "khuyên người thuê đọc hướng_dẫn",
+      "segments": [
+        { "text": "We " },
+        { "wrong": "advice", "right": "advise", "stroke": "circle", "explanationVi": "Sau “we” cần động_từ. “Advise” nghĩa là đưa ra lời khuyên.", "exampleEn": "We advise clients to book early." },
+        { "text": " tenants " },
+        { "wrong": "", "right": "to ", "stroke": "caret", "explanationVi": "Theo mẫu “advise someone to do something”, thêm “to” trước “read”.", "exampleEn": "They advised us to wait." },
+        { "text": "read the guide; it contains useful " },
+        { "wrong": "advise", "right": "advice", "stroke": "wave", "explanationVi": "Sau “useful” ở đây cần danh_từ: “advice” là lời khuyên.", "exampleEn": "That was useful advice." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-bored-rehearsal", "focus": "look-alike", "level": "A2", "pattern": "L09",
+      "word": "I felt bored because the rehearsal was boring.", "defVi": "Tôi thấy chán vì buổi tập thật tẻ_nhạt.", "meaningVi": "chán vì buổi tập tẻ_nhạt",
+      "segments": [
+        { "text": "I felt " },
+        { "wrong": "boring", "right": "bored", "stroke": "circle", "explanationVi": "“Bored” tả cảm_giác chán của người trải_nghiệm.", "exampleEn": "I felt bored on the bus." },
+        { "text": " because the rehearsal was " },
+        { "wrong": "bored", "right": "boring", "stroke": "wave", "explanationVi": "“Boring” tả điều gây chán, ở đây là buổi tập.", "exampleEn": "The rehearsal was boring." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-make-decision-noon", "focus": "natural-usage", "level": "B1", "pattern": "N01",
+      "word": "Let's make a decision by noon.", "defVi": "Ta quyết_định trước 12 giờ trưa nhé.", "meaningVi": "quyết_định trước buổi trưa",
+      "segments": [
+        { "text": "Let's " },
+        { "wrong": "come to", "right": "make", "stroke": "wave", "explanationVi": "“Come to a decision” đúng; “make a decision” ngắn và hợp lời nhắc nhanh.", "exampleEn": "We need to make a decision today." },
+        { "text": " a decision " },
+        { "wrong": "no later than", "right": "by", "stroke": "circle", "explanationVi": "“By noon” gọn hơn và vẫn cho biết hạn chót là 12 giờ trưa.", "exampleEn": "Reply by noon." },
+        { "text": " noon." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-do-dishes-tonight", "focus": "natural-usage", "level": "B1", "pattern": "N02",
+      "word": "I'll do the dishes after dinner tonight.", "defVi": "Tối nay tôi rửa bát sau bữa tối.", "meaningVi": "rửa bát tối nay",
+      "segments": [
+        { "wrong": "I will", "right": "I'll", "stroke": "circle", "explanationVi": "Trong lời nhắn thân_mật, có_thể rút_gọn “I will” thành “I'll”.", "exampleEn": "I'll lock the door." },
+        { "text": " " },
+        { "wrong": "wash", "right": "do", "stroke": "wave", "explanationVi": "“Do the dishes” là cách nói quen_thuộc. “Wash the dishes” cũng đúng.", "exampleEn": "I did the dishes last night." },
+        { "text": " the dishes after dinner " },
+        { "wrong": "this evening", "right": "tonight", "stroke": "double", "explanationVi": "“Tonight” cũng chỉ tối nay và gọn hơn trong câu này.", "exampleEn": "I'll cook tonight." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-heavy-rain-traffic", "focus": "natural-usage", "level": "B1", "pattern": "N03",
+      "word": "Heavy rain and heavy traffic slowed us down.", "defVi": "Mưa lớn và xe_cộ đông khiến chúng_tôi đi chậm lại.", "meaningVi": "đi chậm vì mưa và xe đông",
+      "segments": [
+        { "wrong": "Very intense rain", "right": "Heavy rain", "stroke": "wave", "explanationVi": "“Heavy rain” là cụm quen_thuộc để nói mưa to trong lời kể thường ngày.", "exampleEn": "Heavy rain flooded the road." },
+        { "text": " and " },
+        { "wrong": "a lot of traffic", "right": "heavy traffic", "stroke": "circle", "explanationVi": "“Heavy traffic” cũng tả đường đông xe và gọn hơn trong câu này.", "exampleEn": "Expect heavy traffic near the bridge." },
+        { "text": " slowed us down." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-strong-coffee", "focus": "natural-usage", "level": "B1", "pattern": "N04",
+      "word": "I'd like strong coffee with a little milk.", "defVi": "Tôi muốn cà_phê đậm với một chút sữa.", "meaningVi": "gọi cà_phê đậm thêm sữa",
+      "segments": [
+        { "wrong": "I would like", "right": "I'd like", "stroke": "circle", "explanationVi": "“I'd like” vẫn lịch_sự khi gọi đồ uống và thường gặp trong lời nói.", "exampleEn": "I'd like a tea, please." },
+        { "text": " " },
+        { "wrong": "coffee with a strong taste", "right": "strong coffee", "stroke": "wave", "explanationVi": "“Strong coffee” là cách gọi gọn và quen_thuộc cho cà_phê đậm.", "exampleEn": "I prefer strong coffee." },
+        { "text": " with a little milk." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-took-photo-harbor", "focus": "natural-usage", "level": "B1", "pattern": "N05",
+      "word": "We took a photo of the harbor before we left.", "defVi": "Chúng_tôi chụp một tấm ảnh bến_cảng trước khi đi.", "meaningVi": "chụp ảnh bến_cảng",
+      "segments": [
+        { "text": "We " },
+        { "wrong": "captured a photograph", "right": "took a photo", "stroke": "wave", "explanationVi": "Khi kể chuyện đi chơi, “took a photo” nghe tự_nhiên và gần_gũi hơn.", "exampleEn": "I took a photo of the pier." },
+        { "text": " of the harbor " },
+        { "wrong": "prior to our departure", "right": "before we left", "stroke": "circle", "explanationVi": "“Before we left” giữ nguyên ý nhưng bớt trang_trọng trong lời kể.", "exampleEn": "We called before we left." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-catch-bus", "focus": "natural-usage", "level": "B1", "pattern": "N06",
+      "word": "Let's catch the bus and get off at the museum.", "defVi": "Ta đón xe_buýt rồi xuống ở bảo_tàng nhé.", "meaningVi": "đi xe_buýt đến bảo_tàng",
+      "segments": [
+        { "text": "Let's " },
+        { "wrong": "travel on", "right": "catch", "stroke": "wave", "explanationVi": "“Catch the bus” là cách nói quen_thuộc khi rủ ai đón xe_buýt.", "exampleEn": "Let's catch the next bus." },
+        { "text": " the bus and " },
+        { "wrong": "exit", "right": "get off", "stroke": "circle", "explanationVi": "Trong lời chỉ đường hằng ngày, “get off” thường dùng để nói xuống xe.", "exampleEn": "Get off at the next stop." },
+        { "text": " at the museum." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-missed-last-train", "focus": "natural-usage", "level": "B1", "pattern": "N07",
+      "word": "We missed the last train and got a taxi.", "defVi": "Chúng_tôi lỡ chuyến tàu cuối và bắt taxi.", "meaningVi": "lỡ chuyến tàu cuối",
+      "segments": [
+        { "text": "We " },
+        { "wrong": "did not catch", "right": "missed", "stroke": "wave", "explanationVi": "“Missed” diễn_đạt trực_tiếp việc lỡ chuyến, thay cho một cụm phủ_định dài hơn.", "exampleEn": "I missed my flight." },
+        { "text": " the last train and " },
+        { "wrong": "arranged for", "right": "got", "stroke": "circle", "explanationVi": "“Got a taxi” là cách kể gọn khi chi_tiết đặt xe không quan_trọng.", "exampleEn": "We got a taxi home." },
+        { "text": " a taxi." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-spent-afternoon-repairing", "focus": "natural-usage", "level": "B2", "pattern": "N08",
+      "word": "I spent the afternoon fixing the bike in the yard.", "defVi": "Tôi dành cả buổi_chiều để sửa xe_đạp ngoài sân.", "meaningVi": "dành buổi_chiều sửa xe_đạp",
+      "segments": [
+        { "text": "I " },
+        { "wrong": "used the afternoon to fix", "right": "spent the afternoon fixing", "stroke": "wave", "explanationVi": "“Spend time doing” là mẫu quen_thuộc khi kể mình làm gì suốt một khoảng thời_gian.", "exampleEn": "I spent the morning painting." },
+        { "text": " the bike " },
+        { "wrong": "within", "right": "in", "stroke": "circle", "explanationVi": "Ở đây chỉ cần “in” để nói việc sửa xe diễn_ra trong sân.", "exampleEn": "The kids played in the yard." },
+        { "text": " the yard." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-reschedule-checkup", "focus": "natural-usage", "level": "B2", "pattern": "N09",
+      "word": "Could we reschedule my checkup for next week?", "defVi": "Mình có_thể dời lịch khám của tôi sang tuần sau không?", "meaningVi": "dời lịch khám",
+      "segments": [
+        { "wrong": "Would it be possible to", "right": "Could we", "stroke": "circle", "explanationVi": "“Could we” giữ lời hỏi lịch_sự mà vào thẳng việc cần làm.", "exampleEn": "Could we meet tomorrow?" },
+        { "text": " " },
+        { "wrong": "change the date of", "right": "reschedule", "stroke": "wave", "explanationVi": "“Reschedule” gom ý đổi lịch vào một từ.", "exampleEn": "Can we reschedule the meeting?" },
+        { "text": " my checkup " },
+        { "wrong": "to sometime during", "right": "for", "stroke": "double", "explanationVi": "“For next week” chỉ tuần cần dời đến mà không nêu ngày cụ_thể.", "exampleEn": "Let's reschedule it for next week." },
+        { "text": " next week?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-get-back-later", "focus": "natural-usage", "level": "B2", "pattern": "N10",
+      "word": "I'll get back to you later today.", "defVi": "Tôi sẽ trả_lời bạn trong hôm_nay.", "meaningVi": "hẹn trả_lời trong ngày",
+      "segments": [
+        { "wrong": "I will", "right": "I'll", "stroke": "double", "explanationVi": "“I'll” hợp một tin_nhắn ngắn, thân_thiện.", "exampleEn": "I'll check the figures." },
+        { "text": " " },
+        { "wrong": "provide a response", "right": "get back", "stroke": "wave", "explanationVi": "“Get back to you” nói tự_nhiên rằng mình sẽ trả_lời sau khi xem lại.", "exampleEn": "I'll get back to you tomorrow." },
+        { "text": " to you " },
+        { "wrong": "at a later time", "right": "later", "stroke": "circle", "explanationVi": "“Later today” đã nêu rõ khoảng thời_gian, không cần một cụm dài hơn.", "exampleEn": "We can talk later today." },
+        { "text": " today." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-thanks-watering-plants", "focus": "natural-usage", "level": "B1", "pattern": "N11",
+      "word": "Thanks for watering the plants while I was away.", "defVi": "Cảm_ơn bạn đã tưới cây lúc tôi đi vắng.", "meaningVi": "cảm_ơn đã tưới cây",
+      "segments": [
+        { "wrong": "I would like to thank you", "right": "Thanks", "stroke": "wave", "explanationVi": "Với người quen, có_thể cảm_ơn trực_tiếp bằng “Thanks” thay vì mở lời dài.", "exampleEn": "Thanks for feeding the fish." },
+        { "text": " for watering the plants " },
+        { "wrong": "during my absence", "right": "while I was away", "stroke": "circle", "explanationVi": "“While I was away” hợp lời cảm_ơn thân_mật hơn cách nói trang_trọng ban đầu.", "exampleEn": "It rained while I was away." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-ask-send-receipt", "focus": "natural-usage", "level": "B2", "pattern": "N12",
+      "word": "Could you send me the receipt by Friday?", "defVi": "Bạn gửi tôi biên_lai muộn nhất là thứ Sáu được không?", "meaningVi": "xin biên_lai trước hạn",
+      "segments": [
+        { "wrong": "Would you be able to", "right": "Could you", "stroke": "circle", "explanationVi": "“Could you” là lời nhờ gọn, vẫn lịch_sự khi yêu_cầu đơn_giản.", "exampleEn": "Could you email me the link?" },
+        { "text": " send me the receipt " },
+        { "wrong": "no later than", "right": "by", "stroke": "wave", "explanationVi": "“By Friday” nêu rõ hạn chót mà không cần dùng cách nói trang_trọng hơn.", "exampleEn": "Could you reply by Friday?" },
+        { "text": " Friday?" }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-ridership-rose-to", "focus": "ielts-precision", "level": "B2", "pattern": "I01",
+      "word": "Monthly ridership rose by 200 to 800.", "defVi": "Lượt đi lại hằng tháng tăng thêm 200, lên 800.", "meaningVi": "lượt đi tăng lên 800",
+      "segments": [
+        { "text": "Monthly ridership " },
+        { "wrong": "saw an increase", "right": "rose", "stroke": "wave", "explanationVi": "“Rose” nêu trực_tiếp chiều thay_đổi và tránh một cụm danh_từ dài.", "exampleEn": "Ridership rose in June." },
+        { "text": " " },
+        { "wrong": "of 200, reaching a total of", "right": "by 200 to", "stroke": "circle", "explanationVi": "“By 200” là phần tăng thêm; “to 800” sẽ cho biết mức cuối.", "exampleEn": "The count rose by 50 to 350." },
+        { "text": " 800." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-percentage-point-rise", "focus": "ielts-precision", "level": "C1", "pattern": "I02",
+      "word": "Recycling rose by 10 percentage points, from 40% to 50%.", "defVi": "Tỷ_lệ tái_chế tăng 10 điểm phần_trăm, từ 40% lên 50%.", "meaningVi": "tăng 10 điểm phần_trăm",
+      "segments": [
+        { "text": "Recycling " },
+        { "wrong": "went up", "right": "rose", "stroke": "wave", "explanationVi": "“Rose” gọn và hợp mô_tả biểu_đồ; “went up” không sai.", "exampleEn": "The rate rose in May." },
+        { "text": " by " },
+        { "wrong": "10 points", "right": "10 percentage points", "stroke": "circle", "explanationVi": "Từ 40% lên 50% là 10 điểm phần_trăm; nếu tính tương_đối thì tăng 25%.", "exampleEn": "The rate rose by 5 percentage points, from 20% to 25%." },
+        { "text": ", from 40% to 50%." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-just-under-two-thirds", "focus": "ielts-precision", "level": "B2", "pattern": "I03",
+      "word": "Just under two-thirds of respondents chose the bus.", "defVi": "Gần 2 phần 3 số người trả_lời chọn xe_buýt.", "meaningVi": "gần 2 phần 3 chọn xe_buýt",
+      "segments": [
+        { "wrong": "Most of the people who replied", "right": "Just under two-thirds of respondents", "stroke": "wave", "explanationVi": "Nếu biểu_đồ cho mức 65%, “just under two-thirds” cụ_thể hơn “most”.", "exampleEn": "Just under two-thirds chose the bus." },
+        { "text": " " },
+        { "wrong": "picked", "right": "chose", "stroke": "circle", "explanationVi": "“Chose” có sắc_thái trung_tính, hợp báo_cáo hơn “picked”.", "exampleEn": "Most respondents chose the bus." },
+        { "text": " the bus." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-share-solar-homes", "focus": "ielts-precision", "level": "C1", "pattern": "I04",
+      "word": "The share of homes with solar panels fell slightly in 2024.", "defVi": "Tỷ_lệ nhà có tấm_pin mặt_trời giảm nhẹ vào năm 2024.", "meaningVi": "tỷ_lệ lắp pin giảm nhẹ",
+      "segments": [
+        { "text": "The " },
+        { "wrong": "figure for", "right": "share of", "stroke": "wave", "explanationVi": "Nếu trục ghi %, dùng “share” để phân_biệt tỷ_lệ với số căn nhà.", "exampleEn": "The share of rented homes fell." },
+        { "text": " homes with solar panels " },
+        { "wrong": "went down a bit", "right": "fell slightly", "stroke": "circle", "explanationVi": "“Fell slightly” gọn và trung_tính hơn khi mô_tả mức giảm nhỏ.", "exampleEn": "The share fell slightly in July." },
+        { "text": " in 2024." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-comparable-bus-counts", "focus": "ielts-precision", "level": "C1", "pattern": "I05",
+      "word": "In May, Norwood recorded 800 bus trips, compared with 600 in Easton.", "defVi": "Trong tháng 5, Norwood ghi_nhận 800 lượt đi xe_buýt, so với 600 ở Easton.", "meaningVi": "so_sánh lượt xe_buýt trong tháng 5",
+      "segments": [
+        { "text": "In May, Norwood " },
+        { "wrong": "had", "right": "recorded", "stroke": "circle", "explanationVi": "“Recorded” làm rõ đây là số_lượt được ghi_nhận.", "exampleEn": "Easton recorded 600 monthly bus trips." },
+        { "text": " " },
+        { "wrong": "800 trips", "right": "800 bus trips", "stroke": "wave", "explanationVi": "Nêu rõ lượt xe_buýt. Cả 800 và 600 cùng chỉ lượt xe_buýt của tháng 5.", "exampleEn": "The table compares monthly bus trips." },
+        { "text": ", compared with 600 in Easton." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-output-from-to", "focus": "ielts-precision", "level": "B2", "pattern": "I07",
+      "word": "Output rose from 500 units in May to 700 in June.", "defVi": "Sản_lượng tăng từ 500 đơn_vị vào tháng 5 lên 700 vào tháng 6.", "meaningVi": "sản_lượng tăng từ 500 lên 700",
+      "segments": [
+        { "text": "Output " },
+        { "wrong": "experienced a rise", "right": "rose", "stroke": "wave", "explanationVi": "Dùng “rose” để nêu trực_tiếp điều xảy ra với sản_lượng.", "exampleEn": "Output rose in June." },
+        { "text": " from 500 units " },
+        { "wrong": "at first", "right": "in May", "stroke": "circle", "explanationVi": "Nếu biểu_đồ ghi tháng 5, nêu tên tháng rõ hơn “at first”.", "exampleEn": "Output reached 500 units in May." },
+        { "text": " to 700 " },
+        { "wrong": "later on", "right": "in June", "stroke": "double", "explanationVi": "Nêu tháng 6 giúp người đọc xác_định mốc cuối của mức tăng.", "exampleEn": "Output reached 700 units in June." },
+        { "text": "." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-attendance-fluctuated", "focus": "ielts-precision", "level": "C1", "pattern": "I09",
+      "word": "Weekly attendance fluctuated between 70 and 90 throughout June.", "defVi": "Số người tham_dự mỗi tuần dao_động từ 70 đến 90 trong suốt tháng 6.", "meaningVi": "lượt dự dao_động trong tháng 6",
+      "segments": [
+        { "text": "Weekly attendance " },
+        { "wrong": "went up and down", "right": "fluctuated", "stroke": "wave", "explanationVi": "“Fluctuated” gói ý tăng giảm nhiều lần, không gợi một xu_hướng tăng đều.", "exampleEn": "Attendance fluctuated each week." },
+        { "text": " between 70 and 90 " },
+        { "wrong": "the whole of", "right": "throughout", "stroke": "circle", "explanationVi": "“Throughout June” gọn và cho biết nhận_xét áp_dụng suốt tháng 6.", "exampleEn": "Sales stayed steady throughout June." },
+        { "text": " June." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-tree-cover-link", "focus": "ielts-precision", "level": "C1", "pattern": "I12",
+      "word": "The observations indicate a possible link between tree cover and lower temperatures.", "defVi": "Các quan_sát gợi_ý rằng độ che_phủ cây xanh có_thể liên_hệ với nhiệt_độ thấp hơn.", "meaningVi": "liên_hệ giữa cây xanh và nhiệt_độ",
+      "segments": [
+        { "text": "The observations " },
+        { "wrong": "demonstrate", "right": "indicate", "stroke": "wave", "explanationVi": "“Indicate” hợp quan_sát ban đầu hơn khi bằng_chứng chưa mang tính kết_luận.", "exampleEn": "The findings indicate a trend." },
+        { "text": " " },
+        { "wrong": "a direct causal link", "right": "a possible link", "stroke": "circle", "explanationVi": "“A possible link” không quy kết cây xanh là nguyên_nhân duy_nhất hoặc chắc_chắn.", "exampleEn": "The study found a possible link." },
+        { "text": " between tree cover and lower temperatures." }
+      ]
+    },
+    {
+      "kind": "error-marking", "id": "error-students-in-sample", "focus": "ielts-precision", "level": "C2", "pattern": "I13",
+      "word": "Most students in the sample reported using digital notes for revision.", "defVi": "Đa_số sinh_viên trong mẫu cho_biết họ dùng ghi_chú điện_tử để ôn_tập.", "meaningVi": "sinh_viên báo dùng ghi_chú điện_tử",
+      "segments": [
+        { "text": "Most students " },
+        { "wrong": "", "right": "in the sample ", "stroke": "caret", "explanationVi": "Thêm “in the sample” để giới_hạn kết_luận ở những sinh_viên đã được khảo_sát.", "exampleEn": "Most adults in the sample used a phone." },
+        { "wrong": "used", "right": "reported using", "stroke": "wave", "explanationVi": "“Reported using” cho biết đây là điều sinh_viên tự báo_cáo, không phải quan_sát trực_tiếp.", "exampleEn": "Participants reported using paper notes." },
+        { "text": " digital notes for revision." }
+      ]
+    }
+  ]
+}

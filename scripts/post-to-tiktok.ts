@@ -43,6 +43,10 @@
  *     --cover-at <0..1>  filmstrip fraction for Edit cover (default: .meta.json or 0.42)
  *     --no-cover         skip picking a cover frame
  *     --no-draft         stop on the Post screen instead of saving to Drafts
+ *     --publish          tap Post instead of Drafts: the clip goes live on the account.
+ *                        Proved by the profile's newest video being minutes old with this
+ *                        caption's hashtags; a run that finds it already there posts nothing
+ *                        again (exit 0), so a retry never doubles a post
  *     --sound <query>    search TikTok's sounds for this instead of the upbeat rotation
  *     --no-sound         leave the clip without a song
  *     --day <n>          the calendar day, recorded with the song (tiktok.ts passes it)
@@ -56,12 +60,22 @@
  * checklist, so the draft is not saved without one.
  */
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, openSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { setEmulatorClipboard } from "./lib/emulator-clipboard";
-import { isUnfitSound, isUsedSound, loadSoundLedger, recordSoundUse, soundCandidates } from "./lib/tiktok-sounds";
+import { MAX_HASHTAGS, TIKTOK_UNSETTLED_EXIT } from "./lib/tiktok-calendar";
+import { cardRegion, clipSignatures, judgeCover, screenSignature, type Box } from "./lib/cover-match";
+import {
+  isUnfitSound,
+  isUsedSound,
+  leastRecentlyUsed,
+  loadSoundLedger,
+  recordSoundUse,
+  soundCandidates,
+} from "./lib/tiktok-sounds";
 
 const TIKTOK_PACKAGES = [
   "com.zhiliaoapp.musically", // TikTok, most regions
@@ -93,6 +107,10 @@ const locationQuery = flag("location", DEFAULT_LOCATION);
 const coverAtFlag = flag("cover-at", "");
 const soundQuery = flag("sound", "");
 const dayFlag = flag("day", "");
+/** Post the clip instead of saving it as a draft (see --publish above). */
+const publishing = has("publish");
+/** Set the moment Post is tapped: a failure after it may have posted (TIKTOK_UNSETTLED_EXIT). */
+let postTapped = false;
 const SOUND_LEDGER = resolve(
   flag("sound-ledger", "") || join(dirname(new URL(import.meta.url).pathname), "data", "tiktok-sounds.json"),
 );
@@ -110,6 +128,48 @@ function adb(args: string[], opts: { quiet?: boolean } = {}) {
 /** The device's answer with the carriage returns adb's shell leaves behind stripped. */
 function shell(command: string): string {
   return adb(["shell", command], { quiet: true }).replace(/\r/g, "").trim();
+}
+
+/** A device command that gives up after `ms` (one hung for minutes on 2026-12-01). */
+function shellWithin(command: string, ms: number): { ok: boolean; out: string } {
+  const run = spawnSync("adb", [...(serial ? ["-s", serial] : []), "shell", command], { encoding: "utf8", timeout: ms });
+  return { ok: run.status === 0, out: (run.stdout ?? "").replace(/\r/g, "").trim() };
+}
+
+/** Whether the emulator itself reaches TikTok (the Mac reaching it says nothing about that). */
+function deviceOnline(): boolean {
+  const ping = shellWithin("ping -c 1 -W 3 www.tiktok.com", 10_000);
+  return ping.ok && / 1 received/.test(ping.out);
+}
+
+/**
+ * Make sure the emulator has internet before driving TikTok, repairing it if it can. After the
+ * Mac slept, the emulator kept running with no network (2026-12-01): TikTok showed "Something
+ * went wrong", found no songs and no location, and could not shorten the caption's link, and
+ * the run failed and retried into the same dead connection. Restarting the emulator's Wi-Fi,
+ * then airplane mode, brings it back; if neither does, the run stops before sending anything.
+ * @throws when the emulator stays offline
+ */
+async function ensureOnline(): Promise<void> {
+  if (deviceOnline()) return;
+  const repairs: [string, string[]][] = [
+    ["restarting the emulator's Wi-Fi", ["svc wifi disable", "svc wifi enable"]],
+    ["switching the emulator's airplane mode off and on", ["cmd connectivity airplane-mode enable", "cmd connectivity airplane-mode disable"]],
+  ];
+  for (const [what, [off, on]] of repairs) {
+    console.log(`→ the emulator has no internet; ${what}`);
+    shellWithin(off, 20_000);
+    await sleep(3000);
+    shellWithin(on, 20_000);
+    for (let i = 0; i < 10; i += 1) {
+      await sleep(3000);
+      if (deviceOnline()) {
+        console.log("  ✓ the emulator is online again");
+        return;
+      }
+    }
+  }
+  throw new Error("the emulator has no internet and could not be brought back; nothing was sent (try again once the Mac is online)");
 }
 
 function attachedDevices(): string[] {
@@ -176,7 +236,58 @@ function sdkForAvd(): string {
   );
 }
 
+/** Emulator processes already running this AVD (the qemu process carries `-avd <name>`). */
+function emulatorPidsForAvd(): number[] {
+  const run = spawnSync("pgrep", ["-f", `qemu-system.* -avd ${avd}( |$)`], { encoding: "utf8" });
+  return (run.stdout ?? "")
+    .split("\n")
+    .map((line) => Number(line.trim()))
+    .filter((pid) => pid > 0 && pid !== process.pid);
+}
+
+/**
+ * Wait for the pinned emulator to report a finished boot.
+ * @param seconds - how long to wait
+ * @param exited - reads the spawned emulator's exit code, null while it runs
+ * @returns whether it booted
+ */
+async function waitForBoot(seconds: number, exited: () => number | null = () => null): Promise<boolean> {
+  for (let waited = 0; waited < seconds; waited += 2) {
+    if (exited() !== null) {
+      const tail = readFileSync(BOOT_LOG, "utf8").trim().split("\n").slice(-4).join("\n  ");
+      throw new Error(`the emulator exited (code ${exited()}) before booting:\n  ${tail}`);
+    }
+    if (pinAvdDevice() && shell("getprop sys.boot_completed") === "1") return true;
+    await sleep(2000);
+  }
+  return false;
+}
+
 async function bootEmulator() {
+  // One already starting is waited for, never joined by a second: on 2026-11-23 a boot that
+  // passed its 6 minutes was left running, the retry started another on the same AVD, which
+  // died at once ("Running multiple emulators with the same AVD"), and so did every later post.
+  const leftover = emulatorPidsForAvd();
+  if (leftover.length) {
+    console.log(`→ ${avd} is already starting (pid ${leftover.join(", ")}); waiting for it`);
+    if (await waitForBoot(360)) return;
+    console.log(`  it did not finish booting; stopping it to start afresh`);
+    for (const pid of leftover) {
+      try {
+        process.kill(pid, "SIGTERM");
+      } catch {
+        // already gone
+      }
+    }
+    for (let i = 0; i < 30 && emulatorPidsForAvd().length; i += 1) await sleep(1000);
+    for (const pid of emulatorPidsForAvd()) {
+      try {
+        process.kill(pid, "SIGKILL");
+      } catch {
+        // already gone
+      }
+    }
+  }
   const sdk = sdkForAvd();
   console.log(`→ booting ${avd} (SDK ${sdk})`);
   const log = openSync(BOOT_LOG, "w");
@@ -195,16 +306,42 @@ async function bootEmulator() {
   emulator.on("exit", (code) => (exited = code ?? 1));
   emulator.unref();
   // Polled rather than `adb wait-for-device`, which waits forever on an emulator that has
-  // already died: the boot log says why, and this says so instead of hanging.
-  for (let i = 0; i < 180; i += 1) {
-    if (exited !== null) {
-      const tail = readFileSync(BOOT_LOG, "utf8").trim().split("\n").slice(-4).join("\n  ");
-      throw new Error(`the emulator exited (code ${exited}) before booting:\n  ${tail}`);
-    }
-    if (pinAvdDevice() && shell("getprop sys.boot_completed") === "1") return;
-    await sleep(2000);
-  }
+  // already died: the boot log says why, and this says so instead of hanging. A boot that
+  // is still going when this gives up is left running: the next try waits for it.
+  if (await waitForBoot(360, () => exited)) return;
   throw new Error(`${avd} did not finish booting in 6 minutes; see ${BOOT_LOG}`);
+}
+
+/** Free space on the device's /data, in KB. */
+function dataFreeKb(): number {
+  return Number(shell("df -k /data").split("\n").pop()?.trim().split(/\s+/)[3] ?? 0);
+}
+
+/**
+ * Give the device its space back after a post or a views reading: TikTok stopped, every app
+ * cache emptied (`pm trim-caches`: TikTok keeps every video it plays there, so swiping
+ * through the profile filled /data), and the clips pushed to DEVICE_DIR deleted (a deleted
+ * file leaves MediaStore by itself). Logins and settings are app data, which a trim leaves.
+ *
+ * Trimming once cost drafts: TikTok keeps a draft's song in its cache and drops a draft whose
+ * song is gone (2026-11-16). Nothing waits in Drafts since direct posting (2026-11-27), so
+ * this runs only after the post is live, never while one is being made.
+ * @param pkg - TikTok's package
+ */
+function freeDeviceSpace(pkg: string): void {
+  const before = dataFreeKb();
+  shell(`am force-stop ${pkg}`);
+  const clips = shell(`ls ${DEVICE_DIR}`)
+    .split("\n")
+    .map((f) => f.trim())
+    .filter((f) => f.endsWith(".mp4"));
+  for (const clip of clips) shell(`rm -f '${DEVICE_DIR}/${clip.replace(/'/g, "")}'`);
+  shell("pm trim-caches 999G");
+  const after = dataFreeKb();
+  console.log(
+    `→ freed ${Math.max(0, Math.round((after - before) / 1024))} MB (TikTok's cache, ${clips.length} pushed clip(s)); ` +
+      `/data has ${(after / 1_048_576).toFixed(1)} GB free`,
+  );
 }
 
 /**
@@ -303,16 +440,55 @@ function decodeXmlEntities(s: string): string {
 /** Whether the last dumpUi failed: true while a video plays, see waitForNode. */
 let lastDumpFailed = false;
 
+/** The no-idle screen reader (scripts/android/KDump.java, built by build-kdump.sh). */
+const KDUMP_LOCAL = join(dirname(new URL(import.meta.url).pathname), "android", "kdump.dex");
+const KDUMP_DEVICE = "/data/local/tmp/kdump.dex";
+const KDUMP_COMMAND = `CLASSPATH=/system/framework/uiautomator.jar:${KDUMP_DEVICE} app_process /system/bin KDump`;
+/** Whether the reader is on the device: only a success is kept, a miss is checked again. */
+let kdumpOnDevice = false;
+let kdumpWarned = false;
+
 /**
- * The screen's UI tree, or [] when uiautomator cannot take one. It cannot while TikTok's
- * feed plays a video ("could not get idle state"), and the file is removed first because
- * reading the previous dump in its place once had the script look at a screen long gone.
+ * Put the committed reader on the device unless the same build is already there.
+ * @returns whether it can be run
+ */
+function ensureKdump(): boolean {
+  if (kdumpOnDevice) return true;
+  if (!existsSync(KDUMP_LOCAL)) return false;
+  const want = createHash("md5").update(readFileSync(KDUMP_LOCAL)).digest("hex");
+  const have = () => shell(`md5sum ${KDUMP_DEVICE} 2>/dev/null`).split(/\s+/)[0];
+  if (have() !== want) adb(["push", KDUMP_LOCAL, KDUMP_DEVICE], { quiet: true });
+  kdumpOnDevice = have() === want;
+  if (!kdumpOnDevice && !kdumpWarned) {
+    kdumpWarned = true;
+    console.log("  ! the screen reader could not be put on the device; using uiautomator");
+  }
+  return kdumpOnDevice;
+}
+
+/**
+ * The screen's UI tree, or [] when it cannot be read.
+ *
+ * Read by KDump, which takes the tree at once. `uiautomator dump` first waits for a second
+ * with no accessibility events, and TikTok's playing videos never leave one: every dump of
+ * the feed, a video or the sound sheet's preview failed ("could not get idle state"), so
+ * runs crawled (2026-11-24: 20–30 s a dump for 4 h) and the script had to tap videos to
+ * pause them. uiautomator stays as the fallback, its file removed first because reading
+ * the previous dump in its place once had the script look at a screen long gone.
  */
 function dumpUi(): UiNode[] {
-  const out = shell("rm -f /sdcard/window_dump.xml; uiautomator dump /sdcard/window_dump.xml 2>&1");
-  lastDumpFailed = !out.includes("dumped to");
-  if (lastDumpFailed) return [];
-  const xml = shell("cat /sdcard/window_dump.xml");
+  let xml = "";
+  if (ensureKdump()) {
+    const out = adb(["shell", KDUMP_COMMAND], { quiet: true });
+    if (out.includes("<hierarchy")) xml = out;
+  }
+  if (!xml) {
+    const out = shell("rm -f /sdcard/window_dump.xml; uiautomator dump /sdcard/window_dump.xml 2>&1");
+    lastDumpFailed = !out.includes("dumped to");
+    if (lastDumpFailed) return [];
+    xml = shell("cat /sdcard/window_dump.xml");
+  }
+  lastDumpFailed = false;
   const nodes: UiNode[] = [];
   const nodeRe = /<node\s+([^>]+?)\/?\s*>/g;
   let m: RegExpExecArray | null;
@@ -415,6 +591,24 @@ function tapPoint(x: number, y: number) {
 /** Whether the on-screen keyboard is up, as the input method service reports it. */
 function keyboardShown(): boolean {
   return /mInputShown=true/.test(shell("dumpsys input_method"));
+}
+
+/**
+ * Whether the keyboard would take a tap at (x, y): the keyboard window's touchable region, as
+ * the window manager reports it. "Shown" alone is not enough: Gboard's floating mode is a
+ * narrow strip at the side that leaves the Post button free, yet reads as shown, and the
+ * check that asked only that held post 41 back on 2026-12-01.
+ */
+function keyboardCovers(x: number, y: number): boolean {
+  if (!keyboardShown()) return false;
+  const windows = shell("dumpsys window windows");
+  const at = windows.search(/Window\{[^}]*InputMethod\}:/);
+  if (at === -1) return true; // shown but unreadable: assume the worst
+  const region = /touchable region=SkRegion\(([^\n]*)\)/.exec(windows.slice(at, at + 4000))?.[1];
+  if (!region) return true;
+  return [...region.matchAll(/\((\d+),(\d+),(\d+),(\d+)\)/g)].some(
+    ([, l, t, r, b]) => x >= Number(l) && x < Number(r) && y >= Number(t) && y < Number(b),
+  );
 }
 
 /**
@@ -556,15 +750,47 @@ const warnings: string[] = [];
 const checks = { cover: false };
 
 /**
- * Pick the cover frame in TikTok's cover editor and prove it took: the Post screen's
- * preview must show a different picture after Save than before (TikTok's default cover is
- * the clip's first frame, the plain opening). The strip's thumbnails load after the strip
- * itself, and a drag on a strip still loading moved nothing while Save went through, so
- * the drag waits for them, is slow, and is checked on the editor's big preview too.
+ * Whether the Post screen's cover card shows the clip at `targetSec` (lib/cover-match): the
+ * card is compared with the clip's frames, and the hint page must match as well as any.
+ * @returns true or false, or null when it cannot be judged (no card on screen, no frames)
+ */
+let clipFrames: { clip: string; card: string; frames: ReturnType<typeof clipSignatures> } | null = null;
+async function coverShows(clip: string, targetSec: number): Promise<boolean | null> {
+  const ui = await readScreen();
+  const card = ui.find((n) => n.id.endsWith(":id/l1g"))?.bounds as Box | undefined;
+  const edit = ui.find((n) => n.text === "Edit cover")?.bounds as Box | undefined;
+  if (!card || !edit) return null;
+  const region = cardRegion(card, edit);
+  const png = spawnSync("adb", [...(serial ? ["-s", serial] : []), "exec-out", "screencap", "-p"], { maxBuffer: 64 * 1024 * 1024 });
+  const sig = png.status === 0 && png.stdout?.length ? screenSignature(png.stdout, region) : null;
+  if (!sig) return null;
+  try {
+    const key = String(card);
+    if (clipFrames?.clip !== clip || clipFrames.card !== key) clipFrames = { clip, card: key, frames: clipSignatures(clip, card, region) };
+  } catch (error) {
+    console.warn(`  ! ${(error as Error).message}`);
+    return null;
+  }
+  const judged = judgeCover(sig, clipFrames.frames, targetSec);
+  console.log(
+    `  cover looks like ${judged.bestSec.toFixed(1)}s of the clip (wanted ${targetSec.toFixed(1)}s): ${judged.ok ? "the hint page" : "another moment"}`,
+  );
+  return judged.ok;
+}
+
+/**
+ * Pick the cover frame in TikTok's cover editor and prove it took: the Post screen's card
+ * must show the clip's hint page (coverShows). Asking only whether it changed from TikTok's
+ * default first frame let the empty wash 2 s in through, and post 32 (“mechanical”) went up
+ * with it on 2026-11-27. The strip's thumbnails load after the strip itself, and a drag on
+ * a strip still loading moved nothing while Save went through, so the drag waits for them,
+ * is slow, and is checked on the editor's big preview too.
  * @param coverAt - where on the strip, 0..1
+ * @param clip - the clip on the device, as a local file, for the frame comparison
+ * @param settleMs - how long the editor is left after the drag before Save
  * @returns whether the Post screen now shows the chosen cover
  */
-async function setCover(coverAt: number): Promise<boolean> {
+async function setCover(coverAt: number, clip: string, settleMs: number): Promise<boolean> {
   const editCover = (await readScreen()).find((n) => n.text === "Edit cover");
   if (!editCover) {
     console.warn("  ! no Edit cover button");
@@ -618,7 +844,7 @@ async function setCover(coverAt: number): Promise<boolean> {
     const aim = targetLeft + (drag > 1 ? Math.round((targetLeft - box.bounds[0]) / 2) : 0);
     // The box's left edge stops a few px short of where the finger lifts (measured 4 px).
     adb(["shell", "input", "swipe", String(box.cx), String(strip.cy), String(aim + 8), String(strip.cy), "800"]);
-    await sleep(1200);
+    await sleep(settleMs);
     const after = await selector();
     landed = !!after && Math.abs(after.bounds[0] - targetLeft) <= 12;
     if (!landed) console.log(`  the cover selector stopped at ${after?.bounds[0] ?? "?"}px, not ${targetLeft}px; dragging again`);
@@ -629,8 +855,16 @@ async function setCover(coverAt: number): Promise<boolean> {
     throw new Error("the Post screen did not come back after the cover editor");
   }
   await sleep(1500); // the preview card redraws after the screen is back
-  const changed = signatureDiff(before, regionSignature(postPreview));
-  return changed > PICTURE_CHANGED;
+  const changed = signatureDiff(before, regionSignature(postPreview)) > PICTURE_CHANGED;
+  const duration = Number(
+    spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], { encoding: "utf8" }).stdout.trim(),
+  );
+  const right = duration > 0 ? await coverShows(clip, coverAt * duration) : null;
+  if (right === null) {
+    console.warn("  ! the cover could not be compared with the clip; only checked that it changed");
+    return changed;
+  }
+  return right;
 }
 
 /**
@@ -650,12 +884,19 @@ async function verifyBeforeSave(caption: string): Promise<void> {
   const placeRow = ui.find((n) => n.id.endsWith(":id/zrf") && n.text.toLowerCase().includes(locationQuery.toLowerCase()));
   const rows: [string, boolean | null, string][] = [
     ["song", has("no-sound") ? null : !!pickedSound, pickedSound ? `“${pickedSound.title}” by ${pickedSound.artist || "?"}` : "none on the clip"],
-    ["cover", has("no-cover") ? null : checks.cover, checks.cover ? "the chosen frame" : "still TikTok's default (first frame)"],
+    ["cover", has("no-cover") ? null : checks.cover, checks.cover ? "the hint page" : "not the hint page"],
     ["location", wantLocation ? !!placeRow : null, placeRow?.text ?? `“${locationQuery}” not selected`],
     ["description", has("no-caption") ? null : !!field && missingWords.length === 0,
       missingWords.length ? `missing ${missingWords.join(" ")}` : "the whole caption"],
     ["audience", ui.some((n) => n.text === "Everyone can view this post"), "everyone"],
-    ["drafts button", has("no-draft") ? null : !keyboardShown() && ui.some((n) => n.text === "Drafts"), "reachable"],
+    [
+      "drafts button",
+      has("no-draft") || publishing
+        ? null
+        : ((d) => !!d && !keyboardCovers(d.cx, d.cy))(ui.find((n) => n.text === "Drafts")),
+      "reachable",
+    ],
+    ["post button", publishing ? ((p) => !!p && !keyboardCovers(p.cx, p.cy))(postButton(ui)) : null, "reachable"],
   ];
   console.log("→ checking the post before saving");
   for (const [name, ok, detail] of rows) {
@@ -789,9 +1030,10 @@ async function useSearchResult(query: string, row: number): Promise<{ title: str
 /**
  * Put an upbeat song on the clip in TikTok's editor: walk the candidate searches and rows
  * (lib/tiktok-sounds), using each and reading back what it is, until one has never gone on
- * a draft; set the clip's silent track to 0 and the song to 80%; close the sheet; and check
- * the editor's top bar names the song. When every candidate is taken, the first is used
- * again and a warning says so.
+ * a kept draft or post; set the clip's silent track to 0 and the song to 80%; close the
+ * sheet; and check the editor's top bar names the song. When every candidate is taken, the
+ * one used longest ago goes on again (never the first by default, which put one song on 12
+ * posts running) and a warning says so.
  * @returns what was picked, for the ledger
  * @throws when any part fails; the caller turns it into a warning
  */
@@ -802,6 +1044,7 @@ async function addUpbeatSound(): Promise<PickedSound> {
   console.log(`→ choosing a song (${ledger.used.filter((u) => u.drafted).length} already used)`);
   await openSoundSheet();
   let chosen: PickedSound | null = null;
+  const tried: PickedSound[] = [];
   for (const { query, row } of candidates) {
     const track = await useSearchResult(query, row);
     const unfit = isUnfitSound(track.title, track.artist);
@@ -809,8 +1052,9 @@ async function addUpbeatSound(): Promise<PickedSound> {
       chosen = { ...track, query, row };
       break;
     }
+    if (!unfit) tried.push({ ...track, query, row });
     console.log(
-      `  “${track.title}” (${track.artist}) ${unfit ? "is no proper song" : "is already on a draft"}; next candidate`,
+      `  “${track.title}” (${track.artist}) ${unfit ? "is no proper song" : "is already used on TikTok"}; next candidate`,
     );
     // Picks made on top of a used track did not take (2026-11-16: four in a row still read
     // “Upbeat Funk”), so it comes off the clip before the next one is tried.
@@ -818,11 +1062,11 @@ async function addUpbeatSound(): Promise<PickedSound> {
     await openSoundSheet();
   }
   if (!chosen) {
-    const first = candidates[0]!;
-    const track = await useSearchResult(first.query, first.row);
-    chosen = { ...track, ...first };
+    const oldest = leastRecentlyUsed(ledger, tried) ?? { ...candidates[0]!, title: "", artist: "" };
+    const track = await useSearchResult(oldest.query, oldest.row);
+    chosen = { ...track, query: oldest.query, row: oldest.row };
     warnings.push(
-      `no fresh upbeat track in ${candidates.length} tries; “${chosen.title}” (${chosen.artist}) is used again`,
+      `no fresh upbeat track in ${candidates.length} tries; “${chosen.title}” (${chosen.artist}), the one used longest ago, goes on again`,
     );
   }
   if (await finishSoundSheet(chosen.title)) return chosen;
@@ -957,14 +1201,48 @@ async function prefillPostScreen(file: string) {
 
   // 1. Cover ("screenshot")
   if (!has("no-cover")) {
-    for (let attempt = 1; attempt <= 2 && !checks.cover; attempt += 1) {
-      checks.cover = await setCover(coverAt);
-      if (!checks.cover && attempt < 2) console.log("  the cover did not change; setting it again");
+    // Each try leaves the editor longer after the drag before Save, in case its preview
+    // was still catching up when the frame was taken.
+    const settle = [1200, 2500, 4000];
+    for (let attempt = 1; attempt <= settle.length && !checks.cover; attempt += 1) {
+      checks.cover = await setCover(coverAt, file, settle[attempt - 1]!);
+      if (!checks.cover && attempt < settle.length) console.log("  the cover is not the hint page; setting it again");
     }
   }
 
   // 2. Location
   if (!has("no-location") && locationQuery.toLowerCase() !== "none") {
+    // The picker opens over the Post screen, and the screen reader still lists the Post
+    // screen's fields under it, so "back on the Post screen" also needs the picker gone. A
+    // result tap that missed (the list settling under it, or the keyboard taking it) left
+    // the picker open on 2026-12-01, and the caption was then pasted into its search box.
+    const pickerOpen = (ui: UiNode[]) => ui.some((n) => n.text === "Add location" || n.text === "Search locations");
+    const backOnPost = async (ms: number) => {
+      const deadline = Date.now() + ms;
+      while (Date.now() < deadline) {
+        const ui = await readScreen();
+        if (!pickerOpen(ui) && ui.some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) return true;
+        await sleep(500);
+      }
+      return false;
+    };
+    const isPlace = (n: UiNode) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320;
+    /** Tap the place in the picker's results until the picker closes on it, three times at most. */
+    const pickResult = async (): Promise<boolean> => {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        await sleep(800); // let the results settle before reading where the row is
+        const result = (await readScreen()).find(isPlace);
+        if (!result) return false;
+        tapNode(result);
+        if (await backOnPost(6_000)) return true;
+        console.log("  the place was tapped but the picker stayed open; tapping it again");
+        if (keyboardShown()) {
+          adb(["shell", "input", "keyevent", "4"]); // closes only the keyboard; the picker stays
+          await sleep(700);
+        }
+      }
+      return false;
+    };
     const nodes = (await readScreen());
     const quickChip = nodes.find(
       (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 950 && n.cy < 1150,
@@ -980,14 +1258,9 @@ async function prefillPostScreen(file: string) {
       if (locRow) {
         console.log(`→ opening Location picker for "${locationQuery}"`);
         tapNode(locRow);
-        const match = await waitForNode(
-          (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320,
-          6_000,
-        );
+        const match = await waitForNode(isPlace, 6_000);
         if (match) {
-          tapNode(match);
-          located = true;
-          await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 10_000);
+          located = await pickResult();
         } else {
           const searchBox = (await readScreen()).find((n) => n.text === "Search locations");
           if (searchBox) {
@@ -998,32 +1271,31 @@ async function prefillPostScreen(file: string) {
               .replace(/[\u0300-\u036f]/g, "")
               .replace(/\s+/g, "%s");
             adb(["shell", "input", "text", asciiQuery]);
-            const searched = await waitForNode(
-              (n) => n.text.toLowerCase().includes(locationQuery.toLowerCase()) && n.cy > 320,
-              6_000,
-            );
-            if (searched) {
-              tapNode(searched);
-              located = true;
-              await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 10_000);
-            }
+            const searched = await waitForNode(isPlace, 6_000);
+            if (searched) located = await pickResult();
           }
         }
       }
     }
     if (!located) {
       console.warn(`  ! location "${locationQuery}" was not found`);
-      // A picker left open would hide the description and Drafts.
-      if (!(await readScreen()).some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) {
+      // A picker left open would hide the description and Drafts. With its search box
+      // focused, the first Back only closes the keyboard, so press until the Post screen shows.
+      for (let press = 0; press < 3 && !(await backOnPost(1_000)); press += 1) {
         adb(["shell", "input", "keyevent", "4"]);
-        await waitForNode((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"), 8_000);
+        await backOnPost(4_000);
       }
     }
   }
 
   // 3. Description
   if (!has("no-caption")) {
-    const descBox = (await readScreen()).find((n) => n.id.endsWith(":id/hb2") || n.text === "Add description...");
+    const screen = await readScreen();
+    // Never paste into a picker still open over the Post screen (its fields read through).
+    if (screen.some((n) => n.text === "Add location" || n.text === "Search locations")) {
+      throw new Error("the location picker is still open over the Post screen; nothing was saved");
+    }
+    const descBox = screen.find((n) => n.id.endsWith(":id/hb2") || n.text === "Add description...");
     if (!descBox) throw new Error("the Post screen has no description field");
     console.log("→ writing description");
     tapNode(descBox);
@@ -1032,13 +1304,23 @@ async function prefillPostScreen(file: string) {
     // The keyboard covers Drafts. Asked of Android, not read off the screen: an emoji
     // keyboard (Gboard keeps the last mode) hides the button while uiautomator still lists
     // it, so the tap meant for Drafts once landed on an emoji and nothing was saved.
-    for (let i = 0; i < 2 && keyboardShown(); i += 1) {
+    // Back closes the keyboard, but one Back too many leaves the Post screen for the editor,
+    // losing the post: on 2026-12-01 Android still reported a closed (floating) keyboard as
+    // shown, the second Back went through, and TikTok closed. So the keyboard's state is read
+    // only after it settles, and Back is never pressed while Post and Drafts are both on
+    // screen, uncovered.
+    const buttonsUp = async () => {
+      const ui = await readScreen();
+      return ui.some((n) => n.text === "Drafts") && ui.some((n) => n.text === "Post");
+    };
+    for (let i = 0; i < 2; i += 1) {
+      await sleep(1200);
+      if (!keyboardShown() || (i > 0 && (await buttonsUp()))) break;
       adb(["shell", "input", "keyevent", "4"]);
-      await sleep(700);
     }
-    if (!(await readScreen()).some((n) => n.text === "Drafts")) {
-      adb(["shell", "input", "keyevent", "4"]); // the keyboard covers Drafts
-      await sleep(700);
+    await sleep(800);
+    if (!(await readScreen()).some((n) => n.text === "Edit cover" || n.id.endsWith(":id/hb2"))) {
+      throw new Error("closing the keyboard left the Post screen; nothing was saved");
     }
     // The caption's tail can go missing as the keyboard closes (2026-11-16: "#b1"). Words
     // the field no longer holds are typed back at its end, once; the pre-save checklist
@@ -1064,7 +1346,16 @@ async function prefillPostScreen(file: string) {
   // 4. Every requirement, read off the Post screen, before anything is saved
   await verifyBeforeSave(caption);
 
-  // 5. Save to Drafts
+  // 5. Post it, or save it to Drafts
+  if (publishing) {
+    const post = postButton(await readScreen());
+    if (!post) throw new Error("the Post screen has no Post button; nothing was posted");
+    console.log("→ posting");
+    postTapped = true;
+    tapNode(post);
+    // main() proves it on the profile: the newest video is this one, minutes old.
+    return;
+  }
   if (!has("no-draft")) {
     const draftsBtn = await waitForNode((n) => n.text === "Drafts", 8_000);
     if (!draftsBtn) throw new Error("the Post screen has no Drafts button; nothing was saved");
@@ -1090,6 +1381,50 @@ async function prefillPostScreen(file: string) {
       }
     }
   }
+}
+
+/** The Post screen's own Post button (bottom right, beside Drafts), not a title or a tab. */
+function postButton(ui: UiNode[]): UiNode | undefined {
+  return ui.find((n) => n.text === "Post" && n.clickable && n.cy > 1800);
+}
+
+/** A caption's hashtags as TikTok keeps them: the first MAX_HASHTAGS, lower-cased. */
+function captionTags(caption: string): string[] {
+  return (caption.normalize("NFC").match(/#[^\s#…\u2060]+/gu) ?? []).slice(0, MAX_HASHTAGS).map((t) => t.toLowerCase());
+}
+
+/** Whether a video's age label says it went up within the last three hours. */
+function isFreshAge(age: string): boolean {
+  return /^(just now|now|\d+\s*[sm]\s*ago|[0-3]\s*h\s*ago)$/i.test(age.trim());
+}
+
+/**
+ * Whether the profile's newest video is the post with this caption: the same hashtags (the
+ * rotation gives neighbouring posts different sets) and an age of three hours at most.
+ */
+function isThisPost(video: VideoReading | null, caption: string): boolean {
+  if (!video) return false;
+  const want = captionTags(caption);
+  const got = video.tags.map((t) => t.toLowerCase());
+  return want.length > 0 && want.length === got.length && want.every((t) => got.includes(t)) && isFreshAge(video.age);
+}
+
+/**
+ * The profile's newest video, read open (TikTok is restarted on its profile for it), or
+ * null when the profile shows none or it cannot be read. TikTok is left on the profile.
+ */
+async function readNewestVideo(pkg: string): Promise<VideoReading | null> {
+  shell(`am force-stop ${pkg}`);
+  await sleep(800);
+  await readDraftCount(pkg); // opens the profile
+  const first = gridCounts(await readScreen())[0];
+  if (!first) return null;
+  tapPoint(first.cx, first.bounds[1] - 180);
+  await sleep(3000);
+  const video = await readOpenVideo();
+  shell("input keyevent KEYCODE_BACK");
+  await sleep(1000);
+  return video;
 }
 
 /**
@@ -1372,9 +1707,28 @@ async function main() {
     }
     shell("input keyevent KEYCODE_WAKEUP");
     shell("wm dismiss-keyguard");
+    await ensureOnline();
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     await readViews(tiktok, resolve(viewsOut), Number(flag("views-limit", "40")));
+    freeDeviceSpace(tiktok);
+    return;
+  }
+  if (has("online")) {
+    // Only check the emulator's internet, repairing it if it can (ensureOnline).
+    if (!pinAvdDevice()) throw new Error(`${avd} is not running`);
+    await ensureOnline();
+    console.log("✓ the emulator is online");
+    return;
+  }
+  if (has("clean")) {
+    if (!pinAvdDevice()) {
+      if (!has("boot")) throw new Error(`${avd} is not running. Start the emulator, or pass --boot to start it.`);
+      await bootEmulator();
+    }
+    const tiktok = findTikTok();
+    if (!tiktok) throw new Error("TikTok is not installed on the device.");
+    freeDeviceSpace(tiktok);
     return;
   }
   const retagPlan = flag("retag", "");
@@ -1385,6 +1739,7 @@ async function main() {
     }
     shell("input keyevent KEYCODE_WAKEUP");
     shell("wm dismiss-keyguard");
+    await ensureOnline();
     const tiktok = findTikTok();
     if (!tiktok) throw new Error("TikTok is not installed on the device.");
     const items = JSON.parse(readFileSync(resolve(retagPlan), "utf8")) as RetagItem[];
@@ -1406,18 +1761,15 @@ async function main() {
   // A screen asleep or locked swallows taps, and a dump of it holds nothing to find.
   shell("input keyevent KEYCODE_WAKEUP");
   shell("wm dismiss-keyguard");
+  await ensureOnline();
 
-  // No cache trim here any more. TikTok keeps a draft's downloaded song in its cache, and
-  // a draft whose song is gone is dropped: on 2026-11-16 every draft with a song vanished
-  // after runs that trimmed (`pm trim-caches`), while one without a song survived a trim.
-  // When /data runs short, the run stops instead, plainly, before saving anything; freeing
-  // space (TikTok's own "Free up space", posting drafts) is a person's call.
-  const dataFreeKb = () => Number(shell("df -k /data").split("\n").pop()?.trim().split(/\s+/)[3] ?? 0);
+  // Space is freed after each post and each views reading (freeDeviceSpace), never before a
+  // post: when /data still runs short, the run stops plainly, before sending anything.
   const freeKb = dataFreeKb();
   console.log(`  /data has ${(freeKb / 1_048_576).toFixed(1)} GB free`);
   if (freeKb < 500 * 1024) {
     throw new Error(
-      `the emulator has only ${Math.round(freeKb / 1024)} MB free on /data: free space in TikTok (Settings › Free up space › Cache) or post drafts first`,
+      `the emulator has only ${Math.round(freeKb / 1024)} MB free on /data: npm run tiktok -- clean`,
     );
   }
 
@@ -1456,7 +1808,21 @@ async function main() {
   // Reading it also warms TikTok up on its home screen: a share sent straight into a cold
   // TikTok often hung on a black screen or an "isn't responding" dialog.
   const draftsBefore = await readDraftCount(tiktok);
-  if (!has("no-draft")) console.log(`  ${draftsBefore} draft(s) in TikTok before this one`);
+  if (!has("no-draft") && !publishing) console.log(`  ${draftsBefore} draft(s) in TikTok before this one`);
+  // The caption prefillPostScreen will type, worked out the same way.
+  const caption = explicitCaption || buildAutoCaption(inferShareCode(file, readClipMeta(file)));
+  if (publishing) {
+    // A run that posted but could not prove it, retried, must not post the clip again.
+    const newest = await readNewestVideo(tiktok);
+    if (isThisPost(newest, caption)) {
+      console.log(`\n✓ already live on TikTok (newest video, ${newest!.age}): nothing posted again`);
+      freeDeviceSpace(tiktok);
+      return;
+    }
+    shell(`am force-stop ${tiktok}`);
+    await sleep(800);
+    await readDraftCount(tiktok); // warm TikTok up on its home screen again
+  }
 
   const component = findShareActivity(tiktok);
   // --grant-read-uri-permission is what lets TikTok read a URI owned by MediaProvider, but
@@ -1512,7 +1878,19 @@ async function main() {
 
   await prefillPostScreen(file);
 
-  if (!has("no-draft")) {
+  if (publishing) {
+    // The upload runs in the background after Post; the video shows on the profile when done.
+    let live = false;
+    for (let attempt = 0; attempt < 6 && !live; attempt += 1) {
+      await sleep(attempt === 0 ? 20_000 : 30_000);
+      live = isThisPost(await readNewestVideo(tiktok), caption);
+    }
+    if (!live) {
+      throw new Error("Post was tapped, but the profile's newest video is not this one after 3 minutes: check TikTok before posting it again");
+    }
+    console.log("  ✓ the profile's newest video is this post");
+    freeDeviceSpace(tiktok);
+  } else if (!has("no-draft")) {
     const draftsAfter = await readDraftCount(tiktok);
     if (draftsAfter !== draftsBefore + 1) {
       throw new Error(`TikTok holds ${draftsAfter} draft(s), expected ${draftsBefore + 1}; the draft was not saved`);
@@ -1527,12 +1905,15 @@ async function main() {
       code: postCode,
       at: new Date().toISOString(),
       clip: basename(file),
+      // A live post keeps its song as surely as a draft does.
       drafted: !has("no-draft"),
     });
   }
   for (const warning of warnings) console.warn(`! ${warning}`);
   console.log(
-    has("no-draft")
+    publishing
+      ? `\n✓ Posted on TikTok with ${pickedSound ? "a song, " : ""}cover, location, and description.`
+      : has("no-draft")
       ? `\n✓ TikTok Post screen is prefilled (${pickedSound ? "song, " : ""}cover, location, description). Review and tap Post.`
       : `\n✓ Draft saved in TikTok with ${pickedSound ? "a song, " : ""}cover, location, and description prefilled. Open Drafts and tap Post.`,
   );
@@ -1545,5 +1926,6 @@ main().catch((error) => {
     const snapshot = saveFailureSnapshot();
     if (snapshot) console.error(`  screen at the failure: ${snapshot}.png (UI tree beside it)`);
   }
-  process.exitCode = 1;
+  // A failure before Post was tapped sent nothing; one after it may have posted.
+  process.exitCode = postTapped ? TIKTOK_UNSETTLED_EXIT : 1;
 });

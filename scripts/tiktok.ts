@@ -12,9 +12,12 @@
  *   swap      give a day a different word
  *   caption   print a day's caption and copy it (the emulator shares the Mac's clipboard)
  *   handoff   save a day's clip as a TikTok draft in the emulator (post-to-tiktok.ts), with
- *             its calendar caption, and mark it drafted
- *   draft-due hand off every rendered post due from today until --hours from now (what the
- *             unattended job runs, scripts/tiktok-auto.ts); fails if any is not drafted
+ *             its calendar caption, and mark it drafted; with --publish, post it on TikTok
+ *             instead and mark it posted (a retry finds it live and posts nothing again)
+ *   draft-due hand off every rendered post due from today until --hours from now as a draft;
+ *             fails if any is not drafted (by hand only since 2026-11-27)
+ *   tiktok-due post on TikTok the oldest post whose time has come, 2 h after the last TikTok
+ *             post, after reading the profile (what the publish job runs at each post time)
  *   publish   post a day now: a Reel of the clip on the Facebook Page, a carousel of the
  *             finished pages on Instagram, a Short on YouTube (scripts/lib/youtube-publish.ts)
  *             (scripts/lib/meta-publish.ts); what the /posting page's buttons run
@@ -64,6 +67,11 @@
  *   npm run tiktok -- publish-due [--dry-run]
  *   npm run tiktok -- meta-setup [--page <id or name>]
  *   npm run tiktok -- views [--limit 40]   (read TikTok views in the emulator; hashtag experiment)
+ *   npm run tiktok -- clean   (empty TikTok's cache and delete pushed clips on the emulator; done after every post too)
+ *   npm run tiktok -- platform-views   (a views snapshot of the last 14 days' posts on Facebook, Instagram, YouTube and Threads)
+ *   npm run tiktok -- tags-report      (each rotated hashtag's and Threads topic's effect on views, at 3 days old)
+ *   npm run tiktok -- threads-topics   (views and likes of Threads posts by topic, from Threads' insights)
+ *   npm run tiktok -- youtube-frames   (which frame each recent Short shows in YouTube's feed; exits 3 if one is the answer)
  *   npm run tiktok -- hashtags            (each test hashtag's views so far)
  *   npm run tiktok -- retag [6-20] [--dry-run]  (edit posted videos' hashtags: even posts new, odd control)
  *   npm run tiktok -- exported [add <code> --where tiktok --ref <link or note> [--at 2026-10-20]]
@@ -72,26 +80,28 @@
  * exists only there, and records in real time: about a minute a day.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WORD_HOOK } from "../src/features/vocabulary/lib/first-visit";
 import { updateJsonFile } from "./lib/locked-file";
 import { findLiveAfterError } from "./lib/live-after-error";
-import { exchangeForPageToken, loadMetaConfig, metaReady, publishCarousel, publishReel, recentUploads, setFacebookCover, writeEnvLocal } from "./lib/meta-publish";
+import { exchangeForPageToken, loadMetaConfig, metaReady, postCounts, publishCarousel, publishReel, recentUploads, setFacebookCover, writeEnvLocal } from "./lib/meta-publish";
 import { SOUNDS_DIRS, listSongs, mediaDuration, mixSong, songTitle } from "./lib/music-mix";
 import { OPEN_MUSIC_QUERIES, creditLine, isOpenSong, openSongId, pickOpenTrack, searchOpenTracks } from "./lib/open-music";
-import { loadYouTubeConfig, publishShort, recentShorts, youtubeReady, youtubeSetup } from "./lib/youtube-publish";
+import { loadYouTubeConfig, publishShort, recentShorts, shortStatistics, youtubeReady, youtubeSetup } from "./lib/youtube-publish";
 import {
   loadThreadsConfig,
   publishThreadsCarousel,
   recentThreads,
   refreshThreadsToken,
+  threadsInsights,
   threadsReady,
   threadsSetup,
 } from "./lib/threads-publish";
 import { renderCarousel } from "./render-carousel";
+import { imageSignature, nearestMoment, wholeClipSignatures } from "./lib/cover-match";
 import {
   EXPERIMENT_FIRST_POST,
   HASHTAG_GROUPS,
@@ -100,10 +110,15 @@ import {
   experimentTags,
   rotationTags,
   hashtagReport,
-  matchSnapshot,
+  assignVideos,
   parseAgeDays,
   withExperimentTags,
   type ViewSnapshot,
+  PLATFORM_HASHTAG_GROUPS,
+  PLATFORM_ROTATION_FIRST_POST,
+  platformTags,
+  tagReport,
+  type RotatedPlatform,
 } from "./lib/hashtag-experiment";
 import { siteAddress, withScheme } from "../src/features/vocabulary/lib/target-language";
 import {
@@ -147,7 +162,12 @@ import {
   mixedClipPath,
   postTimeMs,
   isPostLevel,
+  MAX_HASHTAGS,
   MIN_POST_LEVEL,
+  nextTikTokPost,
+  postsDueOnTikTok,
+  TIKTOK_UNSETTLED_EXIT,
+  threadsTopicFor,
   carouselSlides,
   calendarExportRef,
   exportConflicts,
@@ -602,7 +622,7 @@ async function render() {
       console.log(`  ! no carousel for day ${day.day} (${(error as Error).message}); Instagram waits for: npm run tiktok -- carousel --day ${day.day}`);
     }
   }
-  console.log(`\n✓ ${chosen.length} clip(s) ready. Upload them in TikTok Studio, then: npm run tiktok -- mark <days> scheduled`);
+  console.log(`\n✓ ${chosen.length} clip(s) ready; each goes out at its time from the publish job`);
 }
 
 /** The account the carousel's closing page names: the channel's own Instagram. */
@@ -693,16 +713,35 @@ function status() {
     `  posted ${s.counts.posted} · scheduled ${s.counts.scheduled} · drafted ${s.counts.drafted} · rendered ${s.counts.rendered} · planned ${s.counts.planned} · missed ${s.counts.missed}`,
   );
   console.log(`  streak: ${s.streak} post(s) out in a row`);
-  console.log(`  scheduled through ${dayLabel(s.scheduledThrough)}: ${daysAhead(s.scheduledThrough)} day(s) in hand`);
   console.log(`  rendered through ${dayLabel(s.renderedThrough)}: ${daysAhead(s.renderedThrough)} day(s) of clips`);
+  // Since 2026-11-27 the publish job posts on TikTok itself, one per run, 2 h apart: a post
+  // past its time with a clip is waiting its turn, not something to mark by hand.
+  const queued = postsDueOnTikTok(calendar, Date.now());
+  if (queued.length) {
+    const next = nextTikTokPost(calendar, Date.now());
+    console.log(
+      `  waiting to go up on TikTok: ${queued.map((d) => d.day).join(", ")} ` +
+        `(${next ? `post ${next.day} at the next publish run` : "the next one 2 h after the last TikTok post"})`,
+    );
+  }
 
   const warnings: string[] = [];
-  for (const day of s.overdue) {
-    warnings.push(`post ${day.day} (${day.date}) has gone but is still "${day.status}": mark it posted (with --url) or missed`);
+  for (const day of s.overdue.filter((d) => !d.clip)) {
+    warnings.push(`post ${day.day} (${day.date}) is past its time with no clip: npm run tiktok -- render --day ${day.day}`);
   }
-  if (s.todayDay <= total) {
-    if (daysAhead(s.scheduledThrough) < 3) warnings.push("fewer than 3 days are scheduled: upload the next clips in TikTok Studio");
-    if (daysAhead(s.renderedThrough) < 14) warnings.push("fewer than 14 days have clips: npm run tiktok -- render");
+  for (const day of calendar.days.filter((d) => d.platforms?.youtube?.feedFrame?.shows === "answer")) {
+    warnings.push(`post ${day.day}'s YouTube Short shows the answer in the Shorts feed: pick another frame in YouTube Studio (${day.platforms!.youtube!.url})`);
+  }
+  for (const day of calendar.days.filter((d) => d.tiktokTry && d.status !== "posted")) {
+    warnings.push(`post ${day.day} may be on TikTok (a try at ${day.tiktokTry} ended after Post); the next run reads the profile first`);
+  }
+  const oldest = queued[0];
+  if (oldest && Date.now() - postTimeMs(oldest, calendar.postTime) > 3 * 86_400_000) {
+    warnings.push(`post ${oldest.day} (${oldest.date}) has waited over 3 days for TikTok: see logs/tiktok-auto/*-publish.log`);
+  }
+  // The render job keeps the next 6 posts in clips; under 3 days means it has been failing.
+  if (s.todayDay <= total && daysAhead(s.renderedThrough) < 3) {
+    warnings.push("fewer than 3 days have clips: npm run tiktok -- render (the 03:00 render job may be failing)");
   }
   for (const clash of describeConflicts(calendar, syncExported(calendar))) {
     warnings.push(`${clash}: npm run tiktok -- swap ${/^post (\d+)/.exec(clash)![1]}`);
@@ -824,7 +863,15 @@ function refuseBelowFloor(day: CalendarDay) {
 function draftDay(day: CalendarDay, pass: string[]): boolean {
   if (!day.clip) throw new Error(`day ${day.day} has no clip yet: npm run tiktok -- render --day ${day.day}`);
   refuseBelowFloor(day);
+  // A word goes to TikTok once. Read the calendar as it is now, not the copy the caller holds.
+  const current = postOf(loadCalendar(), day.day);
+  if (current.status === "posted") {
+    throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
+  }
   console.log(`\n── post ${day.day} (${day.date} ${day.time ?? ""}) · ${day.level} · “${day.word}” ${day.code}`);
+  const publishing = pass.includes("--publish");
+  // Marked before the poster runs, so a run killed after Post leaves a trace (tiktokTry).
+  if (publishing) updateCalendar((calendar) => void (postOf(calendar, day.day).tiktokTry = now()));
   const attempt = () =>
     spawnSync(
       "npx",
@@ -842,33 +889,345 @@ function draftDay(day: CalendarDay, pass: string[]): boolean {
         ...pass,
       ],
       { stdio: "inherit", cwd: ROOT },
-    ).status === 0;
+    ).status;
   // One retry: the poster starts TikTok from scratch each time, so a popup or a slow first
-  // start that sank the first attempt is usually gone on the second.
-  if (!attempt()) {
+  // start that sank the first attempt is usually gone on the second. A direct post is tried
+  // again only when nothing was sent (exit 1); after Post was tapped, or a run killed by a
+  // signal (null), tiktokTry stays and the next try reads the whole profile first.
+  let code = attempt();
+  if (code !== 0 && (!publishing || code === 1)) {
     console.log(`  post ${day.day} failed; trying once more`);
-    if (!attempt()) return false;
+    code = attempt();
+  }
+  if (code !== 0) {
+    if (publishing && code === 1) updateCalendar((calendar) => void (postOf(calendar, day.day).tiktokTry = null));
+    if (publishing && code !== 1) {
+      console.log(`  post ${day.day} may be on TikTok (exit ${code ?? "by signal"}); the next try checks the profile first`);
+    }
+    return false;
   }
   if (pass.includes("--no-draft")) return true;
   // Onto the calendar as it is now: it may have moved on while TikTok was being driven.
   updateCalendar((calendar) => {
     const saved = postOf(calendar, day.day);
-    saved.status = "drafted";
-    saved.draftedAt = now();
+    if (publishing) {
+      saved.status = "posted";
+      saved.postedAt = now();
+      saved.tiktokTry = null;
+    } else {
+      saved.status = "drafted";
+      saved.draftedAt = now();
+    }
     saved.tiktokTags = experimentTags(day.day);
   });
   return true;
 }
 
-function handoff() {
+async function handoff() {
   const day = dayWithClip();
-  const pass = ["no-draft", "no-location", "no-cover", "no-sound"].filter((f) => rest.includes(`--${f}`)).map((f) => `--${f}`);
+  const pass = ["no-draft", "publish", "no-location", "no-cover", "no-sound"].filter((f) => rest.includes(`--${f}`)).map((f) => `--${f}`);
+  if (pass.includes("--publish") && postOf(loadCalendar(), day.day).tiktokTry) await refuseIfMaybeLive(day);
   if (!draftDay(day, pass)) process.exit(1);
   console.log(
-    pass.includes("--no-draft")
+    pass.includes("--publish")
+      ? `\n✓ post ${day.day} is live on TikTok`
+      : pass.includes("--no-draft")
       ? `\nAfter posting: npm run tiktok -- mark ${day.day} posted --url <link>`
       : `\n✓ post ${day.day} drafted. Post it from TikTok's Drafts in the emulator, then: npm run tiktok -- mark ${day.day} posted --url <link>`,
   );
+}
+
+/**
+ * Whether TikTok may already have a post, read off the whole profile now (every video opened
+ * in turn, minutes of swiping). Only after an unsettled try (tiktokTry): every TikTok post
+ * goes through draftDay, which records it, so otherwise the calendar is the record, and the
+ * poster still checks the profile's newest video itself before tapping Post. Reading every
+ * video before every post (2026-11-27 to 11-29) was swiping that told nothing new.
+ *
+ * Why there is a check at all: on 2026-11-27 post 25 (“discourse”) still read "drafted"
+ * though a hand-posted draft had been up two days, and it was posted a second time.
+ * @returns "live" (now matched, and marked posted), "unclear" (a video with its tag set that
+ *   could not be told apart), or "clear"
+ */
+async function tiktokHas(day: CalendarDay): Promise<"live" | "unclear" | "clear"> {
+  console.log(`→ reading TikTok's profile before posting ${day.day}`);
+  const reading = await views();
+  const current = postOf(loadCalendar(), day.day);
+  if (current.status === "posted") return "live";
+  return reading.undecidedTags.includes(tagKey(tiktokTagsOf(current))) ? "unclear" : "clear";
+}
+
+/** Stop unless TikTok is known not to have the post. @throws naming what was found */
+async function refuseIfMaybeLive(day: CalendarDay) {
+  const found = await tiktokHas(day);
+  if (found === "live") throw new Error(`post ${day.day} (“${day.word}”) is already on TikTok; nothing is sent again`);
+  if (found === "unclear") {
+    throw new Error(
+      `a video on TikTok has post ${day.day}'s hashtags and cannot be told apart from it; check the profile, ` +
+        `then: npm run tiktok -- mark ${day.day} posted (if it is there)`,
+    );
+  }
+}
+
+/**
+ * Post on TikTok the oldest post whose time has come, one per run and TIKTOK_SPACING_MS after
+ * the last (nextTikTokPost): what the publish job runs at each post time. A post the profile
+ * shows is live already is recorded and the next due one is tried; one that cannot be told
+ * apart from a video there stops the run, unsent, for a person to check.
+ */
+async function tiktokDue() {
+  for (let tries = 0; tries < 5; tries += 1) {
+    const day = nextTikTokPost(loadCalendar(), Date.now());
+    if (!day) {
+      const due = postsDueOnTikTok(loadCalendar(), Date.now()).length;
+      console.log(due ? `${due} post(s) due on TikTok; the next goes up 2 h after the last` : "Nothing is due on TikTok");
+      return;
+    }
+    const found = day.tiktokTry ? (console.log(`  a try at ${day.tiktokTry} may have posted ${day.day}`), await tiktokHas(day)) : "clear";
+    if (found === "live") {
+      console.log(`  post ${day.day} (“${day.word}”) is already on TikTok; recorded, nothing sent`);
+      continue;
+    }
+    if (found === "unclear") await refuseIfMaybeLive(day);
+    if (!draftDay(day, ["--publish"])) throw new Error(`post ${day.day} (“${day.word}”) was not posted on TikTok`);
+    const left = postsDueOnTikTok(loadCalendar(), Date.now()).length;
+    console.log(`\n✓ post ${day.day} is live on TikTok${left ? `; ${left} more due, each 2 h after the last` : ""}`);
+    return;
+  }
+}
+
+const PLATFORM_VIEWS_FILE = join(ROOT, "scripts/data/platform-views.ndjson");
+
+/** One reading of one post on Facebook, Instagram, YouTube or Threads (platform-views). */
+type PlatformSnapshot = {
+  at: string;
+  platform: PublishPlatform;
+  post: number;
+  /** Views; Instagram lets the app read only likes and comments, so it has null here. */
+  views: number | null;
+  /** Likes (Instagram: likes and comments). */
+  likes: number;
+  /** Days since it went live on that platform. */
+  ageDays: number;
+};
+
+/**
+ * Read the views of every post of the last 14 days on Facebook, Instagram, YouTube and
+ * Threads, and append them to scripts/data/platform-views.ndjson, so tags-report can judge
+ * each rotated hashtag (hashtag-experiment platformTags) and Threads topic at one age. Run
+ * daily by the 13:30 job; a platform that fails is passed over, the others are kept.
+ */
+async function platformViews() {
+  const calendar = loadCalendar();
+  const started = Date.now();
+  const at = now();
+  const rows: PlatformSnapshot[] = [];
+  const live = (platform: PublishPlatform) =>
+    calendar.days.filter((d) => {
+      const track = d.platforms?.[platform];
+      return track?.status === "posted" && !!track.id && started - Date.parse(track.at ?? "") < 14 * 86_400_000;
+    });
+  const ageOf = (day: CalendarDay, platform: PublishPlatform) => (started - Date.parse(day.platforms![platform]!.at!)) / 86_400_000;
+  const tryPlatform = async (platform: PublishPlatform, read: () => Promise<void>) => {
+    try {
+      await read();
+    } catch (error) {
+      console.log(`  ! ${platform}: ${(error as Error).message.split("\n")[0]}`);
+    }
+  };
+  await tryPlatform("youtube", async () => {
+    const config = loadYouTubeConfig(ROOT);
+    if (youtubeReady(config)) return;
+    const days = live("youtube");
+    const stats = await shortStatistics(config, days.map((d) => d.platforms!.youtube!.id!));
+    for (const day of days) {
+      const found = stats.get(day.platforms!.youtube!.id!);
+      if (found) rows.push({ at, platform: "youtube", post: day.day, views: found.views, likes: found.likes, ageDays: ageOf(day, "youtube") });
+    }
+  });
+  for (const platform of ["facebook", "instagram"] as const) {
+    await tryPlatform(platform, async () => {
+      const config = loadMetaConfig(ROOT);
+      if (metaReady(config, platform)) return;
+      for (const day of live(platform)) {
+        const counts = await postCounts(config, platform, day.platforms![platform]!.id!);
+        rows.push({ at, platform, post: day.day, ...counts, ageDays: ageOf(day, platform) });
+      }
+    });
+  }
+  await tryPlatform("threads", async () => {
+    const config = loadThreadsConfig(ROOT);
+    if (!config.accessToken) return;
+    for (const day of live("threads")) {
+      const counts = await threadsInsights(config, day.platforms!.threads!.id!);
+      rows.push({ at, platform: "threads", post: day.day, ...counts, ageDays: ageOf(day, "threads") });
+    }
+  });
+  if (rows.length) appendFileSync(PLATFORM_VIEWS_FILE, rows.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  const by = (platform: string) => rows.filter((r) => r.platform === platform).length;
+  console.log(`✓ ${rows.length} reading(s): YouTube ${by("youtube")}, Facebook ${by("facebook")}, Instagram ${by("instagram")}, Threads ${by("threads")}`);
+}
+
+function loadPlatformViews(): PlatformSnapshot[] {
+  if (!existsSync(PLATFORM_VIEWS_FILE)) return [];
+  return readFileSync(PLATFORM_VIEWS_FILE, "utf8")
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line) as PlatformSnapshot);
+}
+
+/**
+ * Each rotated hashtag's effect on Facebook, Instagram and YouTube, and each Threads topic's,
+ * from every post's first reading at VIEWS_AGE_DAYS or older (platform-views). Instagram is
+ * judged on likes and comments, the only numbers it gives this app.
+ */
+function tagsReport() {
+  const snapshots = loadPlatformViews();
+  const calendar = loadCalendar();
+  for (const platform of ["facebook", "instagram", "youtube"] as RotatedPlatform[]) {
+    const report = tagReport(
+      snapshots
+        .filter((s) => s.platform === platform)
+        .map((s) => ({ at: s.at, post: s.post, views: s.views ?? s.likes, ageDays: s.ageDays })),
+      PLATFORM_HASHTAG_GROUPS[platform],
+      (post) => platformTags(platform, post),
+    );
+    const metric = platform === "instagram" ? "likes and comments" : "views";
+    // The same measure for the posts before the rotation, which all carried one fixed set.
+    const fixed = new Map<number, number>();
+    for (const s of snapshots.filter((x) => x.platform === platform).sort((a, b) => a.at.localeCompare(b.at))) {
+      if (s.post < PLATFORM_ROTATION_FIRST_POST && s.ageDays >= VIEWS_AGE_DAYS && !fixed.has(s.post)) fixed.set(s.post, s.views ?? s.likes);
+    }
+    const fixedSorted = [...fixed.values()].sort((a, b) => a - b);
+    const rotatedSorted = report.measured.map((m) => m.views).sort((a, b) => a - b);
+    const mid = (list: number[]) => (list.length ? list[Math.floor(list.length / 2)] : "–");
+    console.log(`\n━━ ${platform}: ${report.measured.length} post(s) measured at ${VIEWS_AGE_DAYS} days, by ${metric}`);
+    console.log(`  median ${mid(rotatedSorted)} with rotated tags, against ${mid(fixedSorted)} over ${fixedSorted.length} post(s) with the fixed set`);
+    if (!report.measured.length) continue;
+    for (const group of PLATFORM_HASHTAG_GROUPS[platform]) {
+      console.log(`  ${group.name}`);
+      for (const e of report.effects.filter((row) => row.group === group.name)) {
+        const ratio = e.ratio === null ? "     –" : `${e.ratio >= 1 ? "+" : "−"}${Math.abs(Math.round((e.ratio - 1) * 100))}%`.padStart(6);
+        console.log(`    ${e.tag.padEnd(22)} ${ratio}  ${e.posts} post(s)  median ${e.medianViews ?? "–"}`);
+      }
+    }
+    console.log(`  best so far: ${report.best.join(" ")}${report.measured.length < ROUND_POSTS ? " (too few posts to trust yet)" : ""}`);
+  }
+  // Threads: one topic per post, from the post's first reading at the comparison age.
+  const first = new Map<number, PlatformSnapshot>();
+  for (const s of snapshots.filter((x) => x.platform === "threads").sort((a, b) => a.at.localeCompare(b.at))) {
+    if (s.ageDays >= VIEWS_AGE_DAYS && !first.has(s.post)) first.set(s.post, s);
+  }
+  const byTopic = new Map<string, number[]>();
+  for (const s of first.values()) {
+    const topic = postOf(calendar, s.post).platforms?.threads?.topic ?? "hoctienganh (before topics)";
+    byTopic.set(topic, [...(byTopic.get(topic) ?? []), s.views ?? 0]);
+  }
+  console.log(`\n━━ threads: ${first.size} post(s) measured at ${VIEWS_AGE_DAYS} days, by topic`);
+  for (const [topic, views] of [...byTopic].sort((a, b) => b[1].length - a[1].length)) {
+    const sorted = [...views].sort((a, b) => a - b);
+    console.log(`    ${topic.padEnd(28)} ${String(sorted.length).padStart(3)} post(s)  median ${sorted[Math.floor(sorted.length / 2)]} views  best ${sorted.at(-1)}`);
+  }
+}
+
+/**
+ * Threads posts' views, likes and replies by topic (THREADS_TOPICS), read from Threads'
+ * insights, to see which topic reaches people. Posts from before topics were chosen fall
+ * under the one Threads gave them ("hoctienganh"). Views keep growing for a few days, so a
+ * topic is judged on posts at least 3 days old.
+ */
+async function threadsTopics() {
+  const config = loadThreadsConfig(ROOT);
+  if (!config.accessToken) throw new Error("Threads is not connected (no THREADS_ACCESS_TOKEN)");
+  const graph = async <T>(path: string, params: Record<string, string>) => {
+    const url = new URL(`https://graph.threads.net/v1.0/${path}`);
+    for (const [key, value] of Object.entries({ ...params, access_token: config.accessToken! })) url.searchParams.set(key, value);
+    const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`Threads ${path}: ${res.status} ${(await res.text()).slice(0, 200)}`);
+    return (await res.json()) as T;
+  };
+  const posts = await graph<{ data?: { id: string; timestamp?: string; topic_tag?: string }[] }>("me/threads", {
+    fields: "id,timestamp,topic_tag",
+    limit: "100",
+  });
+  const byTopic = new Map<string, { views: number[]; likes: number; replies: number; young: number }>();
+  for (const post of posts.data ?? []) {
+    const topic = post.topic_tag ?? "(none)";
+    const row = byTopic.get(topic) ?? { views: [], likes: 0, replies: 0, young: 0 };
+    byTopic.set(topic, row);
+    if (Date.now() - Date.parse(post.timestamp ?? "") < 3 * 86_400_000) {
+      row.young += 1;
+      continue;
+    }
+    const insights = await graph<{ data?: { name: string; values?: { value: number }[] }[] }>(`${post.id}/insights`, {
+      metric: "views,likes,replies",
+    });
+    const metric = (name: string) => insights.data?.find((m) => m.name === name)?.values?.[0]?.value ?? 0;
+    row.views.push(metric("views"));
+    row.likes += metric("likes");
+    row.replies += metric("replies");
+  }
+  console.log("Threads posts 3+ days old, by topic:\n");
+  for (const [topic, row] of [...byTopic].sort((a, b) => b[1].views.length - a[1].views.length)) {
+    const sorted = [...row.views].sort((a, b) => a - b);
+    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : "-";
+    console.log(
+      `  ${topic.padEnd(22)} ${String(sorted.length).padStart(3)} post(s)  median ${String(median).padStart(4)} views  ` +
+        `best ${sorted.at(-1) ?? "-"}  ${row.likes} like(s)  ${row.replies} repl${row.replies === 1 ? "y" : "ies"}` +
+        (row.young ? `  (+${row.young} too new)` : ""),
+    );
+  }
+}
+
+/** Exit code of youtube-frames when a Short's feed picture shows the answer. */
+const FEED_SHOWS_ANSWER_EXIT = 3;
+
+/**
+ * Which frame each Short of the last 10 days shows in YouTube's Shorts feed (its oar2
+ * picture), judged against the clip: on or after the moment the answer appears (the clip's
+ * revealFraction, recorded at render) gives the word away. YouTube picks that frame itself;
+ * the thumbnail the upload sets shows elsewhere and leaves it alone, and the API cannot
+ * change it, so a person picks another in YouTube Studio. A Short judged "clue" is not read
+ * again; one showing the answer is, every run, until it is fixed. Clips rendered before
+ * revealFraction existed (2026-11-30) cannot be judged and are passed over.
+ */
+async function youtubeFrames() {
+  const cutoff = Date.now() - 10 * 86_400_000;
+  const answers: string[] = [];
+  for (const day of loadCalendar().days) {
+    const yt = day.platforms?.youtube;
+    if (yt?.status !== "posted" || !yt.id || !day.clip || !day.durationSec) continue;
+    if (yt.feedFrame?.shows === "clue" || Date.parse(yt.at ?? "") < cutoff) continue;
+    const clip = expandHome(day.clip);
+    const meta = existsSync(`${clip}.meta.json`) ? readJson<{ revealFraction?: number | null }>(`${clip}.meta.json`) : {};
+    if (typeof meta.revealFraction !== "number") continue;
+    const res = await fetch(`https://i.ytimg.com/vi/${yt.id}/oar2.jpg`, { signal: AbortSignal.timeout(20_000) }).catch(() => null);
+    const picture = res?.ok ? imageSignature(Buffer.from(await res.arrayBuffer())) : null;
+    if (!picture) {
+      console.log(`  post ${day.day}: no Shorts feed picture to read yet`);
+      continue;
+    }
+    const video = existsSync(mixedClipPath(clip, "youtube")) ? mixedClipPath(clip, "youtube") : clip;
+    const { sec, diff } = nearestMoment(picture, wholeClipSignatures(video));
+    // YouTube shows a grey placeholder until it has made the picture: nothing like the clip.
+    if (diff > 25) {
+      console.log(`  post ${day.day}: YouTube's feed picture is not made yet`);
+      continue;
+    }
+    const revealSec = meta.revealFraction * day.durationSec;
+    // The reveal is polled every 250 ms of page time, so it may be noted a little late.
+    const shows: "clue" | "answer" = sec >= revealSec - 0.75 ? "answer" : "clue";
+    updateCalendar((calendar) => {
+      const saved = postOf(calendar, day.day).platforms?.youtube;
+      if (saved) saved.feedFrame = { sec, shows, at: now() };
+    });
+    console.log(`  post ${day.day} (“${day.word}”): the Shorts feed shows ${sec.toFixed(1)}s, ${shows === "answer" ? "THE ANSWER" : "a clue"} (answer from ${revealSec.toFixed(1)}s)`);
+    if (shows === "answer") answers.push(`post ${day.day} (“${day.word}”) ${yt.url ?? yt.id}`);
+  }
+  if (answers.length) {
+    console.log(`\n! YouTube's Shorts feed shows the answer for: ${answers.join("; ")}. Pick another frame in YouTube Studio (Content › the Short › Thumbnail).`);
+    process.exit(FEED_SHOWS_ANSWER_EXIT);
+  }
 }
 
 /** Draft every post due within --hours (24 by default); exit non-zero if any is left undone. */
@@ -1034,12 +1393,14 @@ async function publishDay(dayNumber: number, platform: PublishPlatform, dryRun: 
       return true;
     }
     const caption = captionForPlatform(day, platform);
+    const threadsTopic = platform === "threads" ? threadsTopicFor(loadCalendar(), day) : null;
+    if (threadsTopic) console.log(`  topic: ${threadsTopic}`);
     sent = !isDry;
     const result: { id: string; url: string | null; privacy?: string } =
       platform === "youtube"
         ? await publishShort({ config: youtube, file: video!, title: youtubeTitle(WORD_HOOK), description: caption, coverMs: coverMsOf(day), log })
         : platform === "threads"
-          ? await publishThreadsCarousel({ config: threads, metaConfig: meta, images: images!, caption, log })
+          ? await publishThreadsCarousel({ config: threads, metaConfig: meta, images: images!, caption, topicTag: threadsTopic, log })
           : images
             ? await publishCarousel({ config: meta, images, caption, log })
             : await publishReel({ config: meta, platform, file: video!, caption, coverMs: coverMsOf(day), log });
@@ -1048,6 +1409,12 @@ async function publishDay(dayNumber: number, platform: PublishPlatform, dryRun: 
       return true;
     }
     recordPosted(day, platform, result);
+    if (threadsTopic) {
+      updateCalendar((calendar) => {
+        const track = postOf(calendar, day.day).platforms?.threads;
+        if (track) track.topic = threadsTopic;
+      });
+    }
     console.log(`✓ posted on ${platform}${result.url ? `: ${result.url}` : ""}${result.privacy && result.privacy !== "public" ? ` (${result.privacy})` : ""}`);
     return true;
   } catch (error) {
@@ -1084,15 +1451,18 @@ const songName = (music: { song: string | null; title?: string | null }) =>
 
 /**
  * The video a platform uploads: the clip as rendered, or its mix with the accepted song,
- * mixed again when the file is gone (a clip renamed when the schedule moved).
+ * mixed again when the file is gone (a clip renamed when the schedule moved) or older than
+ * the clip (a clip rendered again, as on 2026-11-28 at the faster pace: the old mix would
+ * have sent the old video).
  */
 function videoFor(day: CalendarDay, platform: PublishPlatform): string {
   const clip = expandHome(day.clip!);
   const music = day.platforms?.[platform]?.music;
   if (!music?.song || !isMusicPlatform(platform)) return clip;
   const out = mixedClipPath(clip, platform);
-  if (!existsSync(out)) {
-    console.log(`  mixing “${songName(music)}” into the clip again (no mix on disk)`);
+  const stale = existsSync(out) && statSync(out).mtimeMs < statSync(clip).mtimeMs;
+  if (!existsSync(out) || stale) {
+    console.log(`  mixing “${songName(music)}” into the clip again (${stale ? "the clip was rendered again" : "no mix on disk"})`);
     if (isOpenSong(music.song) && !music.audioUrl) throw new Error(`post ${day.day}'s ${platform} song has no audio address`);
     mixSong({
       clip,
@@ -1479,17 +1849,36 @@ function loadViews(): ViewSnapshot[] {
     .map((line) => JSON.parse(line) as ViewSnapshot);
 }
 
+/** What one reading of TikTok's profile found, for a caller that must not post twice. */
+type TikTokReading = {
+  /** Posts the same word went up twice for; null when the doubled post cannot be told. */
+  duplicates: { post: number | null; ages: string[] }[];
+  /** Tag sets of videos that could not be told apart, lower-cased and sorted. */
+  undecidedTags: string[];
+};
+
+/** A tag set as a comparable key. @pure true */
+const tagKey = (tags: string[]) => [...tags].map((t) => t.toLowerCase()).sort().join(" ");
+
+/** The hashtags a post carries on TikTok: those recorded when it went there, else its caption's. */
+function tiktokTagsOf(day: CalendarDay): string[] {
+  if (day.tiktokTags?.length) return day.tiktokTags;
+  return (tiktokCaption(day).match(/#[^\s#]+/gu) ?? []).slice(0, MAX_HASHTAGS);
+}
+
 /**
  * Read every TikTok video's views in the emulator (post-to-tiktok.ts --views), match each to
  * its post, and add the readings to VIEWS_FILE. A matched post still "drafted" was posted by
- * hand since: it is marked posted. Needs the emulator (--boot starts it).
+ * hand since: it is marked posted. A word found on two videos is reported, never matched
+ * by guess (assignVideos). Needs the emulator (--boot starts it).
  */
-async function views() {
+async function views(): Promise<TikTokReading> {
   const out = join(ROOT, "logs/tiktok-auto/views-latest.ndjson");
   mkdirSync(dirname(out), { recursive: true });
+  const limit = Number(flag("limit") ?? "40");
   const read = spawnSync(
     "npx",
-    ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--views", out, "--boot", "--views-limit", flag("limit") ?? "40"],
+    ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--views", out, "--boot", "--views-limit", String(limit)],
     { stdio: "inherit", cwd: ROOT },
   );
   if (read.status !== 0) throw new Error("the views reader failed; see above");
@@ -1497,11 +1886,25 @@ async function views() {
     .split("\n")
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line) as { views: number; age: string; caption: string; tags: string[] });
+  if (!readings.length) throw new Error("the views reader read no video; nothing is known about what TikTok has");
   const at = new Date().toISOString();
   const nowPosted: number[] = [];
+  let reading: TikTokReading = { duplicates: [], undecidedTags: [] };
   const snapshots = updateCalendar((calendar) => {
-    const list = readings.map((r): ViewSnapshot => {
-      const post = identifyVideo(calendar, r.caption, r.tags);
+    // Captions with a count or a word link name their post; the rest go by tags and order.
+    const named = readings.map((r) => postNamedIn(calendar, r.caption));
+    const namedPosts = new Set(named.filter((n): n is number => n !== null));
+    const candidates = calendar.days
+      .filter((d) => d.status !== "planned" && d.status !== "rendered" && !namedPosts.has(d.day))
+      .map((d) => ({ post: d.day, tags: tiktokTagsOf(d), live: d.status === "posted" }));
+    const unnamed = readings.map((r, i) => ({ tags: named[i] === null ? r.tags : [] }));
+    const assigned = assignVideos(unnamed, candidates, readings.length < limit);
+    reading = {
+      duplicates: assigned.duplicates.map((d) => ({ post: d.post, ages: d.videos.map((i) => readings[i]!.age) })),
+      undecidedTags: [...new Set(assigned.undecided.map((i) => tagKey(readings[i]!.tags)))],
+    };
+    const list = readings.map((r, i): ViewSnapshot => {
+      const post = named[i] ?? assigned.posts.get(i) ?? null;
       return { at, post, views: r.views, age: r.age, ageDays: parseAgeDays(r.age), tags: r.tags, caption: r.caption };
     });
     for (const s of list) {
@@ -1521,22 +1924,25 @@ async function views() {
     console.log(`  ${s.post === null ? "  ?" : `#${String(s.post).padStart(2)}`}  ${String(s.views).padStart(6)} views · ${s.age}`);
   }
   if (nowPosted.length) console.log(`✓ posted on TikTok since the last look: ${nowPosted.join(", ")}`);
+  for (const d of reading.duplicates) {
+    console.log(
+      `! the same word is on TikTok ${d.ages.length} times (${d.ages.join(", ")}): ` +
+        (d.post === null ? "one of the posts sharing these tags went up twice" : `post ${d.post}`),
+    );
+  }
   console.log(`✓ ${snapshots.length} reading(s) added to ${VIEWS_FILE.slice(ROOT.length + 1)}`);
+  return reading;
 }
 
 /**
- * The post a TikTok video belongs to, from its caption: "Từ số N/365" (captions before
- * 2026-11-21), a word's own /w/<code> link (until the domain-only captions), else its hashtag
- * set, as recorded when drafted or retagged (tiktokTags), newest post first.
+ * The post a caption names: "Từ số N/365" (captions before 2026-11-21) or a word's own
+ * /w/<code> link (2026-11-20); null for the domain-only captions since.
  */
-function identifyVideo(calendar: Calendar, caption: string, tags: string[]): number | null {
+function postNamedIn(calendar: Calendar, caption: string): number | null {
   const numbered = postNumberIn(caption);
   if (numbered !== null) return numbered;
   const code = /\/w\/([A-Za-z0-9]+)/.exec(caption)?.[1];
-  const byCode = code ? calendar.days.find((d) => d.code === code) : undefined;
-  if (byCode) return byCode.day;
-  const known = calendar.days.filter((d) => d.tiktokTags?.length && d.status !== "planned" && d.status !== "rendered");
-  return matchSnapshot(tags, known.map((d) => d.day), (post) => known.find((d) => d.day === post)?.tiktokTags);
+  return (code ? calendar.days.find((d) => d.code === code)?.day : undefined) ?? null;
 }
 
 /**
@@ -1658,7 +2064,66 @@ function hashtags() {
   if (report.measured.length < ROUND_POSTS) console.log("Too few posts to trust yet: read it once the round is done.");
 }
 
+/** Commands that drive TikTok in the emulator: one at a time, whoever starts them. */
+const EMULATOR_COMMANDS = new Set(["handoff", "draft-due", "tiktok-due", "views", "retag", "clean"]);
+const EMULATOR_LOCK = join(ROOT, "logs/tiktok-auto/emulator.lock");
+
+/**
+ * Hold the emulator for this process until it exits, waiting up to 90 minutes for another.
+ *
+ * On 2026-11-27 the catch-up queue posted 28 while the publish job, woken at the same moment,
+ * read the profile in the same emulator: its read came back empty and it stopped, but read a
+ * moment earlier it would have found 28 not yet live and posted it again. The run lock in
+ * tiktok-auto covered only its own jobs. A lock left by a process that died is taken over.
+ */
+async function holdEmulator() {
+  const owner = join(EMULATOR_LOCK, "owner");
+  const deadline = Date.now() + 90 * 60_000;
+  let said = false;
+  for (;;) {
+    try {
+      mkdirSync(EMULATOR_LOCK);
+      writeFileSync(owner, `${process.pid} ${command} ${new Date().toISOString()}\n`);
+      process.on("exit", () => {
+        try {
+          if (readFileSync(owner, "utf8").startsWith(`${process.pid} `)) rmSync(EMULATOR_LOCK, { recursive: true, force: true });
+        } catch {
+          // already gone
+        }
+      });
+      return;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    }
+    let holder = 0;
+    try {
+      holder = Number(readFileSync(owner, "utf8").split(" ")[0]);
+    } catch {
+      // its owner has not written its pid yet
+    }
+    let alive = true;
+    if (holder > 0) {
+      try {
+        process.kill(holder, 0);
+      } catch {
+        alive = false;
+      }
+    }
+    if (!alive) {
+      rmSync(EMULATOR_LOCK, { recursive: true, force: true });
+      continue;
+    }
+    if (Date.now() > deadline) throw new Error(`the emulator was busy for 90 minutes (held by ${readFileSync(owner, "utf8").trim()})`);
+    if (!said) {
+      console.log(`→ waiting for the emulator (in use by ${holder ? `pid ${holder}` : "another run"})`);
+      said = true;
+    }
+    await new Promise((done) => setTimeout(done, 10_000));
+  }
+}
+
 async function main() {
+  if (EMULATOR_COMMANDS.has(command)) await holdEmulator();
   switch (command) {
     case "plan":
       return plan();
@@ -1676,6 +2141,8 @@ async function main() {
       return handoff();
     case "draft-due":
       return draftDue();
+    case "tiktok-due":
+      return tiktokDue();
     case "exported":
       return exported();
     case "carousel":
@@ -1700,6 +2167,20 @@ async function main() {
       return fbCover();
     case "views":
       return views();
+    case "clean": {
+      // TikTok's cache and the pushed clips off the emulator; each post and reading does this too.
+      const run = spawnSync("npx", ["tsx", join(ROOT, "scripts/post-to-tiktok.ts"), "--clean", "--boot"], { stdio: "inherit", cwd: ROOT });
+      if (run.status !== 0) process.exit(run.status ?? 1);
+      return;
+    }
+    case "youtube-frames":
+      return youtubeFrames();
+    case "threads-topics":
+      return threadsTopics();
+    case "platform-views":
+      return platformViews();
+    case "tags-report":
+      return tagsReport();
     case "hashtags":
       return hashtags();
     case "retag":

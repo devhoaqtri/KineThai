@@ -19,6 +19,7 @@ export const RECALL_WORDS_KEY = "wordcrawler:recall-words:v1";
 export type RecallWord = {
   word: string;
   meaning: string;
+  kind?: VocabularyWord["kind"];
   ipa?: string;
   pos?: string;
   /** Example sentence with its ____ answer blank. */
@@ -63,6 +64,7 @@ export function rememberRecallWord(word: VocabularyWord, now: number = Date.now(
     const copy: RecallWord = {
       word: word.word,
       meaning: word.meaningVi || word.defVi,
+      ...(word.kind && word.kind !== "word" && { kind: word.kind }),
       ...(word.ipa && { ipa: word.ipa }),
       ...(word.pos && { pos: word.pos }),
       ...(example && { example }),

@@ -16,11 +16,14 @@ import { Route as AdminAccessDeniedRouteImport } from './routes/admin-access-den
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BadgeLabRouteImport } from './routes/badge-lab'
 import { Route as BurstLabRouteImport } from './routes/burst-lab'
+import { Route as ContentLabRouteImport } from './routes/content-lab'
+import { Route as ContentLabPlayRouteImport } from './routes/content-lab-play'
 import { Route as PostingRouteImport } from './routes/posting'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TeacherTemplateLabRouteImport } from './routes/teacher-template-lab'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TiktokLabRouteImport } from './routes/tiktok-lab'
 import { Route as AuthenticatedAboutRouteImport } from './routes/_authenticated/about'
@@ -50,8 +53,11 @@ import { Route as CarouselCodeRouteImport } from './routes/carousel.$code'
 import { Route as ExportCodeRouteImport } from './routes/export.$code'
 import { Route as FeedIndexRouteImport } from './routes/feed/index'
 import { Route as FeedAboutRouteImport } from './routes/feed/about'
+import { Route as FeedBetaRouteImport } from './routes/feed/beta'
+import { Route as FeedErrorMarkingRouteImport } from './routes/feed/error-marking'
 import { Route as FeedLibraryRouteImport } from './routes/feed/library'
 import { Route as FeedSavedRouteImport } from './routes/feed/saved'
+import { Route as TeacherHandleRouteImport } from './routes/teacher/$handle'
 import { Route as WCodeRouteImport } from './routes/w.$code'
 import { Route as AuthenticatedPPostIdRouteImport } from './routes/_authenticated/p.$postId'
 import { Route as AuthenticatedUUsernameRouteImport } from './routes/_authenticated/u.$username'
@@ -101,6 +107,16 @@ const BurstLabRoute = BurstLabRouteImport.update({
   path: '/burst-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContentLabRoute = ContentLabRouteImport.update({
+  id: '/content-lab',
+  path: '/content-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentLabPlayRoute = ContentLabPlayRouteImport.update({
+  id: '/content-lab-play',
+  path: '/content-lab-play',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PostingRoute = PostingRouteImport.update({
   id: '/posting',
   path: '/posting',
@@ -124,6 +140,11 @@ const ShowcaseRoute = ShowcaseRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeacherTemplateLabRoute = TeacherTemplateLabRouteImport.update({
+  id: '/teacher-template-lab',
+  path: '/teacher-template-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -273,6 +294,16 @@ const FeedAboutRoute = FeedAboutRouteImport.update({
   path: '/feed/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedBetaRoute = FeedBetaRouteImport.update({
+  id: '/feed/beta',
+  path: '/feed/beta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedErrorMarkingRoute = FeedErrorMarkingRouteImport.update({
+  id: '/feed/error-marking',
+  path: '/feed/error-marking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedLibraryRoute = FeedLibraryRouteImport.update({
   id: '/feed/library',
   path: '/feed/library',
@@ -281,6 +312,11 @@ const FeedLibraryRoute = FeedLibraryRouteImport.update({
 const FeedSavedRoute = FeedSavedRouteImport.update({
   id: '/feed/saved',
   path: '/feed/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeacherHandleRoute = TeacherHandleRouteImport.update({
+  id: '/teacher/$handle',
+  path: '/teacher/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WCodeRoute = WCodeRouteImport.update({
@@ -362,11 +398,14 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/about': typeof AuthenticatedAboutRoute
@@ -394,8 +433,11 @@ export interface FileRoutesByFullPath {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/feed/': typeof FeedIndexRoute
@@ -419,11 +461,14 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/about': typeof AuthenticatedAboutRoute
@@ -451,8 +496,11 @@ export interface FileRoutesByTo {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin': typeof AdminIndexRoute
   '/feed': typeof FeedIndexRoute
@@ -479,11 +527,14 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/badge-lab': typeof BadgeLabRoute
   '/burst-lab': typeof BurstLabRoute
+  '/content-lab': typeof ContentLabRoute
+  '/content-lab-play': typeof ContentLabPlayRoute
   '/posting': typeof PostingRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/showcase': typeof ShowcaseRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/teacher-template-lab': typeof TeacherTemplateLabRoute
   '/terms': typeof TermsRoute
   '/tiktok-lab': typeof TiktokLabRoute
   '/_authenticated/about': typeof AuthenticatedAboutRoute
@@ -511,8 +562,11 @@ export interface FileRoutesById {
   '/carousel/$code': typeof CarouselCodeRoute
   '/export/$code': typeof ExportCodeRoute
   '/feed/about': typeof FeedAboutRoute
+  '/feed/beta': typeof FeedBetaRoute
+  '/feed/error-marking': typeof FeedErrorMarkingRoute
   '/feed/library': typeof FeedLibraryRoute
   '/feed/saved': typeof FeedSavedRoute
+  '/teacher/$handle': typeof TeacherHandleRoute
   '/w/$code': typeof WCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/feed/': typeof FeedIndexRoute
@@ -539,11 +593,14 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/about'
@@ -571,8 +628,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin/'
     | '/feed/'
@@ -596,11 +656,14 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/about'
@@ -628,8 +691,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin'
     | '/feed'
@@ -655,11 +721,14 @@ export interface FileRouteTypes {
     | '/auth'
     | '/badge-lab'
     | '/burst-lab'
+    | '/content-lab'
+    | '/content-lab-play'
     | '/posting'
     | '/privacy'
     | '/robots.txt'
     | '/showcase'
     | '/sitemap.xml'
+    | '/teacher-template-lab'
     | '/terms'
     | '/tiktok-lab'
     | '/_authenticated/about'
@@ -687,8 +756,11 @@ export interface FileRouteTypes {
     | '/carousel/$code'
     | '/export/$code'
     | '/feed/about'
+    | '/feed/beta'
+    | '/feed/error-marking'
     | '/feed/library'
     | '/feed/saved'
+    | '/teacher/$handle'
     | '/w/$code'
     | '/admin/'
     | '/feed/'
@@ -715,18 +787,24 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BadgeLabRoute: typeof BadgeLabRoute
   BurstLabRoute: typeof BurstLabRoute
+  ContentLabRoute: typeof ContentLabRoute
+  ContentLabPlayRoute: typeof ContentLabPlayRoute
   PostingRoute: typeof PostingRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   ShowcaseRoute: typeof ShowcaseRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TeacherTemplateLabRoute: typeof TeacherTemplateLabRoute
   TermsRoute: typeof TermsRoute
   TiktokLabRoute: typeof TiktokLabRoute
   CarouselCodeRoute: typeof CarouselCodeRoute
   ExportCodeRoute: typeof ExportCodeRoute
   FeedAboutRoute: typeof FeedAboutRoute
+  FeedBetaRoute: typeof FeedBetaRoute
+  FeedErrorMarkingRoute: typeof FeedErrorMarkingRoute
   FeedLibraryRoute: typeof FeedLibraryRoute
   FeedSavedRoute: typeof FeedSavedRoute
+  TeacherHandleRoute: typeof TeacherHandleRoute
   WCodeRoute: typeof WCodeRoute
   FeedIndexRoute: typeof FeedIndexRoute
   ApiDevCarouselRoute: typeof ApiDevCarouselRoute
@@ -793,6 +871,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BurstLabRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/content-lab': {
+      id: '/content-lab'
+      path: '/content-lab'
+      fullPath: '/content-lab'
+      preLoaderRoute: typeof ContentLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/content-lab-play': {
+      id: '/content-lab-play'
+      path: '/content-lab-play'
+      fullPath: '/content-lab-play'
+      preLoaderRoute: typeof ContentLabPlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/posting': {
       id: '/posting'
       path: '/posting'
@@ -826,6 +918,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teacher-template-lab': {
+      id: '/teacher-template-lab'
+      path: '/teacher-template-lab'
+      fullPath: '/teacher-template-lab'
+      preLoaderRoute: typeof TeacherTemplateLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1031,6 +1130,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedAboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed/beta': {
+      id: '/feed/beta'
+      path: '/feed/beta'
+      fullPath: '/feed/beta'
+      preLoaderRoute: typeof FeedBetaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feed/error-marking': {
+      id: '/feed/error-marking'
+      path: '/feed/error-marking'
+      fullPath: '/feed/error-marking'
+      preLoaderRoute: typeof FeedErrorMarkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feed/library': {
       id: '/feed/library'
       path: '/feed/library'
@@ -1043,6 +1156,13 @@ declare module '@tanstack/react-router' {
       path: '/feed/saved'
       fullPath: '/feed/saved'
       preLoaderRoute: typeof FeedSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teacher/$handle': {
+      id: '/teacher/$handle'
+      path: '/teacher/$handle'
+      fullPath: '/teacher/$handle'
+      preLoaderRoute: typeof TeacherHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/w/$code': {
@@ -1223,18 +1343,24 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BadgeLabRoute: BadgeLabRoute,
   BurstLabRoute: BurstLabRoute,
+  ContentLabRoute: ContentLabRoute,
+  ContentLabPlayRoute: ContentLabPlayRoute,
   PostingRoute: PostingRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   ShowcaseRoute: ShowcaseRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TeacherTemplateLabRoute: TeacherTemplateLabRoute,
   TermsRoute: TermsRoute,
   TiktokLabRoute: TiktokLabRoute,
   CarouselCodeRoute: CarouselCodeRoute,
   ExportCodeRoute: ExportCodeRoute,
   FeedAboutRoute: FeedAboutRoute,
+  FeedBetaRoute: FeedBetaRoute,
+  FeedErrorMarkingRoute: FeedErrorMarkingRoute,
   FeedLibraryRoute: FeedLibraryRoute,
   FeedSavedRoute: FeedSavedRoute,
+  TeacherHandleRoute: TeacherHandleRoute,
   WCodeRoute: WCodeRoute,
   FeedIndexRoute: FeedIndexRoute,
   ApiDevCarouselRoute: ApiDevCarouselRoute,

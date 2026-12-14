@@ -1,0 +1,983 @@
+{
+  "meta": { "name": "Collocations pilot (B1-B2)" },
+  "words": [
+    {
+      "kind": "collocation",
+      "id": "co-reach-an-agreement",
+      "word": "reach an agreement",
+      "anchor": "agreement",
+      "partner": "reach",
+      "frame": "{partner} an agreement",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "take", "have"],
+      "meaningVi": "đạt được thỏa_thuận",
+      "leadVi": "Động từ nào đi với agreement | để nói /đồng_thuận/?",
+      "defVi": "Hai bên | cùng chấp_nhận | một /phương_án/ chung.",
+      "anticipateVi": "Thương_lượng cả tuần, | cuối cùng | đôi bên cùng /gật_đầu/?",
+      "usage": [
+        {
+          "en": "The two sides finally _____.",
+          "fill": "reached an agreement",
+          "vi": "Hai bên cuối cùng đã đạt được thỏa_thuận."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-meet-a-deadline",
+      "word": "meet a deadline",
+      "anchor": "deadline",
+      "partner": "meet",
+      "frame": "{partner} a deadline",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "have", "get"],
+      "meaningVi": "kịp hạn_chót",
+      "leadVi": "Động từ nào đi với deadline | để nói /đúng_hạn/?",
+      "defVi": "Hoàn_thành công_việc | trước mốc thời_gian | đã được /ấn_định/.",
+      "anticipateVi": "Còn 2 tiếng | mà báo_cáo | vẫn thiếu /kết_luận/?",
+      "usage": [
+        {
+          "en": "We worked late to _____.",
+          "fill": "meet the deadline",
+          "vi": "Chúng tôi làm muộn để kịp hạn_chót."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-raise-a-question",
+      "word": "raise a question",
+      "anchor": "question",
+      "partner": "raise",
+      "frame": "{partner} a question",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "give", "set"],
+      "meaningVi": "nêu câu_hỏi",
+      "leadVi": "Động từ nào đi với question | để nói /nêu_lên/ thắc_mắc?",
+      "defVi": "Đưa một điều | chưa rõ | ra để mọi người /xem_xét/.",
+      "anticipateVi": "Bản kế_hoạch | không ghi ngân_sách, | ai cũng /băn_khoăn/?",
+      "usage": [
+        {
+          "en": "This result _____.",
+          "fill": "raises a question",
+          "vi": "Kết_quả này làm nảy_sinh một câu_hỏi."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "thinking",
+      "topics": ["thinking"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-draw-a-conclusion",
+      "word": "draw a conclusion",
+      "anchor": "conclusion",
+      "partner": "draw",
+      "frame": "{partner} a conclusion",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "get", "reach"],
+      "meaningVi": "rút ra kết_luận",
+      "leadVi": "Động từ nào đi với conclusion | để nói /kết_luận/?",
+      "defVi": "Từ dữ_kiện | suy ra | một nhận_định /cuối_cùng/.",
+      "anticipateVi": "Ba thí_nghiệm | cho cùng kết_quả, | ta có thể /khẳng_định/?",
+      "usage": [
+        {
+          "en": "It is too early to _____.",
+          "fill": "draw a conclusion",
+          "vi": "Còn quá sớm để rút ra kết_luận."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "thinking",
+      "topics": ["thinking"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-gain-experience",
+      "word": "gain experience",
+      "anchor": "experience",
+      "partner": "gain",
+      "frame": "{partner} experience",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "have", "get"],
+      "meaningVi": "tích_lũy kinh_nghiệm",
+      "leadVi": "Động từ nào đi với experience | để nói /tích_lũy/ dần?",
+      "defVi": "Học được | kỹ_năng thực_tế | qua nhiều lần /thực_hành/.",
+      "anticipateVi": "Mới ra trường | nhưng muốn hiểu việc, | nên chọn /thực_tập/?",
+      "usage": [
+        {
+          "en": "Volunteering helps you _____.",
+          "fill": "gain experience",
+          "vi": "Làm tình_nguyện giúp bạn tích_lũy kinh_nghiệm."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-set-a-goal",
+      "word": "set a goal",
+      "anchor": "goal",
+      "partner": "set",
+      "frame": "{partner} a goal",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "take", "put"],
+      "meaningVi": "đặt mục_tiêu",
+      "leadVi": "Động từ nào đi với goal | để nói về /mục_tiêu/?",
+      "defVi": "Chọn một kết_quả | cụ_thể | để hướng mọi /nỗ_lực/ tới.",
+      "anticipateVi": "Năm mới bắt_đầu, | bạn muốn chạy | được 10 km như một /thử_thách/?",
+      "usage": [
+        {
+          "en": "She _____ for the new year.",
+          "fill": "set a goal",
+          "vi": "Cô ấy đặt một mục_tiêu cho năm mới."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "character",
+      "topics": ["character"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-keep-a-record",
+      "word": "keep a record",
+      "anchor": "record",
+      "partner": "keep",
+      "frame": "{partner} a record",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "hold", "set"],
+      "meaningVi": "lưu hồ_sơ",
+      "leadVi": "Động từ nào đi với record | để nói /ghi_chép/ thông_tin?",
+      "defVi": "Ghi và giữ | dữ_liệu | để có thể /tra_cứu/ sau này.",
+      "anticipateVi": "Mỗi lần chi tiêu | đều ghi vào bảng | để cuối tháng /đối_chiếu/?",
+      "usage": [
+        {
+          "en": "Please _____ of every payment.",
+          "fill": "keep a record",
+          "vi": "Hãy lưu hồ_sơ của mọi khoản thanh_toán."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-hold-a-meeting",
+      "word": "hold a meeting",
+      "anchor": "meeting",
+      "partner": "hold",
+      "frame": "{partner} a meeting",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "take", "have"],
+      "meaningVi": "tổ_chức cuộc_họp",
+      "leadVi": "Động từ nào đi với meeting | để nói /tổ_chức/ cuộc_họp?",
+      "defVi": "Tập_hợp mọi người | để trao_đổi | về một /vấn_đề/ chung.",
+      "anticipateVi": "Dự_án chậm tiến_độ, | trưởng nhóm gọi | cả đội vào /phòng_họp/?",
+      "usage": [
+        {
+          "en": "We will _____ tomorrow morning.",
+          "fill": "hold a meeting",
+          "vi": "Chúng tôi sẽ tổ_chức cuộc_họp vào sáng mai."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-give-advice",
+      "word": "give advice",
+      "anchor": "advice",
+      "partner": "give",
+      "frame": "{partner} advice",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "take", "say"],
+      "meaningVi": "đưa ra lời_khuyên",
+      "leadVi": "Động từ nào đi với advice | để nói /khuyên_bảo/ ai?",
+      "defVi": "Nói điều | mình nghĩ sẽ giúp | người khác chọn /đúng_hướng/.",
+      "anticipateVi": "Bạn thân | sắp bỏ việc | chỉ vì một ngày /tồi_tệ/?",
+      "usage": [
+        {
+          "en": "Can you _____ about my interview?",
+          "fill": "give me advice",
+          "vi": "Bạn có thể cho mình lời_khuyên về buổi phỏng_vấn không?"
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-take-responsibility",
+      "word": "take responsibility",
+      "anchor": "responsibility",
+      "partner": "take",
+      "frame": "{partner} responsibility",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "have", "give"],
+      "meaningVi": "nhận trách_nhiệm",
+      "leadVi": "Động từ nào đi với responsibility | để nói /đảm_nhận/ hậu_quả?",
+      "defVi": "Thừa_nhận phần việc | và hậu_quả | là /trách_nhiệm/ của mình.",
+      "anticipateVi": "Sai_sót do mình gây ra, | không thể cứ | đổ cho /đồng_đội/?",
+      "usage": [
+        {
+          "en": "He refused to _____.",
+          "fill": "take responsibility",
+          "vi": "Anh ấy từ_chối nhận trách_nhiệm."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "character",
+      "topics": ["character"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-run-a-business",
+      "word": "run a business",
+      "anchor": "business",
+      "partner": "run",
+      "frame": "{partner} a business",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "hold", "keep"],
+      "meaningVi": "điều_hành doanh_nghiệp",
+      "leadVi": "Động từ nào đi với business | để nói /điều_hành/ công_ty?",
+      "defVi": "Quản_lý | hoạt_động hằng ngày | của một /doanh_nghiệp/.",
+      "anticipateVi": "Từ tuyển người | đến trả lương | đều do bạn /quyết_định/?",
+      "usage": [
+        {
+          "en": "They _____ from home.",
+          "fill": "run a business",
+          "vi": "Họ điều_hành doanh_nghiệp tại nhà."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-save-time",
+      "word": "save time",
+      "anchor": "time",
+      "partner": "save",
+      "frame": "{partner} time",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "keep", "get"],
+      "meaningVi": "tiết_kiệm thời_gian",
+      "leadVi": "Động từ nào đi với time | để nói /đỡ_tốn/ thời_gian?",
+      "defVi": "Làm việc | theo cách nhanh hơn | để có thêm lúc /rảnh_rỗi/.",
+      "anticipateVi": "Đi /đường_tắt/ | thay vì vòng xa | bớt được 20 phút?",
+      "usage": [
+        {
+          "en": "This shortcut will _____.",
+          "fill": "save time",
+          "vi": "Đường_tắt này sẽ tiết_kiệm thời_gian."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "time",
+      "topics": ["time"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-waste-time",
+      "word": "waste time",
+      "anchor": "time",
+      "partner": "waste",
+      "frame": "{partner} time",
+      "pattern": "verb-noun",
+      "distractors": ["make", "take", "spend", "lose"],
+      "meaningVi": "lãng_phí thời_gian",
+      "leadVi": "Động từ nào đi với time | để nói /phí_phạm/ thời_gian?",
+      "defVi": "Dùng thời_gian | vào việc | không đem lại /ích_lợi/.",
+      "anticipateVi": "Lướt video | suốt 2 tiếng | mà việc vẫn /nguyên_vẹn/?",
+      "usage": [
+        {
+          "en": "Stop _____ on tiny details.",
+          "fill": "wasting time",
+          "vi": "Đừng lãng_phí thời_gian vào những chi_tiết nhỏ."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "time",
+      "topics": ["time"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-solve-a-problem",
+      "word": "solve a problem",
+      "anchor": "problem",
+      "partner": "solve",
+      "frame": "{partner} a problem",
+      "pattern": "verb-noun",
+      "distractors": ["make", "do", "take", "fix"],
+      "meaningVi": "giải_quyết vấn_đề",
+      "leadVi": "Động từ nào đi với problem | để nói có /lời_giải/?",
+      "defVi": "Tìm được | cách xử_lý | một khó_khăn /cụ_thể/.",
+      "anticipateVi": "Máy không kết_nối, | cả nhóm cùng thử | từng /nguyên_nhân/?",
+      "usage": [
+        {
+          "en": "We need to _____ quickly.",
+          "fill": "solve the problem",
+          "vi": "Chúng ta cần giải_quyết vấn_đề nhanh_chóng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "thinking",
+      "topics": ["thinking"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-launch-a-product",
+      "word": "launch a product",
+      "anchor": "product",
+      "partner": "launch",
+      "frame": "{partner} a product",
+      "pattern": "verb-noun",
+      "distractors": ["make", "put", "set", "run"],
+      "meaningVi": "ra_mắt sản_phẩm",
+      "leadVi": "Động từ nào đi với product | để nói /ra_mắt/ sản_phẩm?",
+      "defVi": "Đưa một sản_phẩm mới | chính_thức | ra /thị_trường/.",
+      "anticipateVi": "Sau 1 năm phát_triển, | công_ty tổ_chức | sự_kiện /công_bố/?",
+      "usage": [
+        {
+          "en": "The company will _____ in June.",
+          "fill": "launch a product",
+          "vi": "Công_ty sẽ ra_mắt sản_phẩm vào tháng sáu."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "technology",
+      "topics": ["technology"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-deliver-a-speech",
+      "word": "deliver a speech",
+      "anchor": "speech",
+      "partner": "deliver",
+      "frame": "{partner} a speech",
+      "pattern": "verb-noun",
+      "distractors": ["make", "give", "say", "tell"],
+      "meaningVi": "trình_bày bài_phát_biểu",
+      "leadVi": "Động từ nào đi với speech | để nói /phát_biểu/ trước đám_đông?",
+      "defVi": "Nói một bài | đã chuẩn_bị | trước nhiều /người_nghe/.",
+      "anticipateVi": "Đèn sân_khấu bật lên, | cả hội_trường | chờ bạn /lên_tiếng/?",
+      "usage": [
+        {
+          "en": "She _____ at the ceremony.",
+          "fill": "delivered a speech",
+          "vi": "Cô ấy trình_bày bài_phát_biểu tại buổi lễ."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-bitter-disappointment",
+      "word": "bitter disappointment",
+      "anchor": "disappointment",
+      "partner": "bitter",
+      "frame": "{partner} disappointment",
+      "pattern": "adj-noun",
+      "distractors": ["heavy", "strong", "deep", "great"],
+      "meaningVi": "nỗi thất_vọng cay_đắng",
+      "leadVi": "Tính từ nào đi với disappointment | để nói /cay_đắng/ ê_chề?",
+      "defVi": "Nỗi hụt_hẫng | sâu_sắc | sau một kết_quả /tồi_tệ/.",
+      "anticipateVi": "Kỳ_vọng huy_chương | nhưng bị loại | ngay vòng /đầu_tiên/?",
+      "usage": [
+        {
+          "en": "The defeat was a _____.",
+          "fill": "bitter disappointment",
+          "vi": "Thất_bại là một nỗi thất_vọng cay_đắng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "emotion",
+      "topics": ["emotion"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-deep-sleep",
+      "word": "deep sleep",
+      "anchor": "sleep",
+      "partner": "deep",
+      "frame": "{partner} sleep",
+      "pattern": "adj-noun",
+      "distractors": ["heavy", "strong", "hard", "thick"],
+      "meaningVi": "giấc_ngủ sâu",
+      "leadVi": "Tính từ nào đi với sleep | để nói ngủ /say_sưa/?",
+      "defVi": "Trạng_thái ngủ | rất yên | và khó bị /đánh_thức/.",
+      "anticipateVi": "Chuông báo_thức reo | ba lần | vẫn không /tỉnh_dậy/?",
+      "usage": [
+        {
+          "en": "The baby fell into a _____.",
+          "fill": "deep sleep",
+          "vi": "Em bé chìm vào giấc_ngủ sâu."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "health",
+      "topics": ["health"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-close-friend",
+      "word": "close friend",
+      "anchor": "friend",
+      "partner": "close",
+      "frame": "{partner} friend",
+      "pattern": "adj-noun",
+      "distractors": ["strong", "deep", "great", "wide"],
+      "meaningVi": "bạn thân",
+      "leadVi": "Tính từ nào đi với friend | để nói người bạn /thân_thiết/?",
+      "defVi": "Người bạn | mình tin_tưởng | và chia_sẻ nhiều điều /riêng_tư/.",
+      "anticipateVi": "Có chuyện khó nói | nhưng người ấy | luôn chịu /lắng_nghe/?",
+      "usage": [
+        { "en": "Mai is a _____.", "fill": "close friend", "vi": "Mai là một người bạn thân." }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "society",
+      "topics": ["society"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-serious-problem",
+      "word": "serious problem",
+      "anchor": "problem",
+      "partner": "serious",
+      "frame": "{partner} problem",
+      "pattern": "adj-noun",
+      "distractors": ["heavy", "strong", "big", "hard"],
+      "meaningVi": "vấn_đề nghiêm_trọng",
+      "leadVi": "Tính từ nào đi với problem | để nói chuyện /nghiêm_trọng/?",
+      "defVi": "Khó_khăn lớn | có thể gây | hậu_quả /đáng_lo/.",
+      "anticipateVi": "Dữ_liệu khách_hàng | bỗng biến mất | trước giờ /bàn_giao/?",
+      "usage": [
+        {
+          "en": "Air pollution is a _____.",
+          "fill": "serious problem",
+          "vi": "Ô_nhiễm không_khí là một vấn_đề nghiêm_trọng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "society",
+      "topics": ["society"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-bright-future",
+      "word": "bright future",
+      "anchor": "future",
+      "partner": "bright",
+      "frame": "{partner} future",
+      "pattern": "adj-noun",
+      "distractors": ["strong", "high", "great", "wide"],
+      "meaningVi": "tương_lai tươi_sáng",
+      "leadVi": "Tính từ nào đi với future | để nói nhiều /triển_vọng/?",
+      "defVi": "Tương_lai | có nhiều cơ_hội | và triển_vọng /tốt_đẹp/.",
+      "anticipateVi": "Tài_năng trẻ | vừa nhận học_bổng | từ ba trường /hàng_đầu/?",
+      "usage": [
+        {
+          "en": "She has a _____.",
+          "fill": "bright future",
+          "vi": "Cô ấy có một tương_lai tươi_sáng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "character",
+      "topics": ["character"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-sharp-contrast",
+      "word": "sharp contrast",
+      "anchor": "contrast",
+      "partner": "sharp",
+      "frame": "{partner} contrast",
+      "pattern": "adj-noun",
+      "distractors": ["strong", "high", "deep", "wide"],
+      "meaningVi": "sự tương_phản rõ_rệt",
+      "leadVi": "Tính từ nào đi với contrast | để nói khác_biệt /rõ_rệt/?",
+      "defVi": "Hai điều | khác nhau | đến mức nhìn là /nhận_ra/ ngay.",
+      "anticipateVi": "Một bên rực_rỡ, | một bên xám_xịt, | đặt cạnh nhau càng /nổi_bật/?",
+      "usage": [
+        {
+          "en": "The colors create a _____.",
+          "fill": "sharp contrast",
+          "vi": "Các màu tạo nên sự tương_phản rõ_rệt."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "general",
+      "topics": ["general"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-broad-range",
+      "word": "broad range",
+      "anchor": "range",
+      "partner": "broad",
+      "frame": "{partner} range",
+      "pattern": "adj-noun",
+      "distractors": ["wide", "large", "great", "high"],
+      "meaningVi": "phạm_vi rộng",
+      "leadVi": "Tính từ nào đi với range | để nói /đa_dạng/ lựa_chọn?",
+      "defVi": "Một tập_hợp | gồm nhiều loại | và nhiều mức /khác_nhau/.",
+      "anticipateVi": "Từ đồ trẻ_em | đến đồ người lớn | đều có đủ /kích_cỡ/?",
+      "usage": [
+        {
+          "en": "The store offers a _____.",
+          "fill": "broad range",
+          "vi": "Cửa_hàng cung_cấp một phạm_vi sản_phẩm rộng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "general",
+      "topics": ["general"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-fierce-competition",
+      "word": "fierce competition",
+      "anchor": "competition",
+      "partner": "fierce",
+      "frame": "{partner} competition",
+      "pattern": "adj-noun",
+      "distractors": ["strong", "heavy", "hard", "powerful"],
+      "meaningVi": "cạnh_tranh khốc_liệt",
+      "leadVi": "Tính từ nào đi với competition | để nói /khốc_liệt/?",
+      "defVi": "Nhiều đối_thủ | tranh nhau | cùng một /cơ_hội/ quý_giá.",
+      "anticipateVi": "Một vị_trí | có hơn 500 hồ_sơ | cùng /ứng_tuyển/?",
+      "usage": [
+        {
+          "en": "There is _____ for places.",
+          "fill": "fierce competition",
+          "vi": "Có sự cạnh_tranh khốc_liệt cho các vị_trí."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-valuable-experience",
+      "word": "valuable experience",
+      "anchor": "experience",
+      "partner": "valuable",
+      "frame": "{partner} experience",
+      "pattern": "adj-noun",
+      "distractors": ["great", "strong", "deep", "high"],
+      "meaningVi": "kinh_nghiệm quý_giá",
+      "leadVi": "Tính từ nào đi với experience | để nói điều /quý_giá/ đã học?",
+      "defVi": "Trải_nghiệm | đem lại bài_học | hữu_ích cho /sau_này/.",
+      "anticipateVi": "Chuyến thực_tập | tuy vất_vả | nhưng đem lại nhiều /bài_học/?",
+      "usage": [
+        {
+          "en": "The project gave me _____.",
+          "fill": "valuable experience",
+          "vi": "Dự_án cho tôi kinh_nghiệm quý_giá."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-growing-concern",
+      "word": "growing concern",
+      "anchor": "concern",
+      "partner": "growing",
+      "frame": "{partner} concern",
+      "pattern": "adj-noun",
+      "distractors": ["great", "strong", "deep", "high"],
+      "meaningVi": "mối lo ngày_càng_tăng",
+      "leadVi": "Tính từ nào đi với concern | để nói nỗi lo /tăng_dần/?",
+      "defVi": "Sự lo_lắng | lớn hơn theo thời_gian | vì tình_hình /đáng_lo/.",
+      "anticipateVi": "Nhiệt_độ mỗi năm | lại lập kỷ_lục mới, | ai cũng /bất_an/?",
+      "usage": [
+        {
+          "en": "Safety is a _____.",
+          "fill": "growing concern",
+          "vi": "An_toàn là mối lo ngày_càng_tăng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "society",
+      "topics": ["society"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-fully-aware",
+      "word": "fully aware",
+      "anchor": "aware",
+      "partner": "fully",
+      "frame": "{partner} aware",
+      "pattern": "adv-adj",
+      "distractors": ["deeply", "highly", "strongly", "badly"],
+      "meaningVi": "nhận_thức đầy_đủ",
+      "leadVi": "Trạng từ nào đi với aware | để nói hiểu /đầy_đủ/?",
+      "defVi": "Hiểu rõ | mọi mặt | của một tình_huống /quan_trọng/.",
+      "anticipateVi": "Đã đọc kỹ điều_khoản | và biết rõ | mọi /rủi_ro/?",
+      "usage": [
+        {
+          "en": "I am _____ of the risks.",
+          "fill": "fully aware",
+          "vi": "Tôi nhận_thức đầy_đủ về các rủi_ro."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "thinking",
+      "topics": ["thinking"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-closely-related",
+      "word": "closely related",
+      "anchor": "related",
+      "partner": "closely",
+      "frame": "{partner} related",
+      "pattern": "adv-adj",
+      "distractors": ["deeply", "highly", "fully", "strongly"],
+      "meaningVi": "liên_quan mật_thiết",
+      "leadVi": "Trạng từ nào đi với related | để nói /gắn_bó/ chặt_chẽ?",
+      "defVi": "Có mối liên_hệ | trực_tiếp | và ảnh_hưởng /lẫn_nhau/.",
+      "anticipateVi": "Giấc_ngủ kém | thường đi cùng | mức /căng_thẳng/ cao?",
+      "usage": [
+        {
+          "en": "The two issues are _____.",
+          "fill": "closely related",
+          "vi": "Hai vấn_đề liên_quan mật_thiết."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "thinking",
+      "topics": ["thinking"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-widely-available",
+      "word": "widely available",
+      "anchor": "available",
+      "partner": "widely",
+      "frame": "{partner} available",
+      "pattern": "adv-adj",
+      "distractors": ["highly", "fully", "strongly", "totally"],
+      "meaningVi": "phổ_biến rộng_rãi",
+      "leadVi": "Trạng từ nào đi với available | để nói có /rộng_rãi/?",
+      "defVi": "Có thể tìm thấy | hoặc sử_dụng | tại rất nhiều /địa_điểm/.",
+      "anticipateVi": "Từ cửa_hàng nhỏ | đến siêu_thị lớn | đều bán /sản_phẩm/ này?",
+      "usage": [
+        {
+          "en": "The vaccine is now _____.",
+          "fill": "widely available",
+          "vi": "Vắc_xin hiện đã phổ_biến rộng_rãi."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "society",
+      "topics": ["society"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-perfectly-clear",
+      "word": "perfectly clear",
+      "anchor": "clear",
+      "partner": "perfectly",
+      "frame": "{partner} clear",
+      "pattern": "adv-adj",
+      "distractors": ["fully", "highly", "deeply", "strongly"],
+      "meaningVi": "hoàn_toàn rõ_ràng",
+      "leadVi": "Trạng từ nào đi với clear | để nói /rõ_ràng/ tuyệt_đối?",
+      "defVi": "Dễ hiểu | đến mức | không còn điều gì /mơ_hồ/.",
+      "anticipateVi": "Hướng_dẫn có ví_dụ, | từng bước đều | không thể /hiểu_nhầm/?",
+      "usage": [
+        {
+          "en": "The instructions are _____.",
+          "fill": "perfectly clear",
+          "vi": "Hướng_dẫn hoàn_toàn rõ_ràng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-seriously-ill",
+      "word": "seriously ill",
+      "anchor": "ill",
+      "partner": "seriously",
+      "frame": "{partner} ill",
+      "pattern": "adv-adj",
+      "distractors": ["badly", "deeply", "highly", "strongly"],
+      "meaningVi": "ốm nặng",
+      "leadVi": "Trạng từ nào đi với ill | để nói bệnh /nghiêm_trọng/?",
+      "defVi": "Bị bệnh | ở mức nặng | và cần được /chăm_sóc/ y_tế.",
+      "anticipateVi": "Sốt cao nhiều ngày, | bác_sĩ yêu_cầu | /nhập_viện/ ngay?",
+      "usage": [{ "en": "He became _____.", "fill": "seriously ill", "vi": "Anh ấy bị ốm nặng." }],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "health",
+      "topics": ["health"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-completely-different",
+      "word": "completely different",
+      "anchor": "different",
+      "partner": "completely",
+      "frame": "{partner} different",
+      "pattern": "adv-adj",
+      "distractors": ["totally", "highly", "deeply", "strongly"],
+      "meaningVi": "hoàn_toàn khác_biệt",
+      "leadVi": "Trạng từ nào đi với different | để nói khác /hoàn_toàn/?",
+      "defVi": "Không giống nhau | ở hầu_hết | những điểm /quan_trọng/.",
+      "anticipateVi": "Cùng tên món | nhưng hương_vị | chẳng có gì /giống_nhau/?",
+      "usage": [
+        {
+          "en": "The new design is _____.",
+          "fill": "completely different",
+          "vi": "Thiết_kế mới hoàn_toàn khác_biệt."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "general",
+      "topics": ["general"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-deeply-concerned",
+      "word": "deeply concerned",
+      "anchor": "concerned",
+      "partner": "deeply",
+      "frame": "{partner} concerned",
+      "pattern": "adv-adj",
+      "distractors": ["highly", "strongly", "fully", "badly"],
+      "meaningVi": "vô_cùng lo_ngại",
+      "leadVi": "Trạng từ nào đi với concerned | để nói /lo_ngại/ sâu_sắc?",
+      "defVi": "Cảm_thấy | rất lo_lắng | về một tình_hình /đáng_ngại/.",
+      "anticipateVi": "Con số tai_nạn | tăng liên_tục | khiến cộng_đồng /bất_an/?",
+      "usage": [
+        {
+          "en": "Parents are _____.",
+          "fill": "deeply concerned",
+          "vi": "Các phụ_huynh vô_cùng lo_ngại."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "emotion",
+      "topics": ["emotion"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-apologize-sincerely",
+      "word": "apologize sincerely",
+      "anchor": "apologize",
+      "partner": "sincerely",
+      "frame": "apologize {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["strongly", "deeply", "badly", "fully"],
+      "meaningVi": "chân_thành xin_lỗi",
+      "leadVi": "Trạng từ nào đi với apologize | để nói lời xin_lỗi /chân_thành/?",
+      "defVi": "Nhận lỗi | bằng thái_độ | thật_lòng và /tôn_trọng/.",
+      "anticipateVi": "Biết mình đã làm bạn tổn_thương, | lần này không thể | nói cho /qua_chuyện/?",
+      "usage": [
+        {
+          "en": "I want to _____.",
+          "fill": "apologize sincerely",
+          "vi": "Tôi muốn chân_thành xin_lỗi."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-listen-carefully",
+      "word": "listen carefully",
+      "anchor": "listen",
+      "partner": "carefully",
+      "frame": "listen {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["deeply", "strongly", "hard", "fast"],
+      "meaningVi": "lắng_nghe cẩn_thận",
+      "leadVi": "Trạng từ nào đi với listen | để nói nghe /chăm_chú/?",
+      "defVi": "Tập_trung | vào từng điều | trong cuộc /tâm_sự/.",
+      "anticipateVi": "Chỉ_dẫn chỉ đọc một lần, | bỏ_lỡ một bước | là làm /sai_hết/?",
+      "usage": [
+        { "en": "Please _____.", "fill": "listen carefully", "vi": "Xin hãy lắng_nghe cẩn_thận." }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "communication",
+      "topics": ["communication"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-vary-widely",
+      "word": "vary widely",
+      "anchor": "vary",
+      "partner": "widely",
+      "frame": "vary {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["strongly", "highly", "deeply", "greatly"],
+      "meaningVi": "khác_biệt rất_nhiều",
+      "leadVi": "Trạng từ nào đi với vary | để nói /khác_nhau/ nhiều?",
+      "defVi": "Thay_đổi | trong một phạm_vi lớn | giữa nhiều trường_hợp /khác_nhau/.",
+      "anticipateVi": "Cùng một món | nhưng giá mỗi cửa_hàng | chênh_lệch /gấp_đôi/?",
+      "usage": [
+        { "en": "Prices _____.", "fill": "vary widely", "vi": "Giá_cả khác_biệt rất_nhiều." }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "money",
+      "topics": ["money"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-grow-rapidly",
+      "word": "grow rapidly",
+      "anchor": "grow",
+      "partner": "rapidly",
+      "frame": "grow {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["fast", "strongly", "highly", "greatly"],
+      "meaningVi": "tăng_trưởng nhanh_chóng",
+      "leadVi": "Trạng từ nào đi với grow | để nói tăng /nhanh_chóng/?",
+      "defVi": "Tăng về quy_mô | với /tốc_độ/ | rất nhanh.",
+      "anticipateVi": "Chỉ sau 6 tháng, | số người dùng | đã tăng /gấp_ba/?",
+      "usage": [
+        {
+          "en": "The market continues to _____.",
+          "fill": "grow rapidly",
+          "vi": "Thị_trường tiếp_tục tăng_trưởng nhanh_chóng."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "work",
+      "topics": ["work"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-sleep-soundly",
+      "word": "sleep soundly",
+      "anchor": "sleep",
+      "partner": "soundly",
+      "frame": "sleep {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["deeply", "heavily", "hard", "fully"],
+      "meaningVi": "ngủ ngon_giấc",
+      "leadVi": "Trạng từ nào đi với sleep | để nói ngủ /yên_giấc/?",
+      "defVi": "Ngủ rất yên | suốt đêm | mà không bị /thức_giấc/.",
+      "anticipateVi": "Cả ngày /leo_núi/, | vừa đặt lưng | đã ngủ đến sáng?",
+      "usage": [
+        { "en": "The children _____.", "fill": "slept soundly", "vi": "Bọn trẻ ngủ ngon_giấc." }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "health",
+      "topics": ["health"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-smile-warmly",
+      "word": "smile warmly",
+      "anchor": "smile",
+      "partner": "warmly",
+      "frame": "smile {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["strongly", "deeply", "fully", "greatly"],
+      "meaningVi": "mỉm_cười thân_thiện",
+      "leadVi": "Trạng từ nào đi với smile | để nói nụ_cười /ấm_áp/?",
+      "defVi": "Mỉm_cười | theo cách thân_thiện | khiến người khác thấy /dễ_chịu/.",
+      "anticipateVi": "Khách vừa bước vào, | chủ nhà mở cửa | với vẻ /mến_khách/?",
+      "usage": [
+        {
+          "en": "She _____ at the child.",
+          "fill": "smiled warmly",
+          "vi": "Cô ấy mỉm_cười thân_thiện với đứa trẻ."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B1",
+      "topic": "emotion",
+      "topics": ["emotion"]
+    },
+    {
+      "kind": "collocation",
+      "id": "co-disagree-strongly",
+      "word": "disagree strongly",
+      "anchor": "disagree",
+      "partner": "strongly",
+      "frame": "disagree {partner}",
+      "pattern": "verb-adv",
+      "distractors": ["deeply", "highly", "fully", "badly"],
+      "meaningVi": "phản_đối mạnh_mẽ",
+      "leadVi": "Trạng từ nào đi với disagree | để nói /phản_đối/ quyết_liệt?",
+      "defVi": "Không đồng_tình | ở mức rõ_rệt | với một ý_kiến /quan_trọng/.",
+      "anticipateVi": "Đề_xuất gây hại | cho người lao_động, | bạn nhất_quyết /phản_đối/?",
+      "usage": [
+        {
+          "en": "I _____ with that view.",
+          "fill": "disagree strongly",
+          "vi": "Tôi phản_đối mạnh_mẽ quan_điểm đó."
+        }
+      ],
+      "pos": "collocation",
+      "level": "B2",
+      "topic": "communication",
+      "topics": ["communication"]
+    }
+  ]
+}

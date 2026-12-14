@@ -206,14 +206,9 @@
    after) and is masked to fade out at BOTH edges, so it announces the track and clears
    without repeating. */
 .vocab-now-playing {
-  /* The song's name lives inside the transport group's own horizontal span. `left` and
-     `right` are insets from the toolbar's edges, so the box stretches between them; each
-     is the GREATER of the controls-±15% bound and a fixed clearance — off the difficulty
-     label (the measured `--vocab-tagline-right`, plus 14px) on the left, off the corner
-     gear on the right. On a wide screen the ±15% overhang wins and the label reads as a
-     caption centred under the controls; on a narrow screen the difficulty label closes in
-     first, so the box shortens rather than overlap it. Absolute so it adds no height to
-     the fixed toolbar; the scrim already covers this band. */
+  /* The song name spans the transport controls with a 15% overhang, clipped to clear
+     the measured title or author caption by 14px on the left and the gear on the right.
+     Absolute so a long caption shortens the ticker instead of widening the toolbar. */
   position: absolute;
   top: var(--vocab-tagline-mid, 49px);
   transform: translateY(-50%);
@@ -226,6 +221,7 @@
     calc(var(--vocab-corner, 44px) + 12px)
   );
   overflow: hidden;
+  pointer-events: none;
   text-align: center;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
@@ -3093,6 +3089,9 @@
   position: absolute;
   inset: 0;
 }
+.vocab-card[data-page-axis="vertical"] {
+  touch-action: pinch-zoom;
+}
 .vocab-stage-label {
   position: absolute;
   z-index: 3;
@@ -3562,14 +3561,20 @@
   container-type: inline-size;
   --action-gap: 8px;
   --strip-gap: 6px;
+  --strip-buttons: 9;
+  --strip-intervals: 8;
   /* Nine buttons (report + six emoji + heart + bookmark), eight gaps inside the
      strip, the 5px divider and the gap after the report button. */
   --strip-size: 40px;
   --strip-size: min(
     40px,
     var(--vocab-chrome-bar),
-    calc((100cqi - 8 * var(--strip-gap) - 5px - var(--action-gap)) / 9)
+    calc((100cqi - var(--strip-intervals) * var(--strip-gap) - 5px - var(--action-gap)) / var(--strip-buttons))
   );
+}
+.vocab-action-bar[data-share-action] {
+  --strip-buttons: 10;
+  --strip-intervals: 9;
 }
 /* Everything but the report button — the reveal / heart / bookmark group, or the
    emoji strip once the answer is out — packed against the row's right end. Whatever

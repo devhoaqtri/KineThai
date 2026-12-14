@@ -50,6 +50,8 @@ const collocation = z.object({ text: line, vi: z.string().trim().max(200).option
  *   honorific               ·  ·       { "높임말": "드시다" }, { "尊敬語": "召し上がる" }
  *   reduplication                 ·    "看看", "高高兴兴"
  *   collocations   ·  ·  ·  ·  ·  ·    up to 4 { text, vi } everyday pairings
+ *   separable      en (phrasal verbs)   "turn the music down / turn it down"
+ *   transitive     en (phrasal verbs)   "không" | "có: pass sth on"
  *   tipVi          ·  ·  ·  ·  ·  ·    the single beginner trap, in Vietnamese
  */
 const GRAMMAR_SHAPE = {
@@ -70,6 +72,8 @@ const GRAMMAR_SHAPE = {
   honorific: formTable,
   reduplication: line,
   collocations: z.array(collocation).min(1).max(4),
+  separable: line,
+  transitive: line,
   tipVi: line,
 } as const;
 
@@ -151,6 +155,8 @@ const FIELD_VI: Record<GrammarKey, string> = {
   honorific: "kính ngữ",
   reduplication: "lặp từ",
   collocations: "cụm hay gặp",
+  separable: "tách được",
+  transitive: "cần tân ngữ",
   tipVi: "lưu ý",
 };
 
@@ -211,6 +217,8 @@ const FIELD_NATIVE: Partial<Record<TargetLocale, Partial<Record<GrammarKey, stri
     tipVi: "注意",
   },
   en: {
+    separable: "separable",
+    transitive: "transitive",
     plural: "plural",
     comparison: "comparison",
     governs: "pattern",

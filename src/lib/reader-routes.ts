@@ -24,7 +24,8 @@ export const ACCOUNT_FEATURES_ENABLED = false;
 /** Pages of the reader's experience, plus the owner's PIN-gated admin. */
 export const READER_PAGES: readonly RegExp[] = [
   /^\/$/,
-  /^\/feed(\/(about|library|saved))?\/?$/,
+  /^\/feed(\/(about|library|saved|error-marking|beta))?\/?$/,
+  /^\/teacher\/nova-rae\/?$/,
   /^\/w\/[^/]+\/?$/,
   /^\/privacy\/?$/,
   /^\/terms\/?$/,
@@ -36,7 +37,7 @@ export const READER_PAGES: readonly RegExp[] = [
 
 /** Local tools, each also gated by import.meta.env.DEV in its own route. */
 export const DEV_TOOL_PAGES: readonly RegExp[] = [
-  /^\/(badge-lab|burst-lab|tiktok-lab|showcase|posting)\/?$/,
+  /^\/(badge-lab|burst-lab|tiktok-lab|showcase|posting|content-lab|content-lab-play|teacher-template-lab)\/?$/,
   /^\/(export|carousel)\/[^/]+\/?$/,
 ];
 

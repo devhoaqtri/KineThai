@@ -1,11 +1,17 @@
 /** Public vocabulary transport/UI types; contains no catalog data. Exports: feed contracts. Depends on: schema types. */
 import type { NarrativeStyle, VocabularyLevel, VocabularyWord } from "./lib/schema";
+import type { FeedKind } from "./lib/content-types/kinds";
 
 export type VocabularyFilters = {
   topic: string;
   level: VocabularyLevel | "";
   /** Difficulty track id, or "" for every level. Resolved to a CEFR band server-side. */
   difficulty: string;
+  /**
+   * Which kind of card the stream plays (lib/content-types/kinds): one kind, or "mix".
+   * Absent means words, the launch feed.
+   */
+  kind?: FeedKind;
 };
 export type FeedRequest = VocabularyFilters & {
   seed: string;

@@ -148,11 +148,12 @@ function cardsOf(file: string): Card[] {
   return Array.isArray(parsed.words) ? (parsed.words as Card[]) : [];
 }
 
-/** Every Vietnamese string in a deck: fields named `…Vi`, and usage lines' `vi`. */
+/** Vietnamese text in vocabulary decks, excluding proofreading translations and notes. */
 function* vietnameseTexts(value: unknown): Generator<string> {
   if (Array.isArray(value)) {
     for (const item of value) yield* vietnameseTexts(item);
   } else if (value && typeof value === "object") {
+    if ("kind" in value && value.kind === "error-marking") return;
     for (const [key, item] of Object.entries(value)) {
       if (typeof item === "string" && (key.endsWith("Vi") || key === "vi")) yield item;
       else yield* vietnameseTexts(item);
@@ -162,7 +163,7 @@ function* vietnameseTexts(value: unknown): Generator<string> {
 
 const pairKey = (a: string, b: string) => `${a}\u0001${b}`;
 
-/** Syllable bigrams over every deck in every language, the evidence for a cut. */
+/** Syllable bigrams over vocabulary decks in every language, the evidence for a cut. */
 function buildBigrams(files: string[]) {
   const bigrams = new Map<string, number>();
   const joined = new Map<string, number>();
@@ -339,6 +340,8 @@ let reviewedOk = 0;
 
 for (const file of englishDecks) {
   for (const card of cardsOf(file)) {
+    // The shared definition field is a translation on proofreader cards, not a clue.
+    if (card.kind === "error-marking") continue;
     const id = String(card.id ?? card.word ?? "").toLowerCase();
     for (const field of CLUE_FIELDS) {
       const text = card[field];
